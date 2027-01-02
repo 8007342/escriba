@@ -1,0 +1,1692 @@
+# Help with the Hebrew sentences. The format: tool/scribbles/help.lua.
+@people_family.1
+וזה | and this | y este | et voici
+@people_family.2
+ואבא | and dad | y papá | et papa
+הוא | he | él | il
+@people_family.3
+שלוש | three | tres | trois
+= her, to her | a ella | elle, à elle
+@people_family.4
+עוד | more | más | encore
+מה | what | cuál, qué | quel, quoi
+= Grandma | abuela | mamie
+!joke The magic word is "please". The child knows a better one: Grandma, who always says yes. | La palabra mágica es «por favor». El niño conoce otra mejor: la abuela, que siempre dice que sí. | Le mot magique est « s'il te plaît ». L'enfant en connaît un meilleur : mamie, qui dit toujours oui.
+@people_family.5
+לא | not | no | ne... pas
+= the tree | el árbol | l'arbre
+!idiom Said when a child is like its parent. The same saying exists in English and in many other languages. | Se dice cuando un hijo se parece a sus padres. En español: «De tal palo, tal astilla». | Se dit quand un enfant ressemble à ses parents. En français : « Les chiens ne font pas des chats ».
+@people_family.6
+אותה | the same | el mismo | la même
+ואנחנו | and we | y nosotros | et nous
+= laugh | nos reímos | rions
+@people_family.7
+הם | they are | son | sont
+@people_family.8
+=b Grandma | la abuela | mamie
+זה | it is | es | c'est
+כבר | already, any more | ya | déjà, plus
+לא היה | there was no | no había | il n'y avait pas
+= for the candles | para las velas | pour les bougies
+!joke Grandma keeps her age a secret. But a birthday cake has one candle for each year, and hers is full. | La abuela guarda su edad en secreto. Pero la tarta lleva una vela por cada año, y la suya está llena. | Mamie garde son âge secret. Mais le gâteau porte une bougie par an, et le sien est plein.
+@people_family.9
+שני | two | dos | deux
+ובלילה | and at night | y por la noche | et la nuit
+באותה | in the same | en la misma | dans le même
+= quarrel, fight | se pelean | se disputent
+@people_family.10
+= far away | lejano | lointain
+!idiom From the Bible (Proverbs 27:10). In trouble, the neighbour next door helps sooner than family far away. | De la Biblia (Proverbios 27,10). En un apuro, el vecino ayuda antes que la familia que vive lejos. | De la Bible (Proverbes 27, 10). En cas de besoin, le voisin aide plus vite que la famille qui habite loin.
+@people_family.11
+שלי | my | mi | ma
+= grandma | la abuela | la grand-mère
+@food.1
+= cheese | queso | fromage
+@food.2
+=c in the coffee | en el café | dans le café
+ובקפה < קפה
+יש | there is | hay | il y a
+@food.3
+=c the eggs | los huevos | les œufs
+והביצים | and the eggs | y los huevos | et les œufs
+= good | buenos | bon
+@food.4
+=c the monkey | el mono | le singe
+מבחוץ | on the outside | por fuera | à l'extérieur
+מבפנים | on the inside | por dentro | à l'intérieur
+עליה | of it, about it | con ella | d'elle
+@food.5
+ושמן זית | and olive oil | y aceite de oliva | et de l'huile d'olive
+דק | fine, thin | fino | fin
+= cucumber | pepino | concombre
+@food.6
+= mine | mío | à moi
+@food.7
+הוא | is | es | est
+= a grape | una uva | un raisin
+@food.8
+=c shout | grites | crie
+יש | there is | hay | il y a
+אל תצעק | don't shout | no grites | ne crie pas
+אחד כזה | one like that | una así | une comme ça
+= will want | van a querer | voudront
+!joke The guest complains about the fly. The waiter acts as if it were a treat that everyone would order. | El cliente se queja de la mosca. El camarero hace como si fuera un manjar que todos pedirían. | Le client se plaint de la mouche. Le serveur fait comme si c'était un délice que tous commanderaient.
+@food.9
+איך | how | cómo | comment
+שהיה | that there was | que hubo | qu'il y a eu
+יש | there are | hay | il y a
+= in the butter | en la mantequilla | dans le beurre
+!untrue No elephant fits in a fridge, and that is the fun of it. Jokes about elephants in fridges are old and known all over the world. | Ningún elefante cabe en una nevera, y ahí está la gracia. Los chistes de elefantes en la nevera son viejos y conocidos en todo el mundo. | Aucun éléphant ne tient dans un frigo, et c'est là le drôle. Les blagues d'éléphants dans le frigo sont vieilles et connues partout.
+@food.10
+עם | with | con | avec
+= the appetite | el apetito | l'appétit
+!idiom Once you start, you want more. Said of food, and also of work or a hobby. | Cuando empiezas, quieres más. Se dice de la comida y también del trabajo o de una afición. | Une fois qu'on commence, on en veut plus. Se dit de la nourriture, et aussi du travail ou d'un loisir.
+@food.11
+על | about | sobre | sur, de
+ועל | and about | y sobre | et de
+= smell | olor | odeur
+!idiom Everyone likes something else, and nobody is wrong. | A cada uno le gusta una cosa, y nadie se equivoca. En español: «Sobre gustos no hay nada escrito». | Chacun aime autre chose, et personne n'a tort. En français : « Des goûts et des couleurs, on ne discute pas ».
+@food.12
+רק | only | solo | seulement
+עכשיו | now | ahora | maintenant
+= the plate | el plato | l'assiette
+@food.13
+גדלים | grow | crecen | poussent
+אותו | the same | el mismo | le même
+פשוט | simply | simplemente | simplement
+יותר | more | más | plus
+@food.14
+ולא | and not | y no | et ne pas
+אותן | them | los | les
+= under | debajo | sous
+@food.15
+משהו | something | algo | quelque chose
+רק | only | solo | seulement
+מכל | from all | de todas | dans toutes
+= I tasted | he probado | j'ai goûté
+!joke "Only tasted" sounds like very little. But he tasted from every pot, so he has had a whole meal. | «Solo he probado» suena a muy poco. Pero probó de todas las ollas, o sea, una comida entera. | « J'ai seulement goûté » semble peu. Mais il a goûté dans toutes les casseroles, donc tout un repas.
+@food.16
+לפני | ago | hace | il y a
+שנים | years | años | ans
+הרבה | many | muchas | beaucoup de
+= orange | naranjas | orange
+@food.17
+במה שיש | at what there is | lo que hay | ce qu'il y a
+= in it | en él | dedans
+!idiom From the Sayings of the Fathers, an old Jewish book. Like "don't judge a book by its cover". | De las Máximas de los Padres, un antiguo libro judío. Como «no juzgues un libro por su portada». | Des Maximes des Pères, un vieux livre juif. Comme « l'habit ne fait pas le moine ».
+@food.18
+במגבת | with a towel | con un paño | d'un torchon
+ולתת לו | and let it | y dejarla | et la laisser
+שיכפיל | it doubles | duplique | elle double
+= rise, swell | subir, crecer | lever, gonfler
+!usage The word תפוח as a noun is an apple. The verb לתפוח is to swell up, and both share the same letters. | La palabra תפוח, como sustantivo, es «manzana». El verbo לתפוח es «hincharse», y los dos comparten las mismas letras. | Le mot תפוח, comme nom, est la pomme. Le verbe לתפוח veut dire gonfler, et les deux ont les mêmes lettres.
+~ תפוח [tapuach] | apple | manzana | pomme
+~ לתפוח [litpoach] | to rise, to swell | subir, hincharse | lever, gonfler
+@food.19
+= onion (in Arabic) | cebolla (en árabe) | oignon (en arabe)
+!idiom Both words are Arabic and everyone in Israel knows the saying. Some days are sweet as honey, others make you cry like an onion. | Las dos palabras son árabes y en Israel todos conocen el dicho. Unos días son dulces como la miel, otros hacen llorar como la cebolla. | Les deux mots sont arabes et tout le monde en Israël connaît le dicton. Certains jours sont doux comme le miel, d'autres font pleurer comme l'oignon.
+~ עסל [asal] | honey, in Arabic | miel, en árabe | miel, en arabe
+~ דבש [dvash] | honey, in Hebrew | miel, en hebreo | miel, en hébreu
+~ בצל [batsal] | onion, in Hebrew | cebolla, en hebreo | oignon, en hébreu
+@food.20
+אם | if | si | si
+אותי | me | me | me, m'
+אין בזה | there are no ... in it | no tiene | il n'y a pas de ... dedans
+= calories | calorías | calories
+!untrue Food has the same calories whether anyone sees you or not. It is the excuse of someone on a diet. | La comida tiene las mismas calorías te vean o no. Es la excusa de alguien que está a dieta. | La nourriture a autant de calories, qu'on vous voie ou non. C'est l'excuse de quelqu'un au régime.
+@home.1
+= who come (welcome: blessed are those who come) | los que llegan (bienvenidos: benditos los que llegan) | ceux qui arrivent (bienvenue : bénis ceux qui arrivent)
+@home.2
+= the table | la mesa | la table
+@home.3
+אותי | me | me | me, m'
+עליי | on me | a mí | à moi
+לפני | before | antes | avant
+@home.4
+רוצה | wants | quiere | veut
+לטייל | to go for a walk | pasear | se promener
+= the window | la ventana | la fenêtre
+@home.5
+מה | what | qué | qu'est-ce que
+= at the corner | en la esquina | au coin
+!pun "Meet at the corner" is what friends say about a street. Two walls of a room really do meet in the corner. | «Nos vemos en la esquina» lo dicen los amigos sobre una calle. Dos paredes se juntan de verdad en la esquina del cuarto. | « On se retrouve au coin », disent des amis en parlant d'une rue. Deux murs se rejoignent vraiment dans le coin d'une pièce.
+~ פינה [pina] | corner, of a street or of a room | esquina, de una calle o de un cuarto | coin, d'une rue ou d'une pièce
+@home.6
+לקפל | to fold | doblar | plier
+השני | the other, the second | el otro, el segundo | l'autre, la deuxième
+= the sock | el calcetín | la chaussette
+@home.7
+!idiom We often think others have it better than we do. | A menudo creemos que a los demás les va mejor que a nosotros. | On croit souvent que les autres ont plus de chance que nous.
+@home.8
+שלך | your | tu | ta, ton
+אבל | but | pero | mais
+בשבע | at seven | a las siete | à sept heures
+בבוקר | in the morning | de la mañana | du matin
+= prefer | prefiero | préfère
+@home.9
+שלנו | our | nuestro | notre
+תמיד | always | siempre | toujours
+= room, place | sitio, lugar | de la place
+@home.10
+אין לנו | we have no | no tenemos | nous n'avons pas
+ורק | and only | y solo | et seulement
+= the echo | el eco | l'écho
+@body_health.1
+= hands | manos | mains
+@body_health.2
+יש לי | I have | tengo | j'ai
+אחד | one | uno, una | un, une
+@body_health.3
+לי | to me | me | me, à moi
+= the head | la cabeza | la tête
+@body_health.4
+ושניים | and two | y dos | et deux
+עומדים | stand | están de pie | se tiennent
+אדומה | red | roja | rouge
+= the teeth | los dientes | les dents
+!usage The horses are the teeth, and the red hill is the gum. A grown-up has thirty-two teeth. | Los caballos son los dientes y la colina roja es la encía. Un adulto tiene treinta y dos dientes. | Les chevaux sont les dents, et la colline rouge est la gencive. Un adulte a trente-deux dents.
+@body_health.5
+הרופאה | the doctor (a woman) | la doctora | la docteure
+אמרה | she said | dijo | a dit
+= nice, pretty | bonito | joli
+!joke At home, sticking out your tongue is rude. At the doctor's it is exactly what you are asked to do. | En casa, sacar la lengua es de mala educación. En la consulta es justo lo que te piden. | À la maison, tirer la langue est malpoli. Chez le docteur, c'est justement ce qu'on vous demande.
+@body_health.6
+יותר מן | more than | más que | plus que
+= the foot, the leg | el pie, la pierna | le pied, la jambe
+@body_health.7
+ביותר | the most | la más | la plus
+= the thigh | el muslo | la cuisse
+@body_health.8
+טובה | good | buena | bonne
+ולא | and not | y no | et ne... pas
+= the medicine | la medicina | le médicament
+!idiom The same saying exists in English. Here is an addition: this medicine you get without a doctor. | El dicho existe también en español. Aquí se añade algo: esta medicina se consigue sin médico. | Le dicton existe aussi en français. Ici on ajoute : ce médicament s'obtient sans médecin.
+@body_health.9
+= no | no | non
+!joke You want to stretch, but your back hurts and refuses. | Quieres estirarte, pero la espalda duele y se niega. | On veut s'étirer, mais le dos fait mal et refuse.
+@body_health.10 no
+שהכי | that is the most | que es lo más | qui est le plus
+= the will | la voluntad | la volonté
+!pun כוח is strength, and כוח רצון, "strength of the will", is willpower. So the hardest thing to train is no muscle at all. | כוח es «fuerza», y כוח רצון es «fuerza de voluntad». Así que lo más difícil de entrenar no es ningún músculo. | כוח est la force, et כוח רצון, « force de la volonté », est la volonté. Le plus dur à entraîner n'est donc pas un muscle.
+~ כוח [koach] | strength | fuerza | force
+~ כוח רצון [koach ratson] | willpower | fuerza de voluntad | force de volonté
+@body_health.11
+= healthy | sano | sain
+!usage נפש, soul or mind, is feminine, so it takes בריאה. גוף, body, is masculine and takes בריא. | נפש, «alma» o «mente», es femenino y lleva בריאה. גוף, «cuerpo», es masculino y lleva בריא. | נפש, « âme » ou « esprit », est féminin et prend בריאה. גוף, « corps », est masculin et prend בריא.
+~ בריאה [bri'a] | healthy, feminine | sana | saine
+~ בריא [bari] | healthy, masculine | sano | sain
+@nature.1
+טוב | good | bueno | bon
+= the sun | el sol | le soleil
+@nature.2
+יש | there is | hay | il y a
+= stars | estrellas | étoiles
+@nature.3
+=c in winter | en invierno | en hiver
+ובחורף < חורף
+ערום | bare, naked | desnudo | nu
+@nature.4
+= the forest | el bosque | la forêt
+!idiom Said when somebody looks at so many small things that the big one is missed. | Se dice de quien mira tantos detalles que no ve lo importante. En español: «Los árboles no dejan ver el bosque». | Se dit de quelqu'un qui regarde tant de détails qu'il manque l'essentiel. En français : « L'arbre qui cache la forêt ».
+@nature.5
+= footprints, traces | huellas | empreintes, traces
+@nature.6
+= the mountain | la montaña | la montagne
+@nature.7
+הוא | is | es | est
+כל כך | so | tan | si
+בקלות | easily | con facilidad | facilement
+= a lake | un lago | un lac
+@nature.8
+שט | sails | navega | navigue
+בלי | without | sin | sans
+= passengers | pasajeros | passagers
+@nature.9
+אני | I | yo | moi
+= the earth | la tierra | la terre
+!usage After a dry summer the first rain, usually in autumn, is a small feast in Israel. It even has a name of its own: יורה. | Tras el verano seco, la primera lluvia, por lo general en otoño, es una pequeña fiesta en Israel. Hasta tiene nombre propio: יורה. | Après l'été sec, la première pluie, le plus souvent en automne, est une petite fête en Israël. Elle a même son nom : יורה.
+~ יורה [yore] | the first rain of the year | la primera lluvia del año | la première pluie de l'année
+@nature.10
+והזקיפים | and the stalagmites | y las estalagmitas | et les stalagmites
+מן | from | de | de
+= the floor | el suelo | le sol
+@animals.1
+לה | to her (she has) | (ella) tiene | (elle) a
+= the cow | la vaca | la vache
+@animals.2
+@animals.3
+הכלב | the dog | el perro | le chien
+= the bird | el pájaro | l'oiseau
+@animals.4
+ארבע | four | cuatro | quatre
+קשה | hard | dura | dure
+ואף פעם לא | and never | y nunca | et jamais
+= a tortoise | una tortuga | une tortue
+@animals.5
+לא משתמש | doesn't use | no usa | n'utilise pas
+הוא | he | él | il
+= the mouse | el ratón | la souris
+!pun עכבר is a mouse, the animal and the thing on your desk. Old stories say that elephants are afraid of mice. | עכבר es «ratón», el animal y el del ordenador. Según los cuentos, los elefantes temen a los ratones. | עכבר est la souris, l'animal et celle de l'ordinateur. On raconte que les éléphants ont peur des souris.
+~ עכבר [achbar] | mouse | ratón | souris
+@animals.6
+לג'ירפה | the giraffe has | la jirafa tiene | la girafe a
+שלה | her | su | son
+הרבה | a lot of | mucho | beaucoup de
+= long | largo | long
+@animals.7
+אחד | one | uno | un
+ושלושה | and three | y tres | et trois
+@animals.8
+לא | not | no | ne... pas
+= the mice | los ratones | les souris
+!idiom When nobody is watching, people do as they like. | Cuando nadie vigila, cada uno hace lo que quiere. | Quand personne ne surveille, chacun fait ce qu'il veut. En français : « Quand le chat n'est pas là, les souris dansent ».
+@animals.9
+ושלושה | and three | y tres | et trois
+= arms | brazos | bras
+@animals.10
+בכוורת | in the hive | en la colmena | dans la ruche
+כדי | in order to | para | pour
+איפה | where | dónde | où
+= flowers | flores | fleurs
+@animals.11
+יד | a paw, a hand | la pata, la mano | la patte, la main
+ולהסתכל | and to look | y mirar | et regarder
+לצד השני | the other way | hacia otro lado | de l'autre côté
+לו | him | lo | l', lui
+!joke The list sounds like a well-trained dog, until the end: he ignores you when you call. | La lista parece la de un perro bien educado, hasta el final: no hace caso cuando lo llaman. | La liste semble celle d'un chien bien dressé, jusqu'à la fin : il vous ignore quand on l'appelle.
+@animals.12
+הוא | he | él | il
+אתכם | you | os, los | vous
+= will lick | lamerá | léchera
+!idiom "From the sole of the foot to the head" is the Hebrew way to say "from head to toe". | «De la planta del pie a la cabeza» es la forma hebrea de decir «de pies a cabeza». | « De la plante du pied à la tête » : c'est ainsi qu'on dit en hébreu « de la tête aux pieds ».
+@animals.13
+אצל | among | entre | chez
+דווקא | of all things, it is the | precisamente | justement, c'est
+הביצים | the eggs | los huevos | les œufs
+= the male | el macho | le mâle
+@animals.14
+הפלמינגו | the flamingo | el flamenco | le flamant rose
+האוכל | the food | la comida | la nourriture
+= pink | rosa | rose
+@animals.15
+אל | to | a | à, vers
+וחכם | and be wise | y hazte sabio | et deviens sage
+= an ant | una hormiga | une fourmi
+!idiom From the Bible (Proverbs 6:6). The ant works without being told and stores food for later. | De la Biblia (Proverbios 6,6). La hormiga trabaja sin que nadie se lo mande y guarda comida. | De la Bible (Proverbes 6, 6). La fourmi travaille sans qu'on le lui dise et garde de la nourriture.
+@animals.16
+שתי | two | dos | deux
+אחת אומרת | one says | una dice | l'une dit
+השנייה | the other | la otra | l'autre
+= to say | decir | dire
+!joke Cows only ever say moo, so the other cow was bound to want to say the same. | Las vacas solo dicen mu, así que la otra seguro que quería decir lo mismo. | Les vaches ne disent que meuh, l'autre voulait donc forcément dire la même chose.
+@animals.17
+עף | flies | vuela | vole
+בלי | without | sin | sans
+בזכות | thanks to | gracias a | grâce à
+= noise | ruido | bruit
+@animals.18 no
+איזו | which | qué | quel
+בתוך | inside | dentro de | dans
+צבע | colour | color | couleur
+= a tortoise | una tortuga | une tortue
+!pun Take the last letter off צבע, colour, and צב is left: a tortoise. | Quita la última letra de צבע, «color», y queda צב: una tortuga. | Enlevez la dernière lettre de צבע, « couleur », et il reste צב : une tortue.
+~ צבע [tseva] | colour | color | couleur
+~ צב [tsav] | tortoise | tortuga | tortue
+@animals.19
+=c hello | hola | bonjour
+מתכדרר | curls into a ball | se hace una bola | se met en boule
+שאומרים לו | you say to it | le dicen | on lui dit
+גם לי | I too (have) | yo también (tengo) | moi aussi (j'ai)
+= mornings | mañanas | des matins
+@animals.20
+=b the cake | la tarta | le gâteau
+מסתכל | is looking | mira | regarde
+את העוגה | the cake | la tarta | le gâteau
+= the nose | la nariz | le nez
+!joke The dog pretends to know nothing, but the cream on its nose tells the truth. | El perro hace como si nada, pero la nata del hocico lo delata. | Le chien fait l'innocent, mais la crème sur son museau le trahit.
+@colors_shapes.1
+=c the sky | el cielo | le ciel
+= blue | azul | bleu
+@colors_shapes.2
+@colors_shapes.3
+עם | with | con | avec
+= pink | rosa | rose
+@colors_shapes.4
+=c end | fin | fin
+אין לי | I have no | no tengo | je n'ai pas
+@colors_shapes.5
+שלעולם לא | that never | que nunca | que jamais
+= we will meet | nos encontraremos | nous nous rencontrerons
+!joke Parallel lines run side by side and never touch. | Las líneas paralelas van una al lado de la otra y nunca se tocan. | Des droites parallèles avancent côte à côte sans jamais se toucher.
+@colors_shapes.6
+למה | why | por qué | pourquoi
+כי | because | porque | parce que
+= ran out | se acabó | est fini
+@colors_shapes.7
+יש | has | tiene | a
+וכל | and each | y cada | et chaque
+היא | is | es | est
+@colors_shapes.8
+יש | there is | hay | il y a
+הרבה | a lot of | mucho | beaucoup de
+@colors_shapes.9
+ברוב | in most | en la mayoría de | dans la plupart
+כדי שיזהו | so that people recognise | para que se reconozca | pour qu'on reconnaisse
+מאחור | from behind | por detrás | de derrière
+@colors_shapes.10
+והים | and the sea | y el mar | et la mer
+או | or | o | ou
+= purple | morado | violet
+@numbers_math.1
+@numbers_math.2
+יש לי | I have | tengo | j'ai
+= two | dos | deux
+@numbers_math.3
+הוא צריך | it needs | necesita | il lui faut
+ארבעה | four | cuatro | quatre
+@numbers_math.4
+של | of | de | de
+@numbers_math.5
+מה | what | qué | qu'est-ce que
+איזו | what a | qué | quelle
+= belt | cinturón | ceinture
+!pun Look at the digits: an 8 is a 0 with a belt tied around its middle. | Mira las cifras: un 8 es un 0 con un cinturón en la cintura. | Regardez les chiffres : un 8, c'est un 0 avec une ceinture à la taille.
+~ אפס [efes] | zero | cero | zéro
+~ שמונה [shmone] | eight | ocho | huit
+@numbers_math.6
+כי | because | porque | parce que
+המון | lots of | un montón de | plein de
+= problems | problemas | problèmes
+!pun בעיה is a problem, both a worry and a sum to solve. | בעיה es «problema», tanto una preocupación como un ejercicio de cálculo. | בעיה est un problème, un souci et aussi un exercice de calcul.
+~ בעיה [be'aya] | problem | problema | problème
+@numbers_math.7
+בכמה | in how many | en cuántos | dans combien
+ושמונה | and eight | y ocho | et huit
+= in all of them | en todos | dans tous
+!joke Most people say "one, February". But every month has twenty-eight days, and most have a few more. | Casi todos dicen «uno, febrero». Pero todos los meses tienen veintiocho días, y la mayoría alguno más. | La plupart répondent « un, février ». Mais chaque mois a vingt-huit jours, et presque tous en ont quelques-uns de plus.
+@numbers_math.8
+בכבשה | at the sheep | en la oveja | au mouton
+מספר | number | número | numéro
+התחלתי | I started | empecé | j'ai commencé
+לתת | to give | poner, dar | donner
+= names | nombres | des noms
+@numbers_math.9
+הוא | is | es | est
+תמיד | always | siempre | toujours
+מאה | a hundred | cien, ciento | cent
+= and eighty | y ochenta | et quatre-vingts
+@numbers_math.10
+ועוד | and, plus | más | et, plus
+שתי | two | dos | deux
+= drop | gota | goutte
+!untrue In sums one and one is always two. Water drops do not count: they flow together into one. | En las cuentas uno y uno siempre son dos. Las gotas de agua no cuentan: se juntan en una. | En calcul, un et un font toujours deux. Les gouttes d'eau ne comptent pas : elles se rejoignent en une seule.
+@time_calendar.1
+היום | today | hoy | aujourd'hui
+!usage The Hebrew days have numbers: יום ראשון, Sunday, is "first day", and יום שני, Monday, is "second day". | En hebreo los días tienen número: יום ראשון, domingo, es «día primero», y יום שני, lunes, «día segundo». | En hébreu, les jours ont un numéro : יום ראשון, dimanche, est « premier jour », et יום שני, lundi, « deuxième jour ».
+~ ראשון [rishon] | first | primero | premier
+~ שני [sheni] | second | segundo | deuxième
+@time_calendar.2
+= in the week | en la semana | dans la semaine
+@time_calendar.3
+ביום שלישי | on Tuesday | el martes | mardi
+= with the doctor (of the teeth: the dentist) | con la doctora (de los dientes: la dentista) | chez la docteure (des dents : la dentiste)
+השיניים | the teeth | los dientes | les dents
+@time_calendar.4
+כל | all | todo | toute
+לא | not | no | ne... pas
+= a clock | un reloj | une horloge
+!pun הולך is "walks", and it is also said of a clock that runs. So the clock walks all day and stays at home. | הולך es «camina» y también se dice de un reloj que anda. Así que el reloj anda todo el día sin salir de casa. | הולך veut dire « marche », et se dit aussi d'une horloge qui marche. L'horloge marche donc toute la journée sans sortir.
+~ הולך [holech] | walks, goes, runs | camina, anda | marche
+@time_calendar.5
+גם | even, also | hasta, también | même, aussi
+השעה | the time, the hour | la hora | l'heure
+= twice | dos veces | deux fois
+!idiom Even someone who is usually wrong is right now and then. The hands of a stopped clock are right twice a day. | Hasta quien suele equivocarse acierta alguna vez. Un reloj parado da la hora exacta dos veces al día. | Même celui qui se trompe souvent a parfois raison. Une horloge arrêtée donne la bonne heure deux fois par jour.
+@time_calendar.6
+אל | don't | no | ne... pas
+מה | what | lo que | ce que
+@time_calendar.7
+מה | what | qué | qu'est-ce qui
+= age | la edad | l'âge
+@time_calendar.8
+ביותר | the most | el más | le plus
+בחצי הכדור | in the hemisphere | en el hemisferio | dans l'hémisphère
+= December | diciembre | décembre
+@time_calendar.9
+לא | not | no | ne... pas
+= one | uno | un
+!idiom Great things take time. | Las cosas grandes llevan tiempo. En español: «Roma no se hizo en un día». | Les grandes choses prennent du temps. En français : « Rome ne s'est pas faite en un jour ».
+@time_calendar.10
+לכל | for every(thing) | para todo | pour tout, chaque
+= time, a season | tiempo, momento | temps, moment
+!usage This is the old Hebrew of the Bible (Ecclesiastes 3:1). Here חפץ means a matter or a wish. In today's Hebrew it is an object. | Es el hebreo antiguo de la Biblia (Eclesiastés 3,1). Aquí חפץ es un asunto o deseo. En el hebreo de hoy es un objeto. | C'est l'hébreu ancien de la Bible (Ecclésiaste 3, 1). Ici חפץ est une affaire, un désir. En hébreu d'aujourd'hui, c'est un objet.
+@travel_places.1
+= leaves | sale | part
+@travel_places.2
+@travel_places.3
+=b trip, journey | viaje | voyage
+= good | buen | bon
+@travel_places.4
+מן | from | desde | de, depuis
+כמו | like | como | comme
+= small | pequeñas | petites
+@travel_places.5
+= in a hotel | en un hotel | dans un hôtel
+@travel_places.6
+אחר כך | after that | después | ensuite
+ואז | and then | y luego | et puis
+= to the left | a la izquierda | à gauche
+@travel_places.7
+לעיר | to a city | a ciudad | à une ville
+ולא | and not | y no | et ne... pas
+ממקומה | from her place | de su sitio | de sa place
+= the road, the way | el camino | la route, le chemin
+@travel_places.8
+=c the sea | el mar | la mer
+עד | up to, as far as | hasta | jusqu'à
+רק אם | only if | solo si | seulement si
+= the brakes | los frenos | les freins
+!joke The stop is near the sea. To get right into it, the bus would have to be unable to stop. | La parada está cerca del mar. Para llegar hasta él, el autobús tendría que no poder frenar. | L'arrêt est près de la mer. Pour aller jusqu'à elle, le bus devrait ne plus pouvoir freiner.
+@travel_places.9
+= broken, out of order | estropeado | en panne
+@travel_places.10
+עשרה | ten | diez | dix
+רק | only | solo | seulement
+= the menu | la carta, el menú | le menu
+@travel_places.11
+רק | only | solo | seulement
+= and back (הלוך ושוב: a return ticket) | y vuelta (הלוך ושוב: ida y vuelta) | et retour (הלוך ושוב : aller-retour)
+@travel_places.12
+בשש | at six | a las seis | à six heures
+לשלוש | for three | para las tres | pour trois heures
+@travel_places.13
+במרכז | in the centre of | en el centro de | dans le centre de
+אין | there are no | no hay | il n'y a pas
+ורגליים | and feet | y pies | et des pieds
+= cars | coches | voitures
+@travel_places.14
+הלא נכונה | the wrong | equivocado | le mauvais
+אותנו | us | nos | nous
+לנוף < הנוף
+= beautiful | bonito | beau
+@travel_places.15
+=b a room | una habitación | une chambre
+זוגי | double | doble | double
+לשני | for two | para dos | pour deux
+האם | (asks a yes or no question) | (abre una pregunta de sí o no) | est-ce que
+במחיר | in the price | en el precio | dans le prix
+= the morning (ארוחת הבוקר: breakfast) | la mañana (ארוחת הבוקר: el desayuno) | le matin (ארוחת הבוקר : le petit déjeuner)
+@travel_places.16
+ביפן | in Japan | en Japón | au Japon
+= left | izquierdo | gauche
+@travel_places.17
+= to Rome | a Roma | à Rome
+!idiom There are many ways to reach the same end. In Roman times the great roads started from the city. | Hay muchas maneras de llegar al mismo fin. En tiempos romanos, las grandes vías partían de la ciudad. | Il y a bien des façons d'arriver au même but. Au temps des Romains, les grandes routes partaient de la ville.
+@travel_places.18
+עשר דקות | ten minutes | diez minutos | dix minutes
+בפנים | inside | dentro | à l'intérieur
+ושעה | and an hour | y una hora | et une heure
+= the souvenirs | los recuerdos | les souvenirs
+@travel_places.19
+בלילה | at night | de noche | la nuit
+רק | only | solo | seul
+= for the train | al tren | le train
+@travel_places.20
+אלא | but | sino | mais
+אנחנו | we | nosotros | nous
+= are hurrying | tenemos prisa | sommes pressés
+@work.1
+= at work | en el trabajo | au travail
+@work.2
+היום | today | hoy | aujourd'hui
+@work.3
+לפני | before | antes que | avant
+ובזכותו | and thanks to him | y gracias a él | et grâce à lui
+= the baker | el panadero | le boulanger
+@work.4
+= the driver | el conductor | le chauffeur
+@work.5
+= barefoot | descalzo | pieds nus
+!idiom People who work for others often have no time for themselves. | Quien trabaja para otros a menudo no tiene tiempo para sí. En español: «En casa del herrero, cuchillo de palo». | Qui travaille pour les autres n'a souvent pas de temps pour soi. En français : « Les cordonniers sont les plus mal chaussés ».
+@work.6
+הייתה | there was | hubo | il y a eu
+הפסקת | a cut, a break | un corte | une coupure
+= moving (מדרגות נעות: escalator) | mecánicas (escaleras mecánicas) | roulant (escalier roulant)
+!untrue When an escalator stops you can simply walk. This excuse fits a lift. | Si una escalera mecánica se para, se puede andar. La excusa valdría para un ascensor. | Quand un escalier roulant s'arrête, on peut marcher. L'excuse vaut pour un ascenseur.
+@work.7
+= hard | difíciles | difficiles
+!idiom At the start everything is hard, and then it gets easier. | Al principio todo cuesta, y luego se hace más fácil. | Au début, tout est difficile, puis cela devient plus facile.
+@work.8
+עוד לא | not yet | todavía no | pas encore
+שלי | my | mi | mon
+כבר | already | ya | déjà
+= the coffee | el café | le café
+@work.9
+מי שלא | whoever doesn't | quien no | qui ne... pas
+= makes a mistake | se equivoca | se trompe
+@work.10
+עוד | more | más | encore
+חמש | five | cinco | cinq
+אנחנו | we | nosotros | nous
+אוכלים | eat | comemos | mangeons
+= candles | velas | bougies
+!joke He said "five more minutes" a month ago, and there is still no light. | Dijo «cinco minutos más» hace un mes, y todavía no hay luz. | Il a dit « encore cinq minutes » il y a un mois, et il n'y a toujours pas de lumière.
+@school_science.1
+@school_science.2
+יש לי | I have | tengo | j'ai
+@school_science.3
+היום | today | hoy | aujourd'hui
+= to study, to learn | estudiar, aprender | étudier, apprendre
+@school_science.4
+=c the computer | el ordenador | l'ordinateur
+אותם | them | los | les
+והמחשב | and the computer | y el ordenador | et l'ordinateur
+= ate | se comió | a mangé
+!joke "The dog ate it" is the oldest excuse at school. With homework on a computer it no longer works. | «Se lo comió el perro» es la excusa más vieja del colegio. Con los deberes en el ordenador ya no sirve. | « Le chien les a mangés » est la plus vieille excuse de l'école. Avec des devoirs sur ordinateur, elle ne marche plus.
+@school_science.5
+ובסוף | and at the end of | y al final de | et à la fin de
+השנה | the year | el año | l'année
+= a notebook | un cuaderno | un cahier
+@school_science.6
+יש | there are | hay | il y a
+שלא | that not | que no | que ... ne ... pas
+= silly | tontas | bêtes
+@school_science.7
+= to the left | a la izquierda | vers la gauche
+@school_science.8
+לא | not | no | ne... pas
+מי | whoever | quien | celui qui
+= learns | aprende | apprend
+!idiom From the Sayings of the Fathers, an old Jewish book: לא הביישן למד. The rest of the line explains it. | De las Máximas de los Padres, un antiguo libro judío: לא הביישן למד. El resto lo explica. | Des Maximes des Pères, un vieux livre juif : לא הביישן למד. Le reste l'explique.
+@school_science.9
+בעולם | in the world | del mundo | du monde
+של | of | de | de
+שמונה | eight | ocho | huit
+= in the morning | de la mañana | du matin
+!joke The bell for the break is music to the ears. The bell for the first lesson is not. | El timbre del recreo es música. El de la primera clase, no. | La sonnerie de la récréation est une musique. Celle du premier cours, non.
+@school_science.10
+לנועה | to Noa | a Noa | à Noa
+= the test | el examen | le contrôle
+@feelings.1
+אני | I am | yo estoy | je suis
+יש לי | I have | tengo | j'ai
+@feelings.2
+ובחזרה | and back | y de vuelta | et retour
+= love | quiero | aime
+@feelings.3
+כבר לא | no longer | ya no | ne... plus
+שלה | her | su | son
+= the smile | la sonrisa | le sourire
+@feelings.4
+כל | all | toda | toute
+= tired | cansada | fatiguée
+@feelings.5
+שעה | an hour | una hora | une heure
+עכשיו | now | ahora | maintenant
+= to come out | salir | sortir
+@feelings.6
+שלא | that not | que no | qu'on ne... pas
+@feelings.7
+היא | is | es | est
+משותף | shared | compartida | partagée
+= half | media | la moitié de
+@feelings.8
+עד | up to | hasta | jusqu'à
+כבר | already | ya | déjà
+= to a thousand | a mil | à mille
+@feelings.9
+לא | not | no | ne... pas
+= love | el amor | l'amour
+!usage A famous line of the Song of Songs (8:7), a book of love poems in the Bible. | Un verso famoso del Cantar de los Cantares (8,7), un libro de poemas de amor de la Biblia. | Un vers célèbre du Cantique des Cantiques (8, 7), un livre de poèmes d'amour de la Bible.
+@feelings.10
+אז | then | entonces | alors
+למה | why | por qué | pourquoi
+כמו | like | como | comme
+!joke The words say one thing, and the slamming door says the truth. | Las palabras dicen una cosa y el portazo dice la verdad. | Les mots disent une chose, et la porte qui claque dit la vérité.
+@feelings.11
+אני | I | yo | je
+מתרגשת | am excited, nervous | estoy emocionada, nerviosa | suis émue, excitée
+ונתרגש | and we'll be excited | y nos emocionaremos | et soyons émus
+= let's give (לתת ידיים: to hold hands) | démonos (לתת ידיים: darse la mano) | donnons (לתת ידיים : se donner la main)
+@clothing.1
+@clothing.2
+= the shoes | los zapatos | les chaussures
+@clothing.3
+הולכים | we go | vamos | nous allons
+אחד | one | uno | un
+מאיתנו | of us | de nosotros | de nous
+= socks | calcetines | chaussettes
+@clothing.4
+לי | to me | me | me
+אחד | one | un | un
+בדיוק | right, exactly | justo | juste
+@clothing.5 no
+בפני | in the face of | en la cara de | au nez de
+= the door | la puerta | la porte
+!pun נעלה can be read three ways, and all three are here: noble, she put on shoes, she locked. | נעלה puede leerse de tres maneras, y aquí están las tres: noble, se calzó, cerró con llave. | נעלה peut se lire de trois façons, et toutes sont ici : noble, elle a mis ses chaussures, elle a fermé à clé.
+~ נעלה [na'ala] | noble | noble | noble
+~ נעלה [na'ala] | she put on (shoes) | se calzó | elle a chaussé
+~ נעלה [na'ala] | she locked | cerró con llave | elle a fermé à clé
+~ נעליה [ne'aleha] | her shoes | sus zapatos | ses chaussures
+@clothing.6
+לבשת | did you wear | te pusiste | as-tu mis
+כדי | in order to | para | pour
+הקופסה | the tin, the box | el bote, la caja | la boîte
+שתי | two | dos | deux
+= layers, coats of paint | capas, manos de pintura | couches
+!pun שכבה is a layer: a coat of paint, and also a layer of clothes. | שכבה es «capa»: una mano de pintura y también una capa de ropa. | שכבה est une couche : de peinture, et aussi de vêtements.
+~ שכבה [shichva] | layer | capa | couche
+@clothing.7
+=c shoes | zapatos | chaussures
+= comfortable | cómodos | confortables
+@clothing.8
+אין | there is no | no hay | il n'y a pas de
+יש | there are | hay | il y a
+= suitable | adecuada | adaptés
+!idiom The same saying is known in Norway, Germany and elsewhere. With the right clothes you can always go out. | El mismo dicho se conoce en Noruega, Alemania y otros sitios. Con la ropa adecuada siempre se puede salir. | Le même dicton existe en Norvège, en Allemagne et ailleurs. Avec les bons vêtements, on peut toujours sortir.
+@clothing.9
+שסבתא | that Grandma | que la abuela | que mamie
+גדול | big | grande | grand
+עליי | on me, for me | me queda | pour moi
+ובמיליון | and by a million | y un millón de | et d'un million de
+= by two | por dos | de deux
+@clothing.10
+על | on | en, sobre | sur
+@clothing.11
+יש | there is | hay | il y a
+אז | so | así que | alors
+שלושה | three | tres | trois
+= jumpers | jerséis | pulls
+!joke The suitcase is so full that she wears her clothes instead of packing them. | La maleta está tan llena que lleva la ropa puesta. | La valise est si pleine qu'elle porte ses vêtements sur elle.
+@weather.1
+@weather.2
+@weather.3
+באה | comes | viene | vient
+יש לה | she has | tiene | elle a
+שבעה | seven | siete | sept
+אי אפשר | it's impossible | no se puede | on ne peut pas
+@weather.4
+לי | from me | me | m'
+אותו | it | lo | l'
+= the wind | el viento | le vent
+@weather.5 no
+אמרו | they said | dijeron | on a dit
+חלקית | partly | parcialmente | partiellement
+כל | all | toda | toute
+מעליי | above me | encima de mí | au-dessus de moi
+= the part | la parte | la partie
+!pun חלקית, partly, comes from חלק, part. The speaker had all of that part over his head. | חלקית, «parcialmente», viene de חלק, «parte». El que habla tenía encima toda esa parte. | חלקית, « partiellement », vient de חלק, « partie ». Celui qui parle avait toute cette partie sur la tête.
+~ חלק [chelek] | part | parte | partie
+~ חלקית [chelkit] | partly | parcialmente | partiellement
+@weather.6
+לבן | white | blanca | blanche
+ובאילת | and in Eilat | y en Eilat | et à Eilat
+בבגד ים | in a swimsuit | en bañador | en maillot de bain
+!usage Jerusalem lies high in the hills and Eilat on the Red Sea, where winter is warm. | Jerusalén está en lo alto de las montañas y Eilat junto al mar Rojo, donde el invierno es cálido. | Jérusalem est en altitude, et Eilat au bord de la mer Rouge, où l'hiver est doux.
+@weather.7
+יש | has | tiene | a
+או | or | o | ou
+חמש | five | cinco | cinq
+@weather.8
+הוא | is | es | est
+של | of | de | de
+קצת | a little | un poco | un peu
+= the lightning | el relámpago | l'éclair
+@weather.9
+והשאירה | and left | y dejó | et a laissé
+רק | only | solo | seulement
+= forgot | olvidó | a oublié
+@weather.10
+זה | this is | esta es | c'est
+= the storm | la tormenta | la tempête
+!idiom When it is suddenly very quiet, something big is about to happen. | Cuando de pronto todo está muy tranquilo, algo grande va a pasar. En español: «la calma antes de la tormenta». | Quand tout devient soudain très calme, quelque chose se prépare. En français : « le calme avant la tempête ».
+@actions.1
+אחרי | after | detrás de | après
+@actions.2
+@actions.3
+על | on | sobre | sur
+@actions.4
+=c at night | por la noche | la nuit
+ובלילה | and at night | y por la noche | et la nuit
+אותי | me | me | me
+= sleeps | duerme | il dort
+@actions.5
+עוד | yet, still | aún | encore
+לא נורא | never mind | no pasa nada | ce n'est pas grave
+אליי | to me | a mí | à moi
+= will come back | volverá | reviendra
+!joke A boomerang comes back when you throw it. The forgotten joke will do the same. | Un búmeran vuelve cuando lo lanzas. El chiste olvidado hará lo mismo. | Un boomerang revient quand on le lance. La blague oubliée fera pareil.
+@actions.6
+לרוץ | to run | correr | courir
+= yesterday | ayer | hier
+!joke Every day it is "tomorrow", so the running never starts. | Cada día es «mañana», así que nunca empieza a correr. | Chaque jour c'est « demain », et la course ne commence jamais.
+@actions.7
+=c Grandpa | el abuelo | papi
+קולית | voice (message) | de voz | vocal
+קיבלתי | I got | recibí | j'ai reçu
+שלמה | whole | entero | entière
+אותי | me | me | me, m'
+= (do you) hear | (me) oyen | vous entendez
+@actions.8
+= much, a lot | mucho | beaucoup
+!idiom From the Talmud. Like "grasp all, lose all": whoever wants everything ends up with nothing. | Del Talmud. En español: «Quien mucho abarca, poco aprieta». | Du Talmud. En français : « Qui trop embrasse, mal étreint ».
+@actions.9
+יותר | more | más | plus
+= to do | hacer | à faire
+@actions.10
+מי שקם | whoever gets up | quien se levanta | qui se lève
+שלה | of it | de él | de lui
+= photos | fotos | des photos
+@gardening.1
+@gardening.2
+יש | there is | hay | il y a
+@gardening.3
+אני | I am | soy | je suis
+מתעורר | wake up | me despierto | me réveille
+@gardening.4
+= patience | paciencia | de la patience
+@gardening.5 no
+איזה | which | qué | quelle
+של | of | de | de
+= the leaf | la hoja | la feuille
+!pun עלה read ale is a leaf, and read ala it is "went up". So the leaf is the part that went up and never goes down. | עלה leído ale es «hoja», y leído ala es «subió». Así que la hoja es la parte que subió y nunca baja. | עלה lu ale est une feuille, et lu ala c'est « est monté ». La feuille est donc la partie qui est montée et ne descend jamais.
+~ עלה [ale] | leaf | hoja | feuille
+~ עלה [ala] | went up | subió | est monté
+@gardening.6
+אחת | one | una | une
+קטן | small | pequeña | petit
+יש לי | I have | tengo | j'ai
+= a forest | un bosque | une forêt
+@gardening.7
+להם | for them | les | leur
+ולא | and not | y no | et ne pas
+עם | with | con | avec
+= the potted plants | las macetas | les plantes en pot
+@gardening.8
+היא | is | es | est
+כי | because | porque | parce que
+גדלה | grows | crece | pousse
+ויש בה | and there are in it | y tiene | et elle contient
+@gardening.9
+= storm | tempestad | tempête
+!idiom From the Bible (Hosea 8:7). Whoever starts a small quarrel may get a big one back. | De la Biblia (Oseas 8,7). En español: «Quien siembra vientos, recoge tempestades». | De la Bible (Osée 8, 7). En français : « Qui sème le vent récolte la tempête ».
+@gardening.10
+כל | every | cada, toda | chaque
+שאני | that I | que yo | que je
+מגדלת | grow | cultivo | fais pousser
+מאחד | one | una | une
+= of plastic | de plástico | en plastique
+!joke A plastic cactus needs no water, so it cannot die. | Un cactus de plástico no necesita agua, así que no puede morir. | Un cactus en plastique n'a pas besoin d'eau, il ne peut donc pas mourir.
+@crochet_knitting.1
+לי | for me | me | me, pour moi
+@crochet_knitting.2
+יש | has | tiene | a
+@crochet_knitting.3
+איתם | with them | con ellas | avec
+@crochet_knitting.4
+בתוך | inside, through | por dentro de | dans, à travers
+עם | with | con | avec
+של | of | de | de
+חוט | thread | hilo | fil
+@crochet_knitting.5
+לא ידעתי | I didn't know | no sabía | je ne savais pas
+מתי | when | cuándo | quand
+ויצאה | and out came | y salió | et c'est devenu
+@crochet_knitting.6
+העבודה | the work | la labor | l'ouvrage
+עד | until | hasta | jusqu'à
+ואז | and then | y luego | et puis
+עוד קצת | a bit more | un poco más | encore un peu
+= the end | el final | la fin
+@crochet_knitting.7
+אחת | one | un | une
+= from a stitch | con un punto | par une maille
+!idiom Everything big starts small. | Todo lo grande empieza pequeño. | Tout ce qui est grand commence petit.
+@crochet_knitting.8
+בשורה | in the row | en la vuelta | au rang
+השנייה | the second | segunda | deuxième
+הכול | everything | todo | tout
+והתחלתי | and I started | y empecé | et j'ai recommencé
+עם | with | con | avec
+= from the beginning | desde el principio | au début
+@crochet_knitting.9
+אני | I | yo | je
+לא | not | no | ne... pas
+במקום | instead of | en vez de | au lieu de
+= stitches | puntos | mailles
+!joke Someone is knitting under the table in a long meeting. | Alguien teje debajo de la mesa en una reunión larga. | Quelqu'un tricote sous la table pendant une longue réunion.
+@crochet_knitting.10
+קטן | little | pequeño | petit
+שיצא | that came out | que salía | qui sortait
+מן | from | de | de
+ועכשיו | and now | y ahora | et maintenant
+@cooking.1
+= is cooking | cocina | cuisine
+@cooking.2
+=b salad | ensalada | la salade
+אוכלים | people eat | se come | on mange
+עם | with | con | avec
+@cooking.3
+פלפל | pepper | pimiento | poivron
+ומעל הכול | and on top of it all | y encima de todo | et par-dessus
+= eggs | huevos | œufs
+!usage שקשוקה is a dish from North Africa that came to Israel: eggs cooked in hot tomato sauce. | שקשוקה es un plato del norte de África que llegó a Israel: huevos cocidos en salsa de tomate. | שקשוקה est un plat d'Afrique du Nord venu en Israël : des œufs cuits dans une sauce tomate.
+@cooking.4
+לא | not, don't | no | ne... pas
+@cooking.5
+כתוב | it is written | dice, está escrito | il est écrit
+אז | so | así que | alors
+שמתי | I put | puse | j'ai mis
+אחת | one | uno | un
+= in the living room | en el salón | dans le salon
+!pun להפריד ביצים in a recipe is to part the yolk from the white. This cook parted one egg from the other. | להפריד ביצים en una receta es separar la yema de la clara. Este cocinero separó un huevo del otro. | להפריד ביצים dans une recette, c'est séparer le jaune du blanc. Ce cuisinier a séparé un œuf de l'autre.
+~ להפריד [lehafrid] | to separate | separar | séparer
+@cooking.6
+=c to check | comprobar | vérifier
+פעם | time | vez | fois
+= the oven | el horno | le four
+@cooking.7
+זה | is | es | c'est
+ממה | than what | de lo que | que ce que
+ששמת | you put in | has puesto | tu as mis
+= less | menos | moins
+!joke Nobody can say how much "a little" is, only that it was too much. | Nadie sabe decir cuánto es «un poco», solo que te has pasado. | Personne ne sait dire combien fait « un peu », seulement que c'était trop.
+@cooking.8
+עקבתי אחרי | I followed | seguí | j'ai suivi
+אחר | after | tras | après, par
+בסוף | in the end | al final | à la fin
+עם | with | con | avec
+!joke All that care, and the dish still went wrong. | Tanto cuidado, y el plato salió mal igualmente. | Tant de soin, et le plat est quand même raté.
+@cooking.9
+איך | how | cómo | comment
+מבקשים | you ask | se le pide | on demande
+אחר | else, other | otro | d'autre
+= to cry | llorar | pleurer
+@cooking.10
+טוב | good | buena | bonne
+לא | not | no | ne... pas
+קודם | first | primero | d'abord
+עם | with | con | avec
+@music.1
+= am learning | estoy aprendiendo | apprends
+@music.2
+=b the neighbour | el vecino | le voisin
+= the drum | el tambor | le tambour
+@music.3
+יש לי | I have | tengo | j'ai
+ואני | and I am | y soy | et je suis
+מדי | too | demasiado | trop
+בשביל | for | para | pour
+התיק | the bag | el bolso | le sac
+@music.4 no
+!pun שרה is the name Sara, and also "she sings". Say it fast and your tongue trips between s and sh. | שרה es el nombre Sara y también «canta». Dilo deprisa y la lengua tropieza entre s y sh. | שרה est le prénom Sara, et aussi « elle chante ». Dites-le vite et la langue trébuche entre s et ch.
+~ שרה [sara] | Sara | Sara | Sara
+~ שרה [shara] | she sings | canta | elle chante
+~ שיר [shir] | song | canción | chanson
+@music.5
+אני | I | yo | moi, je
+אטמים | plugs | tapones | bouchons
+= for the ears | para los oídos | d'oreilles
+!joke The earplugs say what the music next door sounds like. | Los tapones dicen cómo suena la música del vecino. | Les bouchons disent à quoi ressemble la musique du voisin.
+@music.6
+להתראות | see you | hasta luego | à bientôt, à
+ברביעי | on Wednesday | el miércoles | mercredi
+גם | too | también | aussi
+= the sticks | las baquetas | les baguettes
+@music.7
+יש | has | tiene | a
+= strings | cuerdas | cordes
+@music.8
+בטהובן | Beethoven | Beethoven | Beethoven
+גם | even | incluso | même
+לא | not | no | ne... pas
+אותה | it | la | l'
+= heard | oía | entendait
+!usage Beethoven was almost deaf when he wrote his Ninth Symphony. | Beethoven estaba casi sordo cuando escribió la Novena sinfonía. | Beethoven était presque sourd quand il a écrit sa Neuvième symphonie.
+@music.9
+מי | whoever | quien | celui qui
+לא | not | no | pas
+לפי | according to | según | selon
+אחר | another | otra | une autre
+= a song | una canción | une chanson
+!idiom Someone who acts differently may have a good reason of their own. | Quien actúa de otra manera quizá tenga sus buenos motivos. | Qui agit autrement a peut-être ses bonnes raisons.
+@music.10
+ולרגע < רגע
+של סבתא | Grandma's | de la abuela | de mamie
+היה | was | fue | a été
+= balls, dances (אולם נשפים: ballroom) | bailes (אולם נשפים: salón de baile) | bals (אולם נשפים : salle de bal)
+@sports.1
+= the ball | la pelota | le ballon
+@sports.2
+= ride | monto | fais (du vélo)
+@sports.3
+משקפת | goggles | gafas de natación | lunettes de natation
+@sports.4
+אנחנו | we | nosotros | nous
+עם | with | con | avec
+שני | two | dos | deux
+@sports.5
+=b that I ran | que corrí | que j'ai couru
+לכולם | to everyone | a todos | à tout le monde
+חמישה | five | cinco | cinq
+קילומטרים | kilometres | kilómetros | kilomètres
+= the bus | el autobús | le bus
+@sports.6
+מים | water | agua | de l'eau
+ספורט | sports | deporte | sport
+= shoes of | zapatillas de | des chaussures de
+@sports.7
+לא | not | no | ne... pas
+לנו | for us | se nos | nous
+= time | el tiempo | le temps
+!joke Nobody likes to say "we lost". With a bit more time we would surely have won. | A nadie le gusta decir «perdimos». Con un poco más de tiempo habríamos ganado, seguro. | Personne n'aime dire « on a perdu ». Avec un peu plus de temps, on aurait gagné, c'est sûr.
+@sports.8
+כך אמר | so said | así habló | ainsi parla
+מי שהגיע | the one who came | quien llegó | celui qui est arrivé
+= to take part | participar | participer
+!joke The wise words come from the one who came last. | Las sabias palabras son de quien llegó el último. | La belle phrase vient de celui qui est arrivé dernier.
+@sports.9
+קצת | a little | un poco | un peu
+ושניים | and two | y dos | et deux
+= kilometres | kilómetros | kilomètres
+@sports.10
+גם | even, also | hasta | même
+קטן | small | pequeño | petit
+ולהפוך | and become | y convertirse en | et devenir
+= a pawn, a soldier | un peón, un soldado | un pion, un soldat
+!idiom In chess a pawn that reaches the far side becomes a queen. So can a small person do great things. | En ajedrez, un peón que llega al otro lado se convierte en reina. También alguien pequeño puede hacer grandes cosas. | Aux échecs, un pion qui atteint l'autre bord devient une dame. Ainsi, un petit peut faire de grandes choses.
+@astronomy.1
+= the moon | la luna | la lune
+@astronomy.2
+הוא | is | es | est
+= the earth | la Tierra | la Terre
+@astronomy.3
+ביום | by day | de día | le jour
+אותה | it | la | la
+= the sun | el sol | le soleil
+@astronomy.4
+לא | not | no | ne... pas
+כי | because | porque | parce que
+הוא | he | él | il
+= full | llena | pleine
+!pun מלא is full: a full moon, and someone who has eaten enough. | מלא es «lleno»: la luna llena y quien ya ha comido bastante. | מלא veut dire plein : la pleine lune, et quelqu'un qui a assez mangé.
+~ מלא [male] | full | lleno | plein
+@astronomy.5
+מסתובבות | go around | giran | tournent
+של | of | de | de
+= rings | anillos | des anneaux
+@astronomy.6
+והבענו | and we made | y pedimos | et nous avons fait
+לא | not | no | ne... pas
+מה | what | qué | ce que
+!usage Many people think that a wish only comes true if you keep it secret. | Mucha gente cree que un deseo solo se cumple si se guarda en secreto. | On dit qu'un vœu ne se réalise que si on le garde secret.
+@astronomy.7
+יותר מכל | more than all | más que todos | plus que tous
+= planets (כוכבי לכת) | planetas (כוכבי לכת) | planètes (כוכבי לכת)
+!usage כוכב לכת, a planet, is literally "a walking star", because planets move among the other stars. | כוכב לכת, «planeta», es literalmente «estrella que camina», porque se mueve entre las demás. | כוכב לכת, planète, est mot à mot « étoile qui marche », car elle se déplace parmi les autres.
+~ כוכב [kochav] | star | estrella | étoile
+~ כוכב לכת [kochav lechet] | planet | planeta | planète
+@astronomy.8
+שק | bag | saco | sac
+כדי לא | so as not | para no | pour ne pas
+בלילה | at night | de noche | la nuit
+= to float | flotar | flotter
+@astronomy.9
+מי | whoever | quien | celui qui
+בכוכבים | at the stars | las estrellas | les étoiles
+אל | to | a | vers
+כי | because | porque | car
+שלהם | their | su | leur
+= the past | el pasado | le passé
+!usage Light needs time to travel. We see a star as it was years ago. | La luz tarda en viajar. Vemos una estrella como era hace años. | La lumière met du temps à voyager. On voit une étoile telle qu'elle était il y a des années.
+@astronomy.10
+יש | has | tiene | a
+גדולה | big | grande | grand
+= a suit | un traje | une combinaison
+@world.1
+אחד | one | uno | un
+@world.2
+=b flight (שדה התעופה: the airport) | vuelo (שדה התעופה: el aeropuerto) | vol (שדה התעופה : l'aéroport)
+@world.3
+יש לנו | we have | tenemos | nous avons
+עכשיו | now | ahora | maintenant
+רק | only | solo | seulement
+@world.4
+כל | all | todo | toute
+= the panda | el panda | le panda
+@world.5
+הזה | this | este | ce
+תודה שאמרת | thanks for telling me | gracias por decirlo | merci de me le dire
+= more | más | plus
+!joke The guest complains, and the waiter asks for more money: iced coffee is a dearer drink. | El cliente se queja y el camarero le cobra más: el café frío es una bebida más cara. | Le client se plaint, et le serveur demande plus : le café glacé coûte plus cher.
+@world.6
+הלוח | the board | el panel | le panneau
+בעוד | in, within | dentro de | dans
+ככה | like this | así | comme ça
+כבר | already | ya | déjà
+= a minute | un minuto | une minute
+@world.7
+המורה | the teacher | al profesor | le professeur
+איזה | what a | qué | quel
+שלי | my | mi | mon
+= small | pequeño | petit
+!idiom "What a small world" is said when you meet someone you know far from home. | «El mundo es un pañuelo» se dice al encontrar a un conocido lejos de casa. | « Le monde est petit » se dit quand on croise une connaissance loin de chez soi.
+@world.8
+הוא | is | es | est
+לא | not | no | pas
+מה | what | cuál | quelle
+= the answer | la respuesta | la réponse
+@world.9
+רובוט | robot | robot | robot
+באה | came | llegó | est venu
+לעולם | to the world | al mundo | au monde
+= Czech | checa | tchèque
+!usage The play is by Karel Čapek, from 1920. The Czech word robota means hard work. | La obra es de Karel Čapek, de 1920. La palabra checa robota significa «trabajo duro». | La pièce est de Karel Čapek, de 1920. Le mot tchèque robota veut dire « corvée ».
+@world.10
+= words | palabras | mots
+!idiom A picture can say at once what takes long to explain. | Una imagen dice de golpe lo que cuesta mucho explicar. | Une image dit d'un coup ce qui serait long à expliquer.
+@chemistry.1
+הם | are | son | sont
+@chemistry.2
+שמנו | we put | pusimos | nous avons mis
+יש לנו | we have | tenemos | nous avons
+= they froze | se congeló | elle a gelé
+@chemistry.3
+= anything | nada | rien
+@chemistry.4
+יותר | any more | ya | plus
+לא | not | no | ne... pas
+= dissolves, melts | se disuelve | fond, se dissout
+@chemistry.5
+= glasses of (משקפי מגן: safety goggles) | gafas de (משקפי מגן: gafas protectoras) | lunettes de (משקפי מגן : lunettes de protection)
+@chemistry.6
+אני | I am | soy | je suis
+מאוד | very | muy | très
+ובזכותי | and thanks to me | y gracias a mí | et grâce à moi
+מן היד | from the hand | de la mano | de la main
+= helium | helio | hélium
+@chemistry.7 no
+לכלור < הכלור
+אין לי | I have no | no tengo | je n'ai pas de
+= taste, point | sabor, sentido | goût, sens
+!pun Sodium and chlorine make table salt. טעם is taste, and it also means point or sense: without you there is no point to me. | El sodio y el cloro forman la sal de mesa. טעם es «sabor» y también «sentido»: sin ti no tengo sentido. | Le sodium et le chlore font le sel de table. טעם est le goût, et aussi le sens : sans toi je n'ai pas de sens.
+~ טעם [ta'am] | taste; point, reason | sabor; sentido, razón | goût ; sens, raison
+@chemistry.8
+הכימאי | the chemist (man) | el químico | le chimiste
+והכימאית | and the chemist (woman) | y la química | et la chimiste
+לא | not | no | ne... pas
+= chemistry | química | chimie
+!pun כימיה is the science, and also the spark between two people who like each other. | כימיה es la ciencia y también la chispa entre dos personas que se gustan. | כימיה est la science, et aussi l'étincelle entre deux personnes qui se plaisent.
+~ כימיה [kimya] | chemistry | química | chimie
+@chemistry.9
+שני | two | dos | deux
+אטומים | atoms | átomos | atomes
+של | of | de | de
+@chemistry.10
+לא | not | no | ne... pas
+גם אם | even if | aunque | même si
+איתה | with it | con él | avec elle
+= rusts | se oxida | rouille
+@chemistry.11
+הכנסתי | I put in | metí | j'ai mis
+מנטה | mint | menta | menthe
+סודה | soda | refresco con gas | soda
+= sticky | pegajoso | collant
+!joke A mint in fizzy drink makes it shoot up like a fountain, as the ceiling shows. | Un caramelo de menta en un refresco hace saltar un chorro, y el techo lo demuestra. | Un bonbon à la menthe dans un soda fait jaillir un jet, et le plafond le prouve.
+@chemistry.12
+לקמוס | litmus | de tornasol | de tournesol
+נעשה | becomes | se vuelve | devient
+@chemistry.13
+מה יוצא | what comes out | qué sale | qu'est-ce qui sort
+המון | lots of | un montón de | plein de
+קטנות | little | pequeñas | petites
+ואמא עם | and Mum with | y mamá con | et maman avec
+= bubbles | burbujas | bulles
+@chemistry.14
+שבעיפרון < עיפרון
+גם | both, also | tanto, también | aussi
+= of carbon | de carbono | de carbone
+!usage Both are pure carbon. In a diamond the atoms hold each other on every side, in graphite they lie in layers that slide off. | Los dos son carbono puro. En el diamante los átomos se sujetan por todos lados, en el grafito forman capas que resbalan. | Les deux sont du carbone pur. Dans le diamant les atomes se tiennent de tous côtés, dans le graphite ils forment des couches qui glissent.
+@chemistry.15
+מנדלייב | Mendeleev | Mendeléyev | Mendeleïev
+מקומות | places | sitios | des places
+שעוד לא | that not yet | que aún no | pas encore
+שלו | his | su | son
+= empty | vacíos | vides
+!usage Mendeleev made his table in 1869. Some of the missing elements were found a few years later, much as he had foretold. | Mendeléyev hizo su tabla en 1869. Algunos elementos que faltaban se hallaron pocos años después, tal como él predijo. | Mendeleïev a fait son tableau en 1869. Des éléments manquants ont été trouvés quelques années plus tard, comme il l'avait prédit.
+@chemistry.16
+לא | not | no | ne... pas
+עוד | another, one more | una más | encore une
+= works | funciona | marche
+!idiom In research a wrong answer is also an answer. | En la investigación, una respuesta equivocada también es una respuesta. | En recherche, une mauvaise réponse est aussi une réponse.
+@chemistry.17
+להחזיר | to return | devolver | remettre
+כל | each, every | cada | chaque
+ניסוי | experiment | experimento | expérience
+תודה על | thank you for | gracias por | merci pour
+שיתוף הפעולה | the cooperation | la colaboración | la coopération
+= the locked | cerrado con llave | fermée à clé
+@chemistry.18
+כשהם | when they | cuando | quand ils
+המים | water | el agua | l'eau
+דווקא | on the contrary | en cambio | au contraire
+= expand | se expande | se dilate
+!usage Ice is lighter than water, so it floats. Without this lakes would freeze from the bottom up. | El hielo es más ligero que el agua, por eso flota. Sin esto los lagos se helarían desde el fondo. | La glace est plus légère que l'eau, elle flotte donc. Sinon les lacs gèleraient par le fond.
+@chemistry.19
+לא הייתה | there was no | no hubo | il n'y a pas eu
+שום | any | ninguna | aucune
+!pun תגובה is a reaction, chemical or human. Noble gases hardly react with anything, not even with a joke. | תגובה es «reacción», química o humana. Los gases nobles apenas reaccionan con nada, ni con un chiste. | תגובה est une réaction, chimique ou humaine. Les gaz nobles ne réagissent presque avec rien, pas même avec une blague.
+~ תגובה [tguva] | reaction | reacción | réaction
+@chemistry.20
+כלי | a vessel | un recipiente | un récipient
+כמו | like | como, que | comme
+@chemistry.21
+מלחים | salts | sales | sels
+סוחפים | carry | arrastran | emportent
+אליו | to it | hasta él | vers elle
+מן | from | de | de
+= the rocks | las rocas | les roches
+@physics.1
+=c the stone | la piedra | la pierre
+= light | ligera | légère
+@physics.2
+=c about wood | la madera | du bois
+ומעץ < עץ
+לא אכפת לו | he doesn't care | no le importa | il s'en moque
+= iron | hierro | le fer
+@physics.3
+ככל | the more | cuanto | plus
+ממנו | of it | de ella | de lui
+= darkness | la oscuridad | l'obscurité
+@physics.4
+לא | not | no | ne... pas
+הייתה | was | estaba | était
+= the floor | el suelo | le sol
+!joke Nobody likes to admit a fall. So the floor is said to have wanted a hug. | A nadie le gusta admitir que se ha caído. Así que fue el suelo el que quería un abrazo. | Personne n'aime avouer une chute. C'est donc le sol qui voulait un câlin.
+@physics.5
+הרבה | much | mucho | beaucoup
+יותר מן | more than | más que | plus que
+ולכן | and so | y por eso | et donc
+רואים | we see | se ve | on voit
+ששומעים | we hear | se oye | qu'on entend
+= sound | el sonido | le son
+@physics.6
+= it moves | se mueve | elle bouge
+!usage It is told that Galileo whispered this about the earth after his judges forced him to say that it stands still. נוע תנוע doubles the verb, as the Bible does, for force. | Se cuenta que Galileo lo susurró sobre la Tierra cuando los jueces le obligaron a decir que está quieta. נוע תנוע repite el verbo, como en la Biblia, para dar fuerza. | On raconte que Galilée l'a murmuré de la Terre, après que ses juges l'ont forcé à la dire immobile. נוע תנוע répète le verbe, comme dans la Bible, pour insister.
+@physics.7
+על | on | en | sur
+שלך | your | tu | ton
+הוא | is | es | est
+= a sixth | la sexta parte | un sixième
+!joke You weigh less on the moon, but you are not thinner. Only the pull is weaker. | En la Luna pesas menos, pero no estás más delgado. Solo la atracción es menor. | Sur la Lune on pèse moins, mais on n'est pas plus mince. Seule l'attraction est plus faible.
+@physics.8
+הוא | is | es | est
+אחת | one | un | une
+אם | if | si | si
+עומדים | you stand | estás de pie | on est debout
+מחוץ | outside | fuera | dehors
+לדלת | the door | de la puerta | devant la porte
+= the toilet | los servicios | les toilettes
+!joke Einstein said that time is relative. Anyone who waits for a toilet knows what that feels like. | Einstein dijo que el tiempo es relativo. Quien espera ante un baño sabe lo que se siente. | Einstein a dit que le temps est relatif. Qui attend devant des toilettes sait ce que c'est.
+@physics.9
+עד | up to | hasta | jusqu'à
+= high | alto | haut
+@physics.10
+עם | with | con | avec
+יותר | more | más | plus
+כי | because | porque | parce que
+לא בורח | doesn't escape | no se escapa | ne s'échappe pas
+= a lid | una tapa | un couvercle
+@biology.1
+= the flower | la flor | la fleur
+@biology.2
+ולי | and I have | y yo | et moi
+= legs | patas | pattes
+@biology.3
+יום | day | de día | jour
+ולילה | and night | y de noche | et nuit
+בלי | without | sin | sans
+= the heart | el corazón | le cœur
+@biology.4
+לפני | before | antes de | avant
+שהייתה | she was | ser | d'être
+בלי | without | sin | sans
+עם | with | con | avec
+= a tadpole | un renacuajo | un têtard
+@biology.5
+בגלל | because of | por, a causa de | à cause de
+ששמו | whose name is | que se llama | qui s'appelle
+= chlorophyll | clorofila | chlorophylle
+@biology.6
+המים | the water | el agua | l'eau
+היא | it is | está | elle est
+= empty | vacía | vide
+@biology.7
+אחד | one | una | une
+שניים | two | dos | deux
+הוא | it | ella | elle
+= divides | se divide | se divise
+!pun מתחלק means divides, in sums and in a cell. In sums dividing gives less, in a cell it gives more. | מתחלק es «se divide», en las cuentas y en la célula. En las cuentas dividir da menos, en la célula da más. | מתחלק veut dire « se divise », en calcul et pour une cellule. En calcul diviser donne moins, dans une cellule cela donne plus.
+~ מתחלק [mitchalek] | divides | se divide | se divise
+@biology.8
+איננו | is not | no es | n'est pas
+כי | because | porque | car
+יש לו | it has | tiene | il a
+@biology.9
+=c small | pequeña | petite
+שרואים | that we see | que vemos | qu'on voit
+היא | is | es | est
+רוב | most of | la mayor parte de | la plus grande partie de
+הגוף שלה | its body | su cuerpo | son corps
+מתחת | under | debajo | sous
+= (under) the ground | de la tierra | la terre
+@biology.10
+לבן | white | blanca | blanche
+קטן | little | pequeña | petite
+= the seed | la semilla | la graine
+@countries.1
+= Paris | París | Paris
+@countries.2
+והבירה | and the capital | y la capital | et la capitale
+זאת | this is | esto es | c'est
+= Italy | Italia | Italie
+@countries.3
+ובסין < סין
+אוכלים | people eat | se come | on mange
+עם | with | con | avec
+= chopsticks | palillos | baguettes
+@countries.4
+= you (to a woman) | tú (a una mujer) | tu, toi (à une femme)
+!usage Hebrew has two words for "you": את to a woman, אתה to a man. Written without vowels, את is also the little word before an object. | El hebreo tiene dos palabras para «tú»: את a una mujer, אתה a un hombre. Sin vocales, את es también la palabrita que va ante el objeto. | L'hébreu a deux mots pour « tu » : את à une femme, אתה à un homme. Sans voyelles, את est aussi le petit mot placé devant l'objet.
+~ את [at] | you, to a woman | tú, a una mujer | toi, à une femme
+~ אתה [ata] | you, to a man | tú, a un hombre | toi, à un homme
+@countries.5
+= in Egypt | en Egipto | en Égypte
+@countries.6
+על | on | en | sur
+של | of | de | de
+יש | there is | hay | il y a
+@countries.7
+רוב | most | la mayoría de | la plupart
+הם | are | son | sont
+של | of | de | de
+@countries.8
+קלימרה | kalimera (Greek) | kalimera (griego) | kaliméra (grec)
+ואצלנו | and here, with us | y aquí, entre nosotros | et chez nous
+= good | bueno | bon
+@countries.9
+על | on | en | sur
+נראית כמו | looks like | parece | ressemble à
+בכדור | at a ball | un balón | dans un ballon
+= a boot | una bota | une botte
+@countries.10
+=c volcanic (הרי געש: volcanoes) | volcánicas (הרי געש: volcanes) | de feu (הרי געש : des volcans)
+אפשר | you can | se puede | on peut
+גם | both, also | también | aussi
+= glaciers | glaciares | des glaciers
+@countries.11
+האמזונס | the Amazon | Amazonas | Amazone
+של | of | de | de
+= America | América | Amérique
+@countries.12
+מושלמת | perfect | perfecto | parfait
+לי | to me | me | m'
+= in English | en inglés | en anglais
+!joke The speaker is proud of her French. The waiter hears at once that she is a visitor. | Está orgullosa de su francés. El camarero nota enseguida que es turista. | Elle est fière de son français. Le serveur entend tout de suite qu'elle est touriste.
+@countries.13
+חופי | the coasts of | las costas de | les côtes de
+מלאים | full of | llenas de | pleines de
+ועמוקים | and deep | y profundas | et profondes
+בין | between | entre | entre
+= fjords | fiordos | de fjords
+@countries.14
+רבים | many | muchos | beaucoup de
+לובשים | wear | llevan | portent
+משובצת | tartan, checked | a cuadros | à carreaux
+ששמה | whose name is | que se llama | qui s'appelle
+= kilt | kilt | kilt
+@countries.15
+לצורך | for the purpose of | para | pour
+הטיפול | the handling | tramitar | le traitement
+בבקשה < הבקשה
+צילום | a copy, a photo | una copia, una foto | une copie, une photo
+= the passport | el pasaporte | le passeport
+@countries.16
+בעולם | in the world | del mundo | du monde
+שוכנת | lies | está | se trouve
+כולה | all of it | entera | tout entier
+בתוך | inside | dentro de | à l'intérieur de
+= the smallest | el más pequeño | le plus petit
+@countries.17
+רבים | many | muchos | beaucoup de
+ושונים | and different | y distintos | et différents
+המשותף | the shared | común | commune
+מאפשר לכולם | lets everyone | permite a todos | permet à tous
+לקרוא | read | leer | de lire
+אותו | the same | el mismo | le même
+= the script, writing | la escritura | l'écriture
+@countries.18
+=c the swans | los cisnes | les cygnes
+של | of | de | de
+יש | there are | hay | il y a
+= black | negros | noirs
+@countries.19
+בשכונות < שכונה
+ואורוגוואי | and Uruguay | y Uruguay | et d'Uruguay
+= was born | nació | est né
+@countries.20
+בוקר | breakfast, morning | el desayuno, la mañana | le petit déjeuner, le matin
+וצהריים | and lunch | y el almuerzo | et le déjeuner
+= in Europe | en Europa | en Europe
+!usage Istanbul lies on both sides of the Bosporus, one side in Europe and the other in Asia. | Estambul está a ambos lados del Bósforo, uno en Europa y otro en Asia. | Istanbul s'étend des deux côtés du Bosphore, l'un en Europe, l'autre en Asie.
+@countries.21
+מן | from | de | de
+= fall | se caen | tombent
+!idiom Even an expert makes mistakes. The saying comes from Japan. | Hasta un experto se equivoca. El dicho viene de Japón. | Même un expert se trompe. Le dicton vient du Japon.
+@business.1
+= many, much | muchas | beaucoup
+@business.2
+עם | with | con | avec
+@business.3
+היי | hi | hola | salut
+דנה | Dana | Dana | Dana
+לי | to me | me | m'
+= the file | el archivo | le fichier
+@business.4
+שלום | hello | buenos días | bonjour
+אפשר | may I | puedo | puis-je
+עם | with | con | avec
+אחד | one | uno | un
+= the manager | el director | le directeur
+@business.5
+על | for | por | pour
+= the delay | el retraso | le retard
+@business.6
+שלום רב | hello (formal) | estimados señores | madame, monsieur
+לענות על | to answer | responder a | répondre à
+שאלה | question | pregunta | question
+כל | any | cualquier | toute
+= offer of (הצעת מחיר: a quote) | oferta de (הצעת מחיר: presupuesto) | offre de (הצעת מחיר : un devis)
+@business.7
+עד | until, by | hasta, antes de | d'ici
+= end of | fin de | fin de
+@business.8
+בעשר | at ten | a las diez | à dix heures
+= suits | conviene | convient
+@business.9
+כל | whole | toda | toute
+הזאת | this | esta | cette
+יכלה | could | podía | aurait pu
+אחד | one | uno | un
+= an e-mail | un correo | un courriel
+@business.10
+עד | until | hasta | jusqu'à
+עליו | on it | lo | le
+= the contract | el contrato | le contrat
+@business.11
+אתה על | you are on | estás en | tu es en
+כבר | already | ya | déjà
+אותך | you | te | te
+בלי | without | sin | sans
+= mute | silencio | muet
+!joke In a video meeting someone always talks with the microphone off. | En una videollamada siempre hay alguien que habla con el micrófono apagado. | En réunion vidéo, quelqu'un parle toujours micro coupé.
+@business.12
+עד | until | hasta | jusqu'à
+אפשר | you can | se puede | on peut
+לנועה | to Noa | a Noa | à Noa
+= urgent | urgentes | urgentes
+@business.13
+יש | are there | hay | y a-t-il
+אם לא | if not | si no | sinon
+לכולם | to everyone | a todos | à tous
+= questions | preguntas | questions
+@business.14
+בהמשך | further to | en relación con | suite à
+להלן | here follows | a continuación | voici
+של | of | de | de
+= a summary | un resumen | un résumé
+@business.15
+מן | than | que | que
+שלנו | our | nuestro | notre
+האם יש | is there | hay | y a-t-il
+= the price | el precio | le prix
+@business.16
+אנו | we | nosotros | nous
+על | for | por | pour
+אי | lack of | falta de | manque de
+= comfort (אי הנוחות: inconvenience) | comodidad (אי הנוחות: las molestias) | confort (אי הנוחות : la gêne)
+@business.17
+להגשת | for handing in | para presentar | pour remettre
+בצהריים | at noon | al mediodía | à midi
+ולא | and not | y no | et pas
+אחרי | after | después | après
+= the last (המועד האחרון: the deadline) | la última (המועד האחרון: el plazo) | la dernière (המועד האחרון : la date limite)
+@business.18
+לא | not | no | ne... pas
+כאן | here | aquí | ici
+מאוד | very | muy | très
+עם | with | con | avec
+בעיות | problems | problemas | problèmes
+= an opportunity | una oportunidad | une occasion
+!joke Managers like to call every problem an opportunity. This one is mostly problems. | A los jefes les gusta llamar oportunidad a cada problema. Esta es casi todo problemas. | Les chefs aiment appeler chaque problème une occasion. Celle-ci est surtout pleine de problèmes.
+@business.19
+אליכם | to you | con ustedes | vers vous
+= as soon as possible | lo antes posible | dès que possible
+@business.20
+שנסכים | that we agree | que acordemos | que nous soyons d'accord
+שלא | not to | no | pour ne pas
+= to agree | estar de acuerdo | être d'accord
+!joke They agree on one thing only: that they do not agree. | Solo se ponen de acuerdo en una cosa: en que no están de acuerdo. | Ils ne sont d'accord que sur un point : qu'ils ne sont pas d'accord.
+@technology.1
+אותו | it | la | le, l'
+= the screen | la pantalla | l'écran
+@technology.2
+= empty | vacía | vide
+@technology.3
+מה | what | cuál | quel
+לאינטרנט | for the internet | de internet | d'internet
+משהו | something | algo | quelque chose
+עם | with | con | avec
+או | or | o | ou
+= without | sin | sans
+!joke The password really is "first eat something!". The guest takes it for what every host says, until he asks how to type it. | La contraseña es de verdad «¡primero come algo!». Parece lo que dice cualquier anfitrión, hasta que el invitado pregunta cómo se escribe. | Le mot de passe est vraiment « mange d'abord quelque chose ! ». On croit entendre ce que dit tout hôte, jusqu'à ce que l'invité demande comment l'écrire.
+@technology.4
+ואז | and then | y luego | et puis
+אותו | it | lo | l'
+= to turn on | encender | allumer
+@technology.5
+שלי | my | mi | mon
+מאוד | very | muy | très
+שהוא לא | that it doesn't | que no | qu'il ne... pas
+איפה | where | dónde | où
+אותו | it | lo | l'
+= I left, I forgot | he dejado, olvidé | j'ai oublié
+!pun A smartphone is טלפון חכם, a "clever phone". | Un teléfono inteligente es טלפון חכם, «teléfono listo». | Un smartphone est טלפון חכם, un « téléphone intelligent ».
+~ חכם [chacham] | clever, smart | listo, inteligente | intelligent
+@technology.6
+היפות | the lovely | bonitas | les belles
+מן | from | de | de
+הקודם | the last, the previous | anterior | dernier
+שוב | again | otra vez | encore
+נופל | falls | se caiga | tombe
+= the photos | las fotos | les photos
+@technology.7
+יש | there are | hay | il y a
+בעולם | in the world | en el mundo | dans le monde
+אלה | those | los | ceux
+= who don't | que no | qui non
+!pun In binary, the numbers of computers, 10 is two. So the joke counts two kinds of people, not ten. | En binario, los números de los ordenadores, 10 es dos. Así que son dos tipos de personas, no diez. | En binaire, les nombres des ordinateurs, 10 vaut deux. Il y a donc deux sortes de gens, pas dix.
+~ בינארית [binarit] | binary | binario | binaire
+@technology.8
+הרובוטי | robotic | robot | robot
+מן הבית | from home | de casa | de la maison
+השאיר | left | dejó | a laissé
+= the door | la puerta | la porte
+@technology.9
+לך | to you | te | t'
+לא | not | no | ne... pas
+אותה | it | lo | l'
+@technology.10
+= the button | el botón | le bouton
+@money_shopping.1
+= costs | cuesta | coûte
+@money_shopping.2
+= cheap | barata | pas chère
+@money_shopping.3
+שלי | my | mi | mon
+יש בו | there are in it | hay en ella | il y a dedans
+= empty | vacía | vide
+@money_shopping.4
+בשביל | for | para | pour
+הכול | everything | todo | tout
+= a basket | una cesta | un panier
+@money_shopping.5
+=c need | necesito | (ai) besoin
+המון | lots of | mucho | beaucoup de
+היום | today | hoy | aujourd'hui
+שלושה | three | tres | trois
+שאני לא צריכה | that I don't need | que no necesito | dont je n'ai pas besoin
+בחצי | at half | a mitad de | à moitié
+= I bought | he comprado | j'ai acheté
+!joke Nobody saves money by buying what they don't need, however low the price. | Nadie ahorra comprando lo que no necesita, por bajo que sea el precio. | On n'économise pas en achetant ce dont on n'a pas besoin, même à bas prix.
+@money_shopping.6
+= the receipt | el recibo | le ticket, le reçu
+@money_shopping.7
+וחמש | and five | y cinco | -cinq
+= free | gratis | gratuit
+@money_shopping.8
+הוא | is | es | est
+!idiom Something that looks fine may be worth little. | Lo que parece bueno puede valer poco. En español: «No es oro todo lo que reluce». | Ce qui a l'air beau peut valoir peu. En français : « Tout ce qui brille n'est pas or ».
+@money_shopping.9
+= with his share | con su parte | de sa part
+!idiom From the Sayings of the Fathers, an old Jewish book. Being rich is being content with what you have. | De las Máximas de los Padres, un antiguo libro judío. Ser rico es estar contento con lo que se tiene. | Des Maximes des Pères, un vieux livre juif. Être riche, c'est être content de ce qu'on a.
+@money_shopping.10
+לא | not | no | ne... pas
+הוא | it | él | il
+וזה | and that is | y eso está | et c'est
+די | quite | bastante | assez
+= happiness | la felicidad | le bonheur
+@art_books.1
+@art_books.2
+זה לא | it's not | no es | ce n'est pas
+זה#2 | it's | es | c'est
+@art_books.3
+= once | una vez | une fois
+!usage היה היה is the Hebrew "once upon a time". Every fairy tale can begin so. | היה היה es el «érase una vez» hebreo. Así puede empezar cualquier cuento. | היה היה est le « il était une fois » hébreu. Tous les contes peuvent commencer ainsi.
+@art_books.4
+על | about | sobre | sur
+לא | not | no | ne... pas
+אותו | it | lo | le
+מן היד | from the hand | de la mano | de la main
+= to put down | dejar | poser
+!pun A book you can't put down is a thrilling one. A book about glue may simply stick to your hand. | Un libro que no puedes soltar es apasionante. Uno sobre pegamento quizá se te pegue a la mano. | Un livre qu'on ne peut pas lâcher est passionnant. Un livre sur la colle reste peut-être collé à la main.
+~ להניח [lehaniach] | to put down | dejar, poner | poser
+@art_books.5
+= time | tiempo | temps
+!joke A book about using your time well, and it comes back a month late. | Un libro sobre cómo organizar el tiempo, y se devuelve con un mes de retraso. | Un livre sur la gestion du temps, rendu avec un mois de retard.
+@art_books.6
+ואן גוך | Van Gogh | Van Gogh | Van Gogh
+= sunflowers | girasoles | tournesols
+@art_books.7
+ציפורה | bird (old, poetic) | pájaro (antiguo, poético) | oiseau (ancien, poétique)
+= peace, greeting | paz, saludo | paix, salut
+!usage Bialik's first printed poem (1892). The bird comes back from the warm land in the south, and the poet greets it. In everyday Hebrew a bird is ציפור. | El primer poema impreso de Bialik (1892). El pájaro vuelve del cálido sur y el poeta lo saluda. En el hebreo de cada día, pájaro es ציפור. | Le premier poème imprimé de Bialik (1892). L'oiseau revient du sud chaud et le poète le salue. En hébreu courant, oiseau se dit ציפור.
+~ שובך [shuvech] | your return | tu regreso | ton retour
+~ ציפור [tsipor] | bird, in everyday Hebrew | pájaro, en el hebreo de hoy | oiseau, en hébreu courant
+@art_books.8
+הספר | the book | el libro | le livre
+עוד | still | aún | encore
+= the story | la historia | l'histoire
+@art_books.9
+אל | don't | no | ne... pas
+= the cover | la cubierta, la portada | la couverture
+!idiom What something looks like tells you little about what it is. | El aspecto de algo dice poco de cómo es. | L'apparence d'une chose dit peu de ce qu'elle est.
+@art_books.10
+שעה | an hour | una hora | une heure
+מול | in front of | delante de | devant
+אחד | one | un, uno | un
+אם | if | si | si
+הכול | everything | todo | tout
+= all right | bien | bien
+@holidays.1
+= good (מזל טוב: congratulations) | buena (מזל טוב: felicidades) | bonne (מזל טוב : félicitations)
+@holidays.2
+יש | there are | hay | il y a
+= candles | velas | bougies
+@holidays.3
+=c honey | miel | miel
+עם | with | con | avec
+= and sweet | y dulce | et douce
+!usage At the Jewish New Year, in autumn, people dip apple in honey, so that the year may be sweet. | En el Año Nuevo judío, en otoño, se moja manzana en miel para que el año sea dulce. | Au Nouvel An juif, en automne, on trempe de la pomme dans du miel pour que l'année soit douce.
+@holidays.4
+יפה | nicely | bonito | joliment
+עם | with | con | avec
+אדום | red | rojo | rouge
+אני | I am | soy | je suis
+@holidays.5
+לאבא | for Dad | para papá | pour papa
+לו | him | le | lui
+וגם לא | and neither | y tampoco | et non plus
+@holidays.6
+=c eat | se comen | on mange
+ואוכלים | and eat | y se comen | et on mange
+= a spinning top | una peonza | une toupie
+!usage The top has four Hebrew letters that stand for "a great miracle happened there". In Israel it says "here". | La peonza lleva cuatro letras hebreas que significan «un gran milagro ocurrió allí». En Israel dice «aquí». | La toupie porte quatre lettres hébraïques pour « un grand miracle a eu lieu là-bas ». En Israël, elle dit « ici ».
+@holidays.7
+בקרנבל < הקרנבל
+של | of | de | de
+סמבה | samba | samba | samba
+= dance | bailan | dansent
+@holidays.8
+אבל | but | pero | mais
+לא היה לי | I had no | no tenía | je n'avais pas
+= the costume | el disfraz | le costume
+!joke A sloth is too lazy to get dressed, so staying in bed is the best costume. | Un perezoso es demasiado vago para vestirse, así que quedarse en la cama es el mejor disfraz. | Un paresseux est trop paresseux pour s'habiller, rester au lit est donc le meilleur costume.
+@holidays.9
+בדיוואלי | at Diwali | en Diwali | à Diwali
+של | of | de | de
+קטנות | small | pequeñas | petites
+@holidays.10
+אנו | we | nosotros | nous
+להזמינכם | to invite you | invitarlos | de vous inviter
+איתנו | with us | con nosotros | avec nous
+ילדינו | of our children | de nuestros hijos | de nos enfants
+נא | please | por favor | merci de, veuillez
+= to confirm | confirmar | confirmer
+@sea.1
+=b calm, quiet | tranquilo | calme
+@sea.2
+רק | only | solo | seulement
+= swims | nada | nage
+@sea.3
+ואז | and then | y entonces | et puis
+= the wave | la ola | la vague
+@sea.4
+= a watermelon | una sandía | une pastèque
+@sea.5
+אני | I | yo | je
+אבל | but | pero | mais
+נושם | breathe | respiro | respire
+ומשפריץ | and spout | y echo | et crache
+מים | water | agua | de l'eau
+@sea.6
+=b the sea (כוכב ים: starfish) | el mar (כוכב ים: estrella de mar) | la mer (כוכב ים : étoile de mer)
+ובכל זאת | and still | y aun así | et pourtant
+הוא | it | ella | elle
+@sea.7
+כל כך | so | tan | si
+כי | because | porque | parce que
+שם בו | put in it | le ha echado | n'y a mis
+!joke As if the sea were a cup of tea that only needs sugar. | Como si el mar fuera una taza de té a la que le falta azúcar. | Comme si la mer était une tasse de thé où il manque du sucre.
+@sea.8
+= deep | hondo | profond
+!idiom Quiet people often think and feel more than they show. | La gente callada suele pensar y sentir más de lo que muestra. | Les gens calmes pensent et sentent souvent plus qu'ils ne montrent.
+@sea.9
+שלי | my | mi | mon
+= not | no | non
+!joke The sea is calm and the sailor is seasick. | El mar está tranquilo y el marinero, mareado. | La mer est calme, et le marin a le mal de mer.
+@sea.10
+בלילה | at night | de noche | la nuit
+הוא | it | él | il
+אותן | them | los | les
+= knows | conoce | connaît
