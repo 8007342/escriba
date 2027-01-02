@@ -90,6 +90,9 @@ class Guide {
     ]);
   }
 
+  /// The lines of [guide] with other [dots].
+  factory Guide.withDots(Guide guide, List<P2> dots) => Guide._(guide.lines, dots);
+
   final List<List<P2>> lines;
   final List<P2> dots;
 

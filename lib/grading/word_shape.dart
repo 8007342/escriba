@@ -590,11 +590,12 @@ class WordComparison {
   static bool _isDot(List<P2> s, WordReference ref) {
     final e = _extentOf(s);
     if (e > _maxDot) return false;
-    // No piece of a letter and no hamza is as small as a tap, wherever it is.
-    if (ref.arabic && e <= DotSizes.tap * kWordEm) return true;
     final c = centroid(s);
     final toDots = _distanceToDots(c, ref);
     final toMark = ref.marks.fold(double.infinity, (a, m) => math.min(a, m.distanceTo(c)));
+    // No piece of a letter is as small as a tap, wherever it is; a hamza may be
+    // written in such pieces.
+    if (ref.arabic && e <= DotSizes.tap * kWordEm) return toMark > 0.2 * kWordEm || toDots < toMark;
     if (toMark < toDots && toMark < 0.4 * kWordEm) return false;
     // Nor is a hook a dot where the word has a hamza and no dots (رأس).
     if (ref.arabic && ref.dots.isEmpty && ref.marks.isNotEmpty && pathLength(s) > 1.4 * e) return false;

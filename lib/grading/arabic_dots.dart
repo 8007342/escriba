@@ -39,6 +39,23 @@ abstract final class DotSizes {
 
 bool isArabic(String word) => word.runes.any((r) => r >= 0x0621 && r <= 0x06D3);
 
+/// [word] with every letter on the line: fonts set ي on top of ح in ريح, and
+/// many hands write them side by side. (A joiner keeps the letters joined and
+/// stops the font from stacking them.)
+String flatForm(String word) {
+  const ends = 'اأإآدذرزژوؤىةء', after = 'ء';
+  final out = StringBuffer(), runes = [for (final r in word.runes) String.fromCharCode(r)];
+  for (final (i, c) in runes.indexed) {
+    out.write(c);
+    final next = runes.elementAtOrNull(i + 1);
+    if (next == null || !isArabic(c) || !isArabic(next) || ends.contains(c) || next == after) continue;
+    // لا is one shape in every hand.
+    if (c == 'ل' && 'اأإآ'.contains(next)) continue;
+    out.write('\u200D');
+  }
+  return '$out';
+}
+
 /// The mark (1 to 7) the letter at [place] of a word is drawn with in a
 /// rendering that says whose ink is whose.
 int letterTint(int place) => place % 7 + 1;

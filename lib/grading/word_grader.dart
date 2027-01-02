@@ -646,6 +646,25 @@ class WordGrader {
     );
   }
 
+  /// [strokes] against [word] as the font sets it, or with its Arabic letters
+  /// side by side where that is how it was written (`r4-marks` D6).
+  Future<WordComparison?> _compareLine(
+    List<GradingStroke> strokes,
+    GradingFrame frame,
+    String word,
+    TextStyle style,
+    String? styleKey,
+    String? script,
+    Stage0Thresholds t,
+  ) async {
+    final c = WordComparison.of(strokes, frame, await renderer.renderWord(word, style, styleKey: styleKey), t);
+    if (script != 'arab' || c == null || c.passes(t)) return c;
+    final form = flatForm(word);
+    if (form == word) return c;
+    final flat = WordComparison.of(strokes, frame, await renderer.renderWord(form, style, styleKey: styleKey), t);
+    return flat != null && (flat.passes(t) || flat.match > c.match + 0.05) ? flat : c;
+  }
+
   static Map<String, Object> _measures(WordComparison? c) => c == null
       ? const {}
       : {'size': c.sizeRatio, 'drop': c.offset.y, 'outline': c.match, 'outlineWorst': c.worst};
@@ -669,7 +688,7 @@ class WordGrader {
     final length = strokes.fold(0.0, (a, s) => a + pathLength([for (final p in s.points) P2(p.x, p.y)]));
     final cmp = length * kGridSize / math.max(1e-6, frame.box.height) < t.minInkLength
         ? null
-        : WordComparison.of(strokes, frame, ref, t);
+        : await _compareLine(strokes, frame, word, style, styleKey, script, t);
     if (cmp == null) {
       return const Assessment(legible: false, scores: Stage0Scores.zero, feedbackKeys: [FeedbackKeys.tooLittleInk]);
     }
@@ -683,7 +702,7 @@ class WordGrader {
     String? confusedWith;
     if (passes && script != null) {
       for (final other in _lookalikeWords(script, styleKey, word)) {
-        final c = WordComparison.of(strokes, frame, await renderer.renderWord(other, style, styleKey: styleKey), t);
+        final c = await _compareLine(strokes, frame, other, style, styleKey, script, t);
         if (c != null && c.passes(t) && c.match > cmp.match + 0.02) {
           passes = false;
           confusedWith = other;
@@ -820,7 +839,7 @@ class WordGrader {
     }
     final t = config.stage0For(script);
     final ref = await renderer.renderWord(word, style, styleKey: styleKey);
-    final cmp = WordComparison.of(strokes, frame, ref, t);
+    final cmp = await _compareLine(strokes, frame, word, style, styleKey, script, t);
     if (cmp == null) return CompletionEstimate.empty;
     // A finished word in the learner's own letters: the outline of a font
     // finds parts missing, other people's letters do not.
@@ -837,6 +856,7 @@ class WordGrader {
           GridMapping(frame).strokes(strokes),
           h,
           referenceWidth: target.skeletonBounds!.width,
+          depth: CompletionEstimator.depthOf(h, target.skeletonBounds!),
         );
       }
     }

@@ -214,14 +214,20 @@ class CompletionEstimator {
     for (final (i, s) in grid.indexed) {
       ((at?.contains(i) ?? isDotStroke(s, maxExtent: dotLimit)) ? dotStrokes : body).add(s);
     }
-    final dots = dotted ? Stage0Verifier.dotsFor(grid, target).count : _dotsOfStrokes(dotStrokes, target.strokeWidth);
     final cmp = grid.isEmpty || target.isEmpty ? null : const Stage0Verifier().compare(grid, target, t);
+    // A mark larger than a dot, like the bow of कॉ, where the model has it.
+    final marked = !dotted && grid.isNotEmpty && (cmp?.coverage ?? 0) >= 0.9 && (Stage0Verifier.marksFor(grid, target)?.own ?? false);
+    final dots = dotted
+        ? Stage0Verifier.dotsFor(grid, target).count
+        : marked
+        ? target.dots
+        : _dotsOfStrokes(dotStrokes, target.strokeWidth);
     final headline = script == 'deva' ? headlineOf(target) : null;
     return GlyphEvidence(
       bodyStrokes: body.length,
       attemptDots: dots,
       refDots: target.dots,
-      attemptMarks: dotted ? dots : dotStrokes.length,
+      attemptMarks: dotted ? dots : (marked ? target.dotComponents.length : dotStrokes.length),
       refMarks: dotted ? target.dots : target.dotComponents.length,
       refComponents: target.bodyComponents,
       match: cmp?.match ?? 0,
@@ -233,7 +239,12 @@ class CompletionEstimator {
             c.glyph != target.glyph && !c.isEmpty && (c.dots > target.dots || c.bodyComponents > target.bodyComponents),
       ),
       headline: headline != null,
-      headlineCoverage: headline == null ? 1 : headlineCoverageOf(body, headline, referenceWidth: target.skeletonBounds!.width),
+      headlineCoverage: headline == null ? 1 : headlineCoverageOf(
+              body,
+              headline,
+              referenceWidth: target.skeletonBounds!.width,
+              depth: depthOf(headline, target.skeletonBounds!),
+            ),
     );
   }
 
@@ -301,19 +312,25 @@ class CompletionEstimator {
     return (y: bestY + 0.5, x0: bestX0.toDouble(), x1: (bestX0 + best).toDouble());
   }
 
-  /// Union of near-horizontal spans in the top quarter. Include split and
+  /// How far down the letter its headline runs, as a share of its height: signs
+  /// stand over it (ई, दो).
+  static double depthOf(({double y, double x0, double x1}) headline, Bounds model) =>
+      ((headline.y - model.minY) / math.max(1, model.height)).clamp(0.0, 0.5);
+
+  /// Union of near-horizontal spans in the top quarter, from [depth] on. Include split and
   /// stem-joined headlines, counting retraced spans only once.
   static double headlineCoverageOf(
     List<List<P2>> body,
     ({double y, double x0, double x1}) headline, {
     double? referenceWidth,
+    double depth = 0,
   }) {
     final all = Bounds.of(body.expand((s) => s));
     if (all == null || all.width <= 0) return 0;
     final scale = referenceWidth == null || referenceWidth <= 0 ? 1.0 : all.width / referenceWidth;
     final want = (headline.x1 - headline.x0) * scale;
     if (want <= 0) return 0;
-    final top = all.minY + math.max(3.0, all.height * 0.25);
+    final top = all.minY + math.max(3.0, all.height * (0.25 + depth));
     final spans = <(double, double)>[];
     for (final s in body) {
       for (var i = 1; i < s.length; i++) {
@@ -354,6 +371,7 @@ class CompletionEstimator {
               grid.where((s) => !isDotStroke(s, maxExtent: dotExtentFor(word))).toList(),
               headline,
               referenceWidth: ref!.width,
+              depth: depthOf(headline, ref),
             ),
     );
   }

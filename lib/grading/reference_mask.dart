@@ -32,8 +32,9 @@ class ReferenceMask {
       // dots of ة are half as large as it is.
       comps.sort((a, b) => b.length - a.length);
       final small = [for (final c in comps.skip(1)) if (c.length > 2 * f * f) c];
-      for (final c in small) {
-        dotComponents.add(DotComponent(c, small.length == 1 ? spelled.$1 : 1, src.width));
+      // A pair drawn as one part is the largest of them.
+      for (final (i, c) in small.indexed) {
+        dotComponents.add(DotComponent(c, i == 0 ? math.max(1, spelled.$1 - small.length + 1) : 1, src.width));
       }
       dots = small.isEmpty ? 0 : spelled.$1;
       bodyComponents = 1;
@@ -144,7 +145,10 @@ class ReferenceMask {
       (i > 0 && math.max(b.width, b.height) < 0.45 * em! ? small : rest).addAll(corners);
       if (corners.every(small.contains)) ink.addAll([for (final j in c) P2(j % src.width + 0.5, j ~/ src.width + 0.5)]);
     }
-    return small.isEmpty ? null : (body: Bounds.of(rest)!, marks: Bounds.of(small)!, lean: leanOf(ink), last: 0);
+    if (small.isEmpty) return null;
+    // The pen's way, not the edge of its ink.
+    final b = Bounds.of(rest)!, pen = strokeWidth / 2, x = math.min(pen, b.width / 2), y = math.min(pen, b.height / 2);
+    return (body: Bounds(b.minX + x, b.minY + y, b.maxX - x, b.maxY - y), marks: Bounds.of(small)!, lean: leanOf(ink), last: 0);
   }();
 
   /// The letter size for [apart], in grid pixels.

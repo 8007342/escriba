@@ -26,3 +26,17 @@ A tap of one sample SHALL reach the grader as a stroke of its own.
 #### Scenario: Two quick taps
 - **WHEN** the pen touches twice and quickly over the letter
 - **THEN** the grader gets two more strokes
+
+### Requirement: A trace of the guide passes
+Ink that follows the guide SHALL pass the check, and the page SHALL NOT hold it as unfinished, for every letter and every word.
+
+#### Scenario: Stacked letters
+- **WHEN** ريح is traced with the two dots of ي in the belly of the ح, or written with its letters side by side
+- **THEN** it passes
+
+### Requirement: A mark a little off is the letter's own
+In every script whose marks stand apart, a letter SHALL pass with its mark up to 0.15 of the letter size higher or lower, and the assessment SHALL say how far it is off.
+
+#### Scenario: The dot of ب too near
+- **WHEN** the dot of ب is 0.15 too high and still below the letter
+- **THEN** it passes, and the distance is kept

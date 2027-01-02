@@ -376,7 +376,7 @@ class Stage0Verifier {
     final at = dotStrokes(grid, ref), model = ref.letter!.skeletonBounds!;
     final strokes = [for (final i in at) grid[i]];
     final body = Bounds.of([for (final (i, s) in grid.indexed) if (!at.contains(i)) ...s])!;
-    final k = aScale(body, model).clamp(0.5, 2.0), em = ref.em! * k;
+    final k = aScale(body, _centres(model)).clamp(0.5, 2.0), em = ref.em! * k;
     final home = P2(body.centerX + (ref.dotCentre.x - model.centerX) * k, body.centerY + (ref.dotCentre.y - model.centerY) * k);
     final up = ref.dotCentre.y - model.centerY, above = kArabicDots[ref.glyph]!.$2;
     return (
