@@ -128,26 +128,6 @@ void main() {
     expect(scribbleLines(s('joke', 'Why?\n{}!')), ['Why?', '{}!']);
   });
 
-  test('one letter has a narrow box close to its word, the same for every letter', () {
-    for (final lang in scribbleLangs) {
-      final wide = <int>{};
-      for (final s in sentences.where((s) => s.lang == lang && s.isLetter)) {
-        final spec = compose(s, library, testPage('portrait'), 3);
-        expect(spec.letter, isTrue);
-        wide.add((spec.box.size.width * 10).round());
-        final near = [
-          for (final t in spec.texts)
-            if (!t.title && (t.place.center - spec.box.center).dy.abs() < spec.box.size.height * 0.4) t,
-        ];
-        // The rest of its word begins closer than half a letter away.
-        if (near.isEmpty) continue;
-        final gap = near.map((t) => (t.place.center - spec.box.center).distance - (t.place.size.width + spec.box.size.width) / 2).reduce(math.min);
-        expect(gap, lessThan(spec.box.size.height * 0.2), reason: s.id);
-      }
-      expect(wide, hasLength(1), reason: lang);
-    }
-  });
-
   test('a page paints, with every template and every sketch', () {
     final seen = <String>{};
     for (var i = 0; i < sentences.length && seen.length < library.templates.length; i += 5) {

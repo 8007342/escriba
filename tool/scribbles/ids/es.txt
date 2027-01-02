@@ -375,3 +375,11 @@ es.sea.7
 es.sea.8
 es.sea.9
 es.sea.10
+es.food.5
+es.food.10
+es.food.14
+es.home.7
+es.colors_shapes.7
+es.travel_places.12
+es.actions.5
+es.gardening.1

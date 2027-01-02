@@ -1,0 +1,1816 @@
+# Help with the Arabic sentences. The format: tool/scribbles/help.lua.
+@people_family.1
+وليست | and is not | y no es | et n'est pas
+أنا | me, I | yo | moi
+= my sister | mi hermana | ma sœur
+@people_family.2
+عمي | my uncle, my father's brother | mi tío, hermano de mi padre | mon oncle, frère de mon père
+= my uncle, my mother's brother | mi tío, hermano de mi madre | mon oncle, frère de ma mère
+!usage Arabic has two words for uncle, one for each side of the family. So has aunt: عمة on the father's side, خالة on the mother's. | El árabe tiene dos palabras para «tío», una para cada lado de la familia. También para «tía»: عمة por el padre, خالة por la madre. | L'arabe a deux mots pour « oncle », un pour chaque côté de la famille. Pour « tante » aussi : عمة du côté du père, خالة du côté de la mère.
+~ عم [ʿamm] | father's brother | hermano del padre | frère du père
+~ خال [khāl] | mother's brother | hermano de la madre | frère de la mère
+@people_family.3
+كل | every | cada | chaque
+= my grandmother | mi abuela | ma grand-mère
+@people_family.4
+اسم | name | nombre | nom
+= my name | mi nombre | mon nom
+@people_family.5
+بأمك | your mother | a tu madre | ta mère
+جميلة | nice, lovely | bonitos | jolis, agréables
+تريد | she wants | ella quiere | elle veut
+= your voice | tu voz | ta voix
+@people_family.6
+كم | how much, how many | cuánto, cuántos | combien
+أبيك | your father | tu padre | ton père
+كيف | how | cómo | comment
+صار | he became | se convirtió en | il est devenu
+أبا | a father | padre | père
+= I was born | nací | je suis né
+!joke A father is a father only since his first child was born. So "as a father" he is exactly as old as his child. | Un padre solo es padre desde que nació su primer hijo. Así que «como padre» tiene la misma edad que su hijo. | Un père n'est père que depuis la naissance de son premier enfant. « En tant que père », il a donc l'âge de son enfant.
+@people_family.7
+الشبل | the lion cub | el cachorro de león | le lionceau
+من | from | de | de
+= the lion | el león | le lion
+!idiom Said when a child is like its parent, mostly as praise. Nobody speaks of real lions. | Se dice cuando un hijo se parece a su padre o a su madre, casi siempre como elogio. No se habla de leones de verdad. | Se dit quand un enfant ressemble à son parent, le plus souvent en compliment. Il ne s'agit pas de vrais lions.
+@people_family.8
+= hardship, a tight spot | el apuro, la dificultad | la difficulté, la gêne
+@people_family.9
+لا | don't | no | ne... pas
+نام | he fell asleep | se durmió | il s'est endormi
+= the child | el niño | l'enfant
+@people_family.10
+جدي | my grandfather | mi abuelo | mon grand-père
+يسمع | he hears | oye | il entend
+اسمه | his name | su nombre | son nom
+إذا | if, when | si, cuando | si, quand
+لكنه | but he | pero él | mais il
+عن | about | sobre | à propos de
+البيت | the house | la casa | la maison
+= our whispering | nuestros susurros | nos chuchotements
+@food.1
+= cheese | queso | fromage
+@food.2
+وأنا | and I | y yo | et moi
+شربت | I drank | bebí | j'ai bu
+= the milk | la leche | le lait
+@food.3
+الخبز | the bread | el pan | le pain
+!usage The greeting is two words: "morning of goodness". You may answer صباح النور, "morning of light". | El saludo son dos palabras: «mañana de bien». Se puede responder صباح النور, «mañana de luz». | La salutation, ce sont deux mots : « matin de bien ». On peut répondre صباح النور, « matin de lumière ».
+~ صباح [ṣabāḥ] | morning | mañana | matin
+~ الخير [al-khayr] | the good | el bien | le bien
+@food.4
+لا | not | no | ne... pas
+بشيء | anything | nada | rien
+= the onion | la cebolla | l'oignon
+@food.5
+ماء | water | agua | eau
+شاي | tea | té | thé
+وملعقتا | and two spoons of | y dos cucharadas de | et deux cuillères de
+يحبه | likes it | le gusta | l'aime
+حلوا | sweet | dulce | sucré
+@food.6
+> سري | private, secret | secreto | secret
+تلمسها | touch it | la toques | la touche
+= mine, for me | mía, para mí | à moi
+@food.7
+= the grapes | la uva | le raisin
+> الزبيب | the raisins | las pasas | les raisins secs
+@food.8
+كيف وجدت | how did you find | cómo encontró | comment avez-vous trouvé
+الزبون | the customer | el cliente | le client
+كان | it was | estaba | elle était
+> حبة | a grain | un grano | un grain
+!pun "How did you find the meat?" asks whether it tasted good. The customer takes "find" as searching: the piece was so small that it lay under a grain of rice. | «¿Cómo encontró la carne?» pregunta si le gustó. El cliente entiende «encontrar» como buscar: el trozo era tan pequeño que estaba debajo de un grano de arroz. | « Comment avez-vous trouvé la viande ? » demande si elle était bonne. Le client comprend « trouver » au sens de chercher : le morceau était si petit qu'il était sous un grain de riz.
+~ وجدت [wajadta] | you found; also: you thought of it | encontró; también: le pareció | vous avez trouvé ; aussi : vous avez pensé de
+@food.9
+نأكله | we eat (it) | comemos | que nous mangeons
+ليس | is not | no es | n'est pas
+بل | but rather | sino | mais plutôt
+وحده | on its own | por sí solo | à lui seul
+= a plant | una planta | une plante
+@food.10
+أمهر | the most skilled | el más hábil | le plus habile
+= hunger | el hambre | la faim
+!idiom When you are hungry, any food tastes good. | Cuando se tiene hambre, cualquier comida sabe bien. | Quand on a faim, tout est bon.
+@food.11
+الفطور | breakfast | el desayuno | le petit déjeuner
+الغداء | lunch | el almuerzo | le déjeuner
+العشاء | dinner | la cena | le dîner
+ثلاث | three | tres | trois
+الحمية | the diet | la dieta | le régime
+!joke A day of diet should end lightly. Here the light salad is the excuse for three slices of pizza. | Un día de dieta debería acabar ligero. Aquí la ensalada ligera es la excusa para tres trozos de pizza. | Une journée de régime devrait finir léger. Ici, la salade légère sert d'excuse pour trois parts de pizza.
+@food.12
+كل | eat! | ¡come! | mange !
+معنا | with us | con nosotros | avec nous
+شكرا | thank you | gracias | merci
+قبل قليل | a little while ago | hace un rato | il y a peu de temps
+إذن | then | entonces | alors
+اشرب | drink! | ¡bebe! | bois !
+= a cup | una taza | une tasse
+@food.13
+وجد | found | encontraron | ont trouvé
+العلماء | the scholars | los científicos | les savants
+عمرها | their age is | que tienen, de edad | âgées de
+السنين | years | años | années
+النحل | the bees | las abejas | les abeilles
+= it spoils | se estropea | se gâte
+@food.14
+جيدا | well | bien | bien
+تأكل | eats | come | mange
+= the mouth | la boca | la bouche
+@food.15
+نحن | we | nosotros | nous
+> نعيش | we live | vivimos | nous vivons
+بل | but rather | sino que | mais
+يوم | day | día | jour
+لنأكل | in order to eat | para comer | pour manger
+= in order to live | para vivir | pour vivre
+!joke The wise saying is meant seriously. "Except on Friday" spoils it on purpose: Friday is the day off in many Arab countries, with the big family meal. | El dicho es serio. «Menos el viernes» lo estropea a propósito: el viernes es el día de descanso en muchos países árabes, con la gran comida familiar. | Le dicton est sérieux. « Sauf le vendredi » le gâche exprès : le vendredi est le jour de repos dans beaucoup de pays arabes, avec le grand repas de famille.
+@food.16
+حبة | a (single) fruit | una (unidad) | un (fruit)
+تحمل | carries | lleva | porte
+= its skin | su piel | sa peau
+@food.17
+وضعت | I put | puse | j'ai mis
+ثم | then | luego | puis
+ثانية | a second time | otra vez | une deuxième fois
+صغير | small | pequeño | petit
+@food.18
+من | he who | quien | celui qui
+= sour | ácida | acide
+!idiom Said of someone who speaks badly of what they wanted and could not get. | Se dice de quien habla mal de lo que quería y no pudo conseguir. | Se dit de quelqu'un qui dénigre ce qu'il voulait et n'a pas pu avoir.
+@food.19
+الحمص | the chickpeas | los garbanzos | les pois chiches
+ليلة كاملة | a whole night | toda una noche | toute une nuit
+حتى | until | hasta que | jusqu'à ce que
+بين | between | entre | entre
+= it goes soft | se ablande | il devienne tendre
+@food.20
+آخر | the last | la última | la dernière
+لم تنفع | was of no use | no sirvió | n'a servi à rien
+الثلاجة | the fridge | la nevera | le frigo
+= eggs | huevos | des œufs
+@home.1
+= your home | tu casa | ta maison
+!usage Two words go together for "welcome". هذا بيتك is a kindness to a guest: the house is not really given away. | Dos palabras juntas dicen «bienvenido». هذا بيتك es una cortesía con el invitado: nadie regala la casa. | Deux mots ensemble disent « bienvenue ». هذا بيتك est une politesse envers l'invité : on ne lui donne pas vraiment la maison.
+@home.2
+= the window | la ventana | la fenêtre
+@home.3
+ولا | and does not | y no | et ne... pas
+يمشي | walks | camina | marche
+= the chair | la silla | la chaise
+@home.4
+وكان | and it was | y estaba | et elle était
+= the key | la llave | la clé
+@home.5
+ثلاث | three | tres | trois
+وقل | and say | y di | et dis
+بسكويتا | biscuits | galletas | des biscuits
+غرفتي | my room | mi habitación | ma chambre
+= knock | llama (a la puerta) | frappe
+@home.6
+اختر | choose | elige | choisis
+= the house | la casa | la maison
+@home.7
+غسل | washing | lavar | laver
+ترتيب | tidying, making | ordenar, hacer | ranger, faire
+الأرض | the floor | el suelo | le sol
+التنظيف | the cleaning | la limpieza | le nettoyage
+= sleeping | dormir | dormir
+!joke The list asks for a tidy bed, and then to sleep in it "at once". | La lista pide hacer la cama y después dormir en ella «enseguida». | La liste demande de faire le lit, puis d'y dormir « tout de suite ».
+@home.8
+طوال الليل | all night long | toda la noche | toute la nuit
+إلا | except, only | excepto, solo | sauf, seulement
+لغة | the language of | la lengua de | la langue de
+غريب | strange | extraño | étrange
+= the lock | la cerradura | la serrure
+@home.9
+جدتي | my grandmother | mi abuela | ma grand-mère
+> ساعة | a clock | un reloj | une horloge
+هناك | there | allí | là-bas
+مكان | place | lugar | endroit
+= time | el tiempo | le temps
+@home.10
+يوم | day | día | jour
+ننقل | we move | trasladaremos | nous déménagerons
+الجديد | the new | los nuevos | les nouveaux
+الجيران | the neighbours | los vecinos | les voisins
+= the noise | el ruido | le bruit
+@body_health.1
+= a doctor | médica | médecin
+@body_health.2
+قبل | before | antes de | avant
+الأكل | eating | comer | manger
+= your hands | tus manos | tes mains
+@body_health.3
+وقبل | and before | y antes de | et avant
+= your teeth | tus dientes | tes dents
+@body_health.4
+لي | I have | tengo | j'ai
+ولا آكل | and I do not eat | y no como | et je ne mange pas
+صباح | morning | mañana | matin
+= the comb | el peine | le peigne
+!pun A comb has "teeth" in Arabic too, the same word as in the mouth. | En árabe el peine también tiene una palabra de la boca: «dientes». | En arabe aussi, le peigne a des « dents », le même mot que dans la bouche.
+~ أسنان [asnān] | teeth, of a mouth or of a comb | dientes, o púas de un peine | dents, d'une bouche ou d'un peigne
+@body_health.5
+بينهما | between them | entre ellas | entre elles
+ولا ترى | and does not see | y no ve | et ne voit pas
+إحداهما | one of them | una de ellas | l'une d'elles
+= the two eyes | los dos ojos | les deux yeux
+@body_health.6
+درهم | a dirham, here a tiny weight | un dírham, aquí un peso pequeñísimo | un dirham, ici un tout petit poids
+قنطار | a qintar, a very heavy weight | un quintal, un peso muy grande | un quintal, un poids très lourd
+= prevention | prevención | prévention
+@body_health.7
+السليم | the healthy, sound | sana | sain
+= the body | el cuerpo | le corps
+@body_health.8
+أكبر | the largest | el más grande | le plus grand
+الإنسان | the human being | el ser humano | l'être humain
+ولا | nor | ni | ni
+= the skin | la piel | la peau
+@body_health.9
+كل شيء | everything | todo | tout
+الطبيب | the doctor | el médico | le médecin
+دكتور | doctor | doctor | docteur
+= what | qué | quoi
+!joke The patient proves his illness: he has already forgotten what they were talking about. | El paciente demuestra su mal: ya ha olvidado de qué hablaban. | Le patient prouve sa maladie : il a déjà oublié de quoi ils parlaient.
+@body_health.10
+أصغر | the smallest | el más pequeño | le plus petit
+داخل | inside | dentro de | à l'intérieur de
+وهي | and it is | y es | et il est
+حبة أرز | a grain of rice | un grano de arroz | un grain de riz
+= your ear | tu oreja, tu oído | ton oreille
+@nature.1
+في | in, at | en, por | dans, à
+= the stars | las estrellas | les étoiles
+@nature.2
+= the evening | la tarde, la noche | le soir
+@nature.3
+وليست له | and it does not have | y no tiene | et il n'a pas
+وله | and it has | y tiene | et il a
+ولا يأكل | and does not eat | y no come | et ne mange pas
+= the river | el río | la rivière
+!pun Water "runs", and a river has a "mouth" where it reaches the sea, in Arabic as in English. | El agua «corre», y en árabe el río tiene «boca» donde llega al mar: la desembocadura. | L'eau « court », et en arabe la rivière a une « bouche » là où elle rejoint la mer : l'embouchure.
+~ يجري [yajrī] | runs; flows | corre; fluye | court ; coule
+~ فم [fam] | mouth, of a face or a river | boca, de una cara o de un río | bouche, d'un visage ou d'une rivière
+@nature.4
+الطويل | the tall | alto | haut
+ليس | is not | no es | n'est pas
+شجرة | a tree | un árbol | un arbre
+سريع | fast | rápido | rapide
+= the grass | la hierba | l'herbe
+@nature.5
+على | on | sobre | sur
+النائم | the sleeping | dormida | endormie
+وصل | has arrived | ha llegado | est arrivé
+= autumn | el otoño | l'automne
+@nature.6
+فقط | only | solo | seulement
+= the flowers | las flores | les fleurs
+@nature.7
+ثلاث | three | tres | trois
+ساعات | hours | horas | heures
+بدت | looked, seemed | parecía | semblait
+= the mountain | la montaña | la montagne
+@nature.8
+ثم | then | luego | puis
+= a drop | una gota | une goutte
+!idiom Big things begin small. Also said when the first of many things has come. | Lo grande empieza pequeño. También se dice cuando llega lo primero de muchas cosas. | Les grandes choses commencent petites. Se dit aussi quand arrive la première d'une longue série.
+@nature.9
+مقطوعة | cut down | cortado | coupé
+تخبرنا | tell us | nos dicen | nous disent
+كم | how much | cuánto | combien
+@nature.10
+بعد | after | después de | après
+تفوح | spreads (a smell) | se esparce (un olor) | se répand (une odeur)
+كأن | as if | como si | comme si
+الأرض | the earth | la tierra | la terre
+خبزها | its bread | su pan | son pain
+= the soil | la tierra, el polvo | la terre, la poussière
+@animals.1
+= my dog | mi perro | mon chien
+!usage Animals "speak" differently in each language: an Arabic cat says miyāw, an Arabic dog hāw hāw. | Los animales «hablan» distinto en cada lengua: en árabe el gato dice miyāw y el perro hāw hāw. | Les animaux « parlent » autrement dans chaque langue : en arabe, le chat dit miyāw et le chien hāw hāw.
+@animals.2
+له | it has | tiene | il a
+كبيرتان | two big | dos grandes | deux grandes
+= the elephant | el elefante | l'éléphant
+@animals.3
+= the fish | el pez | le poisson
+@animals.4
+بيتها | her house | su casa | sa maison
+على | on | sobre | sur
+وتمشي | and walks | y camina | et marche
+شديد | great, very | mucha, muy | grande, très
+= the tortoise | la tortuga | la tortue
+@animals.5
+تقول | she says | dice | elle dit
+@animals.6
+الفيل | the elephant | el elefante | l'éléphant
+إذا | if | si | si
+فقل لي | then tell me | entonces dime | alors dis-moi
+فورا | at once | enseguida | tout de suite
+= I get off | me bajo | je descends
+!joke An ant weighs nothing for an elephant. She is the only one who thinks that she is heavy. | Una hormiga no pesa nada para un elefante. Solo ella cree que pesa. | Une fourmi ne pèse rien pour un éléphant. Elle seule se croit lourde.
+@animals.7
+قالت | said | dijo | a dit
+للفيل | to the elephant | al elefante | à l'éléphant
+تشعر | you feel | sientes | tu sens
+كيف | how | cómo | comment
+= it shakes | tiembla | il tremble
+!joke Only the elephant shakes the bridge. The ant says "under us", as if she helped. | Solo el elefante hace temblar el puente. La hormiga dice «debajo de nosotros», como si ella ayudara. | Seul l'éléphant fait trembler le pont. La fourmi dit « sous nous », comme si elle y était pour quelque chose.
+@animals.8
+للأخطبوط < الأخطبوط
+وليس له | and it does not have | y no tiene | et il n'a pas
+واحد | one, single | uno solo | un seul
+عجيب | amazing | asombroso | étonnant
+= hearts | corazones | cœurs
+@animals.9
+لأن | because | porque | parce que
+عينيها | her eyes | sus ojos | ses yeux
+لا تتحركان | do not move | no se mueven | ne bougent pas
+> طائر | a bird | un ave | un oiseau
+= the owl | el búho | la chouette
+@animals.10
+في | in | en | dans
+= a gazelle | una gacela | une gazelle
+!idiom Every mother finds her child beautiful. The gazelle stands for beauty in Arabic. | Para toda madre su hijo es hermoso. La gacela es símbolo de belleza en árabe. | Toute mère trouve son enfant beau. La gazelle est un symbole de beauté en arabe.
+@animals.11
+إذا | when, if | cuando, si | quand, si
+يا | O, (calling someone) | oh, (para llamar) | ô, (pour appeler)
+@animals.12
+الدب | the bear | el oso | l'ours
+تحت | under | debajo de | sous
+الأبيض | the white | blanco | blanche
+@animals.13
+خمس | five | cinco | cinq
+مزرعة | a farm | la granja | la ferme
+جدي | my grandfather | mi abuelo | mon grand-père
+= a horse | un caballo | un cheval
+@animals.14
+مفقود | lost | perdido | perdu
+يقول | says | dice | dit
+ولا | and not | y no | et ne... pas
+متى | when | cuándo | quand
+= a parrot | un loro | un perroquet
+@animals.15
+لا | not | no | ne... pas
+الماء | water | agua | l'eau
+بل | but rather | sino | mais
+سفينة | ship | barco | navire
+الصحراء | the desert | el desierto | le désert
+= fat | grasa | la graisse
+!idiom The title calls the camel "ship of the desert", an old name for it. | El título llama al camello «barco del desierto», un nombre antiguo suyo. | Le titre appelle le chameau « navire du désert », un vieux surnom.
+~ سفينة الصحراء [safīnat aṣ-ṣaḥrāʾ] | ship of the desert: the camel | barco del desierto: el camello | navire du désert : le chameau
+@animals.16
+على | on | sobre | sur
+= Baraqish, the name of a dog | Baraqish, nombre de una perra | Baraqish, nom d'une chienne
+!idiom In the old story the dog Baraqish barked, and the enemy found her people. Said of someone whose own act harms their own side. | En el viejo relato la perra Baraqish ladró y el enemigo encontró a su gente. Se dice de quien perjudica a los suyos con sus propios actos. | Dans le vieux récit, la chienne Baraqish aboya et l'ennemi trouva les siens. Se dit de quelqu'un dont l'acte nuit à son propre camp.
+@animals.17
+عاد | came back | volvió | est revenue
+إلى | to | a | à
+تحت | under | bajo | sous
+سقفنا | our roof | nuestro tejado | notre toit
+حتى | until | hasta que | jusqu'à ce que
+يكبر | grow up | crezcan | grandissent
+= repairing | la reparación | la réparation
+@animals.18
+لماذا | why | por qué | pourquoi
+إلى هناك | to there | hasta allí | jusque là-bas
+يتعب | tires | cansa | fatigue
+= walking | caminar | la marche
+!joke "Why do ducks fly south?" seems to ask "why south?". The answer takes it as "why fly?" | «¿Por qué vuelan al sur?» parece preguntar «¿por qué al sur?». La respuesta lo toma como «¿por qué volando?». | « Pourquoi volent-ils vers le sud ? » semble demander « pourquoi le sud ? ». La réponse le prend comme « pourquoi en volant ? ».
+@animals.19
+يحب | it likes | le gusta | il aime
+الطويل | the long | largo | long
+الغابة | the forest | el bosque | la forêt
+@animals.20
+مثل | like | como | comme
+لا يتشابه | are not alike | no se parecen | ne se ressemblent pas
+اثنان | two | dos | deux
+= fingerprints | huellas (dactilares) | empreintes
+@colors_shapes.1
+مثل | like | como | comme
+@colors_shapes.2
+= blue | azul | bleu
+@colors_shapes.3
+فنحصل على | and we get | y obtenemos | et nous obtenons
+الألوان | the colours | los colores | les couleurs
+@colors_shapes.4
+لي | I have | tengo | j'ai
+وثلاث | and three | y tres | et trois
+@colors_shapes.5
+المعلمة | the teacher | la maestra | la maîtresse
+بيضاء | white, blank | blanca, en blanco | blanche, vide
+التلميذ | the pupil | el alumno | l'élève
+بقرة | a cow | una vaca | une vache
+وعشبا | and grass | y hierba | et de l'herbe
+أكلته | ate it | se la comió | l'a mangée
+بعد أن | after | después de que | après que
+= she left | se fue | elle est partie
+@colors_shapes.6
+الأصفر | the yellow | el amarillo | le jaune
+إشارة المرور | the traffic light | el semáforo | le feu (de circulation)
+= go, set off | arranca, avanza | démarre, vas-y
+@colors_shapes.7
+أولها | the first of them | el primero | la première
+وآخرها | and the last of them | y el último | et la dernière
+= colours | colores | couleurs
+@colors_shapes.8
+أريد | I want | quiero | je veux
+بلون | in the colour of | del color de | de la couleur de
+تقصد | you mean | quiere decir | vous voulez dire
+أم | or | o | ou
+الدهان | the painter | el pintor (de paredes) | le peintre (en bâtiment)
+= the stormy, rough | el agitado | l'agitée
+@colors_shapes.9
+على أرض | on the floor of | en el suelo de | sur le sol de
+الغرفة | the room | la habitación | la pièce
+هكذا | like this | así | c'est ainsi que
+= the window | la ventana | la fenêtre
+@colors_shapes.10
+غرف | rooms, cells | habitaciones, celdas | pièces, alvéoles
+عددها | whose number is | cuyo número es | dont le nombre est
+فلا يضيع | so that is not wasted | y así no se pierde | et ainsi ne se perd
+مهندسة | an engineer | una ingeniera | une ingénieure
+@numbers_math.1
+هيا | come on | vamos | allez
+نقفز | we jump | saltemos | sautons
+@numbers_math.3
+الأربعة | four | cuatro | quatre
+@numbers_math.4
+= four | cuatro | quatre
+@numbers_math.5
+كل | every | cada | chaque
+بي | by me | por mí | par moi
+يصبح | becomes | se convierte en | devient
+@numbers_math.6
+معك | you have | tienes | tu as
+عشر | ten | diez | dix
+وأخذ | and took | y cogió | et a pris
+فماذا عندك | so what do you have | ¿qué tienes? | alors qu'as-tu
+= a quarrel | una pelea | une dispute
+!joke The teacher wants the sum, five. The pupil knows his brother: what he will have is a quarrel. | El maestro espera el resultado, cinco. El alumno conoce a su hermano: lo que tendrá es una pelea. | Le maître attend le résultat, cinq. L'élève connaît son frère : ce qu'il aura, c'est une dispute.
+@numbers_math.7
+أخي | my brother | mi hermano | mon frère
+لينام | to fall asleep | para dormirse | pour s'endormir
+كلها | all of them | todas | tous
+فبدأ | so he began | así que empezó | alors il a commencé
+= their legs | sus patas | leurs pattes
+@numbers_math.8
+لا | not | no | ne... pas
+= one | una sola | une seule
+@numbers_math.9
+من | from | de | de
+اللغة | the language | la lengua | la langue
+كثيرة | many | muchas | de nombreuses
+= Arabic | árabe | arabe
+!usage Al-jabr means setting something broken in place again. English "algebra" comes from it, with the Arabic "the" (al-) inside. | Al-yabr significa volver a colocar lo roto. «Álgebra» viene de ahí, con el artículo árabe al- dentro. | Al-jabr signifie remettre en place ce qui est cassé. « Algèbre » en vient, avec l'article arabe al- dedans.
+~ الجبر [al-jabr] | algebra | álgebra | algèbre
+@numbers_math.10
+السيارة | the car | el coche | la voiture
+عدد | the number of | el número de | le nombre de
+فقط | only | solo | seulement
+كيف | how | cómo | comment
+جد | a grandfather | un abuelo | un grand-père
+وابنه | and his son | y su hijo | et son fils
+@time_calendar.2
+= the week | la semana | la semaine
+@time_calendar.3
+بعد | after | después de | après
+وتعود | and come back | y vuelven | et reviennent
+= spring | la primavera | le printemps
+@time_calendar.4
+امتحان | an exam | un examen | un examen
+الساعة | the hour, o'clock | la hora, las (dos) | l'heure
+= be late | llegues tarde | sois en retard
+@time_calendar.5
+= gold | oro | or
+@time_calendar.6
+لا تؤجل | do not put off | no dejes para más tarde | ne remets pas à plus tard
+@time_calendar.7
+من | from, out of | por, de | par, de
+لأرى | to see | para ver | pour voir
+كيف | how | cómo | comment
+= flies | vuela | vole
+!pun "Time flies" means that it goes by fast. Here somebody makes a clock fly for real, through the window. | «El tiempo vuela» quiere decir que pasa rápido. Aquí alguien hace volar un reloj de verdad, por la ventana. | « Le temps s'envole » veut dire qu'il passe vite. Ici, quelqu'un fait voler une horloge pour de bon, par la fenêtre.
+~ يطير [yaṭīr] | flies; of time: goes by fast | vuela; del tiempo: pasa rápido | vole ; du temps : passe vite
+~ الساعة [as-sāʿa] | the clock; also: the hour | el reloj; también: la hora | l'horloge ; aussi : l'heure
+@time_calendar.8
+غيرها | the others | las demás | les autres
+زائد | extra | de más | en plus
+@time_calendar.9
+نجده | we find it | la encontramos | que nous trouvons
+مرتين | twice | dos veces | deux fois
+ومرة | and once | y una vez | et une fois
+السنة | the year | el año | l'année
+أبدا | never | nunca | jamais
+= qāf, the letter ق | qāf, la letra ق | qāf, la lettre ق
+!pun It asks about the written words, not about time: look for the letter ق in them. | Pregunta por las palabras escritas, no por el tiempo: busca en ellas la letra ق. | La question porte sur les mots écrits, pas sur le temps : cherche la lettre ق dedans.
+~ دقيقة [daqīqa] | minute: two ق | minuto: dos ق | minute : deux ق
+~ قرن [qarn] | century: one ق | siglo: una ق | siècle : un ق
+~ سنة [sana] | year: no ق | año: ninguna ق | année : aucun ق
+@time_calendar.10
+لا يلبس | does not wear | no lleva | ne porte pas
+ساعة | a watch | un reloj | une montre
+ينظر | he looks | mira | il regarde
+وقت | the time of | la hora de | l'heure de
+@travel_places.1
+سفري | my travel | mi viaje | mon voyage
+جواز | passport (with سفر: of travel) | pasaporte (con سفر: de viaje) | passeport (avec سفر : de voyage)
+= the airport | el aeropuerto | l'aéroport
+@travel_places.2
+نحن | we | nosotros | nous
+ونريد | and we want | y queremos | et nous voulons
+ننام | sleep | dormir | dormir
+= the hotel | el hotel | l'hôtel
+@travel_places.3
+= fast | rápido | rapide
+@travel_places.4
+فرشاة أسنان | a toothbrush | un cepillo de dientes | une brosse à dents
+قبل | before | antes de | avant
+السفر | the journey | el viaje | le voyage
+= a bag | una maleta | une valise
+@travel_places.5
+حجري | made of stone | de piedra | en pierre
+@travel_places.6
+بعد | after, in | dentro de | dans
+دقيقة | a minute | un minuto | une minute
+= my ticket | mi billete | mon billet
+@travel_places.7
+يذهب | goes | va | va
+الشيخ | the old man | el anciano | le vieil homme
+منذ | since, for | desde hace | depuis
+سنة | years | años | ans
+ولم أره | and I have not seen it | y no la he visto | et je ne l'ai pas vue
+= moving | moverse | bouger
+!pun "Does this street go to the museum?" asks where it leads. The old man takes "go" as moving. | «¿Va esta calle al museo?» pregunta adónde lleva. El anciano entiende «ir» como moverse. | « Cette rue va-t-elle au musée ? » demande où elle mène. Le vieil homme comprend « aller » comme bouger.
+~ يذهب [yadhhab] | goes; of a street: leads | va; de una calle: lleva a | va ; d'une rue : mène
+@travel_places.8
+السفر | the journey | el viaje | le voyage
+غدا | tomorrow | mañana | demain
+صباحا | in the morning | de la mañana | du matin
+= the alarm clock | el despertador | le réveil
+@travel_places.9
+ساعة | an hour | una hora | une heure
+القديم | the old | antiguo | vieux
+ثم | then | luego | puis
+وجدت | I found | encontré | j'ai trouvé
+كوب | a glass of | un vaso de | un verre de
+حياتي | my life | mi vida | ma vie
+@travel_places.10
+أيضا | also | también | aussi
+الصحراء | the desert | el desierto | le désert
+= the camels | los camellos | les chameaux
+!joke A real no-parking sign names cars. In the desert, people come by camel too. | Una señal de prohibido aparcar habla de coches. En el desierto también se llega en camello. | Un vrai panneau d'interdiction de stationner parle de voitures. Dans le désert, on vient aussi à dos de chameau.
+@travel_places.11
+= the road | el camino | le chemin
+@travel_places.12
+والثامنة | and the eighth | y el octavo | et le huitième
+إلى | to, for | a, de | à, de
+= benefits | beneficios | bienfaits
+@travel_places.13
+حجز | a booking | una reserva | une réservation
+لليلتين | for two nights | para dos noches | pour deux nuits
+على | over, on | a, sobre | sur
+البحر | the sea | el mar | la mer
+@travel_places.14
+من | whoever | quien | qui
+على | on | por | sur
+= the path | el camino | le chemin
+@travel_places.15
+هل | (makes a question) | (hace una pregunta) | (pose une question)
+تفضلي | please, go ahead (to a woman) | adelante (a una mujer) | je vous en prie (à une femme)
+= reserved | reservado | réservée
+@travel_places.16
+مدينة | a city | una ciudad | une ville
+لم | (makes the past negative) | (niega el pasado) | (nie le passé)
+= you visit it | la visitas | tu la visites
+@travel_places.17
+في | in | en | dans
+الشوارع | the streets | las calles | les rues
+بدل | instead of | en lugar de | au lieu de
+البندقية | Venice | Venecia | Venise
+= the boats | los barcos | les bateaux
+!usage In Arabic the name of Venice is also the word for a rifle. Here it is the city. | En árabe el nombre de Venecia es también la palabra para «fusil». Aquí es la ciudad. | En arabe, le nom de Venise est aussi le mot « fusil ». Ici, c'est la ville.
+~ البندقية [al-bunduqiyya] | Venice; also: the rifle | Venecia; también: el fusil | Venise ; aussi : le fusil
+@travel_places.18
+إلى | to, in | a | à
+لها | for it | a ella, le | à elle, lui
+باريس | Paris | París | Paris
+روما | Rome | Roma | Rome
+= a trip | un viaje | un voyage
+!joke The suitcase went to the wrong city, and its owner wishes it a good trip, as to a friend. | La maleta fue a otra ciudad, y su dueño le desea buen viaje como a una amiga. | La valise est partie dans une autre ville, et son propriétaire lui souhaite bon voyage comme à une amie.
+@travel_places.19
+من | from | de | de
+طنجة | Tangier | Tánger | Tanger
+العالم | the world | el mundo | le monde
+رحالة | a great traveller | un gran viajero | un grand voyageur
+المغرب | Morocco | Marruecos | le Maroc
+= (Ibn) Battuta, a family name | (Ibn) Battuta, un nombre de familia | (Ibn) Battûta, un nom de famille
+@travel_places.20
+جدا | very | muy | très
+وفي | and in | y en | et en
+جبل | a mountain | una montaña | une montagne
+بيننا | between us | entre nosotros | entre nous
+= the map | el mapa | la carte
+@work.1
+= the office | la oficina | le bureau
+@work.2
+= the cook | el cocinero | le cuisinier
+@work.3
+كبيرة | big | grande | grande
+ومعه | and with him | y con él | et avec lui
+كثير | a lot of | mucha | beaucoup de
+= fire-fighting (with رجل: fireman) | la extinción de incendios (con رجل: bombero) | la lutte contre le feu (avec رجل : pompier)
+@work.4
+الكراسي | the chairs | las sillas | les chaises
+قبل | before | antes que | avant
+الشمس | the sun | el sol | le soleil
+= the baker | el panadero | le boulanger
+@work.5
+من | whoever | quien | qui
+ومن | and whoever | y quien | et qui
+= finds | encuentra | trouve
+@work.6
+لماذا | why | por qué | pourquoi
+الموظف | the employee | el empleado | l'employé
+الطريق | the road | el camino | la route
+مدرسة | a school | un colegio | une école
+= the speed | la velocidad | la vitesse
+!joke The sign is for drivers near a school. He uses it as his excuse for walking slowly to work. | La señal es para quienes conducen cerca de un colegio. Él la usa de excusa por llegar despacio al trabajo. | Le panneau s'adresse aux conducteurs près d'une école. Lui s'en sert d'excuse pour arriver lentement au travail.
+@work.7
+= the one who shapes it | quien lo talla | celui qui le taille
+!idiom Leave the work to the one who knows it. | Deja el trabajo a quien sabe hacerlo. | Laisse le travail à qui sait le faire.
+@work.8
+أم | the mother of | la madre de | la mère de
+= need, necessity | la necesidad | la nécessité
+@work.9
+أسماء | the names of | los nombres de | les noms de
+ثم | then | luego | puis
+فنسيته | and I forgot it | y lo olvidé | et je l'ai oublié
+يوم | day | día | jour
+= my name | mi nombre | mon nom
+@work.10
+يصحو | wakes up | se despierta | se réveille
+قبل | before | antes que | avant
+ديكه | his rooster | su gallo | son coq
+لكن | but | pero | mais
+= fame | la fama | la gloire
+@school_science.1
+= a notebook | un cuaderno | un cahier
+@school_science.2
+هذا | this | este | ceci
+كل | every | cada | chaque
+@school_science.3
+عندي | I have | tengo | j'ai
+معلمتي | my teacher | mi maestra | ma maîtresse
+تبدأ | begins | empieza | commence
+@school_science.4
+المعلم | the teacher | el maestro | le maître
+التلميذ | the pupil | el alumno | l'élève
+حتى لا | so that not | para que no | pour que ne... pas
+= my mistakes | mis errores | mes fautes
+@school_science.5
+في | in | en | dans
+= childhood | la infancia | l'enfance
+!idiom What you learn young stays with you, like words cut in stone. | Lo que se aprende de niño queda, como lo grabado en piedra. | Ce qu'on apprend enfant reste, comme ce qui est gravé dans la pierre.
+@school_science.6
+هات | give | dame | donne
+فيها | in which there is | en la que haya | dans laquelle il y a
+سكر | sugar | azúcar | sucre
+وأين | and where | y dónde | et où
+= it dissolved | se disolvió | il a fondu
+!joke The sentence should hold the word "sugar". The pupil says that the sugar is there: it has dissolved in the tea. | La frase debía tener la palabra «azúcar». El alumno dice que está: se ha disuelto en el té. | La phrase devait contenir le mot « sucre ». L'élève dit qu'il y est : il a fondu dans le thé.
+@school_science.7
+مريم | Maryam, a name | Mariam, un nombre | Maryam, un prénom
+لا تنسي | do not forget (to a woman or girl) | no olvides (a una mujer o niña) | n'oublie pas (à une femme ou une fille)
+قبل | before | antes de | avant
+= the book of | el libro de | le livre de
+@school_science.8
+بالغرافيت | with graphite | con grafito | avec du graphite
+الرصاص | the lead | el plomo | le plomb
+خادع | misleading | engañoso | trompeur
+اسم | a name | un nombre | un nom
+بل | but rather | sino | mais
+> بالرصاص | with lead | con plomo | avec du plomb
+= pen | pluma | plume, stylo
+!usage In Arabic a pencil is called "pen of lead", but there is no lead in it. | En árabe el lápiz se llama «pluma de plomo», pero no tiene plomo. | En arabe, le crayon s'appelle « plume de plomb », mais il n'en contient pas.
+~ قلم الرصاص [qalam ar-raṣāṣ] | pencil; word for word: pen of lead | lápiz; literalmente: pluma de plomo | crayon ; mot à mot : plume de plomb
+@school_science.9
+للمعلم < المعلم
+= reverence, high respect | la veneración, el gran respeto | la vénération, le grand respect
+@school_science.10
+وخير | and the best | y el mejor | et le meilleur
+@feelings.2
+أختي | my sister | mi hermana | ma sœur
+لا | not | no | ne... pas
+فقد | for, because | pues | car
+= sad | triste | triste
+@feelings.3
+لم أنم | I did not sleep | no dormí | je n'ai pas dormi
+@feelings.4
+بلا | without | sin | sans
+قديم | old | antiguo | ancien
+= good manners | educación, modales | politesse, bonnes manières
+@feelings.5
+خفت | I was afraid | tuve miedo | j'ai eu peur
+ثم | then | luego | puis
+يقول | say | decir | dire
+= meow | miau | miaou
+@feelings.6
+أنا | I | yo | moi
+وهل | and do (you) | ¿y...? | et est-ce que
+ممن | of whom | de quién | de qui
+= the light | la luz | la lumière
+@feelings.7
+لك | of yours, for you | tuyo | à toi
+لم | (makes the past negative) | (niega el pasado) | (nie le passé)
+= bore him | lo dio a luz | l'a mis au monde
+@feelings.8
+شيئا | anything | nada | rien
+= it means | significa | il signifie
+@feelings.9
+كرسي | a chair | una silla | une chaise
+طوال | all through | durante todo | tout au long de
+أي مكان | any place | ningún sitio | nulle part
+= it takes you | te lleva | il t'emmène
+@feelings.10
+= I love you | te quiero | je t'aime
+@clothing.1
+= your coat | tu abrigo | ton manteau
+@clothing.2
+وهذه | and this | y este | et ce
+= for my head | para mi cabeza | pour ma tête
+@clothing.3
+له | it has | tiene | il a
+خمس | five | cinco | cinq
+بلا | without | sin | sans
+حين | when | cuando | quand
+الشتاء | winter | el invierno | l'hiver
+= the glove | el guante | le gant
+@clothing.4
+مرة أخرى | once more | otra vez | encore une fois
+الثاني | the second, the other | el otro | la deuxième
+= my sock | mi calcetín | ma chaussette
+@clothing.5
+بالمقلوب | inside out | del revés | à l'envers
+فقال | and said | y dijeron | et ont dit
+= a fashion | una moda | une mode
+@clothing.6
+على قدر | as far as, in the measure of | a la medida de | à la mesure de
+= your quilt | tu edredón | ta couette
+@clothing.7
+بيضاء | white | blancas | blanches
+واحد | one | uno | une seule
+النتيجة | the result | el resultado | le résultat
+كل شيء | everything | todo | tout
+غسيل | the laundry | la colada | la lessive
+@clothing.8
+تغزلها | spins them | los hila | les file
+صغيرة | small | pequeño | petit
+تأكل | that eats | que come | qui mange
+= a worm | un gusano | un ver
+@clothing.9
+قبعتي | my hat | mi sombrero | mon chapeau
+بيت | a house | una casa | une maison
+مشمس | sunny | soleado | ensoleillé
+واحدة | one | una sola | une seule
+= my head | mi cabeza | ma tête
+@clothing.10
+هذا | this | este | ceci
+لكنه | but it is | pero es | mais c'est
+القديم | the old | viejo | vieille
+من | from | de | de
+البيت | home | casa | la maison
+المتجر | the shop | la tienda | le magasin
+= my shoe | mi zapato | ma chaussure
+@weather.1
+= the rain | la lluvia | la pluie
+@weather.3
+ولم يبق | and there is not left | y no queda | et il ne reste
+إلا | except, only | excepto, solo | sauf, que
+= the snow | la nieve | la neige
+@weather.4
+بلا | without | sin | sans
+= the cloud | la nube | le nuage
+@weather.5
+وأهدتها | and gave it as a present | y se lo regaló | et l'a offert
+إلى | to | a | à
+= the wind | el viento | le vent
+@weather.6
+بما لا | in a way that not | de un modo que no | d'une façon que ne... pas
+= the winds | los vientos | les vents
+!idiom Life does not always go the way we want. | La vida no siempre va como queremos. | La vie ne va pas toujours comme nous le voulons.
+@weather.7
+بسبب | because of | por, a causa de | à cause de
+مثل | like | como | comme
+انتبه | careful | cuidado | attention
+= the ice | el hielo | le verglas
+@weather.8
+نرى | we see | vemos | nous voyons
+قبل أن | before | antes de | avant de
+لأن | because | porque | parce que
+الصوت | sound | el sonido | le son
+= the thunder | el trueno | le tonnerre
+@weather.9
+كبيرة | big | grande | grande
+والشارع | and the street | y la calle | et la rue
+وبعد | and after | y después de | et après
+من جديد | again | de nuevo | de nouveau
+= the fog | la niebla | le brouillard
+@weather.10
+الصباح | the morning | la mañana | le matin
+شتاء | winter | invierno | hiver
+فخرجت | so I went out | así que salí | alors je suis sorti
+> شمسية | of the sun | de sol | de soleil
+طقس | weather | tiempo | temps
+يد | a hand | una mano | une main
+= glasses | gafas | lunettes
+@actions.1
+= I read, I am reading | leo | je lis
+@actions.2
+= I will sleep | voy a dormir | je vais dormir
+@actions.3
+كله | all of it | entero | tout entier
+يريد | it wants | quiere | il veut
+= ate | se comió | a mangé
+@actions.4
+لا | don't | no | ne... pas
+المسبح | the swimming pool | la piscina | la piscine
+= run | corras | cours
+@actions.5
+قلت | I said | dije | j'ai dit
+أيضا | too | también | aussi
+خطة | a plan | un plan | un plan
+@actions.6
+إذا | if | si | si
+من | of | de | de
+= gold | oro | or
+@actions.7
+جدتي | my grandmother | mi abuela | ma grand-mère
+التصوير | taking photos | a hacer fotos | à prendre des photos
+صورة | photos | fotos | photos
+= (of) her finger | (de) su dedo | (de) son doigt
+@actions.8
+من | out of, from | de | de
+السرير | the bed | la cama | le lit
+خطة | the plan of | el plan de | le plan de
+ثم | then | luego | puis
+= (with من) again; alone: new | (con من) de nuevo; solo: nuevo | (avec من) à nouveau ; seul : nouveau
+@actions.9
+من | whoever | quien | qui
+على | on, with | con | avec
+= goes grey, grows old | encanece, envejece | grisonne, vieillit
+!pun Two verbs that differ by one long vowel hold the whole of life: growing up and growing old. What you are used to when young, you keep. | Dos verbos que se distinguen por una vocal larga encierran la vida: crecer y envejecer. Lo que se toma por costumbre de joven se conserva. | Deux verbes qui diffèrent par une voyelle longue contiennent toute la vie : grandir et vieillir. L'habitude prise jeune reste.
+~ شب [shabba] | grew up | creció | a grandi
+~ شاب [shāba] | grew grey | encaneció | a grisonné
+@actions.10
+> تثاءب | yawned | bostezó | a bâillé
+> فتثاءبت | and yawned | y bostezó | et a bâillé
+ثم | then | luego | puis
+الآن | now | ahora | maintenant
+احذر | beware | cuidado | attention
+= you are yawning | bostezas | tu bâilles
+@gardening.1
+@gardening.2
+نسقي | we water | regamos | nous arrosons
+كل | every | cada | chaque
+= with water | con agua | avec de l'eau
+@gardening.3
+صغيرة | small | pequeña | petite
+كبيرة | big | grande | grand
+= the seed | la semilla | la graine
+@gardening.4
+طويل | long | larga | longue
+@gardening.5
+وسقيت | and I watered | y regué | et j'ai arrosé
+ثلاثة | three | tres | trois
+فأكلنا | and we ate | y comimos | et nous avons mangé
+واحدة | a single | uno solo | une seule
+الحصاد | the harvest | la cosecha | la récolte
+@gardening.6
+تنام | are sleeping | duermen | dorment
+= quietly | en silencio | doucement
+@gardening.7
+فيدخل | so that gets in | y así entra | et ainsi entre
+إليها | into it | en ella | dedans
+والماء | and water | y el agua | et l'eau
+> الأرض | the earth | la tierra | la terre
+البستاني | the gardener | el jardinero | le jardinier
+= the soil | la tierra, el suelo | la terre, le sol
+@gardening.8
+> زرعوا | they planted | plantaron | ils ont planté
+= we plant | plantamos | nous plantons
+@gardening.9
+كل | all | todos | tous
+بكل | with all | con todas | avec toutes
+= its thorns | sus espinas | ses épines
+!joke We "listen with all our ears". A cactus has no ears, so it listens with its thorns. | Se escucha «con los dos oídos». El cactus no tiene oídos, así que escucha con las espinas. | On écoute « de toutes ses oreilles ». Le cactus n'en a pas : il écoute de toutes ses épines.
+@gardening.10
+من | from | de | de
+= grapes | uvas | du raisin
+!idiom Harm does not bring good: you reap what you plant. | Del mal no sale el bien: se recoge lo que se planta. | Du mal ne sort pas le bien : on récolte ce qu'on plante.
+@crochet_knitting.1
+لي | for me | para mí | pour moi
+من | out of | de | en
+= wool | lana | laine
+@crochet_knitting.2
+والآن | and now | y ahora | et maintenant
+لا | not | no | ne... pas
+= wool | lana | laine
+@crochet_knitting.3
+لقص | for cutting | para cortar | pour couper
+سلة | the basket of | la cesta de | le panier de
+الخياطة | sewing | la costura | la couture
+@crochet_knitting.4
+خليل | Khalil, a name | Jalil, un nombre | Khalil, un prénom
+بسرعة | fast | rápido | vite
+ثلاث مرات | three times | tres veces | trois fois
+= silk | seda | soie
+!usage A tongue twister: the sense does not matter, the sounds do. خ and ح are easily mixed up when you say it fast. | Un trabalenguas: no importa el sentido, sino los sonidos. خ y ح se confunden al decirlo rápido. | Un virelangue : le sens importe peu, ce sont les sons qui comptent. خ et ح se confondent quand on le dit vite.
+~ خيط [khayṭ] | thread | hilo | fil
+~ حيط [ḥayṭ] | wall, in everyday speech | pared, en el habla diaria | mur, dans la langue de tous les jours
+@crochet_knitting.5
+بدأت | I started | empecé a | j'ai commencé à
+لأخي | for my brother | para mi hermano | pour mon frère
+ونسيت | and I forgot | y olvidé | et j'ai oublié
+والآن | and now | y ahora | et maintenant
+= a giraffe | una jirafa | une girafe
+@crochet_knitting.6
+واحدة | one, single | uno solo | un seul
+وهي | while she | mientras ella | alors qu'elle
+عارية | bare, naked | desnuda | nue
+= the needle | la aguja | l'aiguille
+!pun The hole of a needle is called its "eye" in Arabic too. | En árabe, el agujero de la aguja se llama «ojo», como en español. | En arabe, le trou de l'aiguille, le chas, s'appelle « œil ».
+~ عين [ʿayn] | eye, of a face or a needle | ojo, de la cara o de la aguja | œil ; aussi : chas d'une aiguille
+@crochet_knitting.7
+ابدئي | start (to a woman) | empieza (a una mujer) | commence (à une femme)
+بعشرين | with twenty | con veinte | avec vingt
+العمل | the work | la labor | l'ouvrage
+حتى | until | hasta que | jusqu'à ce que
+غطاء | a cover | una cubierta | une couverture
+= (with من) again; alone: new | (con من) de nuevo; solo: nuevo | (avec من) à nouveau ; seul : nouveau
+@crochet_knitting.8
+على | on, for | para | pour
+= the hole, the tear | el roto, el desgarrón | le trou, la déchirure
+!idiom Said of a problem that has become too big for anyone to mend. | Se dice de un problema tan grande que ya nadie puede arreglarlo. | Se dit d'un problème devenu trop grand pour qu'on puisse le réparer.
+@crochet_knitting.9
+كتبت | wrote | escribió | a écrit
+الولد | the boy | el niño | le garçon
+العام | the year | el año | l'année
+رسالة | a letter | una carta | une lettre
+= socks | calcetines | chaussettes
+!pun He grew by one foot, a measure of about 30 centimetres. Grandmother thinks he has one foot more, so she knits three socks. | Creció un pie, una medida de unos 30 centímetros. La abuela entiende que tiene un pie más, y teje tres calcetines. | Il a grandi d'un pied, une mesure d'environ 30 centimètres. Grand-mère comprend qu'il a un pied de plus et tricote trois chaussettes.
+~ قدم [qadam] | foot: part of the body; also a measure of length | pie: parte del cuerpo; también medida de longitud | pied : partie du corps ; aussi mesure de longueur
+@crochet_knitting.10
+للطفل < الطفل
+@cooking.1
+= cooks | cocina | fait cuire
+@cooking.2
+الخبز | the bread | el pan | le pain
+= with the spoon | con la cuchara | avec la cuillère
+@cooking.3
+لا | don't | no | ne... pas
+= the oven | el horno | le four
+@cooking.4
+ساخنة | hot | caliente | chaude
+ثلاث | three | tres | trois
+فقط | only | solo | seulement
+> عجة | an omelette | una tortilla | une omelette
+= a frying pan | una sartén | une poêle
+@cooking.5
+قالت | said | dijo | a dit
+دع | let | deja | laisse
+> فوضعت له | so I put for it | así que le puse | alors je lui ai mis
+الضوء | the light | la luz | la lumière
+= rests | descanse | se repose
+!pun Dough "rests" when you leave it alone for a while before baking. The cook puts it to bed like a person. | La masa «descansa» cuando se la deja quieta antes de hornear. El cocinero la acuesta como a una persona. | La pâte « repose » quand on la laisse tranquille avant la cuisson. Le cuisinier la couche comme une personne.
+~ يرتاح [yartāḥ] | rests: sleeps, or is left to stand | descansa: duerme, o se deja reposar | se repose : dort, ou est laissé à reposer
+@cooking.6
+= the dish, the food | la comida | le plat
+!idiom When too many people are in charge, the work goes wrong. | Cuando mandan demasiados, el trabajo sale mal. | Quand trop de gens commandent, le travail tourne mal.
+@cooking.7
+في | in | en | dans
+الماء | the water | el agua | l'eau
+ثم | then | luego | puis
+حين | when | cuando | quand
+= pasta | pasta | les pâtes
+@cooking.8
+الكيلو | the kilo | el kilo | le kilo
+أما | as for | en cuanto a | quant à
+جدتي | my grandmother | mi abuela | ma grand-mère
+كل شيء | everything | todo | tout
+= grams | gramos | grammes
+@cooking.9
+> صغيرة | small | pequeña | petite
+أم | or | o | ou
+لم تقل | did not say | no lo decía | n'a pas dit
+الماء | water | agua | de l'eau
+درس | the lesson of | la lección de | la leçon de
+= big | grande | grande
+!joke They took the big spoon, and the food is so salty that everybody is thirsty. | Cogieron la cuchara grande, y la comida está tan salada que todos tienen sed. | Ils ont pris la grande cuillère, et le plat est si salé que tout le monde a soif.
+@cooking.10
+أول من | the first who | el primero que | le premier qui
+وآخر من | and the last who | y el último que | et le dernier qui
+= my fingers | mis dedos | mes doigts
+@music.1
+على | on | (con تعزف) | (avec تعزف)
+= plays (music) | toca | joue
+@music.2
+هذه | this | esta | c'est
+ما | what | cuál | quel
+@music.3
+له | it has | tiene | il a
+وبطنه | and its belly | y su vientre | et son ventre
+كنصف | like half of | como media | comme la moitié de
+وصوته | and its voice | y su voz | et sa voix
+> آلة | an instrument | un instrumento | un instrument
+> عربية | Arabic | árabe | arabe
+= the oud, a kind of lute | el laúd árabe | l'oud, un luth
+@music.4
+ونحن | and we | y nosotros | et nous
+نتعلم | learn | aprendemos | apprenons
+= the drum | el tambor | le tambour
+@music.5
+فقط | only | solo | seulement
+= the bathroom | el baño | la salle de bains
+@music.6
+= black | negras | noires
+!usage "Keys" of a piano and keys of a door are the same word in Arabic, as in English. | En árabe las «teclas» del piano se llaman «llaves», como las de la puerta. | En arabe, les « touches » du piano s'appellent « clés », comme celles d'une porte.
+~ مفاتيح [mafātīḥ] | keys, of a door or a piano | llaves de una puerta; teclas de un piano | clés d'une porte ; touches d'un piano
+@music.7
+لا | not | no | ne... pas
+= delights, moves with music | deleita, emociona con música | charme, émeut par la musique
+!idiom People do not value the talent they have beside them every day. | No se valora el talento que se tiene cerca cada día. | On n'apprécie pas le talent qu'on côtoie tous les jours.
+@music.8
+غيتار | guitar | guitarra | guitare
+اليوم | today | hoy | aujourd'hui
+واحد | one | una | une
+وبقيت | and remained | y quedaron | et sont restées
+الأخرى | the others | las otras | les autres
+إعلان | a notice | un aviso | une annonce
+= a string | una cuerda | une corde
+@music.9
+حتى | until | hasta que | jusqu'à ce que
+يمر | passes | pasa | passe
+إنسان | a human being | una persona | un être humain
+= it sings | canta | elle chante
+@music.10
+إذا | if | si | si
+جاء | it comes | llega | il vient
+@sports.1
+@sports.2
+بعد | after | después de | après
+= (of the) foot; كرة القدم: football | (del) pie; كرة القدم: fútbol | (du) pied ; كرة القدم : football
+@sports.3
+في الساعة | at (the hour) | a las | à (l'heure)
+الجمعة | Friday | el viernes | vendredi
+= the match | el partido | le match
+@sports.4
+ورائي | behind me | detrás de mí | derrière moi
+= my bicycle | mi bicicleta | mon vélo
+@sports.5
+عشرة | ten | diez | dix
+مقابل صفر | to nil | a cero | à zéro
+لكن | but | pero | mais
+عشر مرات | ten times | diez veces | dix fois
+يخرجها | takes it out | la saca | le sort
+= our goalkeeper | nuestro portero | notre gardien
+!joke Ten touches sound like good work. But he touched the ball only after each goal, to take it out of the net. | Tocarlo diez veces suena a buen trabajo. Pero solo tocó el balón tras cada gol, para sacarlo de la red. | Dix touches, cela semble du bon travail. Mais il n'a touché le ballon qu'après chaque but, pour le sortir du filet.
+@sports.6
+اليوم | today | hoy | aujourd'hui
+دقيقة | minutes | minutos | minutes
+خمسا | five | cinco | cinq
+للرياضة < الرياضة
+وراء | behind | detrás de | derrière
+= the bus | el autobús | le bus
+@sports.7
+كرة القدم | football | fútbol | football
+المقاعد | the benches | los bancos | les bancs
+من | those who | quienes | ceux qui
+= players | jugadores | joueurs
+@sports.8
+= blessing | bendición | bénédiction
+!pun The two words rhyme: ḥaraka and baraka. It means that moving, or doing something, does you good. | Las dos palabras riman: ḥaraka y baraka. Quiere decir que moverse, o hacer algo, trae bien. | Les deux mots riment : ḥaraka et baraka. Cela veut dire que bouger, ou agir, fait du bien.
+~ حركة [ḥaraka] | movement | movimiento | mouvement
+~ بركة [baraka] | blessing | bendición | bénédiction
+@sports.9
+> كش | check, (chess) | jaque, (ajedrez) | échec, (aux échecs)
+قالها | said it | lo dijo | l'a dit
+جدي | my grandfather | mi abuelo | mon grand-père
+وشرب | and drank | y bebió | et a bu
+شايه | his tea | su té | son thé
+= chess | ajedrez | les échecs
+@sports.10
+وأنا | and I | y yo | et moi
+أبحث عن | look for | busco | je cherche
+منذ | since | desde | depuis
+الثانية | the second | el segundo | la deuxième
+= breathe! | ¡respirad! | respirez !
+@astronomy.1
+= the moon | la luna | la lune
+@astronomy.2
+على | on | en | sur
+@astronomy.3
+هو | is, he | es, él | est, lui
+كلون | like the colour of | como el color de | comme la couleur de
+= the red | el rojo | la rouge
+@astronomy.4
+من | through | por | par
+كل | every | cada | chaque
+صباح | morning | mañana | matin
+= the sun | el sol | le soleil
+@astronomy.5
+لماذا | why | por qué | pourquoi
+لأنه | because he | porque él | parce qu'elle
+= full | lleno, llena | plein, pleine
+!pun The same word is used for a full moon and a full stomach. | La misma palabra vale para la luna llena y para el estómago lleno. | Le même mot se dit de la pleine lune et d'un ventre plein.
+~ ممتلئ [mumtaliʾ] | full, of a moon or a stomach | lleno, de la luna o del estómago | plein, pour la lune ou le ventre
+@astronomy.6
+يوم | a day of | un día de | un jour de
+الشمس | the sun | el sol | le soleil
+قبل أن | before | antes de | avant de
+تكمل | it completes | completa | elle termine
+دورة | a turn | una vuelta | un tour
+نفسها | itself | sí misma | elle-même
+كوكب | a planet | un planeta | une planète
+بطيء | slow | lento | lente
+= its year | su año | son année
+@astronomy.7
+سافر | travelled | viajó | a voyagé
+اسم | the name of | el nombre de | le nom de
+الطائر | the flying | volador | volant
+العربية | Arabic | el árabe | l'arabe
+ليالي | the nights of | las noches de | les nuits de
+الصيف | summer | el verano | l'été
+> النجوم | the stars | las estrellas | les étoiles
+= a star | una estrella | une étoile
+!usage The star is called Altair in many languages: that is الطائر, "the flying one". | La estrella se llama Altair en muchas lenguas: es الطائر, «el que vuela». | L'étoile s'appelle Altaïr dans beaucoup de langues : c'est الطائر, « celui qui vole ».
+~ النسر الطائر [an-nasr aṭ-ṭāʾir] | the flying eagle: Altair | el águila voladora: Altair | l'aigle volant : Altaïr
+@astronomy.8
+ساعتين | two hours | dos horas | deux heures
+تحت | under | bajo | sous
+نظرت | I looked | miré | j'ai regardé
+ثانية | a second | un segundo | une seconde
+واحدة | one, single | uno solo | une seule
+= the shooting star | la estrella fugaz | l'étoile filante
+@astronomy.9
+القمر | the moon | la luna | la lune
+زمنا | a time | un tiempo | un temps
+طويلا | long | largo | long
+هناك | there | allí | là-bas
+@astronomy.10
+قديمة | old | viejo | vieux
+ينزل | goes down | baja | descend
+وفيه | with in it | y en él hay | et dedans il y a
+@world.1
+المقهى | the café | la cafetería | le café
+@world.2
+= a film | una película | un film
+@world.3
+نصفها | half of it | la mitad | une moitié
+العشاء | dinner | la cena | le dîner
+@world.4
+إلى | to | a | à
+= quickly (speed) | rápido (velocidad) | vite (vitesse)
+@world.5
+بلا | without | sin | sans
+تريدها | you want it | lo quiere | vous le voulez
+هل | (makes a question) | (hace una pregunta) | (pose une question)
+!joke There is no sugar, so the coffee is without sugar anyway. The waiter thinks he must offer something else to leave out. | No hay azúcar, así que el café ya va sin azúcar. El camarero cree que debe ofrecer otra cosa que quitar. | Il n'y a plus de sucre : le café est donc sans sucre de toute façon. Le serveur croit devoir proposer autre chose à enlever.
+@world.6
+تأتي | comes | llega | arrive
+في وقتها | on (its) time | a su hora | à l'heure
+حين | when | cuando | quand
+أنا | I | yo | moi
+= I arrive | llego | j'arrive
+@world.7
+يومها | her day | su día | sa journée
+أكل | eating | comer | manger
+= bamboo | bambú | bambou
+@world.8
+آخر | the end of | el fin de | le bout de
+الدنيا | the world | el mundo | le monde
+حقا | truly | de verdad | vraiment
+= small | pequeño | petit
+@world.9
+من | from, one of | de | de
+= the impossible | lo imposible | l'impossible
+!idiom Nothing stays as it is for ever. Said to comfort in bad times, or to warn in good ones. | Nada dura para siempre. Se dice para consolar en los malos tiempos o avisar en los buenos. | Rien ne dure toujours. Se dit pour consoler dans les mauvais moments ou avertir dans les bons.
+@world.10
+في | in | en | dans
+لا أعرف | I do not know | no conozco | je ne connais pas
+لي | for me | me, para mí | pour moi
+واحدة | one, single | una sola | un seul
+كل | all | todas | toutes
+= a smile | una sonrisa | un sourire
+@chemistry.1
+في | in | en | dans
+@chemistry.2
+الماء | the water | el agua | l'eau
+بعد ذلك | after that | después | après cela
+= dissolves | se disuelve | se dissout
+@chemistry.3
+حين | when | cuando | quand
+من | from | de | de
+القدر | the pot | la olla | la casserole
+= steam | vapor | vapeur
+@chemistry.4
+> المختبر | the laboratory | el laboratorio | le laboratoire
+= eating | comer | manger
+@chemistry.5
+لا يصدأ | does not rust | no se oxida | ne rouille pas
+ونصنع | and we make | y hacemos | et nous faisons
+= gold | el oro | l'or
+@chemistry.6
+لا | don't | no | ne... pas
+نكتة | a joke | un chiste | une blague
+علمية | about science | de ciencia | de science
+= make up | componen; inventan | composent ; inventent
+!pun Atoms make up all things. A liar makes things up. In Arabic too one verb does both. | Los átomos componen todo. El mentiroso se lo inventa todo. En árabe un solo verbo dice las dos cosas. | Les atomes composent tout. Un menteur invente tout. En arabe, un seul verbe dit les deux.
+~ تؤلف [tuʾallif] | composes, puts together; also: invents | compone, forma; también: inventa | compose, forme ; aussi : invente
+@chemistry.7
+بصودا الخبز | with baking soda | con bicarbonato | avec du bicarbonate
+صغير | small | pequeño | petit
+تجربة | an experiment | un experimento | une expérience
+منزلية | at home | casero | à la maison
+= a volcano | un volcán | un volcan
+@chemistry.8
+كل | every | cada | chaque
+ماء | water | agua | eau
+ذرتان | two atoms | dos átomos | deux atomes
+واحدة | one | uno | un
+سر | the secret of | el secreto de | le secret de
+= oxygen | oxígeno | oxygène
+@chemistry.9
+الأحمر | the red | rojo | rouge
+حين | when | cuando | quand
+نضيف | we add | añadimos | nous ajoutons
+جربها | try it | pruébalo | essaie
+= its colour | su color | sa couleur
+@chemistry.10
+لكنه | but it is | pero es | mais il est
+الغرفة | the room | la habitación | la pièce
+عجيب | amazing | asombroso | étonnant
+@chemistry.11
+ماذا | what | qué | que
+لا شيء | nothing | nada | rien
+= the experiment | el experimento | l'expérience
+!joke "Almost" says it all: the experiment went wrong, and his hair shows it. | «Casi» lo dice todo: el experimento salió mal, y se le nota en el pelo. | « Presque » dit tout : l'expérience a raté, et ses cheveux le montrent.
+@chemistry.12
+ولذلك | and so | y por eso | et c'est pourquoi
+سماه | called him | lo llamaron | l'ont appelé
+= chemistry | la química | la chimie
+@chemistry.13
+ومنذ | and since | y desde | et depuis
+اليوم | the day | el día | le jour
+وهما | they are | ellos son | ils sont
+قصة | a story of | una historia de | une histoire de
+حب | love | amor | amour
+!joke Told like a love story: sodium and chlorine "met" and became one thing, table salt. | Contado como una historia de amor: el sodio y el cloro «se conocieron» y se hicieron uno, la sal de mesa. | Raconté comme une histoire d'amour : le sodium et le chlore « se sont rencontrés » et ne font plus qu'un, le sel de table.
+@chemistry.14
+= smoke | humo | fumée
+!idiom If people talk about something, some of it is true. | Si algo se comenta, algo habrá de verdad. | Si l'on parle d'une chose, il y a du vrai dedans.
+@chemistry.15
+ورأس | and the tip of | y la punta de | et la pointe de
+واحد | one | uno, el mismo | un seul
+أخوان | two brothers | dos hermanos | deux frères
+مختلفان | different | distintos | différents
+= carbon | el carbono | le carbone
+@chemistry.16
+إذا | if | si | si
+غطاه | covers it | lo cubre | le couvre
+الأحمر | the red | roja | rouge
+= iron | el hierro | le fer
+@chemistry.17
+لكننا | but we | pero nosotros | mais nous
+= we taste | probamos | nous goûtons
+@chemistry.18
+كل وقت | all times | todo momento | tout moment
+تذكير | a reminder | un recordatorio | un rappel
+= protective | protectoras | de protection
+@chemistry.19
+لماذا | why | por qué | pourquoi
+لأنه | because it | porque | parce qu'il
+> الامتحان | the exam | el examen | l'examen
+= settled at the bottom; failed | depositado en el fondo; suspenso | déposé au fond ; recalé
+!pun The salt has sunk to the bottom. A pupil who fails an exam is called the same. | La sal se ha ido al fondo. Al alumno que suspende se le llama igual. | Le sel est tombé au fond. On dit le même mot d'un élève qui échoue à un examen.
+~ راسب [rāsib] | sediment, a solid that has sunk; also: who failed the exam | sedimento, lo que se deposita; también: suspenso en el examen | dépôt, solide tombé au fond ; aussi : recalé à l'examen
+@chemistry.20
+الدوري | the periodic | periódica | périodique
+فوق | above | encima de | au-dessus de
+تحت | under | debajo de | sous
+كل | all | todos | tous
+= the elements | los elementos | les éléments
+@chemistry.21
+للتنظيف < التنظيف
+لا | don't | no | ne... pas
+الزجاجة | the bottle | la botella | la bouteille
+= drink it | lo bebas | le bois
+@physics.1
+= heavy | pesada | lourde
+@physics.2
+ولا يهتم | and does not care | y no le interesa | et ne s'intéresse pas
+= the magnet | el imán | l'aimant
+@physics.3
+في | in | en | dans
+ويهرب | and runs away | y huye | et s'enfuit
+حين | when | cuando | quand
+يأتي | comes | llega | vient
+= my shadow | mi sombra | mon ombre
+@physics.4
+كنت | I was | estaba | j'étais
+فقط | only | solo | seulement
+= gravity | la gravedad | la gravité
+!joke He did fall. Calling it a test of gravity saves his pride. | Sí se cayó. Llamarlo prueba de la gravedad salva su orgullo. | Il est bel et bien tombé. Parler d'un test de la gravité sauve son honneur.
+@physics.5
+لأن | because | porque | parce que
+أو | or | o | ou
+لينتقل | in order to travel | para desplazarse | pour se déplacer
+= sound | el sonido | le son
+@physics.6
+كل | all | todos | tous
+لكنها | but she | pero ella | mais elle
+يسراها | her left hand | su izquierda | sa main gauche
+حين | when | cuando | quand
+= the mirror | el espejo | le miroir
+@physics.7
+الشمس | the sun | el sol | le soleil
+تراه | you see | ves | que tu vois
+قبل | before, ago | hace | il y a
+نحو | about | unos | environ
+قديم | old | antigua | ancienne
+= minutes | minutos | minutes
+@physics.8
+عليه | on it | en él | dessus
+= I will move | moveré | je déplacerai
+@physics.9
+لكنه | but it | pero | mais il
+يحب | it loves | le gusta | il aime
+= the last | la última | le dernier
+@physics.10
+كأس | a glass of | un vaso de | un verre de
+الماء | water | agua | eau
+لكن | but | pero | mais
+خدعة | a trick | un engaño | une illusion
+بصرية | of the eye | óptico | d'optique
+= broken | rota | cassée
+@biology.1
+@biology.2
+= the flower | la flor | la fleur
+@biology.3
+للحشرة < الحشرة
+وللعنكبوت < العنكبوت
+= legs | patas | pattes
+@biology.4
+الماء | water | el agua | l'eau
+من | from, through | de, por | de, par
+الأرض | the ground | la tierra | la terre
+= its roots | sus raíces | ses racines
+@biology.5
+اليوم | today | hoy | aujourd'hui
+ماء | water | agua | eau
+واحدة | one, single | una sola | une seule
+المجهر | the microscope | el microscopio | le microscope
+= a drop | una gota | une goutte
+@biology.6
+ثم | then | luego | puis
+طويلا | for a long time | mucho tiempo | longtemps
+صحوت | I woke up | me desperté | je me suis réveillé
+= the butterfly | la mariposa | le papillon
+@biology.7
+تصنع | make | fabrican | fabriquent
+بنفسها | by themselves | por sí mismas | elles-mêmes
+من | out of | de | à partir de
+مطبخ | a kitchen | una cocina | une cuisine
+أخضر | green | verde | verte
+= light | la luz | la lumière
+@biology.8
+حتى لا | so that not | para no | pour ne pas
+مثل | like | como | comme
+لماذا | why | por qué | pourquoi
+= the bones | los huesos | les os
+@biology.9
+حقا | truly | de verdad | vraiment
+بجناحين | with two wings | con dos alas | avec deux ailes
+الطائر | the flying | voladora | volant
+فينزلق | glides | planea | plane
+طيار | a pilot, a flyer | un volador | un aviateur
+ريش | feathers | plumas | plumes
+= mammals | los mamíferos | les mammifères
+@biology.10
+لا | not | no | pas
+ليس مثلنا | not like us | no como nosotros | pas comme nous
+@countries.1
+هي | is, she | es, ella | est, elle
+= Cairo | El Cairo | Le Caire
+@countries.2
+إيفل | Eiffel | Eiffel | Eiffel
+= Paris | París | Paris
+@countries.3
+أنا من | I am from | soy de | je viens de
+= Morocco | Marruecos | le Maroc
+@countries.4
+يمر | passes | pasa | passe
+بالقاهرة | through Cairo | por El Cairo | par Le Caire
+= the Nile | el Nilo | le Nil
+@countries.5
+وأبو الهول | and the Sphinx (word for word: father of terror) | y la Esfinge (literalmente: padre del terror) | et le Sphinx (mot à mot : père de la terreur)
+= Egypt | Egipto | l'Égypte
+@countries.6
+> شجرة | a tree | un árbol | un arbre
+= cedar | cedro | cèdre
+!usage Without vowel marks, "cedar" and "rice" are written alike. Here it is the tree. | Sin las vocales, «cedro» y «arroz» se escriben igual. Aquí es el árbol. | Sans les voyelles, « cèdre » et « riz » s'écrivent pareil. Ici, c'est l'arbre.
+~ أرز [arz] | cedar | cedro | cèdre
+~ أرز [aruzz] | rice | arroz | riz
+@countries.7
+وسطه | its middle | su centro | son milieu
+مثل | like | como | comme
+الشمس | the sun | el sol | le soleil
+= red | rojo | rouge
+@countries.8
+لا | not | no | pas
+= Portuguese | portugués | portugais
+@countries.9
+كأنه | as if it were | como si estuviera | comme si elle était
+ينام | sleep | dormir | dormir
+ويريد | and wants | y quisiera | et voulait
+= Pisa | Pisa | Pise
+@countries.10
+> سلام | a greeting | un saludo | un salut
+مكان | place | lugar | endroit
+= hello | hola | bonjour
+!usage ناماستي and أولا are the Hindi and the Spanish hello in Arabic letters: namaste, hola. They are not Arabic words; أولا is also how "firstly" is written. | ناماستي y أولا son los saludos en hindi y en español con letras árabes: namasté, hola. No son palabras árabes; أولا también se lee «en primer lugar». | ناماستي et أولا sont les bonjours hindi et espagnol en lettres arabes : namasté, hola. Ce ne sont pas des mots arabes ; أولا se lit aussi « premièrement ».
+@countries.11
+البحر | the sea | el mar | la mer
+على | on, over | a, sobre | sur
+= Atlantic | Atlántico | Atlantique
+@countries.12
+مثل | like | como | comme
+طويل | tall, long | alta, larga | haute, longue
+والبيتزا | and pizza | y la pizza | et la pizza
+بلد | country | país | pays
+= Italy | Italia | l'Italie
+@countries.13
+لنا | to us | nos | nous
+أحمر | red | rojo | rouge
+وحامضا | and sour | y ácido | et acide
+قليلا | a little | un poco | un peu
+السفر | the journey | el viaje | le voyage
+= hibiscus tea | la infusión de hibisco | le thé d'hibiscus
+@countries.14
+قديمة | ancient | antigua | ancienne
+> البتراء | Petra | Petra | Pétra
+= the rock | la roca | le rocher
+@countries.15
+حيوانان | two animals | dos animales | deux animaux
+قدميه | its two feet | sus dos pies | ses deux pieds
+الإيمو | the emu | el emú | l'émeu
+= a kangaroo | un canguro | un kangourou
+@countries.16
+يمر | passes | pasa | passe
+ومنه | and from it | y de ella | et de lui
+جاء | came | viene | vient
+= (with خط: line) the equator | (con خط: línea) el ecuador | (avec خط : ligne) l'équateur
+@countries.17
+صورة | a copy, a picture | una copia, una imagen | une copie, une image
+السفر | travel | viaje | voyage
+استمارة | the form | el formulario | le formulaire
+تأشيرة | a visa | un visado | un visa
+= passport (with السفر) | pasaporte (con السفر) | passeport (avec السفر)
+@countries.18
+= its valleys, its paths | sus valles, sus caminos | ses vallées, ses chemins
+!idiom Those who live in a place know it best. Said of any subject somebody knows from inside. | Quien vive en un lugar lo conoce mejor. Se dice de cualquier tema que alguien conoce desde dentro. | Ceux qui vivent quelque part connaissent mieux les lieux. Se dit de tout sujet qu'on connaît de l'intérieur.
+@countries.19
+ونصفها | and its half | y su mitad | et sa moitié
+الآخر | the other | la otra | l'autre
+> قارتين | two continents | dos continentes | deux continents
+= Europe | Europa | l'Europe
+@countries.20
+سويسرا | Switzerland | Suiza | la Suisse
+صغير | small | pequeño | petit
+لكن | but | pero | mais
+الألمانية | German | alemán | l'allemand
+والإيطالية | and Italian | e italiano | et l'italien
+= languages | idiomas | langues
+@business.1
+= abundant; with شكرا: many thanks | abundante; con شكرا: muchas gracias | abondant ; avec شكرا : merci beaucoup
+@business.2
+الساعة | the hour, o'clock | la hora, las (diez) | l'heure
+مهم | important | importante | important
+@business.3
+هذه | this | esta | voici
+وعليها | and on it | y en ella | et dessus
+@business.4
+لي | to me | me | me
+من | from, of | de, por | de
+= your kindness; من فضلك: please | tu favor; من فضلك: por favor | ta bonté ; من فضلك : s'il te plaît
+@business.5
+كان | was | estaba | était
+= the delay | el retraso | le retard
+@business.6
+هل | (makes a question) | (hace una pregunta) | (pose une question)
+الساعة | the hour, o'clock | la hora, las (diez) | l'heure
+يوم | day | día | jour
+أرجو | I request, please | le ruego | je vous prie
+= the appointment | la cita | le rendez-vous
+@business.7
+خالص | sincere | sinceros | sincères
+= the attachments | los adjuntos | les pièces jointes
+@business.8
+وصلتنا | has reached us | nos ha llegado | nous est parvenu
+في | in, at | en | dans
+= time | tiempo, momento | temps, moment
+@business.9
+سفر | a trip | un viaje | un voyage
+مفاجئ | sudden | repentino | imprévu
+إلى | to | a | à
+الأحد | Sunday | el domingo | dimanche
+= postponing | aplazar | reporter
+@business.10
+قبل | before | antes de | avant
+عليه | on it | en él | dessus
+= the contract | el contrato | le contrat
+@business.11
+كان يمكن | could have | podía | aurait pu
+من | of | de | de
+> الكلام | talking | hablar | paroles
+= a message | un mensaje | un message
+!joke After two hours of talking, he sees that two lines would have been enough. | Tras dos horas de charla, ve que dos líneas habrían bastado. | Après deux heures de paroles, il voit que deux lignes auraient suffi.
+@business.12
+إذا | if | si | si
+قطعة | pieces | piezas | pièces
+المورد | the supplier | el proveedor | le fournisseur
+هناك | there is | hay | il y a
+@business.13
+للخطأ < الخطأ
+وسنرسل | and we will send | y enviaremos | et nous enverrons
+إليكم | to you | a ustedes | à vous
+اليوم | today | hoy | aujourd'hui
+@business.14
+وتفضلوا | and please | y sírvanse | et veuillez
+خاتمة | the ending of | el final de | la fin de
+رسالة | a letter | una carta | une lettre
+= respect | el respeto | le respect
+!usage A fixed ending for very formal letters, like "Yours faithfully". Do not use it with friends. | Un final fijo de cartas muy formales, como «Atentamente». No se usa con amigos. | Une formule de fin très soutenue, comme « Veuillez agréer mes salutations distinguées ». Pas entre amis.
+@business.15
+آخر | the last | la última | la dernière
+هذا | this | este | ce
+الشهر | the month | el mes | le mois
+القادم | the next | próximo | prochain
+= date; with آخر: deadline | fecha; con آخر: fecha límite | date ; avec آخر : date limite
+@business.16
+لكم | to you | a ustedes | à vous
+يناسب | that suits | que se ajusta a | qui convient à
+= an offer | una oferta | une offre
+@business.17
+كلنا | we all | todos nosotros | nous tous
+الآن | now | ahora | maintenant
+فلنبحث | so let us look | busquemos | cherchons donc
+= the solution | la solución | la solution
+@business.18
+واحدة | one | uno | un
+تلو | after | tras | après
+نترك | we leave | dejemos | nous laissions
+إلى النهاية | to the end | para el final | pour la fin
+= the other | el otro | l'autre
+@business.19
+نعم | yes | sí | oui
+أيضا | also | también | aussi
+= the camera | la cámara | la caméra
+@business.20
+ما | not | no | ne... pas
+نصيحة | advice | un consejo | un conseil
+المفاوضات | negotiations | las negociaciones | les négociations
+= a right | un derecho | un droit
+!idiom Whoever keeps asking for what is theirs will get it in the end. | Quien sigue reclamando lo suyo lo consigue al final. | Qui continue à réclamer son dû finit par l'obtenir.
+@technology.1
+في | in | en | dans
+= my phone | mi teléfono | mon téléphone
+@technology.2
+لي | to me | me | me
+قصيرة | short | corto | court
+أين أنت | where are you | dónde estás | où es-tu
+أنا | I | yo | moi
+= a message | un mensaje | un message
+@technology.3
+= a charger | un cargador | un chargeur
+@technology.4
+فكلما | so every time | así que cada vez que | alors chaque fois que
+فكرة | an idea | una idea | une idée
+ذكية | clever | inteligente | intelligente
+= reminds me | me la recuerda | me le rappelle
+!joke When you type a wrong password, the computer answers "password incorrect". And "incorrect" is the password. | Cuando se escribe mal la contraseña, el ordenador dice «contraseña incorrecta». Y la contraseña es justo esa: «incorrecta». | Quand on se trompe de mot de passe, l'ordinateur répond « mot de passe incorrect ». Et le mot de passe est justement « incorrect ».
+@technology.5
+هل | (makes a question) | (hace una pregunta) | (pose une question)
+ثم | then | luego | puis
+أخرى | another | otra | autre
+الدعم | the support | el soporte | l'assistance
+الفني | technical | técnico | technique
+= switching it on | encenderlo | le rallumer
+@technology.6
+ذهب | went | fue | est allé
+لأن | because | porque | parce que
+= a virus | un virus | un virus
+!pun "Virus" is the word for what makes people ill and for a bad program. | «Virus» es lo que enferma a la gente y también un programa dañino. | « Virus » se dit de ce qui rend malade et d'un programme nuisible.
+~ فيروس [fayrūs] | virus, in a body or a computer | virus, en el cuerpo o en el ordenador | virus, dans le corps ou l'ordinateur
+@technology.7
+الأرض | the floor | el suelo | le sol
+مثل | like | como | comme
+= rides it | lo monta | monte dessus
+@technology.8
+وإن وجدت | and if you find | y si encuentras | et si tu trouves
+ستة | six | seis | six
+فعاد | so came back | y volvió | alors est revenu
+ومعه | with him | con | avec
+> رغيفا | a loaf | un pan | un pain
+عقل | the mind of | la mente de | l'esprit de
+= loaves | panes | pains
+!joke She meant six eggs. He read it like a computer: if there are eggs, then bring six loaves. | Ella quería seis huevos. Él lo entendió como un ordenador: si hay huevos, trae seis panes. | Elle voulait six œufs. Lui a compris comme un ordinateur : s'il y a des œufs, rapporte six pains.
+@technology.9
+فقد | (with the verb) may | (con el verbo) puede que | (avec le verbe) il se peut que
+تنقطع | be cut off | se corte | soit coupée
+أي | any | cualquier | n'importe quel
+قبل كل شيء | before everything | antes que nada | avant tout
+= the file | el archivo | le fichier
+@technology.10
+كان | was | estaba | était
+> أحرار | free (many) | libres | libres
+واليوم | and today | y hoy | et aujourd'hui
+أمس | yesterday | ayer | hier
+> المربوطون | the ones tied | los atados | ceux qui sont attachés
+= free | libre | libre
+@money_shopping.1
+= (for) how much | cuánto (cuesta) | combien
+@money_shopping.2
+@money_shopping.3
+= my wallet | mi cartera | mon portefeuille
+@money_shopping.4
+ولا | and no | y no | et pas
+بها | with it | con ella | avec elle
+قطعة | a piece of | una pieza de | une pièce de
+= money; with قطعة: a coin | dinero; con قطعة: una moneda | argent ; avec قطعة : une pièce
+!pun The two sides of a coin are called "faces" in Arabic. | En árabe los dos lados de la moneda se llaman «caras». | En arabe, les deux côtés d'une pièce s'appellent « visages ».
+~ وجه [wajh] | face; also: side of a coin | cara; también: lado de una moneda | visage ; aussi : face d'une pièce
+@money_shopping.5
+> معي | with me | conmigo | avec moi
+شيء | anything | nada | rien
+موسم | the season of | la temporada de | la saison de
+= I saved | ahorré | j'ai économisé
+!joke Shops say that you "save" when you buy at a lower price. Buy enough and all your money is gone. | Las tiendas dicen que «ahorras» al comprar rebajado. Si compras mucho, te quedas sin dinero. | Les magasins disent qu'on « économise » en achetant soldé. À force d'acheter, il ne reste plus d'argent.
+@money_shopping.6
+اليوم | the day | el día | le jour
+= the black | el negro | le noir
+!idiom Save a little in good times and it will help in bad ones. | Ahorra un poco en los buenos tiempos y te ayudará en los malos. | Mets un peu de côté dans les bons jours : cela aidera dans les mauvais.
+@money_shopping.7
+بل | no, rather | no, mejor | non, plutôt
+بخمسة عشر | for fifteen | por quince | à quinze
+= word; with آخر: my last word, the final price | palabra; con آخر: mi última palabra, el precio final | mot ; avec آخر : mon dernier mot, le prix final
+@money_shopping.8
+على | on, for | para | pour
+يكون | be | sea, esté | soit
+= the receipt | el recibo | le reçu
+@money_shopping.9
+لا | not | no | ne... pas
+ولا | nor | ni | ni
+المتجر | the shop | la tienda | le magasin
+= is returned | se devuelve | est reprise
+@money_shopping.10
+لكنه | but it is | pero es | mais c'est
+= a master | un amo | un maître
+@art_books.1
+من | who | quién | qui
+@art_books.2
+لي | to me | me | moi
+@art_books.3
+> هكذا تبدأ | this is how begin | así empiezan | c'est ainsi que commencent
+الحكايات | the tales | los cuentos | les contes
+= time, the ages | el tiempo, las épocas | le temps, les âges
+!usage كان يا ما كان is the fixed beginning of a fairy tale. It is not taken word for word. | كان يا ما كان es el comienzo fijo de un cuento, como «érase una vez». No se entiende palabra por palabra. | كان يا ما كان est le début figé d'un conte, comme « il était une fois ». On ne le prend pas mot à mot.
+@art_books.4
+لوحة | a painting of | un cuadro de | un tableau de
+اسمها | her name, its name | que se llama | qui s'appelle
+= the Mona Lisa | la Mona Lisa | la Joconde
+@art_books.5
+من المكتبة | from the library | de la biblioteca | à la bibliothèque
+عن | about | sobre | sur
+حتى الآن | until now | hasta ahora | jusqu'à maintenant
+= I find it | lo encuentro | je l'ai trouvé
+!joke A book about hiding that hides so well that nobody can find it. | Un libro sobre esconderse que se esconde tan bien que nadie lo encuentra. | Un livre sur l'art de se cacher, si bien caché que personne ne le trouve.
+@art_books.6
+قبل | before | antes de | avant
+السبت | Saturday | el sábado | samedi
+= the library | la biblioteca | la bibliothèque
+@art_books.7
+للملك < الملك
+كل ليلة | every night | cada noche | chaque nuit
+حتى | until | hasta | jusqu'à
+ألف | a thousand | mil | mille
+= Scheherazade | Sherezade | Shéhérazade
+@art_books.8
+= great resolutions | las grandes decisiones | les grandes résolutions
+@art_books.9
+بيضاء | white, blank | blanca | blanche
+أول | the first | la primera | le premier
+= word | palabra | mot
+@art_books.10
+عشر | ten | diez | dix
+أقرأ | I read | leer | lire
+حتى لا | so that not | para que no | pour que ne... pas
+= ends | termine | finisse
+@holidays.1
+سارة | Sara | Sara | Sara
+!usage The wish is whole: "a happy feast of birth". | La felicitación completa es «feliz fiesta de nacimiento», o sea, feliz cumpleaños. | Le souhait entier est « joyeuse fête de naissance », c'est-à-dire joyeux anniversaire.
+@holidays.2
+بطاقة | a card | una tarjeta | une carte
+= well, in good health | bien | en bonne santé
+@holidays.3
+على | on | sobre | sur
+= candles | velas | bougies
+@holidays.4
+> سري | secret | secreto | secret
+سارة | Sara | Sara | Sara
+@holidays.5
+رأس | the head, the start of | la cabeza, el comienzo de | la tête, le début de
+حمراء | red | rojos | rouges
+لأن | because | porque | parce que
+= luck | la suerte | la chance
+@holidays.6
+يوم | on the day of | el día de | le jour de
+تصحو | wakes up | se despierta | se réveille
+قبل الجميع | before everyone | antes que todos | avant tout le monde
+رائحة | the smell of | el olor de | l'odeur de
+= cookies | pastas, galletas | des gâteaux secs
+@holidays.7
+كله | all of it | entera | entière
+رمضان | Ramadan, the month of fasting | Ramadán, el mes del ayuno | le ramadan, le mois du jeûne
+= the lanterns | los faroles | les lanternes
+@holidays.8
+وعدنا | promised us | nos prometieron | nous ont promis
+حتى | until | hasta | jusqu'à
+فناموا | and they fell asleep | y se durmieron | et ils se sont endormis
+جميعا | all of them | todos | tous
+ليلة | the night of | la noche de | la nuit de
+= games; with النارية: fireworks | juegos; con النارية: fuegos artificiales | jeux ; avec النارية : feu d'artifice
+@holidays.9
+الأطفال | the children | los niños | les enfants
+دمية | a doll, a figure | un muñeco | une poupée, une figure
+وعيونهم | with their eyes | con los ojos | les yeux
+حتى | until | hasta que | jusqu'à ce que
+تمطر | it rains | llueven | il pleuve
+البنياتا | the piñata | la piñata | la piñata
+= the sweets | los dulces | les bonbons
+@holidays.10
+يسرنا | we are pleased | nos complace | nous avons le plaisir
+حفل | the party of | la fiesta de | la fête de
+دعوة | an invitation | una invitación | une invitation
+= joy | alegría | joie
+@sea.1
+= the sea | el mar | la mer
+@sea.2
+من | out of | de | de
+> الشاطئ | the beach | la playa | la plage
+= a castle | un castillo | un château
+@sea.3
+ثم | then | luego | puis
+أعادته | gave it back | lo devolvió | l'a rendue
+= the wave | la ola | la vague
+@sea.4
+بيت | a house | una casa | une maison
+من | out of | de | en
+الكلس | lime, chalk | cal | calcaire
+= the shell | la concha | le coquillage
+@sea.5
+ليس | is not | no es | n'est pas
+الأزرق | the blue | azul | bleue
+= the whale | la ballena | la baleine
+@sea.6
+لأن | because | porque | parce que
+حين | when | cuando | quand
+سؤال | a question | una pregunta | une question
+= salty | salado | salée
+!untrue A small child's idea, not a fact. The salt comes from the rocks: rain and rivers carry it to the sea. | Idea de un niño pequeño, no un hecho. La sal viene de las rocas: la lluvia y los ríos la llevan al mar. | Une idée de petit enfant, pas un fait. Le sel vient des roches : la pluie et les rivières l'apportent à la mer.
+@sea.7
+> الشمس | the sun | el sol | le soleil
+ماء | water | agua | eau
+كتاب | a book | un libro | un livre
+حقيبة | the bag of | la bolsa de | le sac de
+= cream | crema | crème
+@sea.8
+سببهما | their cause | su causa | leur cause
+الأول | the first | la primera | la première
+ثم | then | luego | puis
+يسحب | pulls | tira de | tire
+= the moon | la luna | la lune
+@sea.9
+أنا | I | yo | moi
+من | of | de | de
+= getting wet | mojarse | d'être mouillé
+!idiom When the worst has happened already, small troubles are nothing to fear. | Cuando ya ha pasado lo peor, no hay que temer lo pequeño. | Quand le pire est déjà arrivé, on ne craint plus les petits ennuis.
+@sea.10
+صغير | small | pequeño | petit
+بين | between | entre | entre
+أيهما | which of the two | cuál de los dos | lequel des deux
+= the sea | el mar | la mer

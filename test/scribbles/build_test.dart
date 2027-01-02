@@ -67,7 +67,8 @@ void main() {
       'not in the fonts of the page: 猫': {'title': '猫'},
       'beta must be false': {'beta': true},
       'a fact without check': {'kind': 'fact', 'check': null},
-      'a letter blank with the answer': {'blank': 'letter'},
+      'a single letter is asked for': {'blank': 'letter'},
+      'the gap is not a whole word': {'text': 'He is my half-un{}.', 'answer': 'cle'},
       'the id is used twice': {'id': 'en.people_family.2'},
       'the id is not en.people_family': {'id': 'en.food.99'},
     };
@@ -84,6 +85,35 @@ void main() {
     expect(text, contains('not a JSON object'));
     expect(text, contains('left out (${bad.length + 1})'));
     expect(report([{...base, 'level': 9}], more: ['--strict']), startsWith('1\n'));
+  });
+
+  test('further gaps and further files keep every number', () {
+    final gaps = {...base, 'gaps': [{'id': 'b', 'answer': 'father'}]};
+    final text = '${base['text']}'.replaceFirst('{}', '${base['answer']}');
+    final word = RegExp(r'\p{L}{4,}', unicode: true).allMatches(text).map((m) => m[0]!).firstWhere((w) => w != base['answer']);
+    gaps['gaps'] = [{'id': 'b', 'answer': word, 'level': 3}];
+    Map<String, Object?> at(int n, [Map<String, Object?> more = const {}]) => {...gaps, 'id': 'en.people_family.$n', ...more};
+    String ids(String name) => File('${dir.path}/ids/$name.txt').readAsStringSync();
+    report([for (var i = 1; i <= 45; i++) at(i)]);
+    expect(ids('en.gaps').split('\n').take(2), ['en.people_family.1b', 'en.people_family.2b']);
+    final before = (ids('en'), ids('en.gaps'));
+    File('${dir.path}/content/en.more.jsonl').writeAsStringSync([at(101), at(3), at(50)].map(jsonEncode).join('\n'));
+    final r = report([at(46), for (var i = 1; i <= 45; i++) at(i)]);
+    expect(r, contains('the id is used twice, also in en.jsonl'));
+    expect(r, contains('the ids of a further file begin at .101'));
+    expect(ids('en'), '${before.$1}en.people_family.46\nen.people_family.101\n');
+    expect(ids('en.gaps'), '${before.$2}en.people_family.46b\nen.people_family.101b\n');
+    for (final (bad, why) in [
+      ({'id': 'b', 'answer': 'zebra'}, 'does not stand in the text'),
+      ({'id': 'a', 'answer': word}, 'is not named b to z'),
+      ({'id': 'b', 'answer': word.substring(1)}, 'does not stand in the text as a whole word'),
+      ({'id': 'b', 'answer': '${base['answer']}'}, 'is the first one again'),
+    ]) {
+      expect(report([at(47, {'gaps': [bad]})]), contains(why));
+    }
+    // A released number that moved stops the build.
+    File('${dir.path}/ids/released.txt').writeAsStringSync('en 2 12345\n');
+    expect(report([at(1)]), startsWith('2\n'));
   });
 
   test('a drawing of the answer is ruled out by itself', () {
