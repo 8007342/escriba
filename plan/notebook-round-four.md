@@ -132,6 +132,10 @@ sometimes, even when the guide is traced with great care.
 72. The same axolotl in the quick settings shows speed, auto-advance, box size
     and so on.
 
+73. Reuse every Scribble: the former letter ones ask for whole words, and a
+    sentence may ask for a different word another time. One sentence, several
+    possible gaps; the same sentence comes back only after others and some days.
+
 Offered, not yet answered: a button "but I wrote it right!" that saves a refused
 word on the device, to be sent only by the learner's own choice.
 
