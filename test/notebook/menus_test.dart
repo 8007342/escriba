@@ -1,0 +1,186 @@
+// The settings pages that explain themselves (r4-journeys): one place for each
+// setting, the live example, and the notes that come once.
+import 'package:escriba/app/practice_controller.dart';
+import 'package:escriba/app/section.dart';
+import 'package:escriba/app/services.dart';
+import 'package:escriba/app/view_models.dart';
+import 'package:escriba/notebook/notebook.dart';
+import 'package:escriba/notebook/pages/quick/example.dart';
+import 'package:escriba/notebook/pages/quick/quick_rows.dart';
+import 'package:escriba/notebook/tab_notes.dart';
+import 'package:escriba/scribbles/scribble_controller.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../app/app_helpers.dart';
+import '../helpers.dart' show finishFlip, loadScriptFonts, loadUiFonts;
+import '../scribbles/scribble_app.dart';
+
+void main() {
+  setUpAll(() async {
+    await loadUiFonts();
+    await loadScriptFonts();
+    await testCatalog();
+  });
+  setUp(() => ScribbleController.source = FileScribbles());
+  tearDown(() => ScribbleController.source = const ScribbleSource());
+
+  late AppServices s;
+  late NotebookViewModels vms;
+  final note = find.byKey(const Key('tab-note'));
+  NotebookState book(WidgetTester t) => t.state<NotebookState>(find.byType(Notebook));
+
+  Future<void> open(WidgetTester t, Size size, {FakeGrader? grader, Map<String, Object?> settings = const {}}) async {
+    final p = calibratedProfile(targets: ['latn-es', 'cyrl']);
+    s = await testServices(grader: grader ?? FakeGrader(), profile: p.copyWith(settings: {...p.settings, ...settings}));
+    vms = await pumpReal(t, size, s);
+    await t.pump(const Duration(milliseconds: 100));
+  }
+
+  /// Writes and waits for the check by itself.
+  Future<void> write(WidgetTester t) async {
+    await writeStroke(t, strokeIn(t, const Key('slot-target')), start: Duration.zero);
+    for (var i = 0; i < 40 && vms.practice.feedback == null; i++) {
+      await t.pump(const Duration(milliseconds: 250));
+    }
+    expect(vms.practice.feedback, isNotNull);
+    await t.pump(const Duration(milliseconds: 400));
+  }
+
+  testWidgets('each setting stands on one page', (t) async {
+    await open(t, portrait);
+    final where = <String, List<PracticeLeaf>>{};
+    for (final l in PracticeLeaf.settings) {
+      book(t).openPracticeLeaf(l);
+      await finishFlip(t);
+      for (final w in [...t.widgetList<PickRow<Object?>>(find.byWidgetPredicate((w) => w is PickRow))]) {
+        (where[w.keyPrefix] ??= []).add(l);
+      }
+      for (final w in t.widgetList<TickRow>(find.byType(TickRow))) {
+        (where[w.id] ??= []).add(l);
+      }
+    }
+    for (final e in where.entries) {
+      expect(e.value, hasLength(1), reason: e.key);
+    }
+    for (final id in ['quick-auto-check', 'quick-pace', 'quick-auto-advance', 'quick-next-scribble', 'quick-writing-size']) {
+      expect(where[id], [PracticeLeaf.hand], reason: id);
+    }
+    for (final id in ['quick-hint-speed', 'quick-hint-progress', 'quick-scribble-hints']) {
+      expect(where[id], [PracticeLeaf.eye], reason: id);
+    }
+    await closeApp(t, s);
+  });
+
+  testWidgets('going on by itself is chosen for cards and for Scribbles', (t) async {
+    await open(t, ipad);
+    book(t).openPracticeLeaf(PracticeLeaf.hand);
+    await finishFlip(t);
+    await t.tap(find.byKey(const Key('quick-auto-advance-off')));
+    await t.tap(find.byKey(const Key('quick-next-scribble-off')));
+    await t.pump(const Duration(milliseconds: 100));
+    expect((s.autoAdvance, vms.practice.scribbles!.nextScribble), (false, NextScribble.off));
+    await closeApp(t, s);
+  });
+
+  testWidgets('the example plays once, again after a change with the new wait, and then draws no frame', (t) async {
+    await open(t, ipad);
+    for (final l in [PracticeLeaf.hand, PracticeLeaf.voice, PracticeLeaf.eye]) {
+      book(t).openPracticeLeaf(l);
+      await finishFlip(t);
+      await t.pump(const Duration(milliseconds: 300));
+      expect(SchedulerBinding.instance.hasScheduledFrame, isTrue, reason: '${l.name} plays');
+      await t.pumpAndSettle(const Duration(milliseconds: 200), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 20));
+      expect(SchedulerBinding.instance.transientCallbackCount, 0, reason: l.name);
+    }
+    book(t).openPracticeLeaf(PracticeLeaf.hand);
+    await finishFlip(t);
+    await t.pumpAndSettle();
+    ExampleSpec now() => t.widget<MenuExample>(find.byType(MenuExample)).spec;
+    final before = now();
+    await t.tap(find.byKey(const Key('quick-pace-patient')));
+    await t.pump(const Duration(milliseconds: 600));
+    expect(now().checked, greaterThan(before.checked));
+    expect(SchedulerBinding.instance.transientCallbackCount, greaterThan(0));
+    await t.pumpAndSettle();
+    await closeApp(t, s);
+  });
+
+  testWidgets('reduced motion: the example is a still picture', (t) async {
+    t.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await open(t, ipad);
+    book(t).openPracticeLeaf(PracticeLeaf.eye);
+    await t.pump();
+    await t.pump();
+    expect(find.byType(MenuExample), findsOneWidget);
+    expect(SchedulerBinding.instance.transientCallbackCount, 0);
+    await closeApp(t, s);
+  });
+
+  for (final size in [ipad, portrait, phone]) {
+    testWidgets('a check that came by itself and refused: one note, a tap opens the page, never again, at $size', (t) async {
+      await open(t, size, grader: FakeGrader(legible: false));
+      await write(t);
+      expect(note, findsOneWidget);
+      final r = t.getRect(note), page = Offset.zero & size;
+      expect(page.contains(r.topLeft) && page.contains(r.bottomRight), isTrue, reason: '$r');
+      // The arrow is at one end, so the line is clear of it, and points at the tab.
+      final text = t.getRect(find.descendant(of: note, matching: find.byType(Text)));
+      final tab = t.getRect(find.byKey(Key('tab-practice-${size == phone ? 'pen' : 'hand'}')));
+      expect(r.left < tab.center.dx && tab.center.dx < r.right, isTrue);
+      expect(text.left > tab.center.dx || text.right < tab.center.dx, isTrue, reason: '$text $tab');
+      await t.tap(note);
+      await finishFlip(t);
+      await t.pump();
+      expect(book(t).practiceLeaf, PracticeLeaf.hand);
+      expect(KnownMenus.has(vms.practice, PracticeLeaf.hand), isTrue);
+      expect(note, findsNothing);
+      await closeApp(t, s);
+      final again = await testServices(repo: s.repo);
+      expect(KnownMenus.has(PracticeController(again), PracticeLeaf.hand), isTrue);
+      again.dispose();
+    });
+  }
+
+  testWidgets('a note leaves at the next touch, which goes where it was meant', (t) async {
+    await open(t, ipad, grader: FakeGrader(legible: false));
+    await write(t);
+    expect(note, findsOneWidget);
+    final pc = vms.practice as PracticeController;
+    await t.tap(find.byKey(const Key('ink-reset')));
+    await t.pump();
+    expect(note, findsNothing);
+    expect(pc.inkFor(PracticeSlot.target).inkStrokes, isEmpty);
+    expect(KnownMenus.has(pc, PracticeLeaf.hand), isFalse, reason: 'nobody had time to read it');
+    await closeApp(t, s);
+  });
+
+  testWidgets('read for its time, it does not come again', (t) async {
+    await open(t, ipad, grader: FakeGrader(legible: false));
+    await write(t);
+    expect(note, findsOneWidget);
+    await t.pump(TabNotes.stays);
+    await t.pump();
+    expect(note, findsNothing);
+    expect(KnownMenus.has(vms.practice, PracticeLeaf.hand), isTrue);
+    await closeApp(t, s);
+  });
+
+  testWidgets('who asked for the check, or set the wait before, is told nothing', (t) async {
+    await open(t, ipad, grader: FakeGrader(legible: false));
+    await writeStroke(t, strokeIn(t, const Key('slot-target')), start: Duration.zero);
+    await t.tap(find.byKey(const Key('practice-check')));
+    await t.pump(const Duration(milliseconds: 100));
+    await t.pump(const Duration(milliseconds: 400));
+    expect(vms.practice.feedback, isNotNull);
+    expect(note, findsNothing);
+    await closeApp(t, s);
+
+    await open(t, ipad, grader: FakeGrader(legible: false), settings: {'checkPace': 'normal'});
+    await write(t);
+    expect(note, findsNothing);
+    await closeApp(t, s);
+  });
+}

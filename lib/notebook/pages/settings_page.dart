@@ -51,12 +51,13 @@ class _SettingsPageState extends State<SettingsPage> {
         final m = RulesScope.of(context);
         final left = <Widget>[
           const PageTitle('Settings'),
-          const Heading('On the top edge', highlight: NotebookPalette.yellow),
+          const Heading('How it works for me', highlight: NotebookPalette.yellow),
           for (final (leaf, icon, text) in const [
             (PracticeLeaf.pen, DrawnIcon.pen, 'my pen and its ink'),
-            (PracticeLeaf.hand, DrawnIcon.hand, 'left or right hand, finger, checking'),
-            (PracticeLeaf.voice, DrawnIcon.mouth, 'the voice, and what I practise'),
-            (PracticeLeaf.eye, DrawnIcon.eye, 'size, hints and corrections'),
+            (PracticeLeaf.hand, DrawnIcon.hand, 'my hand, the box, checking, going on'),
+            (PracticeLeaf.voice, DrawnIcon.mouth, 'what is read aloud'),
+            (PracticeLeaf.eye, DrawnIcon.eye, 'hints, and notes on my writing'),
+            (PracticeLeaf.ideas, DrawnIcon.book, 'languages and topics'),
           ])
             WayRow(key: Key('settings-to-${leaf.name}'), icon: icon, text: text, onTap: () => widget.onLeaf?.call(leaf)),
           if (vm.canInstallPwa) ...[

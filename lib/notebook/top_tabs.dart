@@ -58,16 +58,19 @@ class TopTab {
     PracticeLeaf.hand => DrawnIcon.hand,
     PracticeLeaf.voice => DrawnIcon.mouth,
     PracticeLeaf.eye => DrawnIcon.eye,
-    PracticeLeaf.ideas => DrawnIcon.bulb,
+    PracticeLeaf.ideas => DrawnIcon.book,
     _ => null,
   };
+
+  /// The name below the drawing, where the edge is high enough.
+  bool named(double room) => leaf != null && !isScribbles && room >= 42;
 
   /// Pixels tucked under the page.
   static const double under = 10;
 
   /// How far it stands out of the page, of the [room] above.
   double out(double room, {required bool active}) =>
-      room * (isScribbles ? 0.98 : active ? 0.84 : 0.74);
+      room * (isScribbles || named(room) && active ? 0.98 : named(room) ? 0.9 : active ? 0.84 : 0.74);
 
   Rect rect(double room, {required bool active}) {
     final o = out(room, active: active);

@@ -110,7 +110,7 @@ It never comes while the pen is down, leaves at the next touch or after nine sec
 - voice: the axolotl speaks, and its words light up at the chosen speed; muted, it is crossed out.
 - help: the box goes blank, glimpse, shape, red strokes, as fast and as far as chosen; beside it a Scribble with no, few or many notes.
 
-**Seam with `r4-axolotl`.** Only the strokes: `List<List<Offset>> axolotl` in cell space (0 to 1, y down, in writing order), as in its `tool/axolotl/versions.dart`. Until then `pages/quick/figure.dart` holds a stand-in, and nothing else names it.
+**Seam with `r4-axolotl`.** Its commit 68d5e76 is merged here unchanged. The page of the ink shows its `AxolotlSample`; `MenuExample` draws the same figure and ink (`lib/axolotl/`) for the waits, the steps of a hint and the voice, which the sample does not show.
 
 ## 7. Another ink each launch
 

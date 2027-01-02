@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 import '../../../app/services.dart';
@@ -11,6 +13,13 @@ class VoiceOffers extends StatelessWidget implements RuledRow {
   const VoiceOffers(this.s, {super.key});
 
   final AppServices s;
+
+  /// How many lines there are now.
+  int get rules => switch (s.speech.voiceOffer.value) {
+    null => 0,
+    VoiceOffer(progress: _?) => 1,
+    final o => math.min(3, o.locales.length),
+  };
 
   String _name(String locale) {
     final code = locale.split('-').first;

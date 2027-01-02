@@ -144,7 +144,15 @@ class PickRow<T> extends StatelessWidget implements RuledRow, SettingRow {
     required this.textOf,
     required this.keyPrefix,
     required this.onSelected,
+    this.idOf,
+    this.pale = false,
   });
+
+  /// The end of a choice's key, where it is not what is written.
+  final String Function(T)? idOf;
+
+  /// Without effect as things are: in pencil, and still to be chosen.
+  final bool pale;
 
   final String label;
   final List<T> values;
@@ -173,7 +181,7 @@ class PickRow<T> extends StatelessWidget implements RuledRow, SettingRow {
     return PageRow(
       child: LayoutBuilder(
         builder: (context, c) {
-          final body = HandStyles.body(m), small = _small(m);
+          final body = HandStyles.body(m, color: pale ? NotebookPalette.pencil : NotebookPalette.ink), small = _small(m);
           final words = _words(m, bold), name = _name(m, bold);
           final beside = _beside(m, c.maxWidth, bold);
           final rules = rulesOn(m, c.maxWidth, bold: bold);
@@ -183,7 +191,7 @@ class PickRow<T> extends StatelessWidget implements RuledRow, SettingRow {
             children: [
               for (final v in values)
                 Pick(
-                  key: Key('$keyPrefix-${textOf(v).replaceAll(' ', '-')}'),
+                  key: Key('$keyPrefix-${(idOf ?? textOf)(v).replaceAll(' ', '-')}'),
                   text: textOf(v),
                   style: pad >= 9 ? body : body.copyWith(fontSize: body.fontSize! * (c.maxWidth - 18 * values.length) / words * 0.98),
                   selected: v == selected,
