@@ -64,8 +64,11 @@ void main() {
           // The second round of the first day.
           expect(due[1], lessThanOrEqualTo(owed + 2));
           if (away == 0) expect(due.take(4).reduce(math.max), lessThanOrEqualTo(math.max(owed, 5)), reason: '$due');
-          // And later never more than a round holds.
-          expect(due.skip(4).reduce(math.max), lessThanOrEqualTo(cardsPerSession), reason: '$due');
+          // For ten sessions never more than a round holds. After that the new
+          // words come back, of which there are far more now (r4-pace D15):
+          // some wait, but never two rounds of them.
+          expect(due.take(10).skip(4).reduce(math.max), lessThanOrEqualTo(cardsPerSession), reason: '$due');
+          expect(due.skip(10).reduce(math.max), lessThan(2 * cardsPerSession), reason: '$due');
           // The words half learned go on from there, and are learned.
           final half = stored.values.where(halfLearned).map((s) => s.key);
           expect(half.where((k) => r.states[k]!.state.isAcquiredOrBetter).length, greaterThan(half.length / 2));
