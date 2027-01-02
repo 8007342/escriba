@@ -5,6 +5,8 @@
 --   lua tool/refs/refs.lua build <download_dir> [assets/refs]
 --   lua tool/refs/refs.lua fetch-kana <download_dir>  (all hira + kana from packs)
 --   lua tool/refs/refs.lua build-kana <download_dir> [assets/refs]
+--   lua tool/refs/refs.lua fetch-words <download_dir> (kanji of the scribbles)
+--   lua tool/refs/refs.lua build-words <download_dir> [assets/refs]
 --
 -- Sources (pinned):
 --   * hanzi-writer-data 2.0.1 (Make Me a Hanzi graphics, Arphic Public License):
@@ -238,6 +240,35 @@ local function norm_stroke(pts, f)
   return { median = out }
 end
 
+-- The strokes of one KanjiVG file (normalised 0..1).
+local function kvg_read(dl, ch)
+  local name = ("%05x"):format(utf8.codepoint(ch))
+  local p = dl .. "/kvg/" .. name .. ".svg"
+  if not exists(p) then return nil end
+  local svg = readf(p)
+  local strokes = {}
+  for tag in svg:gmatch("<path[^>]*>") do
+    local id = tag:match('id="([^"]*)"') or ""
+    local d = tag:match('%sd="([^"]*)"')
+    if d and id:match("%-s%d+$") then
+      local pts = simplify(path_points(d), 24)
+      strokes[#strokes + 1] = norm_stroke(pts, function(x, y) return x / 109, y / 109 end)
+    end
+  end
+  return strokes
+end
+
+local function kvg_attribution(out, set)
+  writef(out .. "/" .. set .. "/ATTRIBUTION.txt", table.concat({
+    "Stroke data in this directory is derived from KanjiVG " .. KVG_TAG,
+    "(https://kanjivg.tagaini.net, https://github.com/KanjiVG/kanjivg),",
+    "Copyright (C) 2009-2025 Ulrich Apel and the KanjiVG contributors.",
+    "Licensed under the Creative Commons Attribution-Share Alike 3.0 licence",
+    "(https://creativecommons.org/licenses/by-sa/3.0/; full text in KANJIVG-COPYING.txt).",
+    "Modification: SVG stroke paths flattened to polylines, resampled to 24 points and",
+    "re-scaled to a 0..1 box (y down). This derived data is shared under the same licence.", "" }, "\n"))
+end
+
 local function build(dl, out)
   out = out or (repo .. "assets/refs")
   lfs.mkdir(out:match("^(.*)/[^/]+/*$") or "."); lfs.mkdir(out)
@@ -281,23 +312,7 @@ local function build(dl, out)
       index.hant[#index.hant + 1] = ch
     else missing[#missing + 1] = "hant " .. ch end
   end
-  -- Parse KanjiVG SVG strokes (normalised 0..1) for a single codepoint.
-  local function kvg_strokes(ch)
-    local name = ("%05x"):format(utf8.codepoint(ch))
-    local p = dl .. "/kvg/" .. name .. ".svg"
-    if not exists(p) then return nil end
-    local svg = readf(p)
-    local strokes = {}
-    for tag in svg:gmatch("<path[^>]*>") do
-      local id = tag:match('id="([^"]*)"') or ""
-      local d = tag:match('%sd="([^"]*)"')
-      if d and id:match("%-s%d+$") then
-        local pts = simplify(path_points(d), 24)
-        strokes[#strokes + 1] = norm_stroke(pts, function(x, y) return x / 109, y / 109 end)
-      end
-    end
-    return strokes
-  end
+  local function kvg_strokes(ch) return kvg_read(dl, ch) end
 
   local function scale_strokes(strokes, x0, y0, x1, y1)
     local out = {}
@@ -366,14 +381,7 @@ local function build(dl, out)
     "Modification: medians re-scaled to a 0..1 box with y pointing down; outlines dropped.",
     "These files are data shipped alongside escriba, not part of its GPL-3.0 code.", "" }, "\n"))
   for _, set in ipairs({ "kanji", "kana" }) do
-    writef(out .. "/" .. set .. "/ATTRIBUTION.txt", table.concat({
-      "Stroke data in this directory is derived from KanjiVG " .. KVG_TAG,
-      "(https://kanjivg.tagaini.net, https://github.com/KanjiVG/kanjivg),",
-      "Copyright (C) 2009-2025 Ulrich Apel and the KanjiVG contributors.",
-      "Licensed under the Creative Commons Attribution-Share Alike 3.0 licence",
-      "(https://creativecommons.org/licenses/by-sa/3.0/; full text in KANJIVG-COPYING.txt).",
-      "Modification: SVG stroke paths flattened to polylines, resampled to 24 points and",
-      "re-scaled to a 0..1 box (y down). This derived data is shared under the same licence.", "" }, "\n"))
+    kvg_attribution(out, set)
   end
   table.sort(report)
   print("built " .. table.concat(report, ", ") .. "; missing: " .. (#missing > 0 and table.concat(missing, ", ") or "none"))
@@ -382,22 +390,7 @@ end
 local function build_kana(dl, out)
   out = out or (repo .. "assets/refs")
   lfs.mkdir(out); lfs.mkdir(out .. "/kana")
-  local function kvg_strokes(ch)
-    local name = ("%05x"):format(utf8.codepoint(ch))
-    local p = dl .. "/kvg/" .. name .. ".svg"
-    if not exists(p) then return nil end
-    local svg = readf(p)
-    local strokes = {}
-    for tag in svg:gmatch("<path[^>]*>") do
-      local id = tag:match('id="([^"]*)"') or ""
-      local d = tag:match('%sd="([^"]*)"')
-      if d and id:match("%-s%d+$") then
-        local pts = simplify(path_points(d), 24)
-        strokes[#strokes + 1] = norm_stroke(pts, function(x, y) return x / 109, y / 109 end)
-      end
-    end
-    return strokes
-  end
+  local function kvg_strokes(ch) return kvg_read(dl, ch) end
   local function scale_strokes(strokes, x0, y0, x1, y1)
     local res = {}
     for _, st in ipairs(strokes) do
@@ -438,9 +431,68 @@ local function build_kana(dl, out)
   print("built kana: " .. #list .. "; missing: " .. (#missing > 0 and table.concat(missing, " ") or "none"))
 end
 
+-- What the Japanese scribbles ask for (the answer, and the words beside the
+-- gap) and the sets above do not have. A set of its own: it is shown, and the
+-- grader never reads it.
+local function words_set()
+  local seen, out = {}, {}
+  for _, x in ipairs(json.decode(readf(repo .. "assets/scribbles/ja.json")).sentences) do
+    -- As `wider` in lib/scribbles/steps.dart takes them; with further missing
+    -- words in the sentence, every character of it may be asked for.
+    local before, after = x[3]:match("(%S+) {}") or "", x[3]:match("{} (%S+)") or ""
+    local more = type(x[18]) == "table" and #x[18] > 0
+    for _, c in ipairs(chars(more and x[3] .. x[4] or before .. x[4] .. after)) do
+      local cp = utf8.codepoint(c)
+      local japanese = cp >= 0x3041 and cp <= 0x30fc or cp >= 0x4e00 and cp <= 0x9fff or cp == 0x3005
+      local known = exists(repo .. "assets/refs/kana/" .. cphex(c) .. ".json") or exists(repo .. "assets/refs/kanji/" .. cphex(c) .. ".json")
+      if japanese and not known and not seen[c] then seen[c] = true; out[#out + 1] = c end
+    end
+  end
+  table.sort(out)
+  return out
+end
+
+local function fetch_words(dl)
+  if exists(dl) then
+    for f in lfs.dir(dl) do
+      if f ~= "." and f ~= ".." then error("download dir must be new or empty: " .. dl) end
+    end
+  else assert(lfs.mkdir(dl)) end
+  lfs.mkdir(dl .. "/kvg"); lfs.mkdir(dl .. "/lic")
+  local missing = {}
+  for _, ch in ipairs(words_set()) do
+    local name = ("%05x"):format(utf8.codepoint(ch))
+    if not curl(KVG .. "kanji/" .. name .. ".svg", dl .. "/kvg/" .. name .. ".svg") then missing[#missing + 1] = ch end
+  end
+  curl(KVG .. "COPYING", dl .. "/lic/KANJIVG-COPYING")
+  print("fetched words; missing: " .. (#missing > 0 and table.concat(missing, " ") or "none"))
+end
+
+local function build_words(dl, out)
+  out = out or (repo .. "assets/refs")
+  local dir = out .. "/kanji_words"
+  lfs.mkdir(dir)
+  for f in lfs.dir(dir) do if f:match("^%x+%.json$") then os.remove(dir .. "/" .. f) end end
+  local glyphs, missing = json.array({}), {}
+  for _, ch in ipairs(words_set()) do
+    local strokes = kvg_read(dl, ch)
+    if strokes and #strokes > 0 then
+      local doc = { glyph = ch, source = "KanjiVG " .. KVG_TAG, license = "CC BY-SA 3.0", strokes = json.array(strokes), acceptedOrders = json.array({}) }
+      writef(dir .. "/" .. cphex(ch) .. ".json", json.encode(doc) .. "\n")
+      glyphs[#glyphs + 1] = ch
+    else missing[#missing + 1] = ch end
+  end
+  writef(dir .. "/index.json", json.encode({ set = "kanji_words", glyphs = glyphs }) .. "\n")
+  kvg_attribution(out, "kanji_words")
+  writef(dir .. "/KANJIVG-COPYING.txt", readf(dl .. "/lic/KANJIVG-COPYING"))
+  print("built kanji_words: " .. #glyphs .. "; missing: " .. (#missing > 0 and table.concat(missing, " ") or "none"))
+end
+
 local cmd = arg[1]
 if cmd == "fetch" and arg[2] then fetch(arg[2])
 elseif cmd == "build" and arg[2] then build(arg[2], arg[3])
 elseif cmd == "fetch-kana" and arg[2] then fetch_kana(arg[2])
 elseif cmd == "build-kana" and arg[2] then build_kana(arg[2], arg[3])
-else io.stderr:write("usage: refs.lua fetch|build|fetch-kana|build-kana <dl_dir> [out_dir]\n"); os.exit(2) end
+elseif cmd == "fetch-words" and arg[2] then fetch_words(arg[2])
+elseif cmd == "build-words" and arg[2] then build_words(arg[2], arg[3])
+else io.stderr:write("usage: refs.lua fetch|build|fetch-kana|build-kana|fetch-words|build-words <dl_dir> [out_dir]\n"); os.exit(2) end

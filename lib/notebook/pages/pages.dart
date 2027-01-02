@@ -5,6 +5,7 @@ export '../../app/section.dart' show PracticeLeaf;
 import '../../app/view_models.dart';
 import '../paper_painter.dart';
 import 'alphabets_page.dart';
+import 'hello_page.dart';
 import 'languages_page.dart';
 import 'practice_page.dart';
 import 'progress_page.dart';
@@ -54,7 +55,8 @@ class SectionPage extends StatelessWidget {
     final toLanguages = onSection == null ? null : () => onSection!(Section.languages);
     return switch (section) {
       Section.practice => switch (practiceLeaf) {
-        PracticeLeaf.now => PracticePage(vm: vm.practice, side: side, onLanguages: toLanguages),
+        PracticeLeaf.now => PracticePage(vm: vm.practice, side: side, onLanguages: toLanguages, axolotl: vm.hello?.drawing),
+        PracticeLeaf.hello => vm.hello == null ? const SizedBox.shrink() : HelloPage(hello: vm.hello!, vm: vm.practice, side: side),
         PracticeLeaf.start => RunStartPage(vm: vm.practice, side: side, onLeaf: onPracticeLeaf),
         PracticeLeaf.overview => RunOverviewPage(vm: vm.practice, side: side, onLeaf: onPracticeLeaf),
         PracticeLeaf.scribble => ScribblePage(vm: vm.practice, side: side, onLeaf: onPracticeLeaf),

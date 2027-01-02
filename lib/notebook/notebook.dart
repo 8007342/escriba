@@ -21,6 +21,7 @@ import 'paper_page.dart';
 import 'paper_painter.dart';
 import 'pages/pages.dart';
 import 'spiral_painter.dart';
+import 'tab_notes.dart';
 import 'top_tabs.dart';
 
 /// Geometry of the notebook for one screen size.
@@ -188,7 +189,32 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
       if (s != AnimationStatus.completed) return;
       setState(_landed);
       _tellCardShown();
+      if (!_hello && _tabsOut.value < 1) _tabsOut.forward();
     });
+
+  /// Whether the axolotl of the first launch is open: a page without tabs.
+  bool get _hello => _leaf == PracticeLeaf.hello && _section == Section.practice;
+
+  /// The tabs, tucked in while it is, come out once it has turned away.
+  late final AnimationController _tabsOut;
+  AnimationController _tabsAt() => AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 450),
+    value: _hello ? 0 : 1,
+  );
+
+  /// Turns to the axolotl, or from it to the card.
+  void _helloMoved() {
+    final hello = widget.viewModels.hello!;
+    if (hello.due == _hello) return;
+    if (hello.due) {
+      _tabsOut.value = 0;
+      return goTo(Section.practice, leaf: PracticeLeaf.hello);
+    }
+    // What the drawing told counts from the new page on.
+    _turn((section: Section.practice, leaf: PracticeLeaf.now), change: hello.applyTells);
+    if (reduceMotion(context)) _tabsOut.value = 1;
+  }
 
   /// The pages that turn away, as they looked.
   Map<PageSide, ui.Image> _leaving = const {};
@@ -224,10 +250,12 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
+    _tabsOut = _tabsAt();
     _tellCardShown();
     widget.reveal?.addStatusListener(_revealed);
     widget.viewModels.practice.addListener(_focusMoved);
     widget.viewModels.practice.scribbles?.addListener(_focusMoved);
+    widget.viewModels.hello?.addListener(_helloMoved);
     _focus = _focusNow();
   }
 
@@ -247,6 +275,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
     final practice = widget.viewModels.practice;
     final lies = (widget.reveal?.isCompleted ?? true) && _from == null;
     practice.setCardShown(lies && _section == Section.practice && _leaf == PracticeLeaf.now);
+    widget.viewModels.hello?.shown.value = lies && _hello;
     final covered = _isSettings(_here);
     practice.scribbles?.setShown(
       open: lies && !covered,
@@ -263,11 +292,12 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
 
   /// [child] moved by [hidden] while [Notebook.reveal] is at 0.
   Widget _slideOut(Offset hidden, Widget child) {
-    final reveal = widget.reveal;
-    if (reveal == null) return child;
+    final reveal = widget.reveal ?? kAlwaysCompleteAnimation;
+    if (widget.reveal == null && widget.viewModels.hello == null) return child;
     return AnimatedBuilder(
-      animation: reveal,
-      builder: (context, child) => Transform.translate(offset: hidden * (1 - reveal.value), child: child),
+      animation: Listenable.merge([reveal, _tabsOut]),
+      builder: (context, child) =>
+          Transform.translate(offset: hidden * (1 - math.min(reveal.value, Curves.easeOutCubic.transform(_tabsOut.value))), child: child),
       child: child,
     );
   }
@@ -375,6 +405,8 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
     widget.viewModels.practice.removeListener(_focusMoved);
     widget.viewModels.practice.scribbles?.removeListener(_focusMoved);
     widget.reveal?.removeStatusListener(_revealed);
+    widget.viewModels.hello?.removeListener(_helloMoved);
+    _tabsOut.dispose();
     widget.viewModels.practice
       ..setCardShown(false)
       ..scribbles?.setShown(open: false, here: true);
@@ -388,6 +420,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
     return LayoutBuilder(
       builder: (context, c) {
         final layout = NotebookLayout.of(c.biggest, leftHanded: _leftHanded);
+        _oneSettingsTab = settingsShareOneTab(layout);
         return SizedBox.fromSize(
           size: c.biggest,
           child: Stack(
@@ -406,12 +439,25 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
                   ),
                 ),
               ),
-              ..._edgeTabs(layout),
-              ..._sectionTabs(layout, under: true),
+              if (!_hello) ..._edgeTabs(layout),
+              if (!_hello) ..._sectionTabs(layout, under: true),
               ..._pages(layout),
-              ..._touches(layout, c.biggest),
-              ...scribblesOver(layout, this),
-              if (_from == null) ..._sectionTabs(layout, under: false),
+              if (!_hello) ..._touches(layout, c.biggest),
+              if (!_hello) ...scribblesOver(layout, this),
+              // Its notes wait until the axolotl is drawn.
+              if (!_hello) Positioned.fill(
+                child: TabNotes(
+                  practice: widget.viewModels.practice,
+                  page: _leftHanded ? layout.pages.last : layout.pages.first,
+                  room: c.maxWidth,
+                  depth: c.maxHeight,
+                  atRight: _leftHanded,
+                  open: _here.section == Section.practice ? _leaf : null,
+                  lies: _from == null && (widget.reveal?.isCompleted ?? true),
+                  onOpen: openPracticeLeaf,
+                ),
+              ),
+              if (_from == null && !_hello) ..._sectionTabs(layout, under: false),
               _spiral(layout),
               ..._dogEars(layout),
             ],
@@ -424,6 +470,9 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
   bool get _leftHanded => widget.viewModels.practice.quickSettings.pen.leftHanded;
 
   // ------------------------------------------------------------------ pages
+
+  /// The pages of the settings are chosen on the page itself.
+  bool _oneSettingsTab = false;
 
   Widget _page(NotebookPlace p, PageSide side) {
     final s = p.section;
@@ -442,8 +491,8 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
           onPracticeLeaf: (leaf) => openPracticeLeaf(leaf),
           onBack: backToExercise,
           onSection: (s) => goTo(s),
-          settingsTabs: side == PageSide.single && MediaQuery.sizeOf(context).width < 600
-              ? [for (final l in PracticeLeaf.settings) if (_focus.$5 || l != PracticeLeaf.ideas) l]
+          settingsTabs: side != PageSide.right && _oneSettingsTab
+              ? PracticeLeaf.settings
               : const [],
         ),
       ),
@@ -596,7 +645,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
                 : MarkerTab(
                     color: t.color,
                     label: t.label ?? '',
-                    drawing: t.icon == null ? null : DrawnIconView(t.icon!, size: math.min(t.width * 0.72, room * 0.66)),
+                    drawing: t.icon == null ? null : _drawing(t, layout),
                     edge: TabEdge.top,
                     active: _isOpen(t),
                     faint: _focus.$2.contains(t.mode),
@@ -608,6 +657,27 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
         ),
       for (final t in edgeTags(layout)) _edgeTag(t, active: _section == Section.practice && t.leaf == _leaf),
     ];
+  }
+
+  /// A settings tab: its drawing and its name; the one tab of a phone stands
+  /// for all of them.
+  Widget _drawing(TopTab t, NotebookLayout layout) {
+    final room = layout.topRoom;
+    if (settingsShareOneTab(layout)) return DrawnIconView(DrawnIcon.sliders, size: math.min(t.width * 0.66, room * 0.6));
+    if (!t.named(room)) return DrawnIconView(t.icon!, size: math.min(t.width * 0.72, room * 0.66));
+    final word = (room * 0.33).clamp(14.0, 20.0);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        DrawnIconView(t.icon!, size: room * 0.9 - 4 - word),
+        Text(
+          t.leaf!.short,
+          maxLines: 1,
+          softWrap: false,
+          style: TextStyle(fontFamily: NotebookFonts.title, fontWeight: FontWeight.w700, fontSize: word, height: 0.9, color: NotebookPalette.ink),
+        ),
+      ],
+    );
   }
 
   Widget _edgeTag(EdgeTag t, {required bool active}) => Positioned.fromRect(

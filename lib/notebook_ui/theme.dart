@@ -32,6 +32,9 @@ abstract final class NotebookPalette {
   static const purple = Color(0xFFCDB3F2);
   static const orange = Color(0xFFFFC98A);
 
+  /// The tab of "pace".
+  static const mint = Color(0xFF9BE3CF);
+
   static const tabColors = [yellow, pink, blue, lime, purple, orange];
 }
 

@@ -132,12 +132,46 @@ sometimes, even when the guide is traced with great care.
 72. The same axolotl in the quick settings shows speed, auto-advance, box size
     and so on.
 
-Offered, not yet answered: a button "but I wrote it right!" that saves a refused
-word on the device, to be sent only by the learner's own choice.
+    Every one-word prompt gets its list of alternates. The owner would like a
+    model on the learner's device too, even in the browser: researched as a
+    second opinion behind the lists, never needed, never sending anything.
+73. Reuse every Scribble: the former letter ones ask for whole words, and a
+    sentence may ask for a different word another time. One sentence, several
+    possible gaps; the same sentence comes back only after others and some days.
+
+74. A menu tab of its own, "pace", with a cute rabbit: checking, going on, waits.
+
+75. "But I wrote it right!": a button on a refusal that saves the refused word on
+    the device. Only the learner can send it, by their own choice.
+76. Transliteration can be switched on or off, and while it is on it slowly
+    appears less over words the learner knows well.
+77. Approved on 2027-01-02: the tone of the new Scribbles, so Arabic, French,
+    Hebrew and Japanese follow in it (Arabic first); alternates from lists, with
+    a model only ever as a friendly second opinion; a trial of mmBERT-small
+    (143 MB, MIT) on our computer with the same test set; letting go of a letter
+    after ten refusals and offering to write over the model at the fifth;
+    Whimsicalness under "topics"; the axolotl suggesting settings, and coming
+    back after "erase everything".
+
+Measured on 2027-01-02: mmBERT-small ranks the fitting word first in 76 to 78%
+of pairs (bar 90%) and needs about 1.3 GB, so no trial on an iPad; the lists
+stay, and the 14B only proposes words here. Korean accepts 35.5% of tidy words
+with one look-alike letter wrong, with or without lists: to be fixed in the
+reader (work/r4-hangul) before the Hangul testers start.
 
 A first try (qwen2.5:14b in the forge, http://inference:11434): 4 of 4 English and
 Spanish translations judged right, with the false friends; of 4 replaceable words
 it refused 2 good ones (food for meal, hogar for casa).
+
+## Found by the research on feedback (docs/research/feedback-after-grading.md)
+
+The b was refused for its dot, not its height: single letters are fitted together
+with their dots, so a dot slightly too near pulls the letter off the model. A near
+dot is no longer to be refused (builder marks). 69 to 92% of refusals say nothing
+of the cause. A cause can be proven by undoing it on a copy of the ink and grading
+the copy. Chosen for the builder until the owner says otherwise: the card lets go
+after ten refusals and comes back later; at the fifth, writing over the model is
+offered, not forced; a green line for the step done may stand before the next one.
 
 ## Builders
 
@@ -146,7 +180,7 @@ Rules as in `plan/notebook-round-two-builders.md`. Worktree `r4-<name>`, branch
 
 | name | requests | owns | when |
 |---|---|---|---|
-| feedback-research (Fable) | 40 to 44 | `docs/research/feedback-after-grading.md`, `openspec/changes/r4-feedback/`; no code | now |
+| feedback-research (Fable) | 40 to 44 | `docs/research/feedback-after-grading.md`, `openspec/changes/r4-feedback/`; no code | done, df049fb |
 | marks | 39 | `lib/grading/`, reading of dots and marks | now |
 | pace | 37, 38 | `lib/learning/`, `lib/scribbles/level.dart` and its steps | now |
 | ink | 45, 54, 55, 56 | `pages/card/`, erasing, `stroke_demo.dart`, `hint_flow.dart` | now |

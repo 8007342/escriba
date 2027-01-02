@@ -61,7 +61,7 @@ void main() {
   }
 
   group('strokes that yield to the pen', () {
-    sequenceTest('go at once, count as help, and come back when the pen rests', (t) async {
+    sequenceTest('go at once, count as help, and come back only when asked for', (t) async {
       final h = HintSequence(strokesYield: true)
         ..attach()
         ..start(inputs())
@@ -73,9 +73,72 @@ void main() {
       expect(h.reached, HintStep.strokes);
       await t.pump(const Duration(seconds: 20));
       expect(h.strokes, isFalse);
-      h.penRest();
-      await until(t, h, HintStep.strokes);
-      expect(h.strokesRun, 2);
+      expect(h.penRest(), isFalse, reason: 'nothing more comes');
+      await t.pump(const Duration(seconds: 60));
+      expect((h.strokes, h.step), (false, HintStep.full));
+      h.tap();
+      expect((h.strokes, h.strokesRun), (true, 2));
+    });
+  });
+
+  group('once the pen was down the strokes do not come by themselves', () {
+    for (final yields in [true, false]) {
+      sequenceTest('after a rest, a model that came later, or a page away (yields: $yields)', (t) async {
+        final h = HintSequence(strokesYield: yields)
+          ..attach()
+          ..start(inputs())
+          ..strokesReady();
+        opened.add(h);
+        h.penDown(null);
+        for (var i = 0; i < 20; i++) {
+          h.penRest();
+          await t.pump(const Duration(seconds: 5));
+          h.penDown(null);
+        }
+        h.penRest();
+        await until(t, h, HintStep.full);
+        await t.pump(const Duration(seconds: 60));
+        h.setShown(false);
+        h.setShown(true);
+        await t.pump(const Duration(seconds: 60));
+        expect((h.step, h.strokesRun), (HintStep.full, 0));
+        // Asked for, seen, written over: away and back plays nothing.
+        h
+          ..tap()
+          ..strokesPlayed()
+          ..penDown(null)
+          ..penRest()
+          ..setShown(false)
+          ..setShown(true);
+        await t.pump(const Duration(seconds: 60));
+        expect((h.strokes, h.strokesRun), (false, 1));
+        // The box starts again, and with it the help.
+        h.restart(shape: true);
+        await until(t, h, HintStep.strokes);
+      });
+    }
+
+    sequenceTest('nor when their data arrives after the pen', (t) async {
+      final h = open(inputs(), strokes: false);
+      await until(t, h, HintStep.full);
+      await t.pump(const Duration(seconds: 20));
+      h
+        ..penDown(null)
+        ..penRest();
+      await t.pump(const Duration(seconds: 20));
+      h.strokesReady();
+      expect(h.strokes, isFalse);
+    });
+
+    sequenceTest('on a card they go while they are played; once played they stay, to be wiped', (t) async {
+      for (final played in [false, true]) {
+        final h = open(inputs())
+          ..tap()
+          ..tap();
+        if (played) h.strokesPlayed();
+        h.penDown(const Offset(0.2, 0.5));
+        expect((h.strokes, h.reached), (played, HintStep.strokes));
+      }
     });
   });
 
@@ -332,7 +395,8 @@ void main() {
   sequenceTest('the end: all fades in 180 ms; writing on brings the model back, not the strokes', (t) async {
     final h = open(inputs())
       ..tap()
-      ..tap();
+      ..tap()
+      ..strokesPlayed();
     h.penDown(const Offset(0.5, 0.5));
     var gone = false;
     h.finish().then((_) => gone = true);
@@ -538,8 +602,9 @@ void main() {
           final (p, grader, _) = await halfway(t, word: word);
           final total = await time(t, () => p.feedback != null);
           expect(total, closeTo(rest + check, 100));
-          // A word that is wrong in one hand is looked at in the other too.
-          expect((p.feedback!.legible, grader.calls), (false, word ? 2 : 1));
+          // A word that is wrong in one hand is looked at in the other too, a
+          // letter as the big one, to say so.
+          expect((p.feedback!.legible, grader.calls), (false, 2));
         });
       }
 

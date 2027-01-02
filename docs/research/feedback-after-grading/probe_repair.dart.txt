@@ -1,0 +1,156 @@
+// Temporary probe (r4-feedback research): can a cause be named by repairing it?
+import 'dart:math' as math;
+
+import 'package:escriba/app/script_info.dart';
+import 'package:escriba/grading/grading.dart';
+import 'package:flutter/painting.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../test/grading/variant_harness.dart';
+import '../../test/grading/word_harness.dart';
+import '../../test/helpers.dart';
+import 'hands.dart';
+import 'measure_test.dart' show plant, Fault;
+
+void main() {
+  const scripts = String.fromEnvironment('SCRIPTS', defaultValue: 'arab');
+  testWidgets('repair', (tester) async {
+    await tester.runAsync(() async {
+      await loadUiFonts();
+      await loadScriptFonts();
+      final catalog = await WordBench.loadCatalog();
+      for (final script in scripts.split(',')) {
+        final info = ScriptInfo.of(script);
+        final items = [for (final it in catalog.itemsForScript(script)) if (it.glyph.runes.length == 1) it];
+        final renderer = ReferenceMaskRenderer(maxEntries: 400);
+        final st = info.styles.first;
+        final font = st.fontFamily, style = TextStyle(fontFamily: font);
+        // diagnosis -> planted kind -> count
+        final fired = <String, Map<String, int>>{};
+        final refused = <String, int>{}, shown = <String, int>{}, shownByKind = <String, Map<String, int>>{};
+        var grades = 0;
+        for (final (i, it) in items.indexed) {
+          final frame = harnessFrame(square: info.cjk, text: it.glyph);
+          Future<ReferenceMask> render(String g) => renderer.render(g, style, frame, styleKey: font);
+          final target = await render(it.glyph), box = await render(missingGlyph);
+          if (looksLikeTofu(target, box)) continue;
+          final confs = [
+            for (final c in catalog.confusablesOf(it))
+              if (c.glyph != it.glyph && c.glyph.runes.length == 1)
+                if (await render(c.glyph) case final m when !looksLikeTofu(m, box)) m,
+          ];
+          final comps = [for (final o in items) if (o.glyph != it.glyph && !confs.any((c) => c.glyph == o.glyph)) await render(o.glyph)];
+          Assessment grade(List<List<P2>> ink) {
+            grades++;
+            return const GradingPipeline().run(
+              strokes: strokesOf(ink), frame: frame, target: target, confusables: confs, competitors: comps,
+              profile: StyleProfile.forStyle(st.id, info.gradingKey));
+          }
+
+          final r = math.Random(1000 + i);
+          for (var s = 0; s < 2; s++) {
+            final ink = pointsOf(strokesFromMask(target, frame, Variant('hand', natural(100 + 7 * i + s))));
+            if (ink.isEmpty) continue;
+            final b = Bounds.of(ink.expand((x) => x))!;
+            final size = math.max(b.width, b.height);
+            if (!grade(ink).legible) continue;
+            bool isDot(List<P2> l) => pathLength(l) < 0.12 * size;
+            final trials = <(Fault, List<List<P2>>)>[
+              ...plant(ink, r, size, dots: script == 'arab', foot: info.cjk ? null : frame.baselineY),
+              for (final o in ([...confs, ...comps]..shuffle(r)).take(3))
+                (Fault('another letter', written: o.glyph), pointsOf(strokesFromMask(o, frame, Variant('hand', natural(100 + 7 * i + s))))),
+              if (ink.any(isDot))
+                for (final d in [-0.3, -0.2, -0.12, 0.2, 0.3, 0.45])
+                  (Fault('marks moved', sign: d.sign.toInt()), [for (final l in ink) [for (final p in l) isDot(l) ? p + P2(0, d * size) : p]]),
+              if (ink.any(isDot))
+                for (final d in [-0.3, 0.3])
+                  (Fault('marks moved sideways', sign: d.sign.toInt()), [for (final l in ink) [for (final p in l) isDot(l) ? p + P2(d * size, 0) : p]]),
+            ];
+            for (final (f, bad) in trials) {
+              if (bad.isEmpty) continue;
+              final a = grade(bad);
+              if (a.legible || a.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) continue;
+              refused[f.kind] = (refused[f.kind] ?? 0) + 1;
+              final c = NoteContext(text: it.glyph, script: info.gradingKey, ink: bad);
+              final n = chooseNote(a, c)?.id.name ?? 'none';
+              shown[n] = (shown[n] ?? 0) + 1;
+              (shownByKind[f.kind] ??= {})[n] = ((shownByKind[f.kind] ??= {})[n] ?? 0) + 1;
+              final bb = Bounds.of(bad.expand((x) => x))!;
+              final sz = math.max(bb.width, bb.height);
+              // The repairs, in this order; the first that makes it pass names the cause.
+              String? cause;
+              for (final d in [0.15, -0.15, 0.25, -0.25, 0.4, -0.4]) {
+                if (grade([for (final l in bad) [for (final p in l) p + P2(0, d * sz)]]).legible) {
+                  cause = d > 0 ? 'tooHigh' : 'tooLow';
+                  break;
+                }
+              }
+              bool small(List<P2> l) => pathLength(l) < 0.12 * sz;
+              if (cause == null && bad.any(small) && !bad.every(small)) {
+                for (final d in [0.12, -0.12, 0.22, -0.22, 0.35, -0.35]) {
+                  if (grade([for (final l in bad) [for (final p in l) small(l) ? p + P2(0, d * sz) : p]]).legible) {
+                    cause = d > 0 ? 'marksTooHigh' : 'marksTooLow';
+                    break;
+                  }
+                }
+              }
+              {
+                final kind = '${f.kind}${f.sign == 0 ? '' : f.sign > 0 ? ' +' : ' -'}';
+                void hit(String name) => (fired[name] ??= {})[kind] = ((fired[name] ??= {})[kind] ?? 0) + 1;
+                final mAll = Bounds.of(pointsOf(skeletonToCanvasStrokes(target, frame)).expand((x) => x))!;
+                if (bb.width > 0 && bb.height > 0 && mAll.width > 0 && mAll.height > 0) {
+                  final r = math.log((bb.height / bb.width) / (mAll.height / mAll.width));
+                  if (r.abs() >= 0.25) {
+                    final k = math.exp(r);
+                    final ok = grade([for (final l in bad) [for (final p in l) P2(bb.centerX + (p.x - bb.centerX) * k, p.y)]]).legible;
+                    hit('width ${r > 0 ? 'narrow' : 'wide'}${ok ? ' +repair' : ' (no repair)'}');
+                  }
+                }
+                for (final k in [0.2, -0.2, 0.36, -0.36]) {
+                  if (grade([for (final l in bad) [for (final p in l) P2(p.x - k * (bb.maxY - p.y), p.y)]]).legible) {
+                    hit('lean ${k > 0 ? 'right' : 'left'} +repair');
+                    break;
+                  }
+                }
+                // A look-alike named without a margin.
+                if (a.confusedWith != null) hit('nearest rival ${a.confusedWith == f.written ? 'is the letter written' : 'is not'}');
+              }
+              // By measure: where the marks stand to the body, against the model; confirmed by the repair.
+              final model = pointsOf(skeletonToCanvasStrokes(target, frame));
+              final mb = Bounds.of(model.expand((x) => x))!;
+              final ms = math.max(mb.width, mb.height);
+              bool mSmall(List<P2> l) => pathLength(l) < 0.12 * ms;
+              final mBody = Bounds.of(model.where((l) => !mSmall(l)).expand((x) => x)), lBody = Bounds.of(bad.where((l) => !small(l)).expand((x) => x));
+              final mDots = model.where(mSmall).toList(), lDots = bad.where(small).toList();
+              if (mBody != null && lBody != null && mDots.isNotEmpty && lDots.length == mDots.length) {
+                double cy(List<List<P2>> d) => d.expand((x) => x).fold(0.0, (t, p) => t + p.y) / d.expand((x) => x).length;
+                final sm = math.max(mBody.width, mBody.height), sl = math.max(lBody.width, lBody.height);
+                final e = (cy(lDots) - lBody.centerY) / sl - (cy(mDots) - mBody.centerY) / sm;
+                for (final lim in [0.06, 0.1, 0.15]) {
+                  if (e.abs() < lim) continue;
+                  final fixes = grade([for (final l in bad) [for (final p in l) small(l) ? p + P2(0, -e * sl) : p]]).legible;
+                  final name = 'measured>$lim ${e < 0 ? 'high' : 'low'}${fixes ? ' +repair' : ' (no repair)'}';
+                  final kind = '${f.kind}${f.sign == 0 ? '' : f.sign > 0 ? ' +' : ' -'}';
+                  (fired[name] ??= {})[kind] = ((fired[name] ??= {})[kind] ?? 0) + 1;
+                }
+              }
+              if (cause == null) continue;
+              final kind = '${f.kind}${f.sign == 0 ? '' : f.sign > 0 ? ' +' : ' -'}';
+              (fired[cause] ??= {})[kind] = ((fired[cause] ??= {})[kind] ?? 0) + 1;
+            }
+          }
+        }
+        // ignore: avoid_print
+        print('== $script grades=$grades\nrefused by planted fault: $refused\nnote shown now: $shown');
+        for (final e in shownByKind.entries) {
+          // ignore: avoid_print
+          print('  shown for "${e.key}": ${e.value}');
+        }
+        for (final e in fired.entries) {
+          // ignore: avoid_print
+          print('repair ${e.key}: ${e.value}');
+        }
+      }
+    });
+  }, timeout: const Timeout(Duration(minutes: 25)));
+}

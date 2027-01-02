@@ -68,12 +68,16 @@ class _BreathLayerState extends State<BreathLayer> with SingleTickerProviderStat
 
   void _fontsChanged() {
     _glyph.dispose();
+    _findInk();
     _frames.redraw();
   }
+
+  void _findInk() => widget.hint.firstInk = firstInkOf(widget.geometry, _glyph, widget.hint.config.sweepEdge);
 
   @override
   Widget build(BuildContext context) {
     widget.hint.reduceMotion = reduceMotionOf(context);
+    _findInk();
     return IgnorePointer(
       child: RepaintBoundary(
         child: HandFade(
@@ -157,6 +161,15 @@ class ModelGlyph {
 
 /// The full grey of the model.
 const modelGrey = Color(0x33000000);
+
+/// How far the model of [g] has to appear until half of the soft edge lies on
+/// its first letter: the text stands in the middle of a wider box.
+double firstInkOf(SlotGeometry g, ModelGlyph glyph, double sweepEdge) {
+  if (g.text.isEmpty) return 0;
+  if (g.square) return 0.3 / math.max(1, g.text.runes.length);
+  final edge = g.unit * sweepEdge, before = math.max(0.0, (g.box.width - glyph.of(g).width) / 2);
+  return math.min(0.6, (before + edge / 2) / (g.box.width + edge));
+}
 
 /// The grey model as [hint] has it now.
 class BreathPainter extends CustomPainter {

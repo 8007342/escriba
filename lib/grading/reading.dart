@@ -145,6 +145,7 @@ extension Readable on Assessment {
       if (feedbackKeys.isNotEmpty) FeedbackKeys.shape,
     ],
     otherHand: otherHand,
+    otherCase: otherCase,
     order: order,
     quality: quality,
     preference: preference,

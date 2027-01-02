@@ -1,10 +1,12 @@
 import 'package:flutter/widgets.dart';
 
 import '../../app/view_models.dart';
+import '../../notebook_ui/drawn_icons.dart' show DrawnIcon;
 import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
 import 'common.dart';
 import 'pages.dart';
+import 'quick/quick_rows.dart' show WayRow;
 
 /// The practice run's first page (the "start" sticky note): what this run
 /// practises, where the learner started in each script, the round length
@@ -66,7 +68,7 @@ class _RunStartPageState extends State<RunStartPage> {
               key: const Key('run-check'),
             ),
           ),
-          const PencilLine('(the hand on the top edge sets the wait)'),
+          WayRow(key: const Key('run-to-pace'), icon: DrawnIcon.rabbit, text: 'change it', onTap: () => widget.onLeaf?.call(PracticeLeaf.pace)),
           for (final e in vm.focus.closed.entries)
             if (vm.focus.offersModes) PencilLine('${e.key.name}: ${e.value}', key: Key('run-closed-${e.key.name}')),
           const Heading('Where you started', highlight: NotebookPalette.yellow),

@@ -13,7 +13,9 @@ flutter build web --release
 
 Open the app with **`?e2e=1`**, e.g. `http://www.escriba.localhost/?e2e=1`,
 at 1194×834 dpr 2 (iPad Air landscape) and once at 390×844 (phone).
-Use a fresh profile (or clear site data): practice begins with a letter at once.
+Use a fresh profile (or clear site data): the notebook
+opens on the axolotl (`hello-box`); `await escribaE2E.tap('hello-go-on')`
+turns to the first letter.
 
 `?e2e=1` (see `lib/app/e2e.dart`):
 

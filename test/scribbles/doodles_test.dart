@@ -50,7 +50,7 @@ void main() {
     test('at least a third of the first missing words have a picture in every language', () {
       for (final l in scribbleLangs) {
         // A further gap is often a verb or a small word.
-        final words = sentences[l]!.where((s) => s.task == ScribbleTask.word && s.gap == 'a').toList();
+        final words = sentences[l]!.where((s) => !s.isLetter && s.gap == 'a').toList();
         final shown = words.where((s) => picturesOf(s, library).isNotEmpty).length;
         expect(shown / words.length, greaterThan(0.33), reason: l);
       }

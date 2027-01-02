@@ -16,7 +16,7 @@ class Glossed {
 }
 
 /// What a scribble asks for, the easiest first.
-enum ScribbleTask { letter, word, words, sentence }
+enum ScribbleTask { word, words, sentence }
 
 /// One sentence with a gap (the record of `plan/scribbles-content.md`).
 class ScribbleSentence {
@@ -125,7 +125,7 @@ class ScribbleSentence {
 
   /// Set when it is made from another (`steps.dart`).
   final ScribbleTask? asks;
-  ScribbleTask get task => asks ?? (isLetter ? ScribbleTask.letter : ScribbleTask.word);
+  ScribbleTask get task => asks ?? ScribbleTask.word;
 
   /// All of the text is written; what it means is its [title].
   bool get isWhole => asks == ScribbleTask.sentence;

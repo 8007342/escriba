@@ -11,6 +11,7 @@ export 'hint_timing.dart';
 export 'item_state.dart';
 export 'mastery.dart';
 export 'models.dart';
+export 'nearness.dart';
 export 'pacing_config.dart';
 export 'placement.dart';
 export 'director.dart';

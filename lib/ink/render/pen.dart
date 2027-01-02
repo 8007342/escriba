@@ -70,7 +70,12 @@ class PenSettings {
     this.leftHanded = false,
     this.pressure = true,
     this.tilt = false,
+    this.picked = true,
+    this.lentBefore = false,
   });
+
+  /// Another pair was lent at an earlier launch: the ink has changed.
+  final bool lentBefore;
 
   /// Reads what [toJson] wrote; anything unknown is the usual pen's.
   factory PenSettings.fromJson(Object? json) {
@@ -86,6 +91,7 @@ class PenSettings {
       leftHanded: flag('leftHanded', usual.leftHanded),
       pressure: flag('pressure', usual.pressure),
       tilt: flag('tilt', usual.tilt),
+      picked: j['color'] != null,
     );
   }
 
@@ -104,16 +110,33 @@ class PenSettings {
   /// Leaning the pen far over widens the line.
   final bool tilt;
 
+  /// The learner picked the ink and its accent. Until then each launch lends
+  /// another pair (`launchInks`), which is not stored.
+  final bool picked;
+
+  /// The same pen in a pair that nobody picked.
+  PenSettings inUnpicked(InkColor color, Shimmer shimmer, {bool before = false}) => PenSettings(
+    tip: tip,
+    size: size,
+    color: color,
+    shimmer: shimmer,
+    leftHanded: leftHanded,
+    pressure: pressure,
+    tilt: tilt,
+    picked: false,
+    lentBefore: before,
+  );
+
   Map<String, Object?> toJson() => {
     'tip': tip.name,
     'size': size.name,
-    'color': color.name,
-    'shimmer': shimmer.name,
+    if (picked) ...{'color': color.name, 'shimmer': shimmer.name},
     'leftHanded': leftHanded,
     'pressure': pressure,
     'tilt': tilt,
   };
 
+  /// An ink or an accent given is a pick, of the other one too.
   PenSettings copyWith({
     PenTip? tip,
     TipSize? size,
@@ -130,6 +153,8 @@ class PenSettings {
     leftHanded: leftHanded ?? this.leftHanded,
     pressure: pressure ?? this.pressure,
     tilt: tilt ?? this.tilt,
+    picked: picked || color != null || shimmer != null,
+    lentBefore: lentBefore,
   );
 
   /// The brush for letters whose em is [unit] px, in a hand whose broad pen

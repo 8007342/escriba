@@ -31,7 +31,17 @@ void main() {
     expect(w.answer.split(' ').length, greaterThan(1));
     expect(w.task, ScribbleTask.words);
     expect(wider(_s('Sí, {}!', 'claro')), isNull);
-    expect(wider(_s('b{}sos', 'e', letter: true)), isNull);
+  });
+
+  test('no sentence asks for a letter, and a wider gap is still of its sentence', () {
+    for (final lang in scribbleLangs) {
+      final all = withSteps(loadShippedSentences(lang), const ['en']), byId = {for (final s in all) s.id: s};
+      expect(all.where((s) => s.isLetter), isEmpty, reason: lang);
+      for (final s in all.where((s) => s.task == ScribbleTask.words)) {
+        final one = byId[s.id.substring(0, s.id.length - 1)]!;
+        expect((s.sentence, s.full, s.translit), (one.sentence, one.full, one.translit));
+      }
+    }
   });
 
   test('a small sentence keeps its marks outside of the box', () {
@@ -96,7 +106,6 @@ void main() {
     }
 
     test('nothing below the step chosen; the level decides above it', () {
-      expect(asked('es', es, ScribbleTask.letter), {ScribbleTask.letter, ScribbleTask.word});
       expect(asked('es', es, ScribbleTask.word), {ScribbleTask.word});
       expect(asked('es', es, ScribbleTask.words), {ScribbleTask.words});
       expect(asked('es', es, ScribbleTask.sentence), {ScribbleTask.sentence});
@@ -107,8 +116,8 @@ void main() {
     test('where a step has nothing, the nearest one, and never an empty page', () {
       expect(asked('ar', ar, ScribbleTask.sentence), {ScribbleTask.words});
       expect(asked('es', es, ScribbleTask.sentence, fits: (s) => !s.isWhole), {ScribbleTask.words});
-      final letters = [for (final s in es) if (s.isLetter) s];
-      expect(asked('es', letters, ScribbleTask.words), {ScribbleTask.letter});
+      final single = [for (final s in es) if (s.task == ScribbleTask.word) s];
+      expect(asked('es', single, ScribbleTask.words), {ScribbleTask.word});
       // Two sentences do not come over and over.
       final two = [...es.where((s) => s.isWhole).take(2), ...es.where((s) => s.task == ScribbleTask.words).take(20)];
       expect(asked('es', two, ScribbleTask.sentence), {ScribbleTask.sentence, ScribbleTask.words});

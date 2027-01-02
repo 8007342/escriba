@@ -39,6 +39,9 @@ class BlingLayerState extends State<BlingLayer> with SingleTickerProviderStateMi
   );
   late final InkController _ink = widget.geometry.ink;
   InkTrace? _trace;
+
+  /// The ink it lies on.
+  List<InkStroke> _shines = const [];
   bool _still = false;
 
   /// Whether it has started, and whether it still moves.
@@ -67,14 +70,14 @@ class BlingLayerState extends State<BlingLayer> with SingleTickerProviderStateMi
     ];
     if (strokes.isEmpty) return;
     _trace = InkTrace(strokes, widget.geometry.brush);
+    _shines = strokes;
     _still = reduceMotionOf(context);
     _still ? _c.value = 1 : _c.forward();
   }
 
   void _inkChanged() {
-    final trace = _trace;
-    if (trace == null) return;
-    if (_ink.inkStrokes.length < trace.strokes.length) {
+    if (!started || _gone) return;
+    if (!_ink.inkStrokes.toSet().containsAll(_shines)) {
       // Rubbed out, and the shine with it.
       _c.value = 1;
       setState(() => _gone = true);

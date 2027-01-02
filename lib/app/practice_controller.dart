@@ -21,10 +21,12 @@ import '../scribbles/scribble_controller.dart';
 import 'adapters.dart';
 import 'arabic_joining.dart';
 import 'ask_name.dart';
+import 'case_reason.dart';
 import 'demo_loader.dart';
 import 'e2e.dart';
 import 'help_credit.dart';
 import 'hint_sequence.dart';
+import 'nearness.dart';
 import 'practice_variety.dart';
 import 'reading_margin.dart';
 import 'rewards.dart';
@@ -116,7 +118,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   bool _hintRevealed = false;
 
   @override
-  final HintSequence hint = HintSequence();
+  final HintSequence hint = HintSequence(
+    // Time to look at the whole model before its strokes come (`r4-ink` D3).
+    config: const learning.HintTimingConfig(fullBase: 2.5, fullBaseNew: 2, fullMax: 8),
+  );
 
   late final Rewards _rewards = Rewards(s);
   RewardView? _reward;
@@ -355,6 +360,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   StrokeDemoView? _demo;
   bool _cwcCovered = false;
   bool _busy = false;
+
+  /// Checks begun: only the newest may answer.
+  int _checks = 0;
   int _done = 0;
   late String _signature;
 
@@ -564,9 +572,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _clearCard();
     _planner = null;
     // Someone who understands a language in these letters can write them: no
-    // question, a short probe finds out. Children start guided everywhere.
+    // question, words from the first card, or outside Latin a short probe
+    // that begins with words. Children start guided everywhere.
     final guided = config.startsGuided(_learnerProfile);
-    final writes = guided ? const <String>[] : s.unplacedTargets.where(s.writesAlready).toList();
+    final writes = guided ? const <String>[] : s.unplacedTargets.where((t) => s.nearnessOf(t).sameScript).toList();
     if (writes.isNotEmpty) {
       unawaited(s.saveProficiency([
         for (final t in writes) learning.ScriptProficiency.fromReport(t, learning.SelfReport.fluent),
@@ -603,6 +612,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       targets: all,
       baseline: _reads ? s.plainBaseline : s.baseline,
       reader: _reads ? s.handReader : null,
+      nearness: {for (final t in all) t: s.nearnessOf(t)},
       config: config,
       now: s.clock,
       profile: _learnerProfile,
@@ -2033,7 +2043,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final frame = _target.frame ?? LessonFrame.fitted(_target.surfaceWidth, _target.surfaceHeight);
     final ink = readInk(_target.inkStrokes, frame);
     if (ink.isEmpty) return;
-    final reached = hint.reached;
+    final reached = hint.reached, n = ++_checks;
     unawaited(hint.finish());
     _busy = true;
     notifyListeners();
@@ -2076,11 +2086,26 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           a = there;
         }
       }
+      // The big letter, where the small one is taught: no other letter.
+      if (word == null && !a.legible && twoShapes(item!.glyph) && turnedAlone(item.glyph) != null) {
+        final big = await s.gradeWord(
+          strokes: gradingStrokes(ink),
+          frame: gradingFrame(frame),
+          word: turnedCase(item.glyph)!,
+          style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
+          styleKey: style.id,
+          script: StyleProfile.defaultFor(info.gradingKey).script,
+          track: c.script,
+        );
+        // It is that one as it stands, not the small one again.
+        if (big.legible && big.otherCase.isEmpty) a = a.copyWith(otherCase: const [0]);
+      }
       final byEye = a.byEye;
       // The hand it was written in, where its record is kept.
       final written = (c.hand == null) == (a.otherHand == null) ? null : c.hand ?? second?.id ?? ScriptInfo.of(c.script).secondHand?.id;
-      // Reopened (or moved on) while grading: drop this verdict.
-      if (!identical(c, _card) || _detector.phase != CheckPhase.committed && _detector.phase != CheckPhase.recorded) {
+      // Reopened, rubbed out and checked again, or moved on while grading:
+      // drop this verdict.
+      if (!identical(c, _card) || n != _checks || _detector.phase != CheckPhase.committed && _detector.phase != CheckPhase.recorded) {
         return;
       }
       final now = s.clock();
@@ -2135,6 +2160,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           print: written == null,
           memory: _notes,
           itemKey: facts.itemKey,
+          spelling: word == null ? null : (at) => speltWord(word.text, at, lang: s.catalog.track(c.script)?.language?.tag ?? ''),
         ),
         facts: facts,
         untidy: untidy,
@@ -2304,7 +2330,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         notifyListeners();
       }
     } finally {
-      _busy = false;
+      if (n == _checks) _busy = false;
       notifyListeners();
     }
   }
