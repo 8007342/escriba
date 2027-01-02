@@ -44,6 +44,12 @@ M.languages = {
     joins = { '이면', '이라는', '인', '해', '해요', '해야지', '한', '하다', '하는', '드립니다', '드리겠습니다' } },
 }
 M.notes = latin
+
+-- The numbers of sentences and of further gaps, each below `most`: the app adds
+-- 4096 for a wider gap and 8192 for a whole sentence (lib/scribbles/steps.dart).
+M.most, M.gapsFrom = 4096, 12288
+-- In <lang>.<part>.jsonl the ids of each topic begin here.
+M.partsFrom = 101
 M.glosses = { 'en', 'es', 'fr' }
 
 -- What the app draws by itself (lib/scribbles/props.dart), by tag.

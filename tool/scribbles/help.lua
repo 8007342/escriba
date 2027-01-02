@@ -5,7 +5,8 @@
 --
 --   lua tool/scribbles/help.lua [--check] [--draft] [--read LANG FROM TO] [LANG ...]
 --
--- Reads   docs/research/scribbles/content/<lang>.jsonl, docs/research/scribbles/help/<lang>.txt
+-- Reads   docs/research/scribbles/content/<lang>.jsonl, docs/research/scribbles/help/<lang>.txt,
+--         and <lang>.<part>.jsonl, <lang>.<part>.txt beside them
 -- Writes  assets/scribbles/<lang>.<in>.json, one for each language that explains
 -- --check writes nothing and fails when the shipped files are out of date.
 -- --draft allows a pun whose note is still missing.
@@ -20,6 +21,7 @@
 --   > word | ...             a key word that tells the answer: only after it
 --   - word                   not a key word, though `words` has it
 --   = papá | papa            what the answer means
+--   =b mamá | maman          what the word of the gap b means, where no key word says it
 --   T text | text            a better translation than the gloss; `-` keeps the gloss
 --   !pun why | why | why     the note: pun, joke, untrue, misspelt, idiom, usage
 --   ~ word [reading] | ...   a word the note is about, as it is spelled, and its meaning
@@ -149,6 +151,19 @@ do
   end
 end
 
+-- Whether the key word `k` tells the answer `word`, which means `m`, to a reader of `g`.
+local function telling(l, g, k, word, m)
+  if l.solid and k.s:find(word, 1, true) or not l.solid and txt.gives(l, k.s, word) then return true end
+  local tells = {}
+  for _, src in ipairs { m and m[g] or '', word } do for _, x in ipairs(txt.words(src)) do if not small[g][x] then tells[#tells + 1] = x end end end
+  for _, x in ipairs(txt.words(k.m[g])) do
+    for _, t in ipairs(tells) do
+      if x == t or #t > 2 and (x == t .. 's' or x == t .. 'es' or t == x .. 's' or t == x .. 'es') then return true end
+    end
+  end
+  return false
+end
+
 ---------------------------------------------------------------- one language
 local notesHave = {}
 for _, f in ipairs(vocab.notes) do for c in pairs(cmap(root .. '/' .. f)) do notesHave[c] = true end end
@@ -176,17 +191,19 @@ local function one(l)
   end
 
   -- The writer's file.
-  local helped, block, line = {}, nil, 0
-  for s in ((slurp(source .. lang .. '.txt') or '') .. '\n'):gmatch('(.-)\n') do
+  local helped = {}
+  for _, file in ipairs(txt.sources(source, lang, 'txt')) do
+  local block, line = nil, 0
+  for s in (file.source .. '\n'):gmatch('(.-)\n') do
     line = line + 1
-    local where, c = lang .. '.txt:' .. line, s:sub(1, 1)
+    local where, c = file.name .. ':' .. line, s:sub(1, 1)
     if s:find('%S') and c ~= '#' then
       if c == '@' then
         local id, flags = s:match('^@(%S+)%s*(.*)$')
         id = lang .. '.' .. id
         if not number[id] then wrong(where, 'no sentence ' .. id) end
         if helped[id] then wrong(where, id .. ' stands here twice') end
-        block = { keys = {}, drop = {}, plays = {}, no = {}, where = where }
+        block = { keys = {}, drop = {}, plays = {}, no = {}, gaps = {}, where = where }
         helped[id] = block
         for f in flags:gmatch('%S+') do
           local g = f:match('^no:(%a+)$')
@@ -194,6 +211,7 @@ local function one(l)
           elseif g then block.no[g] = true else wrong(where, 'what is ' .. f) end
         end
       elseif not block then wrong(where, 'no sentence named')
+      elseif s:find('^=[b-z]%s') then block.gaps[s:sub(2, 2)] = columns(where, s:sub(3))
       elseif c == '=' then block.answer = columns(where, s:sub(2))
       elseif c == '-' then block.drop[trim(s:sub(2))] = true
       elseif s:sub(1, 2) == 'T ' and s:find('|', 1, true) then block.better = columns(where, s:sub(3))
@@ -220,9 +238,10 @@ local function one(l)
       end
     end
   end
+  end
 
   local sentences = {} -- those the build has shipped: the others have no number
-  for s in slurp(content .. lang .. '.jsonl'):gmatch('[^\r\n]+') do sentences[#sentences + 1] = json.decode(s) if not number[sentences[#sentences].id] then sentences[#sentences] = nil end end
+  for _, file in ipairs(txt.sources(content, lang, 'jsonl')) do for s in file.source:gmatch('[^\r\n]+') do sentences[#sentences + 1] = json.decode(s) if not number[sentences[#sentences].id] then sentences[#sentences] = nil end end end
 
   -- What a word has been said to mean in this language, when it is one thing.
   local known = {}
@@ -237,7 +256,7 @@ local function one(l)
 
   local out, total = {}, { keys = 0, answers = 0, notes = 0, plays = 0, shown = 0, after = 0, none = 0, better = 0, by = {} }
   for at, s in ipairs(sentences) do
-    local b = helped[s.id] or { keys = {}, drop = {}, plays = {}, no = {}, where = s.id }
+    local b = helped[s.id] or { keys = {}, drop = {}, plays = {}, no = {}, gaps = {}, where = s.id }
     -- Some verses mark the end of a line with a stroke (model.dart does the same).
     local text = s.text:gsub('%s*/%s+', '\n')
     local a = text:find('{}', 1, true)
@@ -287,6 +306,22 @@ local function one(l)
       guessed = m
     end
     if m then put(wordFrom, wordTo, m, true, true) end
+    -- What the words of the further gaps mean: a key word that is the same one,
+    -- or else what the writer says, or the topic word.
+    local gaps = {}
+    for _, g in ipairs(type(s.gaps) == 'table' and s.gaps ~= json.null and s.gaps or {}) do
+      local there, _, _, x, y = txt.gap(l, { text = text, answer = s.answer }, g)
+      if there then
+        local place
+        for i, k in ipairs(keys) do if not k.head and k.from == x and k.to == y then place = i end end
+        local means = b.gaps[g.id] or not place and taught[lang] and taught[lang][table.concat(txt.words(g.answer), ' ')] or nil
+        if place and b.gaps[g.id] then wrong(b.where, "'" .. g.answer .. "' is a key word already: no =" .. g.id) end
+        if not place and not means and not draft then wrong(s.id, "no meaning for the gap " .. g.id .. " '" .. g.answer .. "'") end
+        gaps[#gaps + 1] = { id = g.id, word = g.answer, place = place, m = place and keys[place].m or means or nil, from = x, to = y }
+        b.gaps[g.id] = nil
+      end
+    end
+    for g in pairs(b.gaps) do wrong(b.where, 'no gap ' .. g .. ' in the sentence') end
     if b.why and b.sort == 'pun' and #b.plays == 0 then wrong(b.where, 'a pun without the words it plays on') end
     if #b.plays > 0 and not b.why then wrong(b.where, 'words of a play without a note') end
     if s.kind == 'pun' and not b.why and not draft then wrong(s.id, 'a pun without a note') end
@@ -299,15 +334,8 @@ local function one(l)
         out[g] = out[g] or {}
         local ks = json.arr({})
         if g ~= lang then
-          local tells = {}
-          for _, src in ipairs { m and m[g] or '', word } do for _, x in ipairs(txt.words(src)) do if not small[g][x] then tells[x] = true end end end
           for _, k in ipairs(keys) do
-            local after = k.after or l.solid and k.s:find(word, 1, true) or not l.solid and txt.gives(l, k.s, word)
-            for _, x in ipairs(txt.words(k.m[g])) do
-              for t in pairs(tells) do
-                after = after or x == t or #t > 2 and (x == t .. 's' or x == t .. 'es' or t == x .. 's' or t == x .. 'es')
-              end
-            end
+            local after = k.after or telling(l, g, k, word, m)
             local flags, nth = (after and 1 or 0) + (k.answer and 2 or 0) + (k.head and 4 or 0), before(k.head and title or full, k.from, k.to)
             local r = json.arr({ k.s, k.m[g] })
             if flags > 0 or nth > 0 then r[3] = flags end
@@ -326,6 +354,18 @@ local function one(l)
           local ps = json.arr({})
           for i, p in ipairs(b.plays) do ps[i] = json.arr({ p.w, p.m and p.m[g] or '', p.read }) end
           row[4] = json.arr({ b.sort, b.why[g], ps })
+        end
+        if g ~= lang and #gaps > 0 then
+          local gs = json.arr({})
+          for i, x in ipairs(gaps) do
+            local tell = json.arr({})
+            for n, k in ipairs(keys) do
+              if not k.head and k.from <= x.to and k.to >= x.from or telling(l, g, k, x.word, x.m) then tell[#tell + 1] = n - 1 end
+            end
+            gs[i] = json.arr({ x.id, x.place and x.place - 1 or x.m and x.m[g] or json.null, tell })
+          end
+          if not row[4] then row[4] = json.null end
+          row[5] = gs
         end
         if g == cols[1] then
           if tr == 0 then total.none = total.none + 1 elseif tr ~= 1 then total.better = total.better + 1 end
@@ -359,6 +399,7 @@ for _, lang in ipairs(langs) do
       print(('@%s %s%d %s[%s]%s%s'):format(s.id:sub(#lang + 2), s.kind, s.level, h.full:sub(1, h.from - 1):gsub('\n', ' / '),
         s.answer, h.full:sub(h.to + 1):gsub('\n', ' / '), s.title ~= json.null and ' {' .. s.title .. '}' or ''))
       print('  ' .. (s.gloss.en or s.gloss.es):gsub('\n', ' / '))
+      for _, g in ipairs(type(s.gaps) == 'table' and s.gaps ~= json.null and s.gaps or {}) do print('  gap ' .. g.id .. ': ' .. g.answer) end
       print('  ' .. table.concat(ks, ', ') .. (#h.lost > 0 and ' LOST ' .. table.concat(h.lost, ', ') or '')
         .. (h.answer and ' =' .. (h.answer.en or h.answer.es) or ''))
     end

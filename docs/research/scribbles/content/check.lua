@@ -122,6 +122,7 @@ local kinds = set {"reminder", "list", "recipe", "fact", "joke", "pun", "riddle"
 local moods = set {"funny", "calm", "warm", "excited", "serious", "poetic"}
 local known = set {"id", "text", "answer", "blank", "item", "kind", "topics", "level", "mood", "title", "reading",
   "gloss", "words", "related", "draw", "check", "beta"}
+local maybe = set {"gaps", "translit", "title_translit"}
 local glossLangs = {"en", "es", "fr"}
 
 ---------------------------------------------------------------- text
@@ -174,14 +175,15 @@ end
 local function sentences(lang)
   local row = rows[lang]
   local all, ids = {}, {}
-  local name = lang .. ".jsonl"
-  local found = lines(here .. "/" .. name, name, function(s, where)
+  local part
+  local function each(s, where)
     if not isText(s.id) then return err(where, "no id") end
     where = s.id
     if ids[s.id] then err(where, "id used twice") end
     ids[s.id] = true
-    for k in pairs(s) do if not known[k] then err(where, "unknown field '" .. k .. "'") end end
+    for k in pairs(s) do if not known[k] and not maybe[k] then err(where, "unknown field '" .. k .. "'") end end
     for k in pairs(known) do if s[k] == nil then err(where, "field '" .. k .. "' is missing") end end
+    if part and (tonumber(s.id:match("(%d+)$")) or 0) < vocab.partsFrom then err(where, "the ids of a further file begin at ." .. vocab.partsFrom) end
     if not isText(s.text) or not isText(s.answer) then return err(where, "text or answer is empty") end
 
     local a, b = s.text:find("{}", 1, true)
@@ -194,6 +196,23 @@ local function sentences(lang)
     elseif s.blank ~= "word" then err(where, "blank is '" .. tostring(s.blank) .. "'") end
     if txt.cut(row, s.text, a, b) then err(where, "the gap is not a whole word") end
 
+    local names = {a = true}
+    for _, g in ipairs(s.gaps ~= null and s.gaps or {}) do
+      if not isText(g.answer) or not tostring(g.id):match("^[b-z]$") or names[g.id] then err(where, "a gap needs an answer and its own letter, b to z")
+      else
+        names[g.id] = true
+        local there, why = txt.gap(row, s, g)
+        if not there then err(where, why)
+        else
+          local x, y = there:find("{}", 1, true)
+          if txt.gives(row, there:sub(1, x - 1) .. " \u{2022} " .. there:sub(y + 1), g.answer) then err(where, "the text gives the gap '" .. g.answer .. "' away") end
+          if s.title ~= null and txt.gives(row, s.title, g.answer) then err(where, "the title gives the gap '" .. g.answer .. "' away") end
+        end
+        if g.item and g.item ~= null and not itemIds[g.item] then err(where, "the gap's item '" .. tostring(g.item) .. "' is not in assets/content") end
+      end
+    end
+    local unread = txt.unread(row, s)
+    if unread then err(where, unread) end
     if s.item ~= null and not itemIds[s.item] then err(where, "item '" .. tostring(s.item) .. "' is not in assets/content") end
     if not kinds[s.kind] then err(where, "kind '" .. tostring(s.kind) .. "'") end
     if not moods[s.mood] then err(where, "mood '" .. tostring(s.mood) .. "'") end
@@ -241,8 +260,12 @@ local function sentences(lang)
 
     local sh, count = shingles((s.text:gsub("{}", s.answer)))
     all[#all + 1] = {s = s, sh = sh, n = count}
-  end)
-  if not found then return end
+  end
+  for _, f in ipairs(txt.sources(here, lang, "jsonl")) do
+    part = f.part
+    lines(here .. "/" .. f.name, f.name, each)
+  end
+  if #all == 0 then return end
 
   for i = 1, #all do
     for j = i + 1, #all do

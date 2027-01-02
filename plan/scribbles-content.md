@@ -46,6 +46,9 @@ One JSON object per line in `docs/research/scribbles/content/<lang>.jsonl`.
 | draw | tags of drawings that suit it, and `avoid`: tags that would give the answer away |
 | check | for a fact: where it can be checked; else null |
 | beta | true for every language but English, Spanish and French |
+| gaps | optional: further words of the same sentence that may be asked for, each `{"id": "b", "answer": "..."}` (`openspec/changes/r4-content/design.md` D7) |
+| translit | optional: romaji for each part between two spaces, Japanese only (D8) |
+| title_translit | optional: the same for the title |
 
 `gloss` contains the answer's meaning, so the app may show it only at Hints Lots.
 
