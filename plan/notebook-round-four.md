@@ -114,6 +114,24 @@ sometimes, even when the guide is traced with great care.
     are word, a box for each word, several words. Regular Practice still teaches
     single letters of a new alphabet.
 
+67. Plenty of Scribbles in every language and for every topic one can pick. The
+    owner saw the same card twice within minutes of English. Causes found: about
+    390 a language over 33 topics, so 5 to 20 in most once letter gaps are gone;
+    and a change of topics deals a new deck that forgets what was shown.
+68. The quick settings and their icons are wonderful but unclear to someone who
+    did not ask for them: better context and icons. Design how learners discover
+    the menus and what they do (user journeys).
+69. Until a learner picks an ink colour and accent, each launch takes another one.
+70. The menus grow and overlap (auto-advance, auto-grade, settings shared by
+    several pages): make them clear, put like with like in shared menus.
+    Rearrange and regroup as needed.
+71. First launch, no history: the book opens and shows a circle with whiskers, a
+    very simple axolotl, then the red strokes that draw it. Who has drawn it once
+    knows how the app works; it goes on by itself. No language needed. The axolotl
+    is the Tlatoani's signature figure.
+72. The same axolotl in the quick settings shows speed, auto-advance, box size
+    and so on.
+
 Offered, not yet answered: a button "but I wrote it right!" that saves a refused
 word on the device, to be sent only by the learner's own choice.
 
@@ -136,6 +154,9 @@ Rules as in `plan/notebook-round-two-builders.md`. Worktree `r4-<name>`, branch
 | translations | 63 | `assets/content/` translations, `tool/i18n/` | now |
 | open-answers | 61, 62 | `docs/research/open-answers.md`, `lib/scribbles/answer_judge.dart`; the lists go into content's format | now |
 | capitals | 64 | `lib/grading/latin_word.dart`, capitals in every script that has them | now |
+| plenty | 67 | `lib/scribbles/deck.dart`; new sentences in files of its own | now |
+| journeys | 68 to 70, 72 | quick settings (`pages/quick/`), settings page, design first | now |
+| axolotl | 71 | new files for the first launch and the figure | now |
 | page | 46, 47, 48 to 53 and 65 (the page) | `lib/scribbles/` layout and hints, `scribble_page.dart` | after ink, with content's format |
 | whimsy | 57, 58 | drawings, `art*`, `doodles.dart`, `figures.dart`, the quick setting, card drawings | after the first ones |
 | feedback | 40 to 44 | `feedback.dart`, `teacher_note.dart`, `error_highlight.dart` | after the research and marks |
