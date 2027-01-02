@@ -6,6 +6,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
+import '../axolotl/first_launch.dart' show FirstLaunch;
 import '../audio/audio.dart' show letterSoundCue;
 import '../content/catalog.dart';
 import '../content/language.dart';
@@ -19,9 +20,10 @@ import 'services.dart';
 import 'view_models.dart';
 
 /// All five view models over one [AppServices].
-NotebookViewModels realViewModels(AppServices s) {
+NotebookViewModels realViewModels(AppServices s, {FirstLaunch? hello}) {
   final practice = PracticeController(s);
   return NotebookViewModels(
+    hello: hello,
     practice: practice,
     languages: RealLanguages(s),
     alphabets: RealAlphabets(

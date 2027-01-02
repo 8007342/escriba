@@ -621,7 +621,7 @@ void main() {
     }
 
     final ticks = s.profile.interests;
-    await page('hand');
+    await page('pace');
     await tap('quick-next-scribble-off');
     await page('eye');
     await tap('quick-scribble-hints-full');

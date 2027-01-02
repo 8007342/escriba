@@ -2,11 +2,12 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import 'rabbit.dart';
 import 'sketch.dart';
 import 'theme.dart';
 
 /// The small ballpoint drawings of the settings tabs.
-enum DrawnIcon { pen, hand, mouth, eye, bulb, book, sliders }
+enum DrawnIcon { pen, hand, mouth, eye, bulb, book, sliders, rabbit }
 
 /// [icon] drawn in ballpoint on a square of [size].
 class DrawnIconView extends StatelessWidget {
@@ -48,6 +49,8 @@ class DrawnIconPainter extends CustomPainter {
         _book(canvas, line, thin);
       case DrawnIcon.sliders:
         _sliders(canvas, line);
+      case DrawnIcon.rabbit:
+        paintRabbit(canvas, RabbitPose.face, color);
     }
     canvas.restore();
   }

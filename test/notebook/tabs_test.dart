@@ -103,7 +103,7 @@ void main() {
   }
 
   test('the tabs stand apart, in the order of their pages, a fingertip each', () {
-    for (final size in sizes) {
+    for (final size in [...sizes, const Size(744, 1133), const Size(1133, 744), const Size(1024, 768)]) {
       for (final left in [false, true]) {
         for (final scribbles in [false, true]) {
           final layout = NotebookLayout.of(size, leftHanded: left);
@@ -132,14 +132,14 @@ void main() {
     testWidgets('from any tab to any tab is one turn, by their order, at $size ${left ? 'left' : 'right'}', (t) async {
       await open(t, size, left: left);
       const order = [
-        'scribble-sticker', 'tab-practice-pen', 'tab-practice-hand', 'tab-practice-voice', 'tab-practice-eye', 'tab-practice-ideas', //
+        'scribble-sticker', 'tab-practice-pen', 'tab-practice-hand', 'tab-practice-pace', 'tab-practice-voice', 'tab-practice-eye', 'tab-practice-ideas', //
         'tab-practice-start', 'tab-practice-sofar', 'practice-mode-mix', 'practice-mode-letters', //
         'tab-alphabets', 'tab-languages', 'tab-progress', 'tab-settings',
       ];
       Finder tab(String id) => find.byKey(Key(id));
       var at = order.indexOf('practice-mode-mix');
       // Every distance, both ways.
-      for (final to in [0, 9, 1, 13, 5, 8, 9, 8, 3, 12, 4, 6, 10, 2, 11, 7, 0, 13]) {
+      for (final to in [0, 10, 1, 14, 6, 9, 10, 9, 4, 13, 5, 7, 11, 3, 2, 12, 8, 0, 14]) {
         await t.tap(tab(order[to]));
         await t.pump();
         await t.pump(const Duration(milliseconds: 100));
@@ -258,7 +258,7 @@ void main() {
                           viewModels: vms,
                           leaf: leaf,
                           side: half,
-                          tabs: size.width < 400 ? PracticeLeaf.settings : const [],
+                          tabs: side == PageSide.single && size.width < 600 ? PracticeLeaf.settings : const [],
                         ),
                       ),
                     ),

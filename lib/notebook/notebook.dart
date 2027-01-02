@@ -189,7 +189,32 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
       if (s != AnimationStatus.completed) return;
       setState(_landed);
       _tellCardShown();
+      if (!_hello && _tabsOut.value < 1) _tabsOut.forward();
     });
+
+  /// Whether the axolotl of the first launch is open: a page without tabs.
+  bool get _hello => _leaf == PracticeLeaf.hello && _section == Section.practice;
+
+  /// The tabs, tucked in while it is, come out once it has turned away.
+  late final AnimationController _tabsOut;
+  AnimationController _tabsAt() => AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 450),
+    value: _hello ? 0 : 1,
+  );
+
+  /// Turns to the axolotl, or from it to the card.
+  void _helloMoved() {
+    final hello = widget.viewModels.hello!;
+    if (hello.due == _hello) return;
+    if (hello.due) {
+      _tabsOut.value = 0;
+      return goTo(Section.practice, leaf: PracticeLeaf.hello);
+    }
+    // What the drawing told counts from the new page on.
+    _turn((section: Section.practice, leaf: PracticeLeaf.now), change: hello.applyTells);
+    if (reduceMotion(context)) _tabsOut.value = 1;
+  }
 
   /// The pages that turn away, as they looked.
   Map<PageSide, ui.Image> _leaving = const {};
@@ -225,10 +250,12 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
+    _tabsOut = _tabsAt();
     _tellCardShown();
     widget.reveal?.addStatusListener(_revealed);
     widget.viewModels.practice.addListener(_focusMoved);
     widget.viewModels.practice.scribbles?.addListener(_focusMoved);
+    widget.viewModels.hello?.addListener(_helloMoved);
     _focus = _focusNow();
   }
 
@@ -248,6 +275,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
     final practice = widget.viewModels.practice;
     final lies = (widget.reveal?.isCompleted ?? true) && _from == null;
     practice.setCardShown(lies && _section == Section.practice && _leaf == PracticeLeaf.now);
+    widget.viewModels.hello?.shown.value = lies && _hello;
     final covered = _isSettings(_here);
     practice.scribbles?.setShown(
       open: lies && !covered,
@@ -264,11 +292,12 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
 
   /// [child] moved by [hidden] while [Notebook.reveal] is at 0.
   Widget _slideOut(Offset hidden, Widget child) {
-    final reveal = widget.reveal;
-    if (reveal == null) return child;
+    final reveal = widget.reveal ?? kAlwaysCompleteAnimation;
+    if (widget.reveal == null && widget.viewModels.hello == null) return child;
     return AnimatedBuilder(
-      animation: reveal,
-      builder: (context, child) => Transform.translate(offset: hidden * (1 - reveal.value), child: child),
+      animation: Listenable.merge([reveal, _tabsOut]),
+      builder: (context, child) =>
+          Transform.translate(offset: hidden * (1 - math.min(reveal.value, Curves.easeOutCubic.transform(_tabsOut.value))), child: child),
       child: child,
     );
   }
@@ -376,6 +405,8 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
     widget.viewModels.practice.removeListener(_focusMoved);
     widget.viewModels.practice.scribbles?.removeListener(_focusMoved);
     widget.reveal?.removeStatusListener(_revealed);
+    widget.viewModels.hello?.removeListener(_helloMoved);
+    _tabsOut.dispose();
     widget.viewModels.practice
       ..setCardShown(false)
       ..scribbles?.setShown(open: false, here: true);
@@ -389,6 +420,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
     return LayoutBuilder(
       builder: (context, c) {
         final layout = NotebookLayout.of(c.biggest, leftHanded: _leftHanded);
+        _oneSettingsTab = settingsShareOneTab(layout);
         return SizedBox.fromSize(
           size: c.biggest,
           child: Stack(
@@ -407,12 +439,13 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
                   ),
                 ),
               ),
-              ..._edgeTabs(layout),
-              ..._sectionTabs(layout, under: true),
+              if (!_hello) ..._edgeTabs(layout),
+              if (!_hello) ..._sectionTabs(layout, under: true),
               ..._pages(layout),
-              ..._touches(layout, c.biggest),
-              ...scribblesOver(layout, this),
-              Positioned.fill(
+              if (!_hello) ..._touches(layout, c.biggest),
+              if (!_hello) ...scribblesOver(layout, this),
+              // Its notes wait until the axolotl is drawn.
+              if (!_hello) Positioned.fill(
                 child: TabNotes(
                   practice: widget.viewModels.practice,
                   page: layout.pages.first,
@@ -426,7 +459,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
                   onOpen: openPracticeLeaf,
                 ),
               ),
-              if (_from == null) ..._sectionTabs(layout, under: false),
+              if (_from == null && !_hello) ..._sectionTabs(layout, under: false),
               _spiral(layout),
               ..._dogEars(layout),
             ],
@@ -439,6 +472,9 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
   bool get _leftHanded => widget.viewModels.practice.quickSettings.pen.leftHanded;
 
   // ------------------------------------------------------------------ pages
+
+  /// The pages of the settings are chosen on the page itself.
+  bool _oneSettingsTab = false;
 
   Widget _page(NotebookPlace p, PageSide side) {
     final s = p.section;
@@ -457,7 +493,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
           onPracticeLeaf: (leaf) => openPracticeLeaf(leaf),
           onBack: backToExercise,
           onSection: (s) => goTo(s),
-          settingsTabs: side == PageSide.single && MediaQuery.sizeOf(context).width < 600
+          settingsTabs: side != PageSide.right && _oneSettingsTab
               ? PracticeLeaf.settings
               : const [],
         ),

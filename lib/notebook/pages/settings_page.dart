@@ -54,7 +54,8 @@ class _SettingsPageState extends State<SettingsPage> {
           const Heading('How it works for me', highlight: NotebookPalette.yellow),
           for (final (leaf, icon, text) in const [
             (PracticeLeaf.pen, DrawnIcon.pen, 'my pen and its ink'),
-            (PracticeLeaf.hand, DrawnIcon.hand, 'my hand, the box, checking, going on'),
+            (PracticeLeaf.hand, DrawnIcon.hand, 'left or right hand, finger, box size'),
+            (PracticeLeaf.pace, DrawnIcon.rabbit, 'checking and going on'),
             (PracticeLeaf.voice, DrawnIcon.mouth, 'what is read aloud'),
             (PracticeLeaf.eye, DrawnIcon.eye, 'hints, and notes on my writing'),
             (PracticeLeaf.ideas, DrawnIcon.book, 'languages and topics'),

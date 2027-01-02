@@ -3,10 +3,10 @@
 ## ADDED Requirements
 
 ### Requirement: One place for each setting
-Every setting SHALL stand on exactly one page, under ink, hand, voice, help or topics. A setting that works only on cards or only on Scribbles SHALL say so.
+Every setting SHALL stand on exactly one page, under ink, hand, pace, voice, help or topics. A setting that works only on cards or only on Scribbles SHALL say so.
 
 #### Scenario: Nothing should go on by itself
-- **WHEN** a learner opens "hand"
+- **WHEN** a learner opens "pace"
 - **THEN** going on is there for cards and for Scribbles, side by side
 
 ### Requirement: Tabs say their name
@@ -14,25 +14,29 @@ Where the top edge is high enough, each settings tab SHALL show its name with it
 
 #### Scenario: A phone
 - **WHEN** a learner opens the shared tab
-- **THEN** the five pages are there with drawing and name
+- **THEN** the six pages are there with drawing and name
 
 ### Requirement: A note once
 At the moment a page would help, a note MAY come from its tab. It SHALL NOT come while the pen is down, SHALL take no touch outside itself, SHALL leave at the next touch, and SHALL NOT come again once its page was opened or one of its settings changed.
 
 #### Scenario: Checked too soon
-- **WHEN** a check by itself refuses the writing and "hand" was never opened
+- **WHEN** a check by itself refuses the writing and "pace" was never opened
 - **THEN** a note by that tab says where the wait is
 
 #### Scenario: Known
-- **WHEN** the learner has opened "hand"
+- **WHEN** the learner has opened "pace"
 - **THEN** no note comes from it any more
 
 ### Requirement: A live example
-On ink, hand, voice and help a small figure SHALL show what the settings do, drawn with them and with their real waits. It SHALL play once when the page opens and once after a change, and SHALL draw no frame after that. With reduced motion it SHALL be a still picture.
+On ink, hand, pace, voice and help a small figure SHALL show what the settings do, drawn with them and with their real waits. It SHALL play once when the page opens and once after a change, and SHALL draw no frame after that. With reduced motion it SHALL be a still picture.
 
 #### Scenario: A longer wait
 - **WHEN** the learner circles "patient"
 - **THEN** the example plays again and its tick comes later
+
+#### Scenario: The rabbit
+- **WHEN** the learner circles "patient", "normal" or "quick" on "pace"
+- **THEN** the rabbit sits, hops or dashes while the check waits, and then is still
 
 ### Requirement: Another ink until one is picked
 Until the learner picks an ink or an accent, each launch SHALL write in another pair. Each SHALL be readable on the paper and SHALL NOT look like the teacher's red, to colour-blind eyes too. A pick SHALL stay.

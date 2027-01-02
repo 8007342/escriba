@@ -64,19 +64,20 @@ Back is the same for all: "back" at the top of the page, or any exercise's tab; 
 
 ## 3. The groups
 
-Five, because a sixth tab has no room on a small iPad, and because each answers one question.
+Six, each for one question. The owner decided on the sixth, "pace", with a rabbit (§8).
 
 | tab | the question | holds | moved here |
 |---|---|---|---|
 | ink (pen) | what do I write with? | tip, width, pressure, tilt, ink, drops | |
-| hand (hand) | how do I write, and what happens when I lift the pen? | left handed, finger, box size; check, wait; next card, next Scribble | box size from the eye, next Scribble from the bulb |
+| hand (hand) | how do I write? | left handed, finger, box size | box size from the eye |
+| pace (rabbit) | what happens when I lift the pen, and how soon? | check, wait; next card, next Scribble | checking and the next card from the hand, next Scribble from the bulb |
 | voice (mouth) | what do I hear? | mute, words, letters, speed, better voices | |
 | help (eye) | what am I shown? | hint speed, how far they go, the notes a Scribble opens with; calligraphy, my style, shine | the notes from the bulb |
 | topics (open book) | what do I practise? | languages now, this word in another language, Scribbles from, topics | the languages from the mouth |
 
 Words say where a thing works: "next card", "next Scribble", "box on cards". While checking by itself is off, the wait is pale; it can still be chosen. The bulb leaves the edge and stays what it is on a Scribble: a hint.
 
-Settings keeps what is about the app and not about writing: the ways to all five, install, my speed, my data (the sharing switch goes there), erase, beta, thanks. The run's first page keeps its sentence about checking, which now leads to "hand".
+Settings keeps what is about the app and not about writing: the ways to all six, install, my speed, my data (the sharing switch goes there), erase, beta, thanks. The run's first page keeps its sentence about checking, which now leads to "pace".
 
 **Room for what comes.** Whimsicalness: a row on topics, over the topics. Transliteration: a row on help, under the notes of a Scribble. Scratch-out: a tick on hand, if it ever needs one. The topics and the axolotl give way first, so a phone stays one page.
 
@@ -92,8 +93,8 @@ A strip of paper with one line in ballpoint and an arrow slides from under a tab
 
 | tab | moment | says |
 |---|---|---|
-| hand | a check came by itself and refused | checked too soon? the wait is here |
-| hand | a page went on by itself, the second time | it turns by itself. or not: here |
+| pace | a check came by itself and refused | checked too soon? the wait is here |
+| pace | a page went on by itself, the second time | it turns by itself. or not: here |
 | help | the strokes came by themselves, the second time | more help, or less: here |
 | voice | a word was read aloud, the second time | louder, slower, silent: here |
 | ink | not picked yet, from the second launch on, after the first verdict | a new ink each time, until I pick one here |
@@ -106,7 +107,8 @@ It never comes while the pen is down, leaves at the next touch or after nine sec
 `MenuExample` (`pages/quick/example.dart`) draws the figure with the learner's own settings, with the real waits. It plays once when the page opens and once after each change, then lies still; with reduced motion only the last picture is there.
 
 - ink: written on the paper to try, with this tip, width, ink and glitter. It goes when the learner writes there.
-- hand: the box in its size, the pen from the left or the right, then the arc of the wait, the tick, and the corners of a card and a Scribble that turn or do not.
+- hand: the box in its size, and the pen, and the finger if it writes, on the side of the hand.
+- pace: the arc of the wait, the tick, and the corners of a card and a Scribble that turn or do not; below them the rabbit (§8).
 - voice: the axolotl speaks, and its words light up at the chosen speed; muted, it is crossed out.
 - help: the box goes blank, glimpse, shape, red strokes, as fast and as far as chosen; beside it a Scribble with no, few or many notes.
 
@@ -117,3 +119,13 @@ It never comes while the pen is down, leaves at the next touch or after nine sec
 `launchInks` lists pairs of an ink and a glitter in which hue neighbours are far apart. Each ink has at least 4.5 to 1 on the paper, 3 to 1 where it glitters most, and keeps a clear distance from the teacher's red and amber to normal, red-blind, green-blind and blue-blind eyes; a test works that out. The place in the list is the pref `ink.launch`, so nothing is written to the learner's settings.
 
 **Picked** means that `pen` has a stored `color`. Circling an ink or a drop, also the one already there, stores both for good. Changing the tip or the hand no longer stores a colour that nobody chose. Who has a stored pen from before keeps it, also if it is blue-black: nothing set may change. Until then the circle is in pencil.
+
+## 8. Pace and its rabbit
+
+**How soon hints come stays on help.** It means nothing without how far they go, which stands beside it, and its example is there. Who wants help sooner looks for help.
+
+**The drawing.** Five were drawn and looked at in the size of a tab (`docs/ux/rabbit/versions.png`, from `tool/rabbit/versions_shots_test.dart`). Ears up, from the front, is a rabbit at 24 pixels. Ears down became a dog, a folded ear became a tangle, and a whole body is too small there. It has the dot eyes, the cheeks and the smile of the axolotl, and no whiskers, so it is no cat.
+
+**On the page** it runs on the ground below the example. It sits for "patient", hops for "normal" and dashes for "quick", and takes as long from the box to the tick as the check really waits. After a change of what comes next it goes on to the pages: sitting for "slowly" and "I turn", dashing for "quickly". Then it stays where it is. With reduced motion it is there at once.
+
+**Room.** Six tabs, the Scribbles label and four modes stand side by side where the page is at least 600 wide (an iPad mini upright), or 410 for each page of a spread. In smaller windows and on phones the settings share one tab, and the six stand in a row on the page. Before, that began at 530: eleven tabs would have left the modes too narrow to read. The order is from the tool to the content: ink, hand, pace, voice, help, topics. Mint is used by no other tab.
