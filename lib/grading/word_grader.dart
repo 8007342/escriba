@@ -662,7 +662,8 @@ class WordGrader {
     final form = flatForm(word);
     if (form == word) return c;
     final flat = WordComparison.of(strokes, frame, await renderer.renderWord(form, style, styleKey: styleKey), t);
-    return flat != null && (flat.passes(t) || flat.match > c.match + 0.05) ? flat : c;
+    // (The second chance must be a clear one.)
+    return flat != null && flat.match > c.match + 0.05 && (!flat.passes(t) || flat.worst >= 0.75) ? flat : c;
   }
 
   static Map<String, Object> _measures(WordComparison? c) => c == null

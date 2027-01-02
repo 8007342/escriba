@@ -139,16 +139,20 @@ class ReferenceMask {
     final comps = [for (final c in connectedComponents(src, eight: false)) if (c.length > 20) c]..sort((a, b) => b.length - a.length);
     if (comps.length < 2) return null;
     Bounds of(List<int> c) => Bounds.of([for (final i in c) P2(i % src.width + 0.5, i ~/ src.width + 0.5) * detailScale])!;
-    final small = <P2>[], rest = <P2>[], ink = <P2>[];
-    for (final (i, c) in comps.indexed) {
-      final b = of(c), corners = [P2(b.minX, b.minY), P2(b.maxX, b.maxY)];
-      (i > 0 && math.max(b.width, b.height) < 0.45 * em! ? small : rest).addAll(corners);
-      if (corners.every(small.contains)) ink.addAll([for (final j in c) P2(j % src.width + 0.5, j ~/ src.width + 0.5)]);
+    final small = <P2>[], ink = <P2>[], bare = src.copy();
+    for (final c in comps.skip(1)) {
+      final b = of(c);
+      if (math.max(b.width, b.height) >= 0.45 * em!) continue;
+      small.addAll([P2(b.minX, b.minY), P2(b.maxX, b.maxY)]);
+      for (final j in c) {
+        bare.data[j] = 0;
+        ink.add(P2(j % src.width + 0.5, j ~/ src.width + 0.5));
+      }
     }
     if (small.isEmpty) return null;
     // The pen's way, not the edge of its ink.
-    final b = Bounds.of(rest)!, pen = strokeWidth / 2, x = math.min(pen, b.width / 2), y = math.min(pen, b.height / 2);
-    return (body: Bounds(b.minX + x, b.minY + y, b.maxX - x, b.maxY - y), marks: Bounds.of(small)!, lean: leanOf(ink), last: 0);
+    final body = Bounds.of(zhangSuenThin(hiRes == null ? bare : downsample(bare, kHiResFactor)).points);
+    return body == null ? null : (body: body, marks: Bounds.of(small)!, lean: leanOf(ink), last: 0);
   }();
 
   /// The letter size for [apart], in grid pixels.

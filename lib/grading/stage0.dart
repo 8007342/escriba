@@ -368,7 +368,7 @@ class Stage0Verifier {
 
   /// Which strokes of an attempt are the dots of [ref], once per attempt.
   static Set<int> dotStrokes(List<List<P2>> grid, ReferenceMask ref) =>
-      (_dotSplits[grid] ??= {}).putIfAbsent(ref, () => dotStrokesOf(grid, ref.letter!.skeletonBounds!, ref.em!));
+      (_dotSplits[grid] ??= {}).putIfAbsent(ref, () => withoutPieces(grid, dotStrokesOf(grid, ref.letter!.skeletonBounds!, ref.em!), ref.dots, ref.em!));
 
   /// The dots of the attempt [grid] for [ref]: the strokes, their letter size,
   /// how many there are, and whether all are where they belong.

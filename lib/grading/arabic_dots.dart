@@ -132,6 +132,22 @@ Set<int> dotStrokesOf(List<List<P2>> strokes, Bounds body, double em) {
   return dots;
 }
 
+/// [dots] of [strokes] without the pieces of a letter written in several
+/// strokes: too large for a tap, and on a stroke of the letter (ش, ظ). Only when
+/// there are more than the [want] dots.
+Set<int> withoutPieces(List<List<P2>> strokes, Set<int> dots, int want, double em) {
+  final left = {...dots};
+  bool enough() => areDots([for (final i in left) strokes[i]], want, em);
+  while (left.length > 1 && !enough()) {
+    final piece = left.where((i) =>
+        _extent(strokes[i]) > DotSizes.tap * em &&
+        strokes.indexed.any((o) => !left.contains(o.$1) && strokes[i].any((p) => o.$2.any((q) => q.distanceTo(p) < 0.1 * em)))).firstOrNull;
+    if (piece == null) return dots;
+    left.remove(piece);
+  }
+  return enough() ? left : dots;
+}
+
 /// Whether [s] is the other half of the letter [body]: too large for a dot, and
 /// one of its ends on the letter.
 bool _joins(List<P2> s, List<P2> body, double em) =>
