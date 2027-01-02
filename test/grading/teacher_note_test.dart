@@ -1,6 +1,7 @@
 // The teacher's one sentence (`r2-feedback`): which fault is spoken of, what
 // is marked, when it says that it does not know, and when it says that a fault
 // is gone.
+import 'package:escriba/app/note_texts.dart' show noteText;
 import 'package:escriba/grading/grading_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -44,6 +45,24 @@ const all = [left, right, bar];
 List<List<P2>> warp(P2 Function(P2) f) => [for (final s in all) [for (final p in s) f(p)]];
 
 void main() {
+  test('a wrong letter of a Korean syllable is named', () {
+    TeacherNote? of(String text, String other, {Map<String, double> looks = const {}}) => chooseNote(
+      Assessment(
+        legible: false,
+        scores: const Stage0Scores(shape: .8, proportion: .8, position: .9, coverage: .9, extraInk: 0, match: .8),
+        feedbackKeys: const [FeedbackKeys.confusable],
+        confusedWith: other,
+        confusableMatches: looks,
+      ),
+      NoteContext(text: text, script: 'hang', ink: const [[P2(0, 0), P2(50, 50)]]),
+    );
+    final n = of('고', '구')!;
+    expect((n.id, n.letter, n.other), (NoteId.readsAs, 'ㅗ', 'ㅜ'));
+    expect(noteText(n), 'This ㅗ reads as ㅜ. The short line goes above.');
+    expect(noteText(of('각', '가')!), 'This reads as 가, not 각. Compare it with the green model.', reason: 'a letter is missing');
+    expect(of('고', '구', looks: {'구': .1})!.id, NoteId.different, reason: 'only a likeness of the whole');
+  });
+
   test('a part that is missing is named, and dashed where it belongs', () {
     final n = chooseNote(letter(missing: const [bar]), at(const [left, right]))!;
     expect((n.id, n.tone), (NoteId.missingPart, NoteTone.red));
