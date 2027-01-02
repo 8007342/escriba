@@ -101,6 +101,9 @@ sometimes, even when the guide is traced with great care.
 63. A few English and Spanish cards had translations that were a bit off. Check
     all our translations with local models.
 
+64. Capitals in the Latin alphabet: refused at times, and it is not clear when a
+    word expects one. Say so, and accept what is right.
+
 Offered, not yet answered: a button "but I wrote it right!" that saves a refused
 word on the device, to be sent only by the learner's own choice.
 
@@ -122,6 +125,7 @@ Rules as in `plan/notebook-round-two-builders.md`. Worktree `r4-<name>`, branch
 | content | 48 to 51 (the words), 53 (which kind) | `docs/research/scribbles/content/`, `tool/scribbles/`, `assets/scribbles/`, `lib/scribbles/model.dart` | now |
 | translations | 63 | `assets/content/` translations, `tool/i18n/` | now |
 | open-answers | 61, 62 | `docs/research/open-answers.md`, `lib/scribbles/answer_judge.dart`; the lists go into content's format | now |
+| capitals | 64 | `lib/grading/latin_word.dart`, capitals in every script that has them | now |
 | page | 46, 47, 48 to 53 (the page) | `lib/scribbles/` layout and hints, `scribble_page.dart` | after ink, with content's format |
 | whimsy | 57, 58 | drawings, `art*`, `doodles.dart`, `figures.dart`, the quick setting, card drawings | after the first ones |
 | feedback | 40 to 44 | `feedback.dart`, `teacher_note.dart`, `error_highlight.dart` | after the research and marks |
