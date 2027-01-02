@@ -124,7 +124,7 @@ R Begin with your name. | Empieza con tu nombre. | Commence par ton nom.
 !idiom To turn over a new leaf means to start again and do better. A leaf is also a sheet of a book. | «Turn over a new leaf» es empezar de nuevo y hacerlo mejor. «Leaf» es hoja, también la de un libro. | « Turn over a new leaf », c'est repartir du bon pied. « Leaf », c'est une feuille, aussi celle d'un livre.
 
 @art_books,feelings haiku 5 poetic book,rain
-<Last=última=dernière> page. Outside, {rain=lluvia=pluie}. / The people I have <lived=vivido=vécu> with / [close=cierran=ferment] their paper [door=puerta=porte].
+<Last=última=dernière> {page=página=page}. Outside, <rain=lluvia=pluie>. / The people I have <lived=vivido=vécu> with / [close=cierran=ferment] their paper [door=puerta=porte].
 G Última página. Fuera, lluvia. / La gente con la que he vivido / cierra su puerta de papel. | Dernière page. Dehors, la pluie. / Les gens avec qui j'ai vécu / ferment leur porte de papier.
 R I miss them already. | Ya los echo de menos. | Ils me manquent déjà.
 

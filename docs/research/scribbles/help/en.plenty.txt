@@ -50,7 +50,7 @@
 = tarde | tard
 !idiom To turn over a new leaf means to start again and do better. A leaf is also a sheet of a book. | «Turn over a new leaf» es empezar de nuevo y hacerlo mejor. «Leaf» es hoja, también la de un libro. | « Turn over a new leaf », c'est repartir du bon pied. « Leaf », c'est une feuille, aussi celle d'un livre.
 @art_books.110
-= lluvia | pluie
+= página | page
 @astronomy.101
 = la luna | la lune
 @astronomy.102
@@ -145,7 +145,7 @@
 @cooking.110
 = microondas | micro-ondes
 @cooking.111
-= zanahoria | carotte
+= canción | chanson
 @crochet_knitting.101
 = oveja | mouton
 @crochet_knitting.102
@@ -157,7 +157,7 @@
 @crochet_knitting.105
 = dos | deux
 @crochet_knitting.106
-= junio | juin
+= calcetín | chaussette
 !joke Winter wool is thick and summer wool is thin: the pair does not match. | La lana de invierno es gruesa y la de verano fina: los dos no hacen pareja. | La laine d'hiver est épaisse et celle d'été fine : la paire ne va pas ensemble.
 @crochet_knitting.107
 = bufanda | écharpe
@@ -173,7 +173,7 @@
 = lavar | laver
 !joke Wool that is washed hot gets much smaller. | La lana lavada con agua caliente encoge mucho. | La laine lavée à l'eau chaude rétrécit beaucoup.
 @crochet_knitting.112
-= alféizar | rebord de la fenêtre
+= nieve | neige
 @holidays.101
 = cumpleaños | anniversaire
 @holidays.102
@@ -192,7 +192,7 @@
 @holidays.108
 = ruido | bruit
 @holidays.109
-= marzo | mars
+= pájaro | oiseau
 @holidays.110
 = fuegos artificiales | feux d'artifice
 @music.101
@@ -226,11 +226,11 @@
 @clothing.101
 = botas | bottes
 @clothing.102
-= camisa | chemise
+= botón | bouton
 @clothing.103
-= favoritos | préféré
+= bolsillo | poche
 @clothing.104
-= chaqueta | veste
+= corbata | cravate
 @physics.101
 = noche | nuit
 @physics.102
@@ -243,7 +243,7 @@
 = arcoíris | arc-en-ciel
 @physics.106
 = seguro | sûr
-!usage It is the fridge talking: its light goes out when the door closes. | Habla la nevera: su luz se apaga al cerrar la puerta. | C'est le frigo qui parle : sa lumière s'éteint quand on ferme la porte.
+!usage It is the fridge talking: its light goes out when the door closes. | Habla el refrigerador: su luz se apaga al cerrar la puerta. | C'est le frigo qui parle : sa lumière s'éteint quand on ferme la porte.
 @physics.107
 = alto | haut
 @physics.108
@@ -283,7 +283,7 @@
 = postes de la portería | poteaux de but
 !idiom To move the goalposts means to change the rules after the game has begun. | «Mover los postes de la portería» es cambiar las reglas cuando el juego ya ha empezado. | « Déplacer les poteaux de but », c'est changer les règles une fois le jeu commencé.
 @work.101
-= trabajo | travail
+= café | café
 @work.102
 = panadero | boulanger
 @work.103
@@ -351,14 +351,15 @@
 @money_shopping.105
 = la felicidad | le bonheur
 @gardening.101
-= flores | fleurs
+= llorando | pleures
 @gardening.102
 = las lombrices | les vers de terre
 @gardening.103
 = rojos | rouges
 !joke Tomatoes go red when they are ripe. People go red when they are embarrassed. | Los tomates se ponen rojos al madurar. La gente, cuando le da vergüenza. | Les tomates rougissent quand elles sont mûres. Les gens, quand ils sont gênés.
 @gardening.104
-= detrás de | derrière
+= jardín | jardin
+mint | menta | menthe
 !joke Mint grows so fast that it soon leaves the garden. | La menta crece tan deprisa que pronto sale del jardín. | La menthe pousse si vite qu'elle sort bientôt du jardin.
 @gardening.105 no
 = cosa | truc
@@ -387,9 +388,9 @@
 @countries.102
 = México | au Mexique
 @countries.103
-= Islandia | Islande
+= libros | livres
 @countries.104
-= fútbol | football
+= Argentina | l'Argentine
 @business.101
 = cuenta | addition
 @business.102

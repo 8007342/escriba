@@ -1,0 +1,432 @@
+# Made by tool/scribbles/plenty.lua from ../plenty: change it there.
+@actions.101
+= to walk | marcher
+@actions.102
+= running, to run | courir
+@actions.103
+= switch off | éteindre
+@actions.104
+= practising | m'entraîne
+@actions.105
+= bite | mordre
+@actions.106
+= dance | danse
+@actions.107
+= hug | câlin
+@actions.108
+= is coming | arrive
+!joke She says she is on her way, but the shower tells that she has not left home. | Elle dit qu'elle arrive, mais la douche montre qu'elle n'est pas encore partie.
+@actions.109
+= potatoes | pommes de terre
+@actions.110
+= waiting | attendre
+@art_books.101
+= I draw | je dessine
+@art_books.102
+= book | livre
+@art_books.103
+= green | vert
+@art_books.104
+= painted | ai peintes
+@art_books.105
+= times | fois
+@art_books.106
+= empty | vide
+!joke The grass has been eaten, and a cow does not stay where there is no grass: so the picture is white. | L'herbe est mangée, et une vache ne reste pas là où il n'y a plus d'herbe : le tableau est donc blanc.
+@art_books.107
+= truth | vérité
+@art_books.108
+= paper | papier
+!idiom The saying means that you can write anything, true or not: paper does not complain. | Ce dicton veut dire qu'on peut tout écrire, vrai ou faux : le papier ne se plaint pas.
+@art_books.109
+= leaf, page | feuille
+!pun Hoja is both a leaf of a tree and a page of a book. | « Hoja », c'est la feuille d'un arbre et celle d'un livre.
+~ hoja | a leaf of a tree | une feuille d'arbre
+~ hoja | a sheet or page of a book | une feuille de papier, une page
+@astronomy.101
+= window | fenêtre
+@astronomy.102
+= stars | étoiles
+@astronomy.103
+= red | rouge
+@astronomy.104
+= space | espace
+@astronomy.105
+= moon | lune
+@astronomy.106
+= planet | planète
+!usage In 2006 astronomers decided that Pluto is a dwarf planet. | En 2006, les astronomes ont décidé que Pluton est une planète naine.
+@astronomy.107
+= telescope | télescope
+@astronomy.108
+= planets | planètes
+@astronomy.109
+= moon | lune
+!idiom Pedir la luna, to ask for the moon, means to ask for something impossible. | « Pedir la luna », demander la lune, c'est demander l'impossible.
+@astronomy.110
+= night | nuit
+@biology.101
+= water | eau
+@biology.102
+= chick | poussin
+@biology.103
+= bones | os
+@biology.104
+= spider | araignée
+@biology.105
+= seeds | graines
+@biology.106
+= microscope | microscope
+@biology.107
+= hearts | cœurs
+@biology.108
+= oxygen | oxygène
+@biology.109
+= nose | nez
+@biology.110
+= heart | cœur
+@biology.111
+= half a | la moitié d'un
+!joke If there is only half of it, the other half has been eaten. | S'il n'en reste que la moitié, l'autre a été mangée.
+@biology.112
+= cactus | cactus
+@colors_shapes.101
+= red | rouge
+@colors_shapes.102
+= black | noire
+@colors_shapes.103
+= four | quatre
+@colors_shapes.104
+= green | vert
+@colors_shapes.105
+= black | noir
+@colors_shapes.106
+= rings | anneaux
+@colors_shapes.107
+= pink, rose | rose
+!idiom Ver todo de color de rosa means to see only the good side of things. | « Ver todo de color de rosa », c'est voir la vie en rose.
+@colors_shapes.108
+= red | rouge
+@cooking.101
+= cooks | cuisine
+@cooking.102
+= hot | chaude
+@cooking.103
+= rice | riz
+@cooking.104
+= salt | sel
+@cooking.105
+= oven | four
+@cooking.106
+= flour | farine
+@cooking.107
+= second | seconde
+@cooking.108
+= belly | ventre
+@cooking.109
+= finger | doigt
+@cooking.110
+= meetings | réunions
+@crochet_knitting.101
+= sheep | brebis
+@crochet_knitting.102
+= wool | laine
+@crochet_knitting.103
+= sleeves | manches
+@crochet_knitting.104
+= seconds | secondes
+@crochet_knitting.105
+= two | deux
+@crochet_knitting.106
+= hot | chaude
+!joke Wool washed in hot water shrinks. | La laine lavée à l'eau chaude rétrécit.
+@crochet_knitting.107
+= mistake | erreur
+@crochet_knitting.108
+= thread | fil
+!pun Perder el hilo means to forget what one was talking about. Carmen is knitting, so she really has the thread in her hand. | « Perder el hilo », c'est perdre le fil de la conversation. Carmen tricote : elle a donc vraiment le fil en main.
+~ hilo | thread for sewing or knitting | le fil à coudre ou à tricoter
+~ perder el hilo | to lose track of what is being said | perdre le fil
+@crochet_knitting.109
+= snow | neige
+@crochet_knitting.110
+= balls of yarn | pelotes
+@gardening.101
+= flowers | fleurs
+@gardening.102
+= rabbits | lapins
+@gardening.103
+= raining | pleut
+@gardening.104
+= lawn, grass | gazon
+@gardening.105
+= earthworms | vers de terre
+@gardening.106
+= red | rouges
+!joke People go red when they are embarrassed, tomatoes when they are ripe. | Les gens rougissent quand ils sont gênés, les tomates quand elles sont mûres.
+@gardening.107
+= plastic | plastique
+@gardening.108
+= is harvested | récolte
+@gardening.109
+= seeds | graines
+@holidays.101
+= birthday | anniversaire
+@holidays.102
+= ghost | fantôme
+@holidays.103
+= surprise | surprise
+@holidays.104
+= hug | accolade
+@holidays.105
+= piñata | piñata
+@holidays.106
+= ring-shaped bread | couronne (pain)
+@holidays.107
+= price | prix
+@holidays.108
+= noise | bruit
+@holidays.109
+= fireworks, rockets | feux d'artifice
+@holidays.110
+= parties, holidays | fêtes
+@money_shopping.101
+= apples | pommes
+@money_shopping.102
+= little pig | petit cochon
+@money_shopping.103
+= shoes | chaussures
+@money_shopping.104
+= price | prix
+!joke Half price means that everything costs half. She acts as if half of the thing were for sale. | À moitié prix veut dire que tout coûte moitié moins. Elle fait comme si on vendait la moitié de l'objet.
+@money_shopping.105
+= knowledge | savoir
+!idiom The saying means that one can never know too much. | Ce dicton veut dire qu'on n'en sait jamais trop.
+@money_shopping.106
+= happiness | bonheur
+@music.101
+= song | chanson
+@music.102
+= piano | piano
+@music.103
+= trumpet | trompette
+@music.104
+= voice | voix
+@music.105
+= voice | voix
+@music.106
+= low | grave
+@music.107
+= violins | violons
+@music.108
+= black | noires
+@music.109
+= train | rame
+@music.110
+= hearts | cœurs
+@music.111
+= music | musique
+!idiom Llevar la batuta means to be in charge, like the conductor of an orchestra. | « Llevar la batuta », c'est mener la danse, comme un chef d'orchestre.
+@music.112
+= piano | piano
+@physics.101
+= night | nuit
+!usage It is the light switch. | C'est l'interrupteur.
+@physics.102
+= butter | beurre
+@physics.103
+= air | air
+@physics.104
+= rainbow | arc-en-ciel
+@physics.105
+= less | moins
+@physics.106
+= light bulb | ampoule
+!joke You turn a bulb to screw it in. Turning everything else would do the same, with more work. | Une ampoule se visse en tournant. Faire tourner tout le reste donnerait le même résultat, avec plus de travail.
+@physics.107
+= light | lumière
+!usage It is the refrigerator talking. | C'est le réfrigérateur qui parle.
+@physics.108
+= come down | redescendre
+@physics.109
+= ear | oreille
+@physics.110
+= time | temps
+@physics.111
+= pond | étang
+@physics.112
+= world | monde
+@sports.101
+= football | football
+@sports.102
+= gym | salle de sport
+@sports.103
+= second | deuxième
+@sports.104
+= last | dernier
+@sports.105
+= lengths | longueurs
+@sports.106
+= king | roi
+@sports.107
+= step | pas
+@sports.108
+= gives back | rende
+!idiom The ball is in your court: it is your turn to do something. | La balle est dans votre camp : c'est à vous d'agir.
+@sports.109
+= swimming | à la nage
+@sports.110
+= raincoat | imperméable
+!joke Summer is shy: it seldom shows itself, so it rains in July too. | L'été est timide : il se montre rarement, il pleut donc aussi en juillet.
+@world.101
+= round | ronde
+@world.102
+= tree | arbre
+@world.103
+= bread | pain
+@world.104
+= neighbour | voisin
+@world.105
+= teeth | dents
+@world.106
+= pole | pôle
+@world.107
+= mouth | bouche
+@world.108
+= kitchen | cuisine
+!idiom En todas partes cuecen habas: every house and every country has the same troubles. | « En todas partes cuecen habas » : chaque maison et chaque pays a les mêmes ennuis.
+@world.109
+= geography | géographie
+!idiom El mundo es un pañuelo, the world is a handkerchief, means: what a small world. | « El mundo es un pañuelo », le monde est un mouchoir : que le monde est petit.
+@world.110
+= suitcase | valise
+@work.101
+= cook | cuisinier
+@work.102
+= boss | chef
+@work.103
+= works | marche
+@work.104
+= dentist | dentiste
+@work.105
+= office | bureau
+@work.106
+= tools | outils
+@work.107
+= last | dernière
+@work.108
+= Friday | vendredi
+@weather.101
+= umbrella | parapluie
+@weather.102
+= sun | soleil
+@weather.103
+= heat | chaud
+!untrue No hen can do that. It only says how hot it is. | Aucune poule ne peut faire ça. Ça dit juste combien il fait chaud.
+@weather.104
+= March | mars
+!usage A Mexican saying: in February and March the weather changes all day long. | Un dicton mexicain : en février et en mars, le temps change toute la journée.
+@weather.105
+= sea | mer
+@weather.106
+= rain | pluie
+@weather.107
+= lasts | dure
+@technology.101
+= phone | téléphone
+@technology.102
+= dust | poussière
+@technology.103
+= phone | téléphone
+!joke The phone took cena, dinner, for ballena, whale. | Le téléphone a pris « cena », dîner, pour « ballena », baleine.
+@technology.104
+= zero | zéro
+@technology.105
+= human | humain
+@technology.106
+= hunting | chassant
+!pun Ratón is the animal and also the thing that moves the arrow on a screen. | « Ratón », c'est l'animal et aussi l'objet qui bouge la flèche à l'écran.
+~ ratón | a small animal that cats hunt | un petit animal que chassent les chats
+~ ratón | the mouse of a computer | la souris d'un ordinateur
+@technology.107
+= signal | réseau
+@chemistry.101
+= to drink | boire
+@chemistry.102
+= eat | mangeons
+@chemistry.103
+= open | ouvre
+@chemistry.104
+= sun | soleil
+@chemistry.105
+= chilli | piment
+@chemistry.106
+= mistake | erreur
+@chemistry.107
+= oil | huile
+!idiom People like water and oil do not get on. Soap makes the two mix. | Deux personnes comme l'eau et l'huile ne s'entendent pas. Le savon les mélange.
+@chemistry.108
+= glass | verre
+@chemistry.109
+= gold | or
+@clothing.101
+= gets lost | perd
+@clothing.102
+= clean | propre
+@clothing.103
+= tie | cravate
+@business.101
+= mistake | erreur
+@business.102
+= microphone | micro
+@business.103
+= bill | addition
+@business.104
+= confirm | confirmer
+@business.105
+= chocolate | chocolat
+!idiom The saying asks for clear dealings about money, as clear as good chocolate is thick. | Ce dicton demande des comptes clairs, comme on veut le chocolat bien épais. « Les bons comptes font les bons amis. »
+@sea.101
+= sea | mer
+@sea.102
+= fish | poisson
+@sea.103
+= eggs | œufs
+@sea.104
+= conch, sea shell | coquillage
+@sea.105
+= captain | capitaine
+@numbers_math.101
+= pairs | paires
+@numbers_math.102
+= two | deux
+@numbers_math.103
+= fingers | doigts
+@school_science.101
+= sandwich | sandwich
+@school_science.102
+= homework | devoirs
+@countries.101
+= condor | condor
+@countries.102
+= cry | pleures
+@actions.111
+= swim | nager
+@crochet_knitting.111
+= I roll | je roule
+@art_books.110
+= photos | photos
+@gardening.110
+= salad | salade
+@gardening.111
+= book | livre
+!pun Hojas are the leaves of a tree and also the sheets of a book. | « Hojas », ce sont les feuilles de l'arbre et aussi celles du livre.
+~ hojas | the leaves of a tree | les feuilles d'un arbre
+~ hojas | the sheets of a book | les feuilles d'un livre
+@holidays.111
+= afternoons | après-midi
+@crochet_knitting.112
+= gravity | gravité
+!joke Only the first one is a real law. Anyone who knits knows the second. | Seule la première est une vraie loi. Ceux qui tricotent connaissent la seconde.
+@crochet_knitting.113
+= baby | bébé

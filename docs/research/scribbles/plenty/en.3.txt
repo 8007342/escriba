@@ -12,8 +12,8 @@ R The floor is clean again. | El suelo vuelve a estar limpio. | Le sol est de no
 K always | siempre | toujours
 
 @physics,actions fact 2 calm soap,bath
-Ice is <slippery=resbaladizo=glissant>. So in [winter=invierno=hiver] we throw {sand=arena=sable} on the [roads=carreteras=routes], and we walk like penguins.
-G El hielo es resbaladizo. Por eso en invierno echamos arena en las carreteras y andamos como pingüinos. | La glace est glissante. Alors en hiver on jette du sable sur les routes, et on marche comme des pingouins.
+Ice is <slippery=resbaladizo=glissant>. So in [winter=invierno=hiver] we throw {sand=arena=sable} on the [roads=carreteras=routes], and every street looks a little like the <beach=playa=plage>.
+G El hielo es resbaladizo. Por eso en invierno echamos arena en las carreteras y cada calle se parece un poco a la playa. | La glace est glissante. Alors en hiver on jette du sable sur les routes, et chaque rue ressemble un peu à la plage.
 R My boots have small teeth. | Mis botas tienen dientecitos. | Mes bottes ont de petites dents.
 C Any school physics book (friction)
 
@@ -34,7 +34,7 @@ Close my <door=puerta=porte> and my light goes out. You cannot see it, so you wi
 G Cierra mi puerta y se apaga mi luz. No puedes verlo, así que nunca estarás seguro. Soy frío y estoy lleno de queso. | Ferme ma porte et ma lumière s'éteint. Tu ne peux pas le voir, donc tu n'en seras jamais sûr. Je suis froid et plein de fromage.
 R I hum all day long. | Zumbo todo el día. | Je ronronne toute la journée.
 K goes out | se apaga | s'éteint
-!usage It is the fridge talking: its light goes out when the door closes. | Habla la nevera: su luz se apaga al cerrar la puerta. | C'est le frigo qui parle : sa lumière s'éteint quand on ferme la porte.
+!usage It is the fridge talking: its light goes out when the door closes. | Habla el refrigerador: su luz se apaga al cerrar la puerta. | C'est le frigo qui parle : sa lumière s'éteint quand on ferme la porte.
 
 @physics,sports fact 3 calm ball,sport
 On the <moon=la Luna=la Lune> you weigh much less. A little [jump=salto=saut] there takes you as {high=alto=haut} as a <bus=autobús=bus>, and your [teddy=osito de peluche=nounours] even higher.
@@ -139,10 +139,10 @@ R We need a bigger bridge. | Necesitamos un puente más grande. | Il nous faut u
 N
 
 @work,time_calendar reminder 1 calm clock,coffee
-{Work=trabajo=travail} starts at [nine=nueve=neuf]. The <coffee=café=café> starts at eight.
-G El trabajo empieza a las nueve. El café, a las ocho. | Le travail commence à neuf heures. Le café, à huit heures.
+The [office=oficina=bureau] opens at <nine=nueve=neuf>. The {coffee=café=café} machine opens at eight.
+G La oficina abre a las nueve. La máquina de café, a las ocho. | Le bureau ouvre à neuf heures. La machine à café, à huit heures.
 R Friday is a short day. | El viernes es un día corto. | Vendredi est une petite journée.
-K starts | empieza | commence
+K opens | abre | ouvre
 
 @work,food riddle 1 calm bread,clock
 I get up at <three=tres=trois> in the night. I make your [bread=pan=pain]. I am a {baker=panadero=boulanger}.
@@ -247,8 +247,8 @@ G Había visto el mundo entero y no recordaba dónde había dejado las gafas. La
 R Every trip ends somewhere. | Todo viaje acaba en algún sitio. | Tout voyage finit quelque part.
 
 @technology,people_family dialogue 1 funny phone,grandmother
-"Grandma, where is your {phone=teléfono=téléphone}?" / "In the <fridge=nevera=frigo>. It was very [hot=caliente=chaud]."
-G —Abuela, ¿dónde está tu teléfono? / —En la nevera. Estaba muy caliente. | « Mamie, où est ton téléphone ? » / « Dans le frigo. Il était très chaud. »
+"Grandma, where is your {phone=teléfono=téléphone}?" / "In the <fridge=refrigerador=frigo>. It was very [hot=caliente=chaud]."
+G —Abuela, ¿dónde está tu teléfono? / —En el refrigerador. Estaba muy caliente. | « Mamie, où est ton téléphone ? » / « Dans le frigo. Il était très chaud. »
 R Next to the milk. | Al lado de la leche. | À côté du lait.
 
 @technology,home riddle 2 funny robot,home
@@ -280,7 +280,7 @@ K find | encontrar | trouver
 
 @technology,time_calendar proverb 4 funny computer,clock
 To <err=errar=se tromper> is {human=humano=humain}; to delete the whole [folder=carpeta=dossier] at five on a <Friday=viernes=vendredi> takes a computer, too.
-G Errar es humano; para borrar toda la carpeta un viernes a las cinco hace falta también un ordenador. | L'erreur est humaine ; pour effacer tout le dossier un vendredi à cinq heures, il faut en plus un ordinateur.
+G Errar es humano; para borrar toda la carpeta un viernes a las cinco hace falta también una computadora. | L'erreur est humaine ; pour effacer tout le dossier un vendredi à cinq heures, il faut en plus un ordinateur.
 R Save everything twice. | Guarda todo dos veces. | Enregistre tout deux fois.
 K delete | borrar | effacer
 
@@ -291,8 +291,8 @@ R The battery is almost empty. | La batería está casi vacía. | La batterie es
 K hold | sostengo | tiens
 
 @money_shopping,food dialogue 1 funny apple,market
-"Three <apples=manzanas=pommes>, please." / "That is two {euros=euros=euros}." / "And for a [smile=sonrisa=sourire]?" / "Then <four=cuatro=quatre> apples."
-G —Tres manzanas, por favor. / —Son dos euros. / —¿Y con una sonrisa? / —Entonces cuatro manzanas. | « Trois pommes, s'il vous plaît. » / « Ça fait deux euros. » / « Et avec un sourire ? » / « Alors quatre pommes. »
+"Three <apples=manzanas=pommes>, please." / "That is two {euros=euros=euros} and ten cents." / "And for a [smile=sonrisa=sourire]?" / "Then <four=cuatro=quatre> apples."
+G —Tres manzanas, por favor. / —Son dos euros con diez. / —¿Y con una sonrisa? / —Entonces cuatro manzanas. | « Trois pommes, s'il vous plaît. » / « Ça fait deux euros dix. » / « Et avec un sourire ? » / « Alors quatre pommes. »
 R The pears are good today. | Hoy las peras están buenas. | Les poires sont bonnes aujourd'hui.
 
 @money_shopping,animals riddle 2 funny pig,coin
@@ -316,7 +316,7 @@ G El dinero no compra la felicidad, pero sí compra queso, y ¿has visto alguna 
 R Pass me the bread. | Pásame el pan. | Passe-moi le pain.
 
 @gardening,weather dialogue 2 funny flower,rain
-"Are you <crying=llorando=pleures>?" / "No, I am [watering=regando=arrose] the {flowers=flores=fleurs}. It was a <sad=triste=triste> film."
+"Are you {crying=llorando=pleures}?" / "No, I am <watering=regando=arrose> the flowers. It was a [sad=triste=triste] film."
 G —¿Estás llorando? / —No, estoy regando las flores. Era una película triste. | « Tu pleures ? » / « Non, j'arrose les fleurs. C'était un film triste. »
 R The roses were thirsty. | Las rosas tenían sed. | Les roses avaient soif.
 
@@ -335,7 +335,7 @@ R The peas heard it too. | Los guisantes también lo oyeron. | Les petits pois o
 !joke Tomatoes go red when they are ripe. People go red when they are embarrassed. | Los tomates se ponen rojos al madurar. La gente, cuando le da vergüenza. | Les tomates rougissent quand elles sont mûres. Les gens, quand ils sont gênés.
 
 @gardening,business email 4 calm garden,office
-Dear <tenants=inquilinos=locataires>, from [April=abril=avril] on you may use the garden {behind=detrás de=derrière} the house. Whoever plants mint is <responsible=responsable=responsable> for the whole [street=calle=rue].
+Dear <tenants=inquilinos=locataires>, from [April=abril=avril] on you may use the {garden=jardín=jardin} <behind=detrás de=derrière> the house. Whoever plants mint is <responsible=responsable=responsable> for the whole [street=calle=rue].
 G Estimados inquilinos: desde abril pueden usar el jardín de detrás de la casa. Quien plante menta responde de toda la calle. | Chers locataires, à partir d'avril vous pouvez utiliser le jardin derrière la maison. Qui plante de la menthe est responsable de toute la rue.
 R The shed needs a new roof. | El cobertizo necesita un techo nuevo. | La cabane a besoin d'un nouveau toit.
 K mint | menta | menthe
@@ -414,13 +414,13 @@ R The paper flags are so bright. | Las banderitas de papel son muy vivas. | Les 
 C UNESCO Intangible Cultural Heritage, "Indigenous festivity dedicated to the dead"
 
 @countries,art_books fact 3 calm book,sheep
-In {Iceland=Islandia=Islande} people give each other [books=libros=livres] on the night before <Christmas=Navidad=Noël> and then read in <bed=la cama=le lit>. It is the best idea since [blankets=mantas=couvertures].
+In <Iceland=Islandia=Islande> people give each other {books=libros=livres} on the night before <Christmas=Navidad=Noël> and then read in <bed=la cama=le lit>. It is the best idea since [blankets=mantas=couvertures].
 G En Islandia la gente se regala libros en Nochebuena y luego lee en la cama. Es la mejor idea desde las mantas. | En Islande, on s'offre des livres la veille de Noël, puis on lit au lit. C'est la meilleure idée depuis les couvertures.
 R The nights are long there. | Allí las noches son largas. | Les nuits y sont longues.
 C Reykjavik UNESCO City of Literature, "Jólabókaflóð"
 
 @countries,music riddle 4 calm guitar,dance
-My <capital=capital=capitale> is Buenos Aires, my dance is the [tango=tango=tango], and my <grandfathers=abuelos=grands-pères> can talk about {football=fútbol=football} until breakfast. I am <Argentina=Argentina=l'Argentine>.
+My <capital=capital=capitale> is Buenos Aires, my dance is the [tango=tango=tango], and my <grandfathers=abuelos=grands-pères> can talk about <football=fútbol=football> until breakfast. I am {Argentina=Argentina=l'Argentine}.
 G Mi capital es Buenos Aires, mi baile es el tango y mis abuelos pueden hablar de fútbol hasta el desayuno. Soy Argentina. | Ma capitale est Buenos Aires, ma danse est le tango et mes grands-pères peuvent parler de football jusqu'au petit déjeuner. Je suis l'Argentine.
 R My south is very cold. | Mi sur es muy frío. | Mon sud est très froid.
 

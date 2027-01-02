@@ -1,0 +1,409 @@
+# Spanish 1: actions, art, astronomy, biology, colours, cooking, crochet and knitting. The format: tool/scribbles/plenty.lua.
+@actions,people_family diary 1 excited family,baby
+Mi hermanita ya sabe {caminar=to walk=marcher}. Va de la [silla=chair=chaise] a la <mesa=table=table> y se [ríe=laughs=rit].
+G My little sister can walk now. She goes from the chair to the table and laughs. | Ma petite sœur sait marcher. Elle va de la chaise à la table et elle rit.
+R Todos aplaudimos mucho. | We all clap a lot. | On applaudit tous très fort.
+
+@actions,sports sign 1 calm pool,sign
+No {correr=running, to run=courir} junto a la [piscina=pool=piscine]. El <piso=floor=sol> está <mojado=wet=mouillé>.
+G No running by the pool. The floor is wet. | Ne pas courir au bord de la piscine. Le sol est mouillé.
+R El agua está muy fría. | The water is very cold. | L'eau est très froide.
+
+@actions,home reminder 2 funny door,night
+Al salir: {apagar=switch off=éteindre} la [luz=light=lumière], cerrar la puerta y [volver=come back=revenir] por las <llaves=keys=clés>.
+G When leaving: switch off the light, close the door and come back for the keys. | En sortant : éteindre la lumière, fermer la porte et revenir chercher les clés.
+R Siempre se me olvida algo. | I always forget something. | J'oublie toujours quelque chose.
+
+@actions,school_science dialogue 2 funny school,sleep
+—¿Por qué <bostezas=yawn=bâilles>? / —Estoy {practicando=practising=m'entraîne}. Mañana hay [examen=exam=examen] de <siesta=nap=sieste>.
+G "Why are you yawning?" / "I am practising. Tomorrow there is a nap exam." | « Pourquoi tu bâilles ? » / « Je m'entraîne. Demain, il y a un examen de sieste. »
+R La maestra ya duerme. | The teacher is asleep already. | La maîtresse dort déjà.
+
+@actions,food list 2 funny plate,bread
+Cómo comer un taco: [inclinar=tilt=pencher] la cabeza, {morder=bite=mordre}, <cerrar los ojos=close your eyes=fermer les yeux>, pedir [otro=another one=un autre].
+G How to eat a taco: tilt your head, bite, close your eyes, ask for another one. | Comment manger un taco : pencher la tête, mordre, fermer les yeux, en demander un autre.
+R La salsa pica un poco. | The sauce is a little hot. | La sauce pique un peu.
+
+@actions,music poem 3 warm dance,music
+{Baila=dance=danse} con la [escoba=broom=balai], que no te pisa; / <canta=sing=chante> en la ducha, que no hay [prisa=hurry=se presser].
+G Dance with the broom, it will not step on you; / sing in the shower, there is no hurry. | Danse avec le balai, il ne te marche pas dessus ; / chante sous la douche, rien ne presse.
+R La casa queda limpia. | The house ends up clean. | La maison est propre à la fin.
+K pisa | steps on | marche sur
+
+@actions,feelings riddle 3 calm hug,friend
+Se da y no se pierde, se <recibe=receive=reçoit> y no se guarda. Hacen falta cuatro [brazos=arms=bras]. Es el {abrazo=hug=câlin}.
+G You give it and do not lose it, you receive it and do not keep it. It takes four arms. It is a hug. | On le donne sans le perdre, on le reçoit sans le garder. Il faut quatre bras. C'est le câlin.
+R Ven aquí un momento. | Come here a moment. | Viens ici un instant.
+K se pierde | gets lost | se perd
+
+@actions,travel_places saying 4 funny suitcase,road
+Mi tía dice que ya {viene=is coming=arrive} en [camino=on the way (en camino)=en route (en camino)]. Detrás de ella se oye la <ducha=shower=douche>.
+G My aunt says she is already on her way. Behind her you can hear the shower. | Ma tante dit qu'elle est déjà en route. Derrière elle, on entend la douche.
+R Cenamos sin esperarla. | We have dinner without waiting for her. | On dîne sans l'attendre.
+K Detrás de | behind | derrière
+!joke She says she is on her way, but the shower tells that she has not left home. | Elle dit qu'elle arrive, mais la douche montre qu'elle n'est pas encore partie.
+
+@actions,food tongue_twister 4 funny mouth,pot
+Pepe pela {papas=potatoes=pommes de terre} para Paca, y Paca, poco a poco, prepara la [pasta=pasta=pâtes] para <Pepe=Pepe=Pepe>.
+G Pepe peels potatoes for Paca, and Paca, little by little, prepares the pasta for Pepe. | Pepe épluche des pommes de terre pour Paca, et Paca, petit à petit, prépare les pâtes pour Pepe.
+R Dilo más rápido todavía. | Say it even faster. | Dis-le encore plus vite.
+K pela | peels | épluche
+K poco a poco | little by little | petit à petit
+
+@actions,time_calendar haiku 5 poetic clock,tree
+{Esperar=waiting=attendre}: / un árbol lo hace bien, / sin mirar la [hora=time=heure] / <ni=nor=ni> el [teléfono=phone=téléphone].
+G Waiting: / a tree does it well, / without looking at the time / or the phone. | Attendre : / un arbre le fait bien, / sans regarder l'heure / ni le téléphone.
+R El banco sigue vacío. | The bench is still empty. | Le banc est toujours vide.
+
+@art_books,animals diary 1 funny painting,cat
+{Dibujo=I draw=je dessine} a mi gato. Mi gato se <va=leaves=s'en va>. Ahora tengo el retrato de una [silla=chair=chaise] vacía.
+G I draw my cat. My cat leaves. Now I have the portrait of an empty chair. | Je dessine mon chat. Mon chat s'en va. Maintenant, j'ai le portrait d'une chaise vide.
+R Vuelve a la hora de comer. | He comes back at lunchtime. | Il revient à l'heure du repas.
+K vacía | empty | vide
+
+@art_books,home reminder 1 calm book,bed
+Una <página=page=page> más y a [dormir=to sleep=dormir]. El {libro=book=livre} no se va a ir.
+G One more page and then to sleep. The book is not going anywhere. | Encore une page et au lit. Le livre ne va pas s'en aller.
+R La lámpara tiene sueño. | The lamp is sleepy. | La lampe a sommeil.
+
+@art_books,colors_shapes fact 2 calm table,colour
+Con <azul=blue=bleu> y <amarillo=yellow=jaune> se hace el {verde=green=vert}. Con azul y [rojo=red=rouge], el morado. Con todos, el color de la mesa.
+G With blue and yellow you make green. With blue and red, purple. With all of them, the colour of the table. | Avec du bleu et du jaune, on fait du vert. Avec du bleu et du rouge, du violet. Avec tout, la couleur de la table.
+R Ponte una camisa vieja. | Put on an old shirt. | Mets une vieille chemise.
+K morado | purple | violet
+C Any school book on mixing paint (subtractive colours)
+
+@art_books,food dialogue 2 funny painting,fruit
+—¿Y las <uvas=grapes=raisins> del cuadro? / —Las {pinté=painted=ai peintes} antes del [almuerzo=lunch=déjeuner]. / —Aquí solo hay un <plato=plate=assiette>. / —Por eso.
+G "And the grapes in the picture?" / "I painted them before lunch." / "There is only a plate here." / "Exactly." | « Et les raisins du tableau ? » / « Je les ai peints avant le déjeuner. » / « Ici, il n'y a qu'une assiette. » / « Justement. »
+R El queso tampoco está. | The cheese is gone too. | Le fromage n'y est plus non plus.
+
+@art_books,school_science email 3 warm book,letter
+Estimada [biblioteca=library=bibliothèque]: devuelvo el libro <tarde=late=en retard>, pero lo leí dos {veces=times=fois}. Creo que eso [cuenta=counts=compte] como puntual.
+G Dear library: I am returning the book late, but I read it twice. I think that counts as on time. | Chère bibliothèque : je rends le livre en retard, mais je l'ai lu deux fois. Je crois que ça compte comme à l'heure.
+R Dejé una flor en la página diez. | I left a flower on page ten. | J'ai laissé une fleur à la page dix.
+
+@art_books,money_shopping joke 3 funny painting,money
+—Este cuadro está {vacío=empty=vide} y cuesta mil pesos. / —Se llama «[Vaca=cow=vache] comiendo hierba». / —¿Y la <hierba=grass=herbe>? / —Se la comió.
+G "This picture is empty and it costs a thousand pesos." / "It is called 'Cow eating grass'." / "And the grass?" / "She ate it." | « Ce tableau est vide et il coûte mille pesos. » / « Il s'appelle "Vache mangeant de l'herbe". » / « Et l'herbe ? » / « Elle l'a mangée. »
+R El marco es bonito. | The frame is nice. | Le cadre est joli.
+K cuadro | picture | tableau
+!joke The grass has been eaten, and a cow does not stay where there is no grass: so the picture is white. | L'herbe est mangée, et une vache ne reste pas là où il n'y a plus d'herbe : le tableau est donc blanc.
+
+@art_books,feelings saying 4 warm book,friend
+Un buen <libro=book=livre> es como un buen [amigo=friend=ami]: te hace <reír=laugh=rire>, te dice la {verdad=truth=vérité} y nunca te lo devuelven.
+G A good book is like a good friend: it makes you laugh, it tells you the truth and people never give it back. | Un bon livre est comme un bon ami : il te fait rire, te dit la vérité et on ne te le rend jamais.
+R Te lo presto hasta el lunes. | I lend it to you until Monday. | Je te le prête jusqu'à lundi.
+
+@art_books,work saying 4 funny pen,paper
+El {papel=paper=papier} lo aguanta todo, dijo la <escritora=writer=écrivaine>, y tiró la primera [versión=version=version] a la basura, que aguanta <más=more=plus>.
+G Paper puts up with anything, said the writer, and threw the first version into the bin, which puts up with more. | Le papier supporte tout, dit l'écrivaine, et elle jeta la première version à la poubelle, qui en supporte plus.
+R La segunda salió mejor. | The second one turned out better. | La deuxième était mieux.
+K aguanta | puts up with | supporte
+!idiom The saying means that you can write anything, true or not: paper does not complain. | Ce dicton veut dire qu'on peut tout écrire, vrai ou faux : le papier ne se plaint pas.
+
+@art_books,nature haiku 5 poetic book,leaf
+El [otoño=autumn=automne] lee el parque / una {hoja=leaf, page=feuille} tras <otra=another=autre>, / en voz muy [baja=low (voice)=basse].
+G Autumn reads the park / one leaf after another, / in a very low voice. | L'automne lit le parc / une feuille après l'autre, / à voix très basse.
+R El viento pasa la página. | The wind turns the page. | Le vent tourne la page.
+!pun Hoja is both a leaf of a tree and a page of a book. | « Hoja », c'est la feuille d'un arbre et celle d'un livre.
+~ hoja | a leaf of a tree | une feuille d'arbre
+~ hoja | a sheet or page of a book | une feuille de papier, une page
+
+@astronomy,home riddle 1 calm moon,window
+De día no me ves. De noche entro por tu {ventana=window=fenêtre} sin abrirla. Soy la [luz=light=lumière] de la <luna=moon=lune>.
+G By day you do not see me. At night I come in through your window without opening it. I am the light of the moon. | Le jour, tu ne me vois pas. La nuit, j'entre par ta fenêtre sans l'ouvrir. Je suis la lumière de la lune.
+R Buenas noches a todos. | Good night, everybody. | Bonne nuit à tous.
+
+@astronomy,people_family diary 2 warm telescope,night
+Papá y yo <contamos=count=comptons> las {estrellas=stars=étoiles} en el [techo=roof=toit]. Él va por cien. Yo, por <tres=three=trois>, pero con nombre.
+G Dad and I count the stars on the roof. He is at a hundred. I am at three, but with names. | Papa et moi, on compte les étoiles sur le toit. Il en est à cent. Moi à trois, mais avec un nom.
+R La mía se llama Lupe. | Mine is called Lupe. | La mienne s'appelle Lupe.
+
+@astronomy,colors_shapes fact 2 calm planet,space
+A Marte lo llaman el <planeta=planet=planète> {rojo=red=rouge}. Su [polvo=dust=poussière] tiene <óxido=rust=rouille>, como una bicicleta olvidada bajo la [lluvia=rain=pluie].
+G Mars is called the red planet. Its dust has rust in it, like a bicycle forgotten in the rain. | On appelle Mars la planète rouge. Sa poussière contient de la rouille, comme un vélo oublié sous la pluie.
+R Allí nadie riega las plantas. | Nobody waters the plants there. | Là-bas, personne n'arrose les plantes.
+C NASA Solar System Exploration, "Mars: Facts"
+
+@astronomy,food dialogue 2 funny astronaut,soup
+—¿Qué tal la comida en el {espacio=space=espace}? / —Rica, pero mi [sopa=soup=soupe] se fue por <allá=over there=là-bas>.
+G "How is the food in space?" / "Tasty, but my soup went that way." | « C'est bon, la nourriture dans l'espace ? » / « Oui, mais ma soupe est partie par là. »
+R Aquí todo flota. | Here everything floats. | Ici, tout flotte.
+K Rica | tasty | bonne
+
+@astronomy,sea fact 3 calm moon,wave
+La {luna=moon=lune} tira del [mar=sea=mer] sin tocarlo: por eso sube y baja la <marea=tide=marée>, y por eso perdiste tu [toalla=towel=serviette].
+G The moon pulls the sea without touching it: that is why the tide rises and falls, and that is why you lost your towel. | La lune attire la mer sans la toucher : c'est pourquoi la marée monte et descend, et c'est pourquoi tu as perdu ta serviette.
+R El agua llegó hasta las sillas. | The water came up to the chairs. | L'eau est arrivée jusqu'aux chaises.
+C NOAA National Ocean Service, "What causes tides?"
+
+@astronomy,school_science email 3 funny planet,letter
+Querido Plutón: ya no eres un {planeta=planet=planète}, pero aquí te [queremos=love=aimons] igual. Sigues en el <cartel=poster=affiche> de la clase, entre Neptuno y la [puerta=door=porte].
+G Dear Pluto: you are no longer a planet, but we love you all the same. You are still on the class poster, between Neptune and the door. | Cher Pluton : tu n'es plus une planète, mais on t'aime pareil. Tu es toujours sur l'affiche de la classe, entre Neptune et la porte.
+R Es pequeño y vive lejos. | It is small and lives far away. | Il est petit et habite loin.
+!usage In 2006 astronomers decided that Pluto is a dwarf planet. | En 2006, les astronomes ont décidé que Pluton est une planète naine.
+
+@astronomy,technology fact 4 excited telescope,space
+Mirar con un {telescopio=telescope=télescope} es mirar el [pasado=past=passé]: la luz de algunas <estrellas=stars=étoiles> salió antes de que hubiera [dinosaurios=dinosaurs=dinosaures].
+G To look through a telescope is to look at the past: the light of some stars left before there were dinosaurs. | Regarder dans un télescope, c'est regarder le passé : la lumière de certaines étoiles est partie avant qu'il y ait des dinosaures.
+R Limpia primero el cristal. | Clean the glass first. | Nettoie d'abord le verre.
+C NASA, "How Far Is a Light-Year?" (galaxies hundreds of millions of light-years away)
+
+@astronomy,numbers_math fact 3 calm planet,space
+El sistema solar tiene ocho {planetas=planets=planètes}. El más [grande=big=grand] es Júpiter; el más <ventoso=windy=venteux>, Neptuno; el más [ruidoso=noisy=bruyant], el nuestro.
+G The solar system has eight planets. The biggest is Jupiter; the windiest, Neptune; the noisiest, ours. | Le système solaire a huit planètes. La plus grande est Jupiter ; la plus venteuse, Neptune ; la plus bruyante, la nôtre.
+R Saturno lleva un anillo. | Saturn wears a ring. | Saturne porte un anneau.
+C NASA Solar System Exploration, "Planets"
+
+@astronomy,feelings saying 4 funny moon,cloud
+No le pidas la {luna=moon=lune}: el <mes=month=mois> pasado le pediste una [lámpara=lamp=lampe] y todavía la está <buscando=looking for=cherche>.
+G Do not ask him for the moon: last month you asked him for a lamp and he is still looking for it. | Ne lui demande pas la lune : le mois dernier, tu lui as demandé une lampe et il la cherche encore.
+R Con una vela basta. | A candle is enough. | Une bougie suffit.
+K pasado | last | dernier
+!idiom Pedir la luna, to ask for the moon, means to ask for something impossible. | « Pedir la luna », demander la lune, c'est demander l'impossible.
+
+@astronomy,weather haiku 5 poetic cloud,star
+{Noche=night=nuit} nublada. / Sé que están, me dice ella, / y [señala=points=montre] igual las <estrellas=stars=étoiles>.
+G Cloudy night. / I know they are there, she tells me, / and points at the stars all the same. | Nuit nuageuse. / Je sais qu'elles sont là, me dit-elle, / et elle montre quand même les étoiles.
+R El perro también mira arriba. | The dog looks up too. | Le chien aussi regarde en l'air.
+K nublada | cloudy | nuageuse
+
+@biology,gardening fact 1 calm plant,sun
+Una planta necesita {agua=water=eau}, [luz=light=lumière] y <tierra=soil=terre>. No necesita [zapatos=shoes=chaussures].
+G A plant needs water, light and soil. It does not need shoes. | Une plante a besoin d'eau, de lumière et de terre. Elle n'a pas besoin de chaussures.
+R La mía se llama Flor. | Mine is called Flor. | La mienne s'appelle Flor.
+C Any school biology book (photosynthesis)
+
+@biology,animals riddle 1 calm duck,egg
+Mamá me puso en un [nido=nest=nid]. Rompí mi casa con el <pico=beak=bec>. Digo pío. Soy un {pollito=chick=poussin}.
+G Mum laid me in a nest. I broke my house with my beak. I say cheep. I am a chick. | Maman m'a pondu dans un nid. J'ai cassé ma maison avec mon bec. Je dis cui-cui. Je suis un poussin.
+R Soy amarillo y muy suave. | I am yellow and very soft. | Je suis jaune et tout doux.
+
+@biology,body_health riddle 2 calm skeleton,person
+Somos más de doscientos y te sostenemos <de pie=upright=debout>. Somos <blancos=white=blancs> y duros, y a los [perros=dogs=chiens] les encantamos. Somos los {huesos=bones=os}.
+G There are more than two hundred of us and we hold you up. We are white and hard, and dogs love us. We are bones. | Nous sommes plus de deux cents et nous te tenons debout. Nous sommes blancs et durs, et les chiens nous adorent. Nous sommes les os.
+R La leche nos ayuda. | Milk helps us. | Le lait nous aide.
+
+@biology,animals dialogue 2 funny spider,leg
+—¿Cuántas <patas=legs=pattes> tiene una {araña=spider=araignée}? / —[Ocho=eight=huit]. / —¿Y cuántas medias? / —Ninguna. Hace <frío=cold=froid> solo en enero.
+G "How many legs does a spider have?" / "Eight." / "And how many socks?" / "None. It is only cold in January." | « Combien de pattes a une araignée ? » / « Huit. » / « Et combien de chaussettes ? » / « Aucune. Il ne fait froid qu'en janvier. »
+R Un insecto tiene seis. | An insect has six. | Un insecte en a six.
+K medias | socks | chaussettes
+
+@biology,food fact 3 funny fruit,tomato
+La fresa lleva las {semillas=seeds=graines} por <fuera=outside=dehors>, y el [tomate=tomato=tomate], por dentro. La <sandía=watermelon=pastèque> las lleva donde más molestan.
+G The strawberry has its seeds on the outside, and the tomato on the inside. The watermelon has them where they bother you most. | La fraise a ses graines à l'extérieur, et la tomate à l'intérieur. La pastèque les a là où elles gênent le plus.
+R Las cuento en el plato. | I count them on the plate. | Je les compte dans l'assiette.
+K fresa | strawberry | fraise
+C Encyclopaedia Britannica, "strawberry" and "berry"
+
+@biology,school_science diary 3 funny microscope,school
+Miré una gota de agua con el {microscopio=microscope=microscope}. Estaba llena de <bichos=tiny animals=petites bêtes> muy [ocupados=busy=occupés]. Les pedí <perdón=sorry (pedir perdón: to apologise)=pardon> y tiré el [vaso=glass=verre].
+G I looked at a drop of water through the microscope. It was full of very busy little animals. I apologised to them and poured the glass away. | J'ai regardé une goutte d'eau au microscope. Elle était pleine de petites bêtes très occupées. Je leur ai demandé pardon et j'ai vidé le verre.
+R Era agua del charco. | It was water from the puddle. | C'était de l'eau de la flaque.
+K gota | drop | goutte
+
+@biology,sea,animals fact 3 excited octopus,sea
+El pulpo tiene tres {corazones=hearts=cœurs} y la [sangre=blood=sang] <azul=blue=bleu>. Cuando se [asusta=gets frightened=prend peur], suelta <tinta=ink=encre>. Cuando se enamora, no lo cuenta.
+G The octopus has three hearts and blue blood. When it gets frightened, it lets out ink. When it falls in love, it does not tell. | La pieuvre a trois cœurs et le sang bleu. Quand elle prend peur, elle lâche de l'encre. Quand elle tombe amoureuse, elle ne le dit pas.
+R Vive solo en una cueva. | It lives alone in a cave. | Elle vit seule dans une grotte.
+K pulpo | octopus | pieuvre
+C Smithsonian Ocean, "Cephalopods"
+
+@biology,nature fact 4 calm tree,leaf
+Los árboles nos dan el {oxígeno=oxygen=oxygène} que [respiramos=breathe=respirons]. Nunca han <mandado=sent=envoyé> la [factura=bill=facture].
+G Trees give us the oxygen we breathe. They have never sent the bill. | Les arbres nous donnent l'oxygène que nous respirons. Ils n'ont jamais envoyé la facture.
+R Dale un abrazo a uno. | Give one a hug. | Fais un câlin à l'un d'eux.
+C Any school biology book (photosynthesis)
+
+@biology,people_family saying 4 warm family,nose
+De mi abuelo heredé la {nariz=nose=nez}, el <apellido=surname=nom de famille> y las ganas de [discutir=argue=discuter] con la <radio=radio=radio>.
+G From my grandfather I inherited my nose, my surname and the urge to argue with the radio. | De mon grand-père, j'ai hérité le nez, le nom de famille et l'envie de discuter avec la radio.
+R La radio nunca contesta. | The radio never answers. | La radio ne répond jamais.
+K heredé | inherited | ai hérité
+
+@biology,body_health haiku 5 poetic heart,night
+Silencio. Solo / mi {corazón=heart=cœur} sigue [contando=counting=compter]. / Nunca dice <cuánto=how much=combien>.
+G Silence. Only / my heart goes on counting. / It never says how much. | Silence. Seul / mon cœur continue de compter. / Il ne dit jamais combien.
+R Duerme la casa entera. | The whole house is asleep. | Toute la maison dort.
+
+@biology,animals joke 3 funny worm,apple
+¿Qué es peor que encontrar un [gusano=worm=ver] en tu <manzana=apple=pomme>? Encontrar {medio=half a=la moitié d'un}.
+G What is worse than finding a worm in your apple? Finding half a worm. | Qu'y a-t-il de pire que de trouver un ver dans ta pomme ? N'en trouver que la moitié.
+R Ya no tengo hambre. | I am not hungry any more. | Je n'ai plus faim.
+K peor | worse | pire
+!joke If there is only half of it, the other half has been eaten. | S'il n'en reste que la moitié, l'autre a été mangée.
+
+@biology,gardening,weather saying 4 calm plant,cactus
+El {cactus=cactus=cactus} no se queja de la [sequía=drought=sécheresse]: guarda <agua=water=eau>, echa [espinas=spines, thorns=épines] y espera a que alguien se siente.
+G The cactus does not complain about the drought: it stores water, grows spines and waits for somebody to sit down. | Le cactus ne se plaint pas de la sécheresse : il garde de l'eau, fait des épines et attend que quelqu'un s'assoie.
+R Florece una vez al año. | It flowers once a year. | Il fleurit une fois par an.
+K se queja | complains | se plaint
+
+@colors_shapes,food list 1 calm fruit,colour
+fresa {roja=red=rouge}, <limón=lemon, lime=citron> verde, [plátano=banana=banane] amarillo, uva <morada=purple=violette>
+G red strawberry, green lime, yellow banana, purple grape | fraise rouge, citron vert, banane jaune, raisin violet
+R Todo va en la ensalada. | It all goes into the salad. | Tout va dans la salade.
+K uva | grape | raisin
+
+@colors_shapes,animals riddle 1 calm zebra,horse
+Parezco un [caballo=horse=cheval] en pijama. Soy <blanca=white=blanche> y {negra=black=noire}. Soy la [cebra=zebra=zèbre].
+G I look like a horse in pyjamas. I am white and black. I am the zebra. | J'ai l'air d'un cheval en pyjama. Je suis blanc et noir. Je suis le zèbre.
+R Nunca me quito las rayas. | I never take off my stripes. | Je n'enlève jamais mes rayures.
+K pijama | pyjamas | pyjama
+
+@colors_shapes,school_science riddle 2 calm triangle,square
+Tengo {cuatro=four=quatre} lados iguales y vivo en el <tablero=board=plateau> de [ajedrez=chess=échecs]. Soy el [cuadrado=square=carré].
+G I have four equal sides and I live on the chessboard. I am the square. | J'ai quatre côtés égaux et je vis sur l'échiquier. Je suis le carré.
+R El círculo me tiene envidia. | The circle envies me. | Le cercle m'envie.
+K iguales | equal | égaux
+
+@colors_shapes,home,people_family dialogue 2 funny paint,wall
+—¿De qué [color=colour=couleur] pintamos el cuarto? / —{Verde=green=vert}, como el <mar=sea=mer>. / —El mar es [azul=blue=bleu]. / —Entonces discutimos otra vez.
+G "What colour shall we paint the room?" / "Green, like the sea." / "The sea is blue." / "Then we argue again." | « On peint la chambre de quelle couleur ? » / « En vert, comme la mer. » / « La mer est bleue. » / « Alors on se dispute encore. »
+R Al final quedó blanco. | In the end it stayed white. | Finalement, elle est restée blanche.
+
+@colors_shapes,clothing diary 3 funny sweater,cat
+Me compré un pantalón {negro=black=noir} muy elegante. Mi gata <blanca=white=blanche> lo usó de [cama=bed=lit]. Ahora es <gris=grey=gris> y un poco [peludo=furry=poilu].
+G I bought some very elegant black trousers. My white cat used them as a bed. Now they are grey and a bit furry. | Je me suis acheté un pantalon noir très élégant. Ma chatte blanche s'en est servie de lit. Maintenant, il est gris et un peu poilu.
+R Ella se ve muy contenta. | She looks very happy. | Elle a l'air très contente.
+
+@colors_shapes,sports fact 3 calm flag,ring
+La bandera olímpica tiene cinco {anillos=rings=anneaux} entrelazados: azul, <negro=black=noir>, rojo, amarillo y [verde=green=vert], sobre fondo [blanco=white=blanc].
+G The Olympic flag has five linked rings: blue, black, red, yellow and green, on a white background. | Le drapeau olympique a cinq anneaux entrelacés : bleu, noir, rouge, jaune et vert, sur fond blanc.
+R Uno por cada continente. | One for each continent. | Un pour chaque continent.
+K bandera | flag | drapeau
+C International Olympic Committee, "The Olympic rings"
+
+@colors_shapes,feelings saying 4 warm glasses,rose
+Lo ve todo de color de {rosa=pink, rose=rose}, hasta los lunes; nadie se <atreve=dares=ose> a decirle que le [cambiaron=changed, swapped=a échangé] los <lentes=glasses=lunettes>.
+G She sees everything through rose-coloured glasses, even Mondays; nobody dares to tell her that her glasses got swapped. | Elle voit tout en rose, même les lundis ; personne n'ose lui dire qu'on a échangé ses lunettes.
+R Prefiero no corregirla. | I prefer not to correct her. | Je préfère ne pas la corriger.
+!idiom Ver todo de color de rosa means to see only the good side of things. | « Ver todo de color de rosa », c'est voir la vie en rose.
+
+@colors_shapes,nature haiku 5 poetic leaf,autumn
+Amarilla, <luego=then=puis> / {roja=red=rouge}, luego de nadie: / la [hoja=leaf=feuille] que cae.
+G Yellow, then / red, then nobody's: / the falling leaf. | Jaune, puis / rouge, puis à personne : / la feuille qui tombe.
+R El suelo se viste despacio. | The ground dresses slowly. | Le sol s'habille lentement.
+K nadie | nobody | personne
+
+@cooking,food diary 1 funny egg,kitchen
+Hoy {cocina=cooks=cuisine} papá. Hay <huevos=eggs=œufs>. Ayer cocinó papá. Hubo huevos.
+G Dad cooks today. There are eggs. Yesterday Dad cooked. There were eggs. | Aujourd'hui, papa cuisine. Il y a des œufs. Hier, papa a cuisiné. Il y avait des œufs.
+R Mañana comemos en casa de la tía. | Tomorrow we eat at our aunt's. | Demain, on mange chez la tante.
+K Ayer | yesterday | hier
+
+@cooking,home reminder 1 calm pot,fire
+¡Cuidado, la [olla=pot=casserole] está {caliente=hot=chaude}! Usa un <trapo=cloth=torchon>.
+G Careful, the pot is hot! Use a cloth. | Attention, la casserole est chaude ! Prends un torchon.
+R La sopa huele muy bien. | The soup smells very good. | La soupe sent très bon.
+K Cuidado | careful | attention
+
+@cooking,food recipe 2 calm rice,pot
+Una taza de {arroz=rice=riz}, dos de [agua=water=eau], <sal=salt=sel> y veinte minutos. Si abres la tapa, la [abuela=grandmother=grand-mère] lo <sabe=knows=sait>.
+G One cup of rice, two of water, salt and twenty minutes. If you lift the lid, Grandma knows. | Une tasse de riz, deux d'eau, du sel et vingt minutes. Si tu ouvres le couvercle, mamie le sait.
+R El secreto es la paciencia. | The secret is patience. | Le secret, c'est la patience.
+
+@cooking,numbers_math dialogue 2 funny spoon,pepper
+—La [receta=recipe=recette] dice «una pizca de {sal=salt=sel}». / —¿Y cuánto es una <pizca=pinch=pincée>? / —Menos que <eso=that=ça>. Mucho menos.
+G "The recipe says 'a pinch of salt'." / "And how much is a pinch?" / "Less than that. Much less." | « La recette dit "une pincée de sel". » / « Et c'est combien, une pincée ? » / « Moins que ça. Beaucoup moins. »
+R Trae mucha agua. | Bring lots of water. | Apporte beaucoup d'eau.
+
+@cooking,chemistry fact 3 calm bread,oven
+El pan se dora en el {horno=oven=four} porque el calor <transforma=transforms=transforme> sus azúcares. El [olor=smell=odeur] transforma a los <vecinos=neighbours=voisins>.
+G Bread browns in the oven because the heat transforms its sugars. The smell transforms the neighbours. | Le pain dore au four parce que la chaleur transforme ses sucres. L'odeur transforme les voisins.
+R Alguien toca a la puerta. | Somebody is knocking at the door. | Quelqu'un frappe à la porte.
+K se dora | browns | dore
+C Encyclopaedia Britannica, "Maillard reaction"
+
+@cooking,people_family recipe 3 warm pot,grandmother
+Receta de la abuela: «Le echas {harina=flour=farine} hasta que esté». ¿Hasta que esté <qué=what=quoi>? «Hasta que esté [bien=right=bien], hija».
+G Grandma's recipe: "You add flour until it is." Until it is what? "Until it is right, my girl." | La recette de mamie : « Tu mets de la farine jusqu'à ce que ça y soit. » Ça y soit quoi ? « Bien, ma fille. »
+R Ella nunca usa balanza. | She never uses scales. | Elle n'utilise jamais de balance.
+K echas | add, pour in | mets
+
+@cooking,animals diary 3 funny fish,cat
+Iba a hacer <pescado=fish=poisson> para la cena. Me di la [vuelta=turn (darse la vuelta: to turn around)=tour (darse la vuelta : se retourner)] un {segundo=second=seconde}. Hoy cenamos [ensalada=salad=salade], y el gato, no.
+G I was going to make fish for dinner. I turned around for a second. Tonight we are having salad, and the cat is not. | J'allais faire du poisson pour le dîner. Je me suis retournée une seconde. Ce soir, on mange de la salade, et le chat, non.
+R Ni siquiera pidió perdón. | He did not even say sorry. | Il n'a même pas demandé pardon.
+K cena | dinner | dîner
+
+@cooking,food proverb 4 warm pot,fire
+{Barriga=belly=ventre} vacía no tiene <oídos=ears=oreilles>, así que primero la [sopa=soup=soupe] y después las <malas noticias=bad news=mauvaises nouvelles>.
+G An empty belly has no ears, so first the soup and then the bad news. | Ventre affamé n'a pas d'oreilles, alors d'abord la soupe et ensuite les mauvaises nouvelles.
+R Siéntate y come tranquilo. | Sit down and eat in peace. | Assieds-toi et mange tranquille.
+K vacía | empty | vide
+
+@cooking,feelings haiku 5 poetic soup,window
+Vapor de [sopa=soup=soupe]. / En el vidrio, mi {dedo=finger=doigt} / escribe tu <nombre=name=nom>.
+G Steam from the soup. / On the glass, my finger / writes your name. | Vapeur de soupe. / Sur la vitre, mon doigt / écrit ton nom.
+R La mesa está puesta. | The table is set. | La table est mise.
+K vidrio | glass, pane | vitre
+
+@cooking,business email 4 funny kitchen,office
+A todo el <piso=floor=étage>: el [pescado=fish=poisson] en el microondas ya ha asistido a tres {reuniones=meetings=réunions}. Por favor, mañana, <ensalada=salad=salade>.
+G To the whole floor: the fish in the microwave has now attended three meetings. Tomorrow, please, salad. | À tout l'étage : le poisson du micro-ondes a déjà assisté à trois réunions. Demain, s'il vous plaît, une salade.
+R Abrimos todas las ventanas. | We opened all the windows. | On a ouvert toutes les fenêtres.
+K microondas | microwave | micro-ondes
+
+@crochet_knitting,animals riddle 1 calm sheep,yarn
+Como <hierba=grass=herbe>. Digo bee. Mi [abrigo=coat=manteau] será tu suéter. Soy la {oveja=sheep=brebis}.
+G I eat grass. I say baa. My coat will be your sweater. I am the sheep. | Je mange de l'herbe. Je dis bêê. Mon manteau sera ton pull. Je suis la brebis.
+R En verano me peinan muy corto. | In summer they cut my hair very short. | En été, on me coupe les poils très court.
+K suéter | sweater | pull
+
+@crochet_knitting,colors_shapes reminder 1 calm yarn,shop
+Comprar más {lana=wool=laine} azul. Al <gorro=hat=bonnet> le [falta=is missing=manque] la mitad.
+G Buy more blue wool. Half of the hat is missing. | Acheter encore de la laine bleue. Il manque la moitié du bonnet.
+R Tengo frío en una oreja. | One of my ears is cold. | J'ai froid à une oreille.
+K mitad | half | moitié
+
+@crochet_knitting,people_family dialogue 2 funny sweater,grandmother
+—Abuela, este <suéter=sweater=pull> tiene tres {mangas=sleeves=manches}. / —Una es de [repuesto=spare=rechange].
+G "Grandma, this sweater has three sleeves." / "One is a spare." | « Mamie, ce pull a trois manches. » / « Il y en a une de rechange. »
+R Me lo pongo los domingos. | I wear it on Sundays. | Je le mets le dimanche.
+
+@crochet_knitting,animals diary 2 funny cat,yarn
+Tejí un <gorrito=little hat=petit bonnet> para el gato. Lo llevó dos {segundos=seconds=secondes}. Me miró tres [horas=hours=heures].
+G I knitted a little hat for the cat. He wore it for two seconds. He stared at me for three hours. | J'ai tricoté un petit bonnet pour le chat. Il l'a porté deux secondes. Il m'a regardée pendant trois heures.
+R Ahora lo usa una cebolla. | Now an onion wears it. | Maintenant, c'est un oignon qui le porte.
+
+@crochet_knitting,home fact 2 calm yarn,needle
+Para tejer con [agujas=needles=aiguilles] hacen falta {dos=two=deux}. Para el <ganchillo=crochet=crochet> basta un <gancho=hook=crochet>, y la otra mano cuida el [café=coffee=café].
+G To knit with needles you need two. For crochet one hook is enough, and the other hand looks after the coffee. | Pour tricoter, il faut deux aiguilles. Pour le crochet, un seul crochet suffit, et l'autre main surveille le café.
+R Mi primera bufanda quedó torcida. | My first scarf came out crooked. | Ma première écharpe était de travers.
+C Encyclopaedia Britannica, "crochet" and "knitting"
+
+@crochet_knitting,clothing joke 3 funny sweater,doll
+Lavé el suéter con agua {caliente=hot=chaude}. Ahora le queda <perfecto=perfectly=parfaitement> a la [muñeca=doll=poupée].
+G I washed the sweater in hot water. Now it fits the doll perfectly. | J'ai lavé le pull à l'eau chaude. Maintenant, il va parfaitement à la poupée.
+R Ella está encantada. | She is delighted. | Elle est ravie.
+K Lavé | I washed | j'ai lavé
+!joke Wool washed in hot water shrinks. | La laine lavée à l'eau chaude rétrécit.
+
+@crochet_knitting,feelings saying 4 warm knit,heart
+Cada {error=mistake=erreur} de esta <manta=blanket=couverture> está donde me reía con la [película=film=film]. Era muy <buena=good=bon>: hay ciento doce.
+G Every mistake in this blanket is where I was laughing at the film. It was a very good one: there are a hundred and twelve. | Chaque erreur de cette couverture est là où je riais devant le film. Il était très bon : il y en a cent douze.
+R No pienso arreglar ninguno. | I am not going to fix any of them. | Je ne vais en corriger aucune.
+
+@crochet_knitting,work saying 4 funny yarn,office
+En la reunión todos <perdieron=lost=ont perdu> el {hilo=thread=fil} menos Carmen, que iba por la segunda [manga=sleeve=manche].
+G In the meeting everybody lost the thread except Carmen, who was on the second sleeve. | À la réunion, tout le monde a perdu le fil sauf Carmen, qui en était à la deuxième manche.
+R Le está quedando precioso. | It is turning out beautiful. | Il est en train de devenir magnifique.
+K reunión | meeting | réunion
+!pun Perder el hilo means to forget what one was talking about. Carmen is knitting, so she really has the thread in her hand. | « Perder el hilo », c'est perdre le fil de la conversation. Carmen tricote : elle a donc vraiment le fil en main.
+~ hilo | thread for sewing or knitting | le fil à coudre ou à tricoter
+~ perder el hilo | to lose track of what is being said | perdre le fil
+
+@crochet_knitting,weather haiku 5 poetic snow,yarn
+{Nieve=snow=neige} en la calle. / Vuelta a vuelta, la [lana=wool=laine] / aprende tus <manos=hands=mains>.
+G Snow in the street. / Row after row, the wool / learns your hands. | Neige dans la rue. / Rang après rang, la laine / apprend tes mains.
+R Dos guantes antes de marzo. | Two gloves before March. | Deux gants avant mars.
+K aprende | learns | apprend
+
+@crochet_knitting,numbers_math list 3 funny needle,yarn
+Para la <cobija=blanket=couverture>: ocho {ovillos=balls of yarn=pelotes} de lana, dos agujas, un [mes=month=mois] de vacaciones y ninguna <visita=visitor=visite>.
+G For the blanket: eight balls of wool, two needles, a month of holidays and no visitors. | Pour la couverture : huit pelotes de laine, deux aiguilles, un mois de vacances et aucune visite.
+R Voy por el segundo día. | I am on day two. | J'en suis au deuxième jour.
+K vacaciones | holidays | vacances

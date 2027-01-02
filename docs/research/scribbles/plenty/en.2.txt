@@ -1,7 +1,7 @@
 # English 2: chemistry, cooking, crochet and knitting, celebrations, music, clothing.
 @chemistry,home sign 1 serious bottle,hand
-Do not {drink=bebas=bois} this! It is [soap=jabón=savon], not <juice=zumo, jugo=jus>.
-G ¡No bebas esto! Es jabón, no zumo. | Ne bois pas ça ! C'est du savon, pas du jus.
+Do not {drink=bebas=bois} this! It is [soap=jabón=savon], not <juice=jugo=jus>.
+G ¡No bebas esto! Es jabón, no jugo. | Ne bois pas ça ! C'est du savon, pas du jus.
 R It smells of lemon. | Huele a limón. | Ça sent le citron.
 
 @chemistry,cooking riddle 2 funny cake,laboratory
@@ -110,11 +110,11 @@ R We have opened every window. | Hemos abierto todas las ventanas. | Nous avons 
 K floor | piso | étage
 
 @cooking,feelings poem 5 warm soup,spoon
-When <words=palabras=mots> are too small and the [evening=la tarde, la noche=soir] is long, / I peel you a {carrot=zanahoria=carotte}, I stir you a [song=canción=chanson].
-G Cuando las palabras se quedan cortas y la noche es larga, / te pelo una zanahoria, te revuelvo una canción. | Quand les mots sont trop petits et que le soir est long, / je t'épluche une carotte, je te remue une chanson.
+When <words=palabras=mots> are too small and the [evening=la tarde, la noche=soir] is long, / I peel you a <carrot=zanahoria=carotte>, I hum you a {song=canción=chanson}.
+G Cuando las palabras se quedan cortas y la noche es larga, / te pelo una zanahoria, te tarareo una canción. | Quand les mots sont trop petits et que le soir est long, / je t'épluche une carotte, je te fredonne une chanson.
 R Dinner is at seven. | La cena es a las siete. | Le dîner est à sept heures.
 K peel | pelo | épluche
-K stir | revuelvo | remue
+K hum | tarareo | fredonne
 
 @crochet_knitting,animals riddle 1 calm sheep,yarn
 I eat <grass=hierba=herbe>. I say baa. My <coat=abrigo=manteau> becomes your [sweater=suéter=pull]. I am a {sheep=oveja=mouton}.
@@ -127,8 +127,8 @@ G ¡Compra más lana azul! Al gorro le falta la parte de arriba. | Achète encor
 R My head is cold. | Tengo frío en la cabeza. | J'ai froid à la tête.
 
 @crochet_knitting,people_family dialogue 2 funny sweater,grandmother
-"Is this a [dress=vestido=robe]?" / "No, it is a {sweater=suéter=pull}. I could not <stop=parar=arrêter>."
-G —¿Esto es un vestido? / —No, es un suéter. No pude parar. | « C'est une robe ? » / « Non, c'est un pull. Je n'ai pas pu m'arrêter. »
+"Is this a [dress=vestido=robe]?" / "No, it is a {sweater=suéter=pull}. I could not stop <knitting=tejer=tricoter>."
+G —¿Esto es un vestido? / —No, es un suéter. No pude parar de tejer. | « C'est une robe ? » / « Non, c'est un pull. Je n'ai pas pu m'arrêter de tricoter. »
 R It keeps my knees warm. | Me calienta las rodillas. | Ça me tient chaud aux genoux.
 
 @crochet_knitting,animals diary 2 funny cat,yarn
@@ -144,10 +144,10 @@ R My first scarf was crooked. | Mi primera bufanda quedó torcida. | Ma premièr
 C Encyclopaedia Britannica, "crochet" and "knitting"
 
 @crochet_knitting,clothing joke 3 funny yarn,shoe
-I knitted one sock in <January=enero=janvier> and one in {June=junio=juin}. My left foot is on [holiday=vacaciones=vacances] and my right foot is at the North [Pole=Polo=pôle].
+I knitted one {sock=calcetín=chaussette} in [January=enero=janvier] and one in [June=junio=juin]. My left foot is on [holiday=vacaciones=vacances] and my right foot is at the North [Pole=Polo=pôle].
 G Tejí un calcetín en enero y otro en junio. Mi pie izquierdo está de vacaciones y el derecho en el Polo Norte. | J'ai tricoté une chaussette en janvier et une en juin. Mon pied gauche est en vacances et mon pied droit au pôle Nord.
 R One is thick, one is thin. | Uno es grueso y otro fino. | L'une est épaisse, l'autre fine.
-K sock | calcetín | chaussette
+K knitted | tejí | ai tricoté
 !joke Winter wool is thick and summer wool is thin: the pair does not match. | La lana de invierno es gruesa y la de verano fina: los dos no hacen pareja. | La laine d'hiver est épaisse et celle d'été fine : la paire ne va pas ensemble.
 
 @crochet_knitting,music poem 3 warm needle,music
@@ -182,7 +182,7 @@ K dry | seca | sèche
 !joke Wool that is washed hot gets much smaller. | La lana lavada con agua caliente encoge mucho. | La laine lavée à l'eau chaude rétrécit beaucoup.
 
 @crochet_knitting,weather haiku 5 poetic snow,yarn
-Snow on the {windowsill=alféizar=rebord de la fenêtre}. / <Row=vuelta=rang> after row, the grey [wool=lana=laine] learns / the <shape=forma=forme> of your [hands=manos=mains].
+{Snow=nieve=neige} on the <windowsill=alféizar=rebord de la fenêtre>. / <Row=vuelta=rang> after row, the grey [wool=lana=laine] learns / the <shape=forma=forme> of your [hands=manos=mains].
 G Nieve en el alféizar. / Vuelta tras vuelta, la lana gris aprende / la forma de tus manos. | Neige au rebord de la fenêtre. / Rang après rang, la laine grise apprend / la forme de tes mains.
 R Two mittens before spring. | Dos manoplas antes de la primavera. | Deux moufles avant le printemps.
 
@@ -235,8 +235,8 @@ G Queridos vecinos: esta noche celebramos los noventa años de mi madre. Puede q
 R She dances until midnight. | Ella baila hasta medianoche. | Elle danse jusqu'à minuit.
 
 @holidays,gardening saying 4 funny tree,garland
-We <took down=quitamos=avons enlevé> the [lights=luces=lumières] in {March=marzo=mars}. By then a [bird=pájaro=oiseau] had moved in and liked the view.
-G Quitamos las luces en marzo. Para entonces se había mudado un pájaro y le gustaba la vista. | On a enlevé les lumières en mars. Entre-temps, un oiseau s'était installé et aimait bien la vue.
+We <took down=quitamos=avons enlevé> the [lights=luces=lumières] in <March=marzo=mars>. By then a {bird=pájaro=oiseau} had built a [nest=nido=nid] in them and liked the view.
+G Quitamos las luces en marzo. Para entonces un pájaro había hecho en ellas su nido y le gustaba la vista. | On a enlevé les lumières en mars. Entre-temps, un oiseau y avait fait son nid et aimait bien la vue.
 R The tree looks tired now. | El árbol ya se ve cansado. | L'arbre a l'air fatigué maintenant.
 K By then | para entonces | à ce moment-là
 
@@ -323,17 +323,17 @@ G Somos dos. Nos encantan los charcos. Con nosotras los pies están secos. Somos
 R Jump as high as you can. | Salta todo lo que puedas. | Saute aussi haut que tu peux.
 
 @clothing,numbers_math dialogue 2 funny button,sweater
-"You have one <button=botón=bouton> too [many=de más=en trop]." / "No, my {shirt=camisa=chemise} has one <hole=agujero, ojal=trou> too [few=de menos=pas assez]."
+"You have one {button=botón=bouton} too [many=de más=en trop]." / "No, my [shirt=camisa=chemise] has one <hole=agujero, ojal=trou> too [few=de menos=pas assez]."
 G —Te sobra un botón. / —No, a mi camisa le falta un ojal. | « Tu as un bouton en trop. » / « Non, c'est ma chemise qui a un trou en moins. »
 R Start again at the bottom. | Empieza otra vez por abajo. | Recommence par le bas.
 
 @clothing,home diary 2 funny trousers
-I found <five=cinco=cinq> euros in my old <jeans=vaqueros=jean>! My old jeans are now my {favourite=favoritos=préféré} <trousers=pantalones=pantalon>.
-G ¡Encontré cinco euros en mis vaqueros viejos! Ahora mis vaqueros viejos son mis pantalones favoritos. | J'ai trouvé cinq euros dans mon vieux jean ! Mon vieux jean est maintenant mon pantalon préféré.
-R Look in every pocket. | Mira en todos los bolsillos. | Regarde dans toutes les poches.
+I found <five=cinco=cinq> euros in the {pocket=bolsillo=poche} of my old [jeans=pantalones vaqueros=jean]! Now I <wash=lavo=lave> them with much more [love=cariño=amour].
+G ¡Encontré cinco euros en el bolsillo de mis pantalones viejos! Ahora los lavo con mucho más cariño. | J'ai trouvé cinq euros dans la poche de mon vieux jean ! Maintenant, je le lave avec beaucoup plus d'amour.
+R Look everywhere before you wash. | Mira por todas partes antes de lavar. | Regarde partout avant de laver.
 
 @clothing,business saying 4 funny suitcase,clock
-On video calls I wear a <tie=corbata=cravate> and a good {jacket=chaqueta=veste}, and below the [table=mesa=table], the [trousers=pantalones=pantalon] with the little ducks.
+On video calls I wear a {tie=corbata=cravate} and a good <jacket=chaqueta=veste>, and below the [table=mesa=table], the [trousers=pantalones=pantalon] with the little ducks.
 G En las videollamadas llevo corbata y una buena chaqueta y, debajo de la mesa, los pantalones de patitos. | En visio, je porte une cravate et une belle veste et, sous la table, le pantalon à petits canards.
 R Please never ask me to stand up. | Por favor, nunca me pidan levantarme. | Ne me demandez jamais de me lever.
 K below | debajo de | sous
