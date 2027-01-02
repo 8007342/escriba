@@ -72,9 +72,9 @@ void main() {
   });
 
   test('who waits for the model is taught the letter, and it does not count as a miss', () async {
-    final s = await testServices(profile: calibratedProfile(targets: ['latn-fr']).copyWith(knownLanguages: ['es']), placed: false);
+    final s = await testServices(profile: calibratedProfile(targets: ['cyrl-mk']).copyWith(knownLanguages: ['ru']), placed: false);
     final p = PracticeController(s);
-    expect(p.plannerCard!.isProbe, isTrue, reason: 'they understand Spanish, in the same letters');
+    expect(p.plannerCard!.isProbe, isTrue, reason: 'they understand Russian, in the same letters, and may never have written it');
     var probes = 0;
     while (p.plannerCard!.isProbe) {
       p.recordForTest(p.plannerCard!, legible: true, waited: true);
@@ -117,7 +117,7 @@ void main() {
   });
 
   testWidgets('a hidden letter waits as long as this learner usually needs, then shows its model', (tester) async {
-    final s = await testServices(profile: calibratedProfile(targets: ['latn-fr']).copyWith(knownLanguages: ['es']), placed: false);
+    final s = await testServices(profile: calibratedProfile(targets: ['cyrl-mk']).copyWith(knownLanguages: ['ru']), placed: false);
     // Someone who takes their time to begin.
     for (var i = 0; i < 40; i++) {
       s.handReader.learnPrompt(1800);
@@ -187,23 +187,16 @@ void main() {
       return n;
     }
 
-    /// Writes every card that asks what they know, words and letters.
-    Future<int> confirmed(PracticeController p) async {
-      var n = 0;
-      while (p.plannerCard!.isProbe) {
-        expect(p.plannerCard!.isNew, isFalse, reason: '${p.plannerCard}');
-        p.recordForTest(p.plannerCard!, legible: true);
-        if (++n > 40) fail('more than 40 cards');
-      }
-      await pumpEventQueue();
-      return n;
-    }
-
-    test('a Spanish speaker learning French is probed, not asked', () async {
+    test('a Spanish speaker learning French starts at words, without a probe', () async {
       final (s, p) = await start(['es'], ['latn-fr']);
-      expect(p.plannerCard!.purpose, learning.CardPurpose.placement);
-      expect(p.plannerCard!.isWord, isTrue, reason: 'starts at the words');
+      expect(p.plannerCard!.purpose, learning.CardPurpose.word);
+      expect((p.plannerCard!.isWord, p.plannerCard!.assistance), (true, learning.Assistance.recall));
       expect(s.states, isEmpty, reason: 'nothing is acquired on the tick');
+    });
+
+    test('a Russian speaker learning Macedonian is probed with words', () async {
+      final (_, p) = await start(['ru'], ['cyrl-mk']);
+      expect((p.plannerCard!.purpose, p.plannerCard!.isWord), (learning.CardPurpose.placement, true));
     });
 
     test('an Arabic speaker learning English is shown the letters', () async {
@@ -211,49 +204,43 @@ void main() {
       expect((p.plannerCard!.isProbe, p.plannerCard!.assistance), (false, learning.Assistance.trace));
     });
 
-    test('Spanish to French: é and ü are placed; ç, œ and è are new, taught with a model', () async {
+    test('Spanish to French: words; ç, œ and è come in passing, with a model', () async {
       final (s, p) = await start(['es'], ['latn-fr']);
-      await confirmed(p);
-      bool acquired(String glyph) =>
-          s.states[s.itemsFor('latn-fr').firstWhere((i) => s.catalog.item(i.id)!.glyph == glyph).stateKey]?.state.isAcquiredOrBetter ?? false;
-      for (final g in ['a', 'z', 'k', 'é', 'ü']) {
-        expect(acquired(g), isTrue, reason: g);
-      }
-      for (final g in ['ç', 'œ', 'è']) {
-        expect(acquired(g), isFalse, reason: g);
-      }
       final fresh = <String, learning.Assistance>{};
-      for (var i = 0; i < 12; i++) {
+      var words = 0;
+      for (var i = 0; i < 30; i++) {
         final c = p.plannerCard!;
+        if (c.isWord) words++;
         if (c.isNew && !c.isWord) fresh[s.catalog.item(c.itemId)!.glyph] = c.assistance;
         p.recordForTest(c, legible: true);
       }
+      expect(words, greaterThan(18));
       expect(fresh, isNotEmpty);
       expect(fresh.keys, everyElement(isIn(['à', 'â', 'æ', 'ç', 'è', 'ê', 'ë', 'î', 'ï', 'ô', 'œ', 'ù', 'û', 'ÿ'])));
       expect(fresh.values.toSet(), {learning.Assistance.trace});
+      // The letters of the words written are placed with them.
+      expect(s.states.values.where((x) => x.progress.placed), isNotEmpty);
     });
 
-    test('an English speaker practising English goes on with words', () async {
-      final (s, p) = await start(['en'], ['latn-en']);
-      expect(await confirmed(p), lessThanOrEqualTo(25));
-      expect(s.states.keys.where((k) => k.startsWith('latin.')), hasLength(26));
-      for (var i = 0; i < 6; i++) {
+    test('an English speaker practising English gets words', () async {
+      final (_, p) = await start(['en'], ['latn-en']);
+      for (var i = 0; i < 20; i++) {
         final c = p.plannerCard!;
         expect(c.isWord || !c.isNew, isTrue, reason: '$c');
         p.recordForTest(c, legible: true);
       }
     });
 
-    test('a failed probe teaches from the first letters', () async {
+    test('words that never come bring the letters, with their models', () async {
       final (s, p) = await start(['en'], ['latn-en']);
-      await probe(p, legible: false);
-      expect(s.states.values.where((x) => x.state.isAcquiredOrBetter), isEmpty);
-      expect((p.plannerCard!.isWord, p.plannerCard!.assistance), (false, learning.Assistance.trace));
-      for (var i = 0; i < 20 && !p.plannerCard!.isNew; i++) {
-        p.recordForTest(p.plannerCard!, legible: true);
+      var n = 0;
+      while (p.plannerCard == null || p.plannerCard!.isWord || p.plannerCard!.assistance != learning.Assistance.trace) {
+        p.plannerCard == null ? p.anotherRound() : p.recordForTest(p.plannerCard!, legible: false);
+        if (++n > 30) fail('still no letter after $n cards');
       }
-      expect(['c', 'a', 'd', 'g'], contains(s.catalog.item(p.plannerCard!.itemId)!.glyph),
-          reason: 'the first new letter is of the first family');
+      expect(s.states.values.where((x) => x.state.isAcquiredOrBetter), isEmpty);
+      // ignore: avoid_print
+      print('the first letter shown comes after $n words or letters that did not come');
     });
 
     test('French after English offers no base letter as new', () async {

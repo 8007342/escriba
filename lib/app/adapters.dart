@@ -16,6 +16,7 @@ import '../learning/learning.dart' as learning;
 import '../storage/records.dart' as storage;
 import 'arabic_joining.dart';
 import 'familiar_words.dart';
+import 'nearness.dart';
 import 'script_info.dart';
 import 'sentence_words.dart';
 
@@ -49,8 +50,9 @@ String localIdIn(Catalog catalog, Item item, String scriptId) {
 /// counterpart (學 → 学) becomes its variant.
 ///
 /// [understood]: the languages the learner understands. When one of them is
-/// written in the letters of a Latin track, the letters none of them uses
-/// (ç for an English speaker) are marked unfamiliar and come last.
+/// written in the letters of a track, the letters none of them uses (ç for an
+/// English speaker, ѓ for a Russian one, the characters that Traditional
+/// Chinese writes otherwise) are marked unfamiliar and come last.
 List<learning.LearningItem> learningItemsFor(
   Catalog catalog,
   String scriptId, {
@@ -65,6 +67,22 @@ List<learning.LearningItem> learningItemsFor(
       for (final t in understood)
         if (catalog.language(t)?.writingSystem == track!.writingSystem) t,
   };
+  final system = track?.writingSystem;
+  final systems = {for (final t in understood) ?catalog.language(t)?.writingSystem};
+  // Outside Latin: what the tracks of the languages understood teach.
+  final own = system == null || track!.isLatin || !systems.contains(system)
+      ? null
+      : {
+          for (final t in understood)
+            if (catalog.language(t) case final l? when l.writingSystem == system)
+              for (final it in catalog.itemsForScript(l.trackId)) it.stateId ?? it.id,
+        };
+  final kanji = {
+    if (system == 'jpan' && systems.contains('hani'))
+      for (final t in understood)
+        if (catalog.language(t) case final l? when l.writingSystem == 'hani')
+          for (final it in catalog.itemsForScript(l.trackId)) it.stateId ?? it.id,
+  };
   final groupOf = <String, String>{};
   for (final g in catalog.teachingGroups(scriptId)) {
     for (final id in g.itemIds) {
@@ -78,6 +96,7 @@ List<learning.LearningItem> learningItemsFor(
   final packOrder = script?.packIds ?? const <String>[];
   final out = <learning.LearningItem>[];
   final items = catalog.itemsForScript(scriptId);
+  final plainKeys = {for (final it in items) it.glyph: ofTrack ? it.id : it.stateId ?? it.id};
   final jamo = {
     if (scriptId == 'hang')
       for (final it in items)
@@ -92,8 +111,10 @@ List<learning.LearningItem> learningItemsFor(
     }
     final letter = ofTrack || it.stateId == null ? it : catalog.item(it.stateId!);
     // A letter only this language's own file has (ã, ș, ā) is in no other.
-    final own = !ofTrack && it.stateId == null && !alphabet.contains(track?.language?.tag);
-    final unfamiliar = alphabet.isNotEmpty && (own || !(letter != null && alphabet.any(letter.usedIn)));
+    final ownFile = !ofTrack && it.stateId == null && !alphabet.contains(track?.language?.tag);
+    final unfamiliar = own != null
+        ? !own.contains(it.stateId ?? it.id)
+        : alphabet.isNotEmpty && (ownFile || !(letter != null && alphabet.any(letter.usedIn)));
     final group = groupOf[it.id];
     out.add(
       learning.LearningItem(
@@ -112,16 +133,19 @@ List<learning.LearningItem> learningItemsFor(
         teachingGroup: unfamiliar && group != null ? '$group.unfamiliar' : group,
         unfamiliar: unfamiliar,
         madeOf: jamo.isEmpty || it.glyph.runes.length != 1 ? const [] : _blockOf(it.glyph.runes.single, jamo),
+        accentOf: plainKeys[plainLetter(it.glyph)],
         variantOf: variantOf,
-        lookalike: switch (it.anchors.relation) {
-          'true_friend' => learning.Lookalike.trueFriend,
-          'false_friend' => learning.Lookalike.falseFriend,
-          _ => learning.Lookalike.none,
-        },
+        lookalike: system != null && sharesShape(it.glyph, system, systems) || kanji.contains(it.stateId ?? it.id)
+            ? learning.Lookalike.trueFriend
+            : switch ((it.anchors.relation == null ? letter : it)?.anchors.relation) {
+                'true_friend' => learning.Lookalike.trueFriend,
+                'false_friend' => learning.Lookalike.falseFriend,
+                _ => learning.Lookalike.none,
+              },
       ),
     );
   }
-  return track?.isLatin ?? false ? (out..sort((a, b) => a.order.compareTo(b.order))) : out;
+  return (track?.isLatin ?? false) || own != null ? (out..sort((a, b) => a.order.compareTo(b.order))) : out;
 }
 
 /// The characters a letter is easily taken for, by grading script and as
@@ -331,6 +355,27 @@ List<String>? spellWith(String text, Map<String, String> letters, int longest, {
 /// Words most languages share (coffee, taxi): for everyone, not an interest.
 const worldWords = 'world';
 
+/// The state key of every form of a track's [letters], and how many characters
+/// the longest has.
+typedef LetterKeys = ({Map<String, String> keyOf, int longest});
+
+LetterKeys letterKeys(Catalog catalog, String scriptId, List<learning.LearningItem> letters) {
+  final keyOf = <String, String>{};
+  // A Chinese item names both its forms; a track teaches one of them.
+  final otherForm = switch (scriptId) { 'hans' => 'traditional', 'hant' => 'simplified', _ => null };
+  var longest = 1;
+  for (final l in letters) {
+    final it = catalog.item(l.id);
+    if (it == null) continue;
+    for (final g in {it.glyph, for (final f in it.forms.entries) if (f.key != otherForm) f.value, for (final v in it.variants) v.glyph}) {
+      if (g.isEmpty) continue;
+      keyOf.putIfAbsent(g, () => l.stateKey);
+      longest = math.max(longest, g.runes.length);
+    }
+  }
+  return (keyOf: keyOf, longest: longest);
+}
+
 /// Words for practice in [scriptId], from the domains pack (short words,
 /// then domain words, cognates and the learner's [interests] first) and the
 /// letters' example words; only words made entirely of the script's letters
@@ -346,20 +391,8 @@ List<WordEntry> wordEntriesFor(
   List<String> knownLanguages = const ['en', 'fr', 'es'],
   List<SentenceWord> explained = const [],
 }) {
-  final keyOf = <String, String>{};
-  // A Chinese item names both its forms; a track teaches one of them.
-  final otherForm = switch (scriptId) { 'hans' => 'traditional', 'hant' => 'simplified', _ => null };
+  final (:keyOf, :longest) = letterKeys(catalog, scriptId, letters);
   final iso = ScriptInfo.of(scriptId).iso;
-  var longest = 1;
-  for (final l in letters) {
-    final it = catalog.item(l.id);
-    if (it == null) continue;
-    for (final g in {it.glyph, for (final f in it.forms.entries) if (f.key != otherForm) f.value, for (final v in it.variants) v.glyph}) {
-      if (g.isEmpty) continue;
-      keyOf.putIfAbsent(g, () => l.stateKey);
-      longest = math.max(longest, g.runes.length);
-    }
-  }
   if (keyOf.isEmpty) return const [];
   final strokesOf = {for (final l in letters) l.stateKey: l.strokeCount};
   final enrich = catalog.enrichment;

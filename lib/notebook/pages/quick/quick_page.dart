@@ -96,6 +96,10 @@ class _QuickPageState extends State<QuickPage> {
         int count() => rows.fold<int>(0, (a, row) => a + _rulesOf(row, m, paper, bold));
         // What a drawing shows needs no words where there is little room.
         if (single && all - count() < 4) rows.removeWhere((r) => r is _Aside);
+        // Where both do not fit, the topics matter more than the way across.
+        if (single && widget.leaf == PracticeLeaf.ideas && (vm.scribbles?.offered ?? false)) {
+          if (all - count() < _Topics.leastRules(vm.scribbles!, m, paper, bold, Directionality.of(context))) rows.removeWhere((r) => r is _Action);
+        }
         final used = count(), free = all - used;
         final last = widget.side != PageSide.left;
         if (widget.leaf == PracticeLeaf.ideas) {
@@ -317,7 +321,7 @@ class _QuickPageState extends State<QuickPage> {
             if (vm.canGoAcross)
               _Action(
                 key: const Key('quick-across'),
-                label: 'this word in another language',
+                label: tabbed ? 'in another language' : 'this word in another language',
                 tight: tabbed,
                 onTap: () {
                   vm.goAcross();
@@ -680,13 +684,26 @@ class _Topics extends StatelessWidget implements RuledRow {
   final ScribbleController? c;
   final int rules;
 
+  static List<(String?, String)> _all(ScribbleController c) => [(null, 'my topics'), for (final (id, name) in c.topics) (id, name)];
+
+  /// The rules they need, written as small as they may be.
+  static int leastRules(ScribbleController c, RuleMetrics m, double width, bool bold, TextDirection direction) {
+    final body = FitLine.inked(HandStyles.body(m), bold: bold), room = <double>[];
+    final wide = [for (final t in _all(c)) FitLine.widthOf(t.$2, body.copyWith(fontSize: body.fontSize! * 0.58), direction) + 10]..sort((a, b) => b.compareTo(a));
+    for (final w in wide) {
+      final i = room.indexWhere((r) => r + w <= width);
+      i < 0 ? room.add(w) : room[i] += w;
+    }
+    return room.length;
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = this.c;
     if (c == null) return const SizedBox.shrink();
     final m = RulesScope.of(context), direction = Directionality.of(context);
     final picked = c.topic;
-    final topics = [(null, 'my topics'), for (final (id, name) in c.topics) (id, name)];
+    final topics = _all(c);
     return PageRow(
       margin: noted ? const MarginNote('about', color: NotebookPalette.pencil) : null,
       child: LayoutBuilder(

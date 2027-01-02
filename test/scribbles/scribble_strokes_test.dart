@@ -45,14 +45,19 @@ void main() {
 
       // Long after everything else.
       await until(tester, () => c.demo != null);
-      await tester.pump(const Duration(seconds: 40));
-      expect(c.hint.step, HintStep.blank);
-      // Who taps the eye has the model at once, and then the strokes, later
-      // than on a card.
-      await tester.tap(find.byKey(const Key('practice-hint')));
-      await until(tester, () => c.hint.step == HintStep.full);
-      await tester.pump(const Duration(milliseconds: 3000));
-      expect(c.hint.strokes, isFalse);
+      if (track.startsWith('latn')) {
+        await tester.pump(const Duration(seconds: 40));
+        expect(c.hint.step, HintStep.blank);
+        // Who taps the eye has the model at once, and then the strokes, later
+        // than on a card.
+        await tester.tap(find.byKey(const Key('practice-hint')));
+        await until(tester, () => c.hint.step == HintStep.full);
+        await tester.pump(const Duration(milliseconds: 3000));
+        expect(c.hint.strokes, isFalse);
+      } else {
+        // In a new alphabet the model is there from the start.
+        expect(c.hint.step.index, greaterThanOrEqualTo(HintStep.full.index));
+      }
       await until(tester, () => c.hint.strokes);
       final StrokeDemoView demo = c.demo!;
       expect(demo.glyph, c.sentence!.answer);

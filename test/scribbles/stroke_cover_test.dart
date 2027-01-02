@@ -21,12 +21,12 @@ import 'scribble_helpers.dart';
 
 const tracks = {'en': 'latn-en', 'es': 'latn-es', 'fr': 'latn-fr', 'ar': 'arab', 'ja': 'jpan', 'he': 'hebr', 'ko': 'hang'};
 
-/// The least share shown: letters, words, several words, whole sentences.
+/// The least share shown: words, several words, whole sentences.
 /// Arabic stops where the sources do not settle how a joined letter is
 /// written (`tool/refs/arabic/templates.json`, "hold"): with up to three
 /// missing words in a sentence more of them have such a letter inside (م ع ح).
 /// Japanese lacks only the Latin N of a magnet.
-const least = {'ar': [0.85, 0.55, 0.35, 0.0], 'ja': [1.0, 1.0, 0.99, 1.0]};
+const least = {'ar': [0.55, 0.35, 0.0], 'ja': [1.0, 0.99, 1.0]};
 
 void main() {
   final loader = RefGlyphLoader(bundle: SpaFallbackBundle());
