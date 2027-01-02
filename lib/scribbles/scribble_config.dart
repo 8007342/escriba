@@ -46,6 +46,10 @@ abstract final class ScribbleConfig {
   /// on a card (`r4-pace` D8).
   static const unmetLetter = 5.0, unmetWord = 8.0;
 
+  /// What a word already written on a card is worth to who writes the
+  /// alphabet: its next meeting is in a sentence (`r4-pace` D14).
+  static const fromCards = 1.5;
+
   /// Of letters all met a word may be this much longer.
   static const metLonger = 2;
 
@@ -56,7 +60,7 @@ abstract final class ScribbleConfig {
   /// Who writes these letters gets several words after this many read, and
   /// whole sentences after this many, whatever the estimate; at these shares
   /// of the most.
-  static const severalAfter = 5, sentencesAfter = 10, early = 0.5;
+  static const severalAfter = 3, sentencesAfter = 6, early = 0.5;
 
   /// The largest shares of several words and of whole sentences, and how much
   /// harder each word more makes it.

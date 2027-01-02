@@ -8,6 +8,7 @@ import 'package:escriba/content/catalog.dart';
 import 'package:escriba/learning/learning.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'helpers.dart';
 import 'pace_sim.dart';
 import 'variety_sim.dart';
 
@@ -91,6 +92,76 @@ void main() {
       expect(avg(after.map((v) => v.wordsKept)), greaterThan(avg(before.map((v) => v.wordsKept)) * 0.95), reason: track);
       expect(avg(after.map((v) => v.lettersKept)), greaterThan(avg(before.map((v) => v.lettersKept)) * 0.93), reason: track);
     }
+  });
+
+  test('a learner who gets the words right meets far more, and still knows them', () {
+    for (final (known, track) in [(['en'], 'latn-es'), (['es'], 'latn-fr')]) {
+      final before = run(known, track, strong, before: true, sessions: 30), after = run(known, track, strong, sessions: 30);
+      expect(words(after, 10), greaterThan(words(before, 10) * 1.5), reason: track);
+      expect(words(after, 30), greaterThan(words(before, 30) * 1.4), reason: track);
+      expect(avg(after.map((v) => v.wordsNow)), greaterThan(avg(before.map((v) => v.wordsNow)) * 1.3), reason: track);
+      expect(avg(after.map((v) => v.wordsNow / v.words.length)), greaterThan(0.85), reason: track);
+      expect(avg(after.map((v) => avg(v.reviews.skip(10)))), lessThan(13), reason: track);
+    }
+  });
+
+  test('who struggles knows no fewer words for it, here and in a far alphabet', () {
+    for (final (known, track) in [(['en'], 'latn-es'), (['es'], 'latn-fr'), (['en'], 'arab')]) {
+      final before = run(known, track, weak, before: true, sessions: 30), after = run(known, track, weak, sessions: 30);
+      expect(avg(after.map((v) => v.wordsNow)), greaterThan(avg(before.map((v) => v.wordsNow)) * 0.97), reason: track);
+    }
+  });
+
+  group('the first answer to a word', () {
+    final now = DateTime(2026, 12, 1, 9);
+    (SessionPlanner, Card, LearningItem, ItemState) first({double ratio = 1, double shape = 0.95, bool legible = true, Assistance level = Assistance.recall, LearnerProfile profile = LearnerProfile.adult, Map<String, Nearness>? nearness}) {
+      final deck = paceDeck(cat, ['en'], 'latn-es');
+      final p = SessionPlanner(
+        itemsByScript: {'latn-es': deck.letters},
+        wordsByScript: {'latn-es': deck.words},
+        states: const {},
+        proficiency: {'latn-es': ScriptProficiency.fromReport('latn-es', SelfReport.fluent)},
+        targets: const ['latn-es'],
+        baseline: baseline,
+        profile: profile,
+        now: () => now,
+        sessionId: 's',
+        scheduler: testScheduler(),
+        nearness: nearness ?? {'latn-es': nearnessIn(cat, 'latn-es', ['en'])},
+        director: Director(),
+        reader: HandReader(),
+      )..startRound(30);
+      var c = p.next()!;
+      final w = deck.words.firstWhere((w) => w.id == c.itemId);
+      final st = p.recordOutcome(AttemptOutcome(
+        itemId: c.itemId, script: c.script, level: level, legible: legible, shapeScore: shape, orderCorrect: null,
+        duration: expectedTime(w, baseline, config.noveltyFactor(0)) * ratio, at: now, initiationLatencyMs: 500,
+      ));
+      return (p, p.next()!, w, st);
+    }
+
+    test('right, quick and readable: learned, and back in days', () {
+      final (_, _, w, st) = first();
+      expect(st.state.isAcquiredOrBetter, isTrue);
+      final days = st.due!.difference(now.toUtc()).inHours / 24;
+      expect(days, w.familiarity >= config.sightNear ? inInclusiveRange(13, 23.5) : inInclusiveRange(4, 9));
+      expect(ItemState.fromJson(st.toJson()).due, st.due);
+    });
+
+    test('slow, untidy, helped or wrong: asked again as before', () {
+      for (final (_, _, _, st) in [first(ratio: 1.8), first(shape: 0.7), first(level: Assistance.trace), first(legible: false)]) {
+        expect(st.state, MasteryState.learning);
+        expect(st.card, isNull);
+      }
+      // And so for a child, and where nothing is known of the learner.
+      expect(first(nearness: const {}).$4.state.isAcquiredOrBetter, isFalse);
+    });
+
+    test('after a miss another word may come, but the missed one is not learned', () {
+      final (p, c, w, _) = first(legible: false);
+      expect(c.itemId, isNot(w.id));
+      expect(p.states[w.stateKey]!.state, MasteryState.learning);
+    });
   });
 
   test('who cannot write the letters after all is taught them', () {

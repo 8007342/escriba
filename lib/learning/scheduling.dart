@@ -54,6 +54,22 @@ class ReviewScheduler {
           reviewDuration: r.duration.inMilliseconds)
       .card;
 
+  /// The card of something learned with the one answer [r], that comes back
+  /// after [days], give or take a tenth, so that words of one day part.
+  fsrs.Card firstCard(String stateKey, AttemptRecord r, {required double days}) {
+    final c = review(newCard(stateKey, r.at), r);
+    final apart = days * (0.9 + 0.2 * (stableCardId(stateKey) % 101) / 100);
+    return fsrs.Card(
+      cardId: c.cardId,
+      state: c.state,
+      step: c.step,
+      stability: apart,
+      difficulty: c.difficulty,
+      due: r.at.toUtc().add(Duration(minutes: (apart * 1440).round())),
+      lastReview: c.lastReview,
+    );
+  }
+
   /// The card of an item credited by placement: reviewed once as Good
   /// ([good]) or Hard at [at], its due date clamped to at most [maxDue]
   /// later so a real review verifies the placement soon.
