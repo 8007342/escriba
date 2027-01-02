@@ -689,6 +689,13 @@ class _WritingPageState extends State<_WritingPage> {
         Widget at(Rect r, Widget child) => Positioned.fromRect(rect: r, child: child);
         Widget margin(double top, Widget child) => Positioned(left: 0, top: top, width: m.marginX - 2, height: m.lineSpacing, child: child);
         final known = layout.known;
+        final title = OnRules(
+          child: Align(
+            alignment: Alignment.centerLeft,
+            widthFactor: 1,
+            child: SharpieTitle(theme.titleOf(card), color: theme.color),
+          ),
+        );
         return RuledSheet(
           clearings: layout.clearings,
           child: Stack(
@@ -696,19 +703,11 @@ class _WritingPageState extends State<_WritingPage> {
             children: [
               if (widget.portrait) ...[
                 margin(0, MarginNote(card.level.label, key: const Key('assistance-level'))),
-                at(
-                  layout.title,
-                  OnRules(
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      widthFactor: 1,
-                      child: SharpieTitle(theme.titleOf(card), color: theme.color),
-                    ),
-                  ),
-                ),
+                if (layout.skips.top != layout.title.top) at(layout.title, title),
                 at(layout.about, _About(card: card, vm: vm, hide: hide)),
               ],
-              // A fingertip's height, over the free line below.
+              // A fingertip's height, over the free line below. Beside a title
+              // on the same line they take the room it leaves.
               at(
                 Rect.fromLTRB(
                   layout.skips.left,
@@ -716,7 +715,19 @@ class _WritingPageState extends State<_WritingPage> {
                   layout.skips.right,
                   math.max(layout.skips.bottom, layout.skips.top + CardLayout.tap),
                 ),
-                _waysOut(context),
+                widget.portrait && layout.skips.top == layout.title.top
+                    ? Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ConstrainedBox(
+                            constraints: BoxConstraints(maxWidth: layout.title.width * 0.6),
+                            child: SizedBox(height: layout.title.height, child: title),
+                          ),
+                          SizedBox(width: m.lineSpacing * 0.8),
+                          Expanded(child: _waysOut(context)),
+                        ],
+                      )
+                    : _waysOut(context),
               ),
               margin(
                 layout.notes.top,
@@ -858,7 +869,7 @@ class _WritingPageState extends State<_WritingPage> {
         // Said here, where it was tapped.
         Padding(
           padding: EdgeInsets.only(right: m.lineSpacing * 0.3),
-          child: Text('kept, only on this device: see My data', key: const Key('practice-disputed'), style: HandStyles.small(m, color: NotebookPalette.pencil)),
+          child: Text('kept only on this device', key: const Key('practice-disputed'), style: HandStyles.small(m, color: NotebookPalette.pencil)),
         )
       else if (vm.canDispute)
         button('practice-dispute', 'but I wrote it right!', vm.dispute),

@@ -67,7 +67,7 @@ abstract final class CauseLimits {
     CauseId.marksHigh: {'arab'},
   };
   static const silentInWords = <CauseId, Set<String>>{
-    CauseId.narrow: {'cyrl'},
+    CauseId.narrow: {'cyrl', 'grek'},
   };
 
   static bool speaks(String script, CauseId id, {bool word = false}) =>

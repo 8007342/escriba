@@ -9,7 +9,7 @@ import 'dart:async';
 import 'package:escriba/app/app.dart';
 import 'package:escriba/app/practice_controller.dart';
 import 'package:escriba/app/script_info.dart';
-import 'package:escriba/app/view_models.dart' show PracticeSlot;
+import 'package:escriba/app/view_models.dart' show PenSettings, PracticeSlot;
 import 'package:escriba/app/services.dart';
 import 'package:escriba/grading/grading.dart';
 import 'package:escriba/ink/ink_controller.dart' as ink;
@@ -111,6 +111,10 @@ void main() {
     String? written,
     int seed = 3,
     bool scribble = false,
+    int times = 1,
+    bool none = false,
+    bool left = false,
+    Future<void> Function(WidgetTester, PracticeController)? then,
   }) {
     for (final MapEntry(key: screen, value: size) in screens.entries) {
       if (extra == null && screen == 'tablet-portrait') continue;
@@ -120,6 +124,7 @@ void main() {
         final word = text.runes.length > 1;
         final vms = await pumpReal(tester, size, s);
         final p = vms.practice as PracticeController..setAutoAdvance(false);
+        if (left) p.setPen(const PenSettings(leftHanded: true));
         final id = word
             ? s.wordsFor(script).firstWhere((w) => w.text == text).item.id
             : s.itemsFor(script).firstWhere((i) => s.catalog.item(i.id)!.glyph == text).id;
@@ -145,7 +150,17 @@ void main() {
           }
         }
 
-        await attempt(await hand(tester, b, written ?? text, seed, spoil, all));
+        if (!none) await attempt(await hand(tester, b, written ?? text, seed, spoil, all));
+        for (var i = 1; i < times; i++) {
+          p.resetInk();
+          await tester.pump(const Duration(milliseconds: 600));
+          await attempt(await hand(tester, b, written ?? text, seed + i, spoil, all));
+        }
+        if (then != null) {
+          await then(tester, p);
+          await tester.pump(const Duration(milliseconds: 600));
+          await tester.pump(const Duration(milliseconds: 600));
+        }
         if (thenRight) {
           p.resetInk();
           await tester.pump(const Duration(milliseconds: 600));
@@ -167,6 +182,8 @@ void main() {
     for (final s in i) [for (final p in s) P2(b.centerX + (p.x - b.centerX) * .55, b.maxY + (p.y - b.maxY) * .55)],
   ];
   Ink last(Ink i, Bounds b) => without(i, i.length - 1);
+  // The dots of an Arabic letter, too high or too low.
+  Spoil dots(double by) => (i, b) => [for (final s in i) if (pathLength(s) < .3 * b.width) ...move([s], 0, by * b.height) else s];
 
   shot('letter-red', 'cyrl', 'ф', all: (i, b) => without(i, 0));
   shot('letter-yellow', 'cyrl', 'к', all: (i, b) => move(i, 0, -b.height * .5));
@@ -177,6 +194,33 @@ void main() {
   if (extra != null) {
     shot('case-big', 'latn-en', 'green', written: 'Green');
     shot('case-all', 'latn-en', 'green', written: 'GREEN');
+    final low = dots(.5);
+    shot('dots-low', 'arab', 'ت', all: low);
+    shot('dots-low-left', 'arab', 'ت', all: low, left: true);
+    shot('word-dots', 'arab', 'باب', all: (i, b) => [for (final s in i) if (pathLength(s) < .2 * b.width && centroid(s).y > b.centerY) ...move([s], 0, .4 * b.height) else s]);
+    shot('accent', 'latn-es', 'é', all: (i, b) => [...i.take(i.length - 1), ...move([i.last], 0, .3 * b.height)]);
+    shot('remark', 'arab', 'ت', all: last, times: 3);
+    shot('remark-left', 'arab', 'ت', all: last, times: 3, left: true);
+    shot('first-met', 'arab', 'ب', none: true);
+    shot('first-met-left', 'cyrl', 'д', none: true, left: true);
+    shot('kept', 'cyrl', 'медведь', spoil: {3: last, 6: last}, then: (_, p) async => p.inkFor(PracticeSlot.target).undo());
+    shot('third', 'cyrl', 'ф', all: (i, b) => without(i, 0), times: 3);
+    shot('third-left', 'hebr', 'ה', all: (i, b) => without(i, 0), times: 3, left: true);
+    shot('fifth', 'cyrl', 'ф', all: (i, b) => without(i, 0), times: 5);
+    shot('tenth', 'cyrl', 'ф', all: (i, b) => without(i, 0), times: 10);
+    shot('disputed', 'cyrl', 'ф', all: (i, b) => without(i, 0), then: (_, p) async => p.dispute());
+    shot('narrow', 'cyrl', 'и', all: (i, b) => [for (final s in i) [for (final p in s) P2(b.centerX + (p.x - b.centerX) * .58, p.y)]]);
+    shot('my-data', 'cyrl', 'ф', all: (i, b) => without(i, 0), then: (tester, p) async {
+      p.dispute();
+      await tester.pump();
+      await p.s.disputes.add(p.s.disputes.records.single);
+      await tester.tap(find.text('Settings').first);
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+      await tester.ensureVisible(find.byKey(const Key('my-disputes')));
+      await tester.pump(const Duration(milliseconds: 600));
+    });
     shot('case-letter', 'latn-en', 'g', written: 'G');
   }
   shot('arabic-red', 'arab', 'بيت', all: last);
