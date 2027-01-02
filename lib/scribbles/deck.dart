@@ -192,6 +192,9 @@ class ScribbleDeck {
     final levels = {for (final l in _languages.keys) l: _level(l)};
     // What there is of what each level asks for, or the nearest to it.
     final steps = {for (final e in levels.entries) e.key: _steps(e.key, e.value)};
+    // A sentence that was shown lately does not come back at once for another of
+    // its words, unless nothing else is left.
+    final met = {for (final s in _cards) if (_shown[s.lang]?.has(s.number) ?? false) (s.lang, s.sentence)};
     final open = [
       for (final s in _cards)
         if (!(_shown[s.lang]?.has(s.number) ?? false) && (s.id != _last || _cards.length == 1) && steps[s.lang]!.contains(s.task) && _fits(s)) s,
@@ -208,7 +211,7 @@ class ScribbleDeck {
     var least = double.infinity;
     // Among a few dozen by chance, or a wide shuffle would mean nothing.
     for (final (i, s) in (wanted.isEmpty ? same : wanted).indexed) {
-      final cost = level.misfit(s) + _likeBefore(s) + 0.03 * i + (isDone(s) ? 100 : 0);
+      final cost = level.misfit(s) + _likeBefore(s) + 0.03 * i + (isDone(s) ? 100 : 0) + (met.contains((s.lang, s.sentence)) ? 6 : 0) + (_near(s) ? 50 : 0);
       if (cost < least) {
         least = cost;
         best = s;
@@ -233,6 +236,9 @@ class ScribbleDeck {
     double far(ScribbleTask t) => t.index < at ? at - t.index.toDouble() : t.index - at + 10.0;
     return {...asked, others.reduce((a, b) => far(b) < far(a) ? b : a)};
   }
+
+  /// One of the two shown last, asking for another word.
+  bool _near(ScribbleSentence s) => [_before, _beforeThat].any((o) => o != null && o.lang == s.lang && o.sentence == s.sentence);
 
   double _likeBefore(ScribbleSentence s) {
     final a = _before, b = _beforeThat;

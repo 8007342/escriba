@@ -121,8 +121,11 @@ void main() {
       sent += gzip.encode(b).length;
     }
     // The small drawings came with r3-doodles: 0.35 MB, 0.2 MB sent.
-    expect(disk, lessThan(3.4e6));
-    expect(sent, lessThan(1.65e6));
+    // The help with the sentences came with r4-content, for each pair of
+    // languages: a learner loads one or two of its files (`help_test.dart`).
+    // Then 3,900 further missing words and romaji for Japanese: 5.25 MB.
+    expect(disk, lessThan(5.6e6));
+    expect(sent, lessThan(2.3e6));
   });
 
   test('every template has its place and every kind enough of them', () {

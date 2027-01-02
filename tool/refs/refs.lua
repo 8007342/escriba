@@ -437,9 +437,11 @@ end
 local function words_set()
   local seen, out = {}, {}
   for _, x in ipairs(json.decode(readf(repo .. "assets/scribbles/ja.json")).sentences) do
-    -- As `wider` in lib/scribbles/steps.dart takes them.
+    -- As `wider` in lib/scribbles/steps.dart takes them; with further missing
+    -- words in the sentence, every character of it may be asked for.
     local before, after = x[3]:match("(%S+) {}") or "", x[3]:match("{} (%S+)") or ""
-    for _, c in ipairs(chars(before .. x[4] .. after)) do
+    local more = type(x[18]) == "table" and #x[18] > 0
+    for _, c in ipairs(chars(more and x[3] .. x[4] or before .. x[4] .. after)) do
       local cp = utf8.codepoint(c)
       local japanese = cp >= 0x3041 and cp <= 0x30fc or cp >= 0x4e00 and cp <= 0x9fff or cp == 0x3005
       local known = exists(repo .. "assets/refs/kana/" .. cphex(c) .. ".json") or exists(repo .. "assets/refs/kanji/" .. cphex(c) .. ".json")
