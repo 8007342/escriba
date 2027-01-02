@@ -1,0 +1,339 @@
+# English 2: chemistry, cooking, crochet and knitting, celebrations, music, clothing.
+@chemistry,home sign 1 serious bottle,hand
+Do not {drink=bebas=bois} this! It is [soap=jabón=savon], not <juice=jugo=jus>.
+G ¡No bebas esto! Es jabón, no jugo. | Ne bois pas ça ! C'est du savon, pas du jus.
+R It smells of lemon. | Huele a limón. | Ça sent le citron.
+
+@chemistry,cooking riddle 2 funny cake,laboratory
+My <laboratory=laboratorio=laboratoire> has an [oven=horno=four]. My powder is <flour=harina=farine>. If the experiment works, we {eat=comemos=mangeons} it.
+G Mi laboratorio tiene un horno. Mi polvo es harina. Si el experimento sale bien, nos lo comemos. | Mon laboratoire a un four. Ma poudre, c'est de la farine. Si l'expérience réussit, on la mange.
+R Today we make a cake. | Hoy hacemos un pastel. | Aujourd'hui, on fait un gâteau.
+
+@chemistry,money_shopping fact 2 calm coin,metal
+Old <coins=monedas=pièces> often look {green=verdes=vertes}. They are made of <copper=cobre=cuivre>, and copper and <air=aire=air> do not get on.
+G Las monedas viejas a menudo se ven verdes. Son de cobre, y el cobre y el aire no se llevan bien. | Les vieilles pièces ont souvent l'air vertes. Elles sont en cuivre, et le cuivre et l'air ne s'entendent pas.
+R My grandpa keeps them all. | Mi abuelo las guarda todas. | Mon grand-père les garde toutes.
+K do not get on | no se llevan bien | ne s'entendent pas
+C Wikipedia, "Copper"
+
+@chemistry,school_science dialogue 2 funny laboratory,smoke
+"What is that [smell=olor=odeur]?" / "Science!" / "Then please {open=abre=ouvre} a [window=ventana=fenêtre]."
+G —¿Qué es ese olor? / —¡Ciencia! / —Entonces abre una ventana, por favor. | « C'est quoi, cette odeur ? » / « La science ! » / « Alors ouvre une fenêtre, s'il te plaît. »
+R The teacher is coughing. | La profesora está tosiendo. | La professeure tousse.
+K Then | entonces | alors
+
+@chemistry,food fact 3 calm onion,knife
+A cut <onion=cebolla=oignon> sends a gas to your [eyes=ojos=yeux]. Your {tears=lágrimas=larmes} are only trying to <wash it away=quitártelo lavando=le rincer>.
+G La cebolla cortada te manda un gas a los ojos. Las lágrimas solo intentan lavarlo. | L'oignon coupé envoie un gaz vers tes yeux. Tes larmes essaient juste de le rincer.
+R Nobody is sad here. | Aquí nadie está triste. | Personne n'est triste ici.
+C Wikipedia, "Syn-Propanethial-S-oxide"
+
+@chemistry,sea riddle 3 calm sea,salt
+Leave a cup of sea water in the [sun=sol=soleil]. Tomorrow the water is <gone=ya no está=partie>, and I am still sitting in the cup. I am {salt=la sal=le sel}.
+G Deja una taza de agua de mar al sol. Mañana ya no hay agua y yo sigo sentada en la taza. Soy la sal. | Laisse une tasse d'eau de mer au soleil. Demain, l'eau est partie et moi, je suis encore dans la tasse. Je suis le sel.
+R Chips are nothing without me. | Las papas fritas no son nada sin mí. | Les frites ne sont rien sans moi.
+K sitting | sentada | assis
+
+@chemistry,home saying 4 funny water,friend
+My two uncles are like oil and {water=agua=eau}, so at dinner we put Grandma in the <middle=en medio=milieu>. She is the [soap=jabón=savon].
+G Mis dos tíos son como el agua y el aceite, así que en la cena ponemos a la abuela en medio. Ella es el jabón. | Mes deux oncles sont comme l'huile et l'eau, alors au dîner on met mamie au milieu. C'est elle, le savon.
+R It always works. | Siempre funciona. | Ça marche toujours.
+K oil | aceite | huile
+!idiom People like oil and water do not mix: they do not get on. Soap makes oil and water mix after all. | Dos personas como el agua y el aceite no se llevan bien. El jabón, en cambio, consigue que los dos se mezclen. | Deux personnes comme l'huile et l'eau ne s'entendent pas. Le savon, lui, arrive à les mélanger.
+
+@chemistry,art_books,colors_shapes fact 4 excited paint,colour
+In 1856 a famous <purple=morado=violet> dye came out of a [laboratory=laboratorio=laboratoire] by {mistake=error=erreur}: an eighteen-year-old student was looking for a [medicine=medicina=médicament].
+G En 1856 salió de un laboratorio, por error, un tinte morado que se hizo famoso: un estudiante de dieciocho años buscaba una medicina. | En 1856, une teinture violette devenue célèbre est sortie d'un laboratoire par erreur : un étudiant de dix-huit ans cherchait un médicament.
+R His scarf was very bright. | Su bufanda era muy viva. | Son écharpe était très vive.
+K dye | tinte | teinture
+C Wikipedia, "Mauveine"; Wikipedia, "William Henry Perkin"
+
+@chemistry,weather haiku 5 poetic snow,ice
+One night of hard <frost=helada=gel>, / and the [puddle=charco=flaque] has {turned=convertido=changé} itself / into a small <window=ventana=fenêtre>.
+G Una noche de helada / y el charco se ha convertido / en una ventana pequeña. | Une nuit de gel, / et la flaque s'est changée / en petite fenêtre.
+R Do not step on it. | No la pises. | Ne marche pas dessus.
+
+@cooking,people_family diary 1 funny egg,kitchen
+<Today=hoy=aujourd'hui> [Dad=papá=papa] cooks. We eat {eggs=huevos=œufs} for breakfast, for <lunch=almuerzo=déjeuner> and for [dinner=cena=dîner].
+G Hoy cocina papá. Comemos huevos en el desayuno, en el almuerzo y en la cena. | Aujourd'hui, papa cuisine. On mange des œufs au petit déjeuner, au déjeuner et au dîner.
+R Mum makes good soup. | Mamá hace buena sopa. | Maman fait de la bonne soupe.
+
+@cooking,home reminder 1 calm pot,fire
+The soup is very {hot=caliente=chaude}! [Wait=espera=attends] five <minutes=minutos=minutes>.
+G ¡La sopa está muy caliente! Espera cinco minutos. | La soupe est très chaude ! Attends cinq minutes.
+R My tongue still hurts. | Todavía me duele la lengua. | J'ai encore mal à la langue.
+
+@cooking,food recipe 2 calm rice,pot
+One cup of {rice=arroz=riz}, two cups of [water=agua=eau], a little <salt=sal=sel>. Put the lid on and do not [look=mires=regarde].
+G Una taza de arroz, dos tazas de agua, un poco de sal. Pon la tapa y no mires. | Une tasse de riz, deux tasses d'eau, un peu de sel. Mets le couvercle et ne regarde pas.
+R It is ready in twenty minutes. | Está listo en veinte minutos. | C'est prêt dans vingt minutes.
+K lid | tapa | couvercle
+
+@cooking,animals dialogue 2 funny dog,plate
+"Who <washed=lavó=a lavé> the [plates=platos=assiettes]?" / "The {dog=perro=chien}. He is very fast."
+G —¿Quién lavó los platos? / —El perro. Es muy rápido. | « Qui a lavé les assiettes ? » / « Le chien. Il est très rapide. »
+R Now we wash them again. | Ahora los lavamos otra vez. | Maintenant, on les relave.
+
+@cooking,food riddle 2 calm bread,knife
+I have a <soft=blando=mou> inside and a hard {crust=corteza=croûte}. I go into the [oven=horno=four] white and come out <brown=marrón, dorado=brun>. I am a loaf of [bread=pan=pain].
+G Por dentro soy blando y por fuera tengo una corteza dura. Entro blanco al horno y salgo dorado. Soy un pan. | Je suis mou dedans et j'ai une croûte dure. J'entre blanc dans le four et j'en sors doré. Je suis un pain.
+R The whole street can smell me. | Toda la calle me huele. | Toute la rue me sent.
+
+@cooking,numbers_math list 2 funny spoon,recipe
+One spoon of sugar for the <cake=pastel=gâteau>, one spoon for the {cook=cocinero=cuisinier}, one more for the cake. Or was it [two=dos=deux]?
+G Una cucharada de azúcar para el pastel, una para el cocinero, otra más para el pastel. ¿O eran dos? | Une cuillère de sucre pour le gâteau, une pour le cuisinier, encore une pour le gâteau. Ou bien deux ?
+R The bowl is almost empty. | El cuenco está casi vacío. | Le bol est presque vide.
+K spoon | cucharada | cuillère
+
+@cooking,weather saying 3 funny sun,pot
+It is so {hot=calor=chaud} today that the [soup=sopa=soupe] is afraid of getting colder when I put it on the <stove=estufa=cuisinière>.
+G Hoy hace tanto calor que la sopa tiene miedo de enfriarse cuando la pongo en la estufa. | Il fait si chaud aujourd'hui que la soupe a peur de refroidir quand je la mets sur la cuisinière.
+R We will eat ice cream. | Comeremos helado. | On mangera de la glace.
+K afraid | miedo | peur
+!untrue The kitchen is not really hotter than the stove. It only says how hot the day is. | La cocina no está de verdad más caliente que la estufa. Solo dice cuánto calor hace. | La cuisine n'est pas vraiment plus chaude que la cuisinière. Ça dit juste combien il fait chaud.
+
+@cooking,people_family recipe 3 warm pot,grandmother
+Grandma's recipe says "a little <butter=mantequilla=beurre>". She means {half=media=la moitié de} the [packet=paquete=paquet]. She is a [small=pequeña=petite] woman with big spoons.
+G La receta de la abuela dice «un poco de mantequilla». Quiere decir medio paquete. Es una mujer pequeña con cucharas grandes. | La recette de mamie dit « un peu de beurre ». Cela veut dire la moitié du paquet. C'est une petite femme avec de grandes cuillères.
+R Everyone wants a second plate. | Todos quieren otro plato. | Tout le monde se ressert.
+K means | quiere decir | veut dire
+
+@cooking,food proverb 4 calm soup,pot
+<Hunger=el hambre=la faim> is the best {sauce=salsa=sauce}. My <brother=hermano=frère> tried it on my [burnt=quemado=brûlé] rice and asked for more.
+G El hambre es la mejor salsa. Mi hermano lo comprobó con mi arroz quemado y pidió más. | La faim est la meilleure sauce. Mon frère l'a testé sur mon riz brûlé et en a redemandé.
+R The pot will need an hour. | La olla necesitará una hora. | La casserole aura besoin d'une heure.
+
+@cooking,business email 4 funny kitchen,office
+To <everyone=todos=tous> on the third floor: the [fish=pescado=poisson] soup in the {microwave=microondas=micro-ondes} has now spoken to the whole [office=oficina=bureau]. Please, never again.
+G A todos los del tercer piso: la sopa de pescado del microondas ya ha hablado con toda la oficina. Por favor, nunca más. | À tous ceux du troisième étage : la soupe de poisson du micro-ondes a maintenant parlé à tout le bureau. S'il vous plaît, plus jamais.
+R We have opened every window. | Hemos abierto todas las ventanas. | Nous avons ouvert toutes les fenêtres.
+K floor | piso | étage
+
+@cooking,feelings poem 5 warm soup,spoon
+When <words=palabras=mots> are too small and the [evening=la tarde, la noche=soir] is long, / I peel you a <carrot=zanahoria=carotte>, I hum you a {song=canción=chanson}.
+G Cuando las palabras se quedan cortas y la noche es larga, / te pelo una zanahoria, te tarareo una canción. | Quand les mots sont trop petits et que le soir est long, / je t'épluche une carotte, je te fredonne une chanson.
+R Dinner is at seven. | La cena es a las siete. | Le dîner est à sept heures.
+K peel | pelo | épluche
+K hum | tarareo | fredonne
+
+@crochet_knitting,animals riddle 1 calm sheep,yarn
+I eat <grass=hierba=herbe>. I say baa. My <coat=abrigo=manteau> becomes your [sweater=suéter=pull]. I am a {sheep=oveja=mouton}.
+G Como hierba. Digo bee. Mi abrigo se vuelve tu suéter. Soy una oveja. | Je mange de l'herbe. Je dis bêê. Mon manteau devient ton pull. Je suis un mouton.
+R It is soft and white. | Es suave y blanco. | C'est doux et blanc.
+
+@crochet_knitting,colors_shapes reminder 1 calm yarn,shop
+<Buy=compra=achète> more blue {wool=lana=laine}! The [hat=gorro=bonnet] has no <top=parte de arriba=haut>.
+G ¡Compra más lana azul! Al gorro le falta la parte de arriba. | Achète encore de la laine bleue ! Le bonnet n'a pas de haut.
+R My head is cold. | Tengo frío en la cabeza. | J'ai froid à la tête.
+
+@crochet_knitting,people_family dialogue 2 funny sweater,grandmother
+"Is this a [dress=vestido=robe]?" / "No, it is a {sweater=suéter=pull}. I could not stop <knitting=tejer=tricoter>."
+G —¿Esto es un vestido? / —No, es un suéter. No pude parar de tejer. | « C'est une robe ? » / « Non, c'est un pull. Je n'ai pas pu m'arrêter de tricoter. »
+R It keeps my knees warm. | Me calienta las rodillas. | Ça me tient chaud aux genoux.
+
+@crochet_knitting,animals diary 2 funny cat,yarn
+I made a tiny hat for the [cat=gato=chat]. He wore it for two {seconds=segundos=secondes}. Now my [teddy=osito de peluche=nounours] <wears=lleva=porte> it.
+G Hice un gorrito para el gato. Lo llevó dos segundos. Ahora lo lleva mi osito. | J'ai fait un petit bonnet pour le chat. Il l'a porté deux secondes. Maintenant, c'est mon nounours qui le porte.
+R He looked very angry. | Parecía muy enfadado. | Il avait l'air très fâché.
+K tiny | diminuto | tout petit
+
+@crochet_knitting,home fact 2 calm yarn,needle
+To <knit=tejer (con dos agujas)=tricoter> you need {two=dos=deux} needles. To crochet you need only one [hook=ganchillo=crochet], and both hands for the [tea=té=thé] later.
+G Para tejer hacen falta dos agujas. Para el ganchillo basta uno solo, y las dos manos para el té de después. | Pour tricoter, il faut deux aiguilles. Pour le crochet, un seul crochet suffit, et les deux mains pour le thé d'après.
+R My first scarf was crooked. | Mi primera bufanda quedó torcida. | Ma première écharpe était de travers.
+C Wikipedia, "Crochet"; Wikipedia, "Knitting"
+
+@crochet_knitting,clothing joke 3 funny yarn,snowflake
+I knitted one {sock=calcetín=chaussette} in [January=enero=janvier] and one in [June=junio=juin]. My left foot is on [holiday=vacaciones=vacances] and my right foot is at the North [Pole=Polo=pôle].
+G Tejí un calcetín en enero y otro en junio. Mi pie izquierdo está de vacaciones y el derecho en el Polo Norte. | J'ai tricoté une chaussette en janvier et une en juin. Mon pied gauche est en vacances et mon pied droit au pôle Nord.
+R One is thick, one is thin. | Uno es grueso y otro fino. | L'une est épaisse, l'autre fine.
+K knitted | tejí | ai tricoté
+!joke Winter wool is thick and summer wool is thin: the pair does not match. | La lana de invierno es gruesa y la de verano fina: los dos no hacen pareja. | La laine d'hiver est épaisse et celle d'été fine : la paire ne va pas ensemble.
+
+@crochet_knitting,music poem 3 warm needle,music
+Click, clack, the [needles=agujas=aiguilles] <talk=hablan=parlent> all night, / and in the morning the {scarf=bufanda=écharpe} is just [right=justo bien=juste comme il faut].
+G Clic, clac, las agujas hablan toda la noche, / y por la mañana la bufanda está en su punto. | Clic, clac, les aiguilles parlent toute la nuit, / et le matin l'écharpe est juste comme il faut.
+R It is long enough for two. | Es bastante larga para dos. | Elle est assez longue pour deux.
+
+@crochet_knitting,school_science diary 3 warm yarn,school
+<Today=hoy=aujourd'hui> I taught my teacher to {crochet=hacer ganchillo=faire du crochet}. She asked many [questions=preguntas=questions], and I said, "Good question." Now I know how she <feels=se siente=se sent>.
+G Hoy enseñé a mi profesora a hacer ganchillo. Hizo muchas preguntas y yo dije: «Buena pregunta». Ahora sé cómo se siente. | Aujourd'hui, j'ai appris le crochet à ma professeure. Elle a posé beaucoup de questions et j'ai dit : « Bonne question. » Maintenant, je sais ce qu'elle ressent.
+R Her first chain was perfect. | Su primera cadeneta fue perfecta. | Sa première chaînette était parfaite.
+K taught | enseñé | j'ai appris (à quelqu'un)
+
+@crochet_knitting,feelings saying 4 warm knit,heart
+Every <mistake=error=erreur> in this [blanket=manta=couverture] is where I was {laughing=riéndome=rire} at the film. It has a hundred and [twelve=doce=douze], so it was a good one.
+G Cada error de esta manta está donde me reía con la película. Tiene ciento doce, así que era buena. | Chaque erreur de cette couverture est là où je riais devant le film. Il y en a cent douze, donc c'était un bon film.
+R I would not change one. | No cambiaría ninguno. | Je n'en changerais aucune.
+
+@crochet_knitting,numbers_math pun 4 funny sheep,yarn
+I tried to count <sheep=ovejas=moutons>, but I kept thinking of the {wool=lana=laine}, and then of a [sweater=suéter=pull], and then it was [morning=de mañana, de día=matin].
+G Intenté contar ovejas, pero no dejaba de pensar en la lana, y luego en un suéter, y entonces ya era de día. | J'ai essayé de compter les moutons, mais je pensais sans cesse à la laine, puis à un pull, et c'était déjà le matin.
+R The sheep slept very well. | Las ovejas durmieron muy bien. | Les moutons ont très bien dormi.
+K count | contar | compter
+!joke People count sheep to fall asleep. Whoever knits sees sweaters instead. | La gente cuenta ovejas para dormirse. Quien teje ve suéteres. | On compte les moutons pour s'endormir. Qui tricote voit des pulls.
+~ count sheep | to imagine sheep, one after another, until you sleep | contar ovejas para dormirse | compter les moutons pour s'endormir
+
+@crochet_knitting,clothing sign 4 funny sweater,sheep
+Hand-made <sweater=suéter=pull>: {wash=lavar=laver} it cold and dry it [flat=en plano=à plat], or give it to a much <smaller=más pequeño=plus petit> friend.
+G Suéter hecho a mano: lavar en frío y secar en plano, o regalárselo a un amigo mucho más pequeño. | Pull fait main : le laver à froid et le sécher à plat, ou l'offrir à un ami beaucoup plus petit.
+R The doll loves her new dress. | A la muñeca le encanta su vestido nuevo. | La poupée adore sa nouvelle robe.
+K dry | seca | sèche
+!joke Wool that is washed hot gets much smaller. | La lana lavada con agua caliente encoge mucho. | La laine lavée à l'eau chaude rétrécit beaucoup.
+
+@crochet_knitting,weather haiku 5 poetic snow,yarn
+{Snow=nieve=neige} on the <windowsill=alféizar=rebord de la fenêtre>. / <Row=vuelta=rang> after row, the grey [wool=lana=laine] learns / the <shape=forma=forme> of your [hands=manos=mains].
+G Nieve en el alféizar. / Vuelta tras vuelta, la lana gris aprende / la forma de tus manos. | Neige au rebord de la fenêtre. / Rang après rang, la laine grise apprend / la forme de tes mains.
+R Two mittens before spring. | Dos manoplas antes de la primavera. | Deux moufles avant le printemps.
+
+@holidays,food diary 1 excited birthday,cake
+Happy {birthday=cumpleaños=anniversaire}, Grandpa! You are <seventy=setenta=soixante-dix>. That is a lot of [candles=velas=bougies].
+G ¡Feliz cumpleaños, abuelo! Cumples setenta. Son muchas velas. | Joyeux anniversaire, papi ! Tu as soixante-dix ans. Ça fait beaucoup de bougies.
+R We all help him blow. | Todos le ayudamos a soplar. | On l'aide tous à souffler.
+
+@holidays,feelings dialogue 2 funny gift,surprise
+"What is in the <box=caja=boîte>?" / "I cannot say. It is a {surprise=sorpresa=surprise}." / "The box just [barked=ladró=aboyé]."
+G —¿Qué hay en la caja? / —No puedo decirlo. Es una sorpresa. / —La caja acaba de ladrar. | « Il y a quoi dans la boîte ? » / « Je ne peux pas le dire. C'est une surprise. » / « La boîte vient d'aboyer. »
+R Call him Biscuit. | Llámalo Galleta. | Appelle-le Biscuit.
+K say | decir | dire
+!joke Boxes do not bark, but a puppy does. | Las cajas no ladran; un cachorro sí. | Les boîtes n'aboient pas ; un chiot, si.
+
+@holidays,clothing list 2 funny party,hat
+For the costume <party=fiesta=fête>: a [sheet=sábana=drap], two holes, and nobody knows me. I am a friendly {ghost=fantasma=fantôme}.
+G Para la fiesta de disfraces: una sábana, dos agujeros y nadie me reconoce. Soy un fantasma simpático. | Pour la fête costumée : un drap, deux trous, et personne ne me reconnaît. Je suis un gentil fantôme.
+R Grandma wants her linen back. | La abuela quiere recuperar su ropa de cama. | Mamie veut récupérer son linge.
+K holes | agujeros | trous
+
+@holidays,time_calendar riddle 2 calm calendar,fireworks
+I am the last <night=noche=nuit> of one year and the first [minute=minuto=minute] of the next. People count from ten to one for me. Happy {New Year=Año Nuevo=nouvel an}!
+G Soy la última noche de un año y el primer minuto del siguiente. La gente cuenta de diez a uno por mí. ¡Feliz Año Nuevo! | Je suis la dernière nuit d'une année et la première minute de la suivante. On compte de dix à un pour moi. Bonne année !
+R The sky is full of light. | El cielo está lleno de luz. | Le ciel est plein de lumière.
+K count | cuentan | comptent
+
+@holidays,money_shopping reminder 3 funny gift,paper
+Take the {price=precio=prix} off the [present=regalo=cadeau] before you wrap it. Last year Aunt Rose <found out=se enteró=a su> that I had paid [four=cuatro=quatre] euros.
+G Quita el precio del regalo antes de envolverlo. El año pasado la tía Rosa se enteró de que había pagado cuatro euros. | Enlève le prix du cadeau avant de l'emballer. L'an dernier, tante Rose a su que j'avais payé quatre euros.
+R The ribbon cost even less. | La cinta costó aún menos. | Le ruban a coûté encore moins.
+K wrap | envolver | emballer
+
+@holidays,countries fact 3 excited paint,colour
+At the spring festival of <Holi=Holi=Holi> in [India=India=Inde], people throw coloured {powder=polvo=poudre} at each other until nobody knows who was wearing [white=blanco=blanc].
+G En la fiesta de primavera de Holi, en la India, la gente se lanza polvo de colores hasta que ya nadie sabe quién iba de blanco. | À la fête de printemps de Holi, en Inde, on se lance de la poudre colorée jusqu'à ce que plus personne ne sache qui portait du blanc.
+R Wear your oldest shirt. | Ponte tu camisa más vieja. | Mets ta plus vieille chemise.
+C Wikipedia, "Holi"
+K throw | lanzan | lancent
+
+@holidays,food fact 3 calm pancake,cook
+In <Britain=Gran Bretaña=Grande-Bretagne> there is a whole day for eating {pancakes=tortitas=crêpes}. In some towns people [run=corren=courent] with one in the [pan=sartén=poêle], and it must not fall.
+G En Gran Bretaña hay un día entero para comer tortitas. En algunos pueblos la gente corre con una en la sartén, y no puede caerse. | En Grande-Bretagne, il y a un jour entier pour manger des crêpes. Dans certaines villes, on court avec une crêpe dans la poêle, et elle ne doit pas tomber.
+R Mine is on the ceiling. | La mía está en el techo. | La mienne est au plafond.
+C Wikipedia, "Pancake"
+
+@holidays,people_family email 4 warm party,letter
+<Dear=queridos=chers> neighbours, tonight we [celebrate=celebramos=fêtons] my mother's ninetieth birthday. There may be {noise=ruido=bruit}. There will certainly be [cake=pastel=gâteau], and it is for you too.
+G Queridos vecinos: esta noche celebramos los noventa años de mi madre. Puede que haya ruido. Seguro que habrá pastel, y también es para ustedes. | Chers voisins, ce soir nous fêtons les quatre-vingt-dix ans de ma mère. Il y aura peut-être du bruit. Il y aura sûrement du gâteau, et il est pour vous aussi.
+R She dances until midnight. | Ella baila hasta medianoche. | Elle danse jusqu'à minuit.
+
+@holidays,gardening saying 4 funny tree,garland
+We <took down=quitamos=avons enlevé> the [lights=luces=lumières] in <March=marzo=mars>. By then a {bird=pájaro=oiseau} had built a [nest=nido=nid] in them and liked the view.
+G Quitamos las luces en marzo. Para entonces un pájaro había hecho en ellas su nido y le gustaba la vista. | On a enlevé les lumières en mars. Entre-temps, un oiseau y avait fait son nid et aimait bien la vue.
+R The tree looks tired now. | El árbol ya se ve cansado. | L'arbre a l'air fatigué maintenant.
+K By then | para entonces | à ce moment-là
+
+@holidays,astronomy haiku 5 poetic fireworks,night
+After the {fireworks=fuegos artificiales=feux d'artifice} / the [stars=estrellas=étoiles] come back, <one by one=una a una=une à une>, / a little [jealous=celosas=jalouses].
+G Tras los fuegos artificiales / vuelven las estrellas, una a una, / un poco celosas. | Après les feux d'artifice / les étoiles reviennent, une à une, / un peu jalouses.
+R The dog sleeps at last. | El perro duerme por fin. | Le chien dort enfin.
+
+@music,feelings diary 1 excited music,dance
+My <favourite=favorita=préférée> {song=canción=chanson} is on the [radio=radio=radio]! I dance in my <socks=calcetines=chaussettes>.
+G ¡Mi canción favorita suena en la radio! Bailo en calcetines. | Ma chanson préférée passe à la radio ! Je danse en chaussettes.
+R Come and join me! | ¡Ven conmigo! | Viens avec moi !
+
+@music,home dialogue 1 funny guitar,home
+"Do you play the {guitar=guitarra=guitare}?" / "Yes!" / "Not <now=ahora=maintenant>, please. It is [midnight=medianoche=minuit]."
+G —¿Tocas la guitarra? / —¡Sí! / —Ahora no, por favor. Es medianoche. | « Tu joues de la guitare ? » / « Oui ! » / « Pas maintenant, s'il te plaît. Il est minuit. »
+R It has six strings. | Tiene seis cuerdas. | Elle a six cordes.
+
+@music,animals riddle 2 calm bird,song
+I <wake=despierto=réveille> you with a [song=canción=chanson]. I have no piano and no teacher. I sit in a <tree=árbol=arbre>. I am a {bird=pájaro=oiseau}.
+G Te despierto con una canción. No tengo piano ni profesor. Me siento en un árbol. Soy un pájaro. | Je te réveille avec une chanson. Je n'ai ni piano ni professeur. Je suis dans un arbre. Je suis un oiseau.
+R The concert is at five. | El concierto es a las cinco. | Le concert est à cinq heures.
+
+@music,people_family saying 2 funny voice,bath
+My father has a lovely {voice=voz=voix} in the <shower=ducha=douche>. Outside the shower we <say=decimos=disons> [nothing=nada=rien].
+G Mi padre tiene una voz preciosa en la ducha. Fuera de la ducha no decimos nada. | Mon père a une très belle voix sous la douche. Hors de la douche, on ne dit rien.
+R He sings in three languages. | Canta en tres idiomas. | Il chante en trois langues.
+
+@music,school_science reminder 2 calm music,school
+<Choir=coro=chorale> today at four. Bring your [voice=voz=voix] and a bottle of {water=agua=eau}.
+G Hoy, coro a las cuatro. Trae tu voz y una botella de agua. | Chorale aujourd'hui à quatre heures. Apporte ta voix et une bouteille d'eau.
+R We sing in two groups. | Cantamos en dos grupos. | On chante en deux groupes.
+K bottle | botella | bouteille
+
+@music,physics fact 3 calm guitar,sound
+A <thick=gruesa=grosse> string moves slowly and sounds {low=grave=grave}. A thin string moves [fast=rápido=vite] and sounds [high=aguda=aigu].
+G Una cuerda gruesa se mueve despacio y suena grave. Una cuerda fina se mueve rápido y suena aguda. | Une grosse corde bouge lentement et sonne grave. Une corde fine bouge vite et sonne aigu.
+R Listen with your fingers. | Escucha con los dedos. | Écoute avec tes doigts.
+K string | cuerda | corde
+K thin | fina | fine
+C Wikipedia, "String vibration"
+
+@music,food joke 3 funny trumpet,bread
+Why did the musician <bring=llevó=a apporté> [bread=pan=pain] to the concert? For the {jam=mermelada (y también: tocar improvisando)=confiture (et aussi : bœuf, jouer en improvisant)} session!
+G ¿Por qué llevó pan al concierto el músico? ¡Para la «jam session»! | Pourquoi le musicien a-t-il apporté du pain au concert ? Pour la « jam session » !
+R The drummer brought butter. | El baterista llevó mantequilla. | Le batteur a apporté du beurre.
+!pun Jam is sweet fruit for your bread. A jam session is when musicians meet and play without a plan. | «Jam» es mermelada. Una «jam session» es cuando los músicos se juntan a tocar sin plan. | « Jam », c'est la confiture. Une « jam session », c'est quand des musiciens jouent ensemble sans rien préparer.
+~ jam | sweet cooked fruit for bread | mermelada | confiture
+~ jam session | musicians playing together without a plan | músicos que improvisan juntos | des musiciens qui improvisent ensemble
+N
+
+@music,colors_shapes riddle 3 calm piano,key
+I am a [row=fila=rangée] of <black=negras=noires> and white. The black ones are <fewer=menos=moins nombreuses>, but without them the song sounds [wrong=mal=faux]. Sit down and {play=toca=joue} me!
+G Soy una fila de blancas y negras. Las negras son menos, pero sin ellas la canción suena mal. ¡Siéntate y tócame! | Je suis une rangée de blanches et de noires. Les noires sont moins nombreuses, mais sans elles la chanson sonne faux. Assieds-toi et joue !
+R My teacher has long fingers. | Mi profesora tiene dedos largos. | Ma professeure a de longs doigts.
+
+@music,travel_places diary 3 warm guitar,train
+A <stranger=desconocido=inconnu> played the [violin=violín=violon] in the underground. I <missed=perdí=ai raté> my {train=tren=métro}, and then, to be safe, I missed the [next=siguiente=suivant] one too.
+G Un desconocido tocaba el violín en el metro. Perdí mi tren y luego, por si acaso, perdí también el siguiente. | Un inconnu jouait du violon dans le métro. J'ai raté ma rame et puis, par précaution, j'ai raté aussi la suivante.
+R I was only ten minutes late. | Solo llegué diez minutos tarde. | Je n'avais que dix minutes de retard.
+K to be safe | por si acaso | par précaution
+
+@music,body_health fact 4 excited ear,music
+When a <choir=coro=chorale> sings together, the singers' {hearts=corazones=cœurs} can begin to beat [faster=más rápido=plus vite] and [slower=más despacio=moins vite] all at once.
+G Cuando un coro canta a la vez, los corazones de los cantantes pueden empezar a latir más rápido y más despacio todos juntos. | Quand une chorale chante ensemble, les cœurs des chanteurs peuvent se mettre à battre plus vite et moins vite tous à la fois.
+R Everybody breathes together. | Todos respiran juntos. | Tout le monde respire ensemble.
+K beat | latir | battre
+C Vickhoff et al. 2013, Music structure determines heart rate variability of singers (abstract)
+
+@music,business saying 5 funny trumpet,office
+I do not like to {blow=tocar, soplar=souffler dans} my own <trumpet=trompeta=trompette>, but the [client=cliente=client] did say "not bad", and he is not a man who [shouts=grita=crie].
+G No me gusta echarme flores, pero el cliente dijo «no está mal», y no es hombre de gritar. | Je n'aime pas me vanter, mais le client a dit « pas mal », et ce n'est pas un homme qui crie.
+R We open the good biscuits. | Abrimos las galletas buenas. | On ouvre les bons biscuits.
+!idiom To blow your own trumpet means to praise yourself. | «Tocar la propia trompeta» es alabarse a uno mismo, echarse flores. | « Souffler dans sa propre trompette », c'est se vanter, se lancer des fleurs.
+
+@music,time_calendar haiku 5 poetic piano,night
+An old {piano=piano=piano}. / Somebody [opens=abre=ouvre] it, and out comes / the whole <summer=verano=été> of '[sixty-two=sesenta y dos=soixante-deux].
+G Un piano viejo. / Alguien lo abre y sale / todo el verano del sesenta y dos. | Un vieux piano. / Quelqu'un l'ouvre, et il en sort / tout l'été de soixante-deux.
+R Two keys do not work. | Dos teclas no funcionan. | Deux touches ne marchent plus.
+
+@clothing,weather riddle 1 calm boots,rain
+We are <two=dos=deux>. We love [puddles=charcos=flaques]. Your feet stay <dry=secos=secs> in us. We are your {boots=botas=bottes}.
+G Somos dos. Nos encantan los charcos. Con nosotras los pies están secos. Somos tus botas. | Nous sommes deux. Nous adorons les flaques. Tes pieds restent secs dans nous. Nous sommes tes bottes.
+R Jump as high as you can. | Salta todo lo que puedas. | Saute aussi haut que tu peux.
+
+@clothing,numbers_math dialogue 2 funny button,sweater
+"You have one {button=botón=bouton} too [many=de más=en trop]." / "No, my [shirt=camisa=chemise] has one <hole=agujero, ojal=trou> too [few=de menos=pas assez]."
+G —Te sobra un botón. / —No, a mi camisa le falta un ojal. | « Tu as un bouton en trop. » / « Non, c'est ma chemise qui a un trou en moins. »
+R Start again at the bottom. | Empieza otra vez por abajo. | Recommence par le bas.
+
+@clothing,home diary 2 funny trousers
+I found <five=cinco=cinq> euros in the {pocket=bolsillo=poche} of my old [jeans=pantalones vaqueros=jean]! Now I <wash=lavo=lave> them with much more [love=cariño=amour].
+G ¡Encontré cinco euros en el bolsillo de mis pantalones viejos! Ahora los lavo con mucho más cariño. | J'ai trouvé cinq euros dans la poche de mon vieux jean ! Maintenant, je le lave avec beaucoup plus d'amour.
+R Look everywhere before you wash. | Mira por todas partes antes de lavar. | Regarde partout avant de laver.
+
+@clothing,business saying 4 funny suitcase,clock
+On video calls I wear a {tie=corbata=cravate} and a good <jacket=chaqueta=veste>, and below the [table=mesa=table], the [trousers=pantalones=pantalon] with the little ducks.
+G En las videollamadas llevo corbata y una buena chaqueta y, debajo de la mesa, los pantalones de patitos. | En visio, je porte une cravate et une belle veste et, sous la table, le pantalon à petits canards.
+R Please never ask me to stand up. | Por favor, nunca me pidan levantarme. | Ne me demandez jamais de me lever.
+K below | debajo de | sous

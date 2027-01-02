@@ -1,0 +1,380 @@
+# Arabic, third part.
+@physics,home riddle 1 calm lamp,switch
+اضغطني فيصير عندك نهار، واضغطني ثانية فيعود {الليل=the night=la noche=la nuit}. أنا [مفتاح=switch, key=interruptor, llave=interrupteur, clé] <الضوء=the light=la luz=la lumière>
+G Press me and it becomes day for you; press me again and the night returns. I am the light switch | Apriétame y se hace de día; apriétame otra vez y vuelve la noche. Soy el interruptor de la luz | Appuie sur moi et il fait jour ; appuie encore et la nuit revient. Je suis l'interrupteur
+R أسكن على الجدار | I live on the wall | Vivo en la pared | J'habite sur le mur
+K نهار | day | día | jour
+Y iḍghaṭnī fa-yaṣīru ʿindaka nahār, wa-ḍghaṭnī thāniyatan fa-yaʿūdu l-layl. anā miftāḥu ḍ-ḍawʾ
+@physics,food diary 2 funny bread,cat
+سقط خبزي على وجه {الزبدة=the butter=la mantequilla=le beurre} مرة أخرى. [القط=the cat=el gato=le chat] <سعيد=happy=contento=content> جدا بهذا العلم
+G My bread fell on the butter side again. The cat is very happy with this science | Mi pan cayó otra vez del lado de la mantequilla. El gato está muy contento con esta ciencia | Mon pain est encore tombé côté beurre. Le chat est très content de cette science
+R سأنظف الأرض الآن | I will clean the floor now | Voy a limpiar el suelo | Je vais nettoyer le sol
+K سقط | fell | cayó | est tombé
+Y saqaṭa khubzī ʿalā wajhi z-zubdati marratan ukhrā. al-qiṭṭu saʿīdun jiddan bi-hādhā l-ʿilm
+@physics,sea dialogue 3 funny ship,stone
+كيف يطفو {المركب=the boat=el barco=le bateau} وهو من حديد؟ لأنه مليء <بالهواء=with air=de aire=d'air>. مثل [رأس=head=cabeza=tête] أخي!
+G How does the boat float when it is made of iron? Because it is full of air. Like my brother's head! | ¿Cómo flota el barco si es de hierro? Porque está lleno de aire. ¡Como la cabeza de mi hermano! | Comment le bateau flotte-t-il s'il est en fer ? Parce qu'il est plein d'air. Comme la tête de mon frère !
+R الحجر يغرق فورا | The stone sinks at once | La piedra se hunde enseguida | La pierre coule aussitôt
+K حديد | iron | hierro | fer
+C Wikipedia, "Buoyancy"
+Y kayfa yaṭfū l-markabu wa-huwa min ḥadīd? li-annahu malīʾun bi-l-hawāʾ. mithla raʾsi akhī!
+@physics,technology fact 4 excited camera,eye | الغرفة المظلمة = al-ghurfatu l-muẓlima
+شرح ابن الهيثم قبل ألف سنة كيف يدخل {الضوء=the light=la luz=la lumière} من ثقب [صغير=small=pequeño=petit] فيرسم صورة <مقلوبة=upside down=al revés=à l'envers>
+G A thousand years ago Ibn al-Haytham explained how light enters through a small hole and draws an upside-down picture | Hace mil años Ibn al-Haytham explicó cómo la luz entra por un agujero pequeño y dibuja una imagen al revés | Il y a mille ans, Ibn al-Haytham a expliqué comment la lumière entre par un petit trou et dessine une image à l'envers
+R جربها في علبة من الورق | Try it in a paper box | Pruébalo en una caja de cartón | Essaie avec une boîte en carton
+K ثقب | a hole | un agujero | un trou
+C Wikipedia, "Camera obscura"
+Y sharaḥa bnu l-haythami qabla alfi sanatin kayfa yadkhulu ḍ-ḍawʾu min thuqbin ṣaghīrin fa-yarsumu ṣūratan maqlūba
+@physics,sports fact 3 excited moon,jump
+وزنك على [القمر=the moon=la Luna=la Lune] سدس وزنك هنا. قفزة جيدة قد ترفعك {عاليا=high=alto=haut} مثل سقف <الحافلة=the bus=el autobús=le bus>!
+G Your weight on the moon is a sixth of your weight here. A good jump could lift you as high as the roof of a bus! | En la Luna pesas la sexta parte que aquí. ¡Un buen salto podría subirte tan alto como el techo de un autobús! | Sur la Lune, tu pèses six fois moins qu'ici. Un bon saut pourrait t'emmener aussi haut que le toit d'un bus !
+R النزول يستغرق وقتا أطول | Coming down takes longer | Bajar lleva más tiempo | Redescendre prend plus longtemps
+K قفزة | a jump | un salto | un saut
+C Wikipedia, "Gravitation of the Moon"
+Y waznuka ʿalā l-qamari sudsu waznika hunā. qafzatun jayyidatun qad tarfaʿuka ʿāliyan mithla saqfi l-ḥāfila!
+@physics,cooking riddle 2 funny fridge,lamp
+حين تغلق [بابي=my door=mi puerta=ma porte] ينطفئ ضوئي، ولن <ترى=you see=verás=tu verras> ذلك أبدا. أنا {باردة=cold=fría=froide} ومليئة بالجبن
+G When you close my door my light goes out, and you will never see it. I am cold and full of cheese | Cuando cierras mi puerta se apaga mi luz, y nunca lo verás. Estoy fría y llena de queso | Quand tu fermes ma porte, ma lumière s'éteint, et tu ne le verras jamais. Je suis froide et pleine de fromage
+R أطن طوال اليوم | I hum all day long | Zumbo todo el día | Je ronronne toute la journée
+K ينطفئ | goes out | se apaga | s'éteint
+Y ḥīna tughliqu bābī yanṭafiʾu ḍawʾī, wa-lan tarā dhālika abadan. anā bāridatun wa-malīʾatun bi-l-jubn
+@physics,school_science pun 4 funny ladder,cat | في الدرس = fī d-dars
+سأل الأستاذ: من يعرف قانون الجذب؟ قلت: إذا فتحت علبة <التونة=the tuna=el atún=le thon>، {انجذب=was drawn=se sintió atraído=est attiré} إليها كل [قطط=cats=los gatos=les chats] الحي
+G The teacher asked: who knows the law of attraction? I said: if you open a tin of tuna, all the cats of the neighbourhood are drawn to it | El profesor preguntó: ¿quién sabe la ley de la atracción? Dije: si abres una lata de atún, atrae a todos los gatos del barrio | Le professeur a demandé : qui connaît la loi de l'attraction ? J'ai dit : si on ouvre une boîte de thon, elle attire tous les chats du quartier
+R ضحك الصف كله | The whole class laughed | Toda la clase se rio | Toute la classe a ri
+K قانون | law | ley | loi
+!joke الجذب is the pull of the Earth, and also the pull of anything you cannot resist. | الجذب es la atracción de la Tierra, y también la de cualquier cosa irresistible. | الجذب est l'attraction de la Terre, et aussi celle de tout ce qui est irrésistible.
+~ الجذب [al-jadhb] | the pull | la atracción | l'attraction
+Y saʾala l-ustādh: man yaʿrifu qānūna l-jadhb? qult: idhā fataḥta ʿulbata t-tūna, injadhaba ilayhā kullu qiṭaṭi l-ḥayy
+@physics,time_calendar diary 4 funny clock,school
+كان درس <الفيزياء=physics=física=physique> عن {الزمن=time=el tiempo=le temps}. بدأ في التاسعة وانتهى في العاشرة، إلا لمن كان ينظر إلى [الساعة=the clock=el reloj=l'horloge]
+G The physics lesson was about time. It began at nine and ended at ten, except for those who were looking at the clock | La clase de física trató del tiempo. Empezó a las nueve y terminó a las diez, menos para quien miraba el reloj | Le cours de physique portait sur le temps. Il a commencé à neuf heures et fini à dix, sauf pour ceux qui regardaient l'horloge
+R نافذة الصف مفتوحة | The classroom window is open | La ventana de la clase está abierta | La fenêtre de la classe est ouverte
+K انتهى | ended | terminó | s'est terminé
+Y kāna darsu l-fīziyāʾi ʿani z-zaman. badaʾa fī t-tāsiʿati wa-ntahā fī l-ʿāshira, illā li-man kāna yanẓuru ilā s-sāʿa
+@physics,nature haiku 5 poetic leaf,pond
+سقطت [ورقة=a leaf=una hoja=une feuille]. / وزنتها {البركة=the pond=el estanque=l'étang} بدوائر / ثم <أعادت=gave back=devolvió=a rendu> السماء
+G A leaf fell. / The pond weighed it in circles, / then gave back the sky | Cayó una hoja. / El estanque la pesó en círculos, / luego devolvió el cielo | Une feuille est tombée. / L'étang l'a pesée en cercles, / puis a rendu le ciel
+R السمك لم يستيقظ | The fish did not wake up | El pez no despertó | Le poisson ne s'est pas réveillé
+K بدوائر | in circles | en círculos | en cercles
+Y saqaṭat waraqa. / wazanathā l-birkatu bi-dawāʾira / thumma aʿādati s-samāʾ
+@physics,weather fact 2 calm rainbow,sun
+إذا أردت أن ترى {قوس=bow, arch=arco=arc} قزح، فاجعل [الشمس=the sun=el sol=le soleil] خلفك <والمطر=and the rain=y la lluvia=et la pluie> أمامك
+G If you want to see a rainbow, put the sun behind you and the rain in front of you | Si quieres ver el arcoíris, ponte con el sol detrás y la lluvia delante | Si tu veux voir un arc-en-ciel, mets le soleil derrière toi et la pluie devant
+R السماء ملونة | The sky is full of colours | El cielo está lleno de colores | Le ciel est plein de couleurs
+K خلفك | behind you | detrás de ti | derrière toi
+C Wikipedia, "Rainbow"
+Y idhā aradta an tarā qawsa quzaḥ, fa-jʿali sh-shamsa khalfaka wa-l-maṭara amāmak
+@sports,animals joke 1 funny dog,football
+كلبي يلعب {الكرة=the ball=la pelota=au ballon} معنا، لكنه لا [يعيدها=gives it back=la devuelve=le rend] <أبدا=ever=nunca=jamais>!
+G My dog plays ball with us, but he never gives it back! | Mi perro juega a la pelota con nosotros, ¡pero nunca la devuelve! | Mon chien joue au ballon avec nous, mais il ne le rend jamais !
+R هو أفضل لاعب | He is the best player | Es el mejor jugador | C'est le meilleur joueur
+K كلبي | my dog | mi perro | mon chien
+Y kalbī yalʿabu l-kurata maʿanā, lākinnahu lā yuʿīduhā abadan!
+@sports,sea sign 1 calm pool,sign | المسبح = al-masbaḥ
+لا [تقفز=jump=saltes=saute] هنا! <الماء=the water=el agua=l'eau> {قليل=little, shallow=poco=peu profonde}
+G Do not jump here! There is only a little water | ¡No saltes aquí! Hay poca agua | Ne saute pas ici ! Il y a peu d'eau
+R السلم من هناك | The steps are over there | La escalera está allí | L'échelle est là-bas
+Y lā taqfiz hunā! al-māʾu qalīl
+@sports,people_family dialogue 3 funny chess,goal
+كش ملك! يا جدتي، هذه كرة قدم! إذن لماذا أخذت [الحصان=the horse, the knight=el caballo=le cheval, le cavalier] معي إلى {الملعب=the pitch=el campo=le terrain}؟
+G Checkmate! Grandma, this is football! Then why did I bring the horse with me to the pitch? | ¡Jaque mate! ¡Abuela, esto es fútbol! Entonces, ¿por qué he traído el caballo al campo? | Échec et mat ! Mamie, c'est du football ! Alors pourquoi ai-je amené le cheval sur le terrain ?
+R هي لا تخسر أبدا | She never loses | Ella no pierde nunca | Elle ne perd jamais
+K ملك | king | rey | roi
+K أخذت | I took | llevé | j'ai pris
+A horse
+Y kish malik! yā jaddatī, hādhihi kuratu qadam! idhan limādhā akhadhtu l-ḥiṣāna maʿī ilā l-malʿab?
+@sports,home reminder 2 funny shoe,sofa
+<النادي=the gym=el gimnasio=la salle de sport> في السابعة! لا تجلس على [الأريكة=the sofa=el sofá=le canapé] حتى لدقيقة. {الأحذية=the shoes=los zapatos=les chaussures} عند الباب
+G The gym is at seven! Do not sit on the sofa, not even for a minute. The shoes are by the door | ¡El gimnasio es a las siete! No te sientes en el sofá ni un minuto. Los zapatos están en la puerta | La salle de sport est à sept heures ! Ne t'assois pas sur le canapé, même une minute. Les chaussures sont près de la porte
+R المطر ليس عذرا | Rain is no excuse | La lluvia no es excusa | La pluie n'est pas une excuse
+K لدقيقة | for a minute | ni un minuto | une minute
+Y an-nādī fī s-sābiʿa! lā tajlis ʿalā l-arīkati ḥattā li-daqīqa. al-aḥdhiyatu ʿinda l-bāb
+@sports,feelings diary 3 warm finish-line,ice-cream
+وصلت {الأخير=last=el último=le dernier}، لكن أصدقائي انتظروني عند <الخط=the line=la línea=la ligne>. أكلنا [المثلجات=ice cream=helado=des glaces]، وكنت الأول فيها
+G I came in last, but my friends waited for me at the line. We ate ice cream, and there I was first | Llegué el último, pero mis amigos me esperaron en la línea. Comimos helado, y ahí fui el primero | Je suis arrivé dernier, mais mes amis m'ont attendu à la ligne. On a mangé des glaces, et là j'étais le premier
+R طعمها فراولة | It tastes of strawberry | Sabe a fresa | Elle est à la fraise
+K انتظروني | they waited for me | me esperaron | m'ont attendu
+Y waṣaltu l-akhīr, lākinna aṣdiqāʾī ntaẓarūnī ʿinda l-khaṭṭ. akalnā l-muthallajāt, wa-kuntu l-awwala fīhā
+@sports,countries fact 3 calm camel,finish-line
+سباق {الهجن=racing camels=camellos de carreras=dromadaires de course} رياضة قديمة في الخليج العربي. واليوم يركب [روبوت=a robot=un robot=un robot] صغير على ظهر <الجمل=the camel=el camello=le dromadaire>
+G Camel racing is an old sport in the Arab Gulf. Today a small robot rides on the camel's back | Las carreras de camellos son un deporte antiguo en el Golfo. Hoy un pequeño robot va sobre el camello | La course de dromadaires est un sport ancien dans le Golfe. Aujourd'hui, un petit robot monte sur le dos du dromadaire
+R السرعة كبيرة جدا | They go very fast | Van muy rápido | Ça va très vite
+K سباق | a race | una carrera | une course
+C Wikipedia, "Robot jockey"
+Y sibāqu l-hujni riyāḍatun qadīmatun fī l-khalīji l-ʿarabī. wa-l-yawma yarkabu rūbūtun ṣaghīrun ʿalā ẓahri l-jamal
+@sports,business saying 4 funny ball,briefcase
+قلت للعميل: {الكرة=the ball=la pelota=la balle} في ملعبك الآن. أرجو أن <يرميها=he throws it=la tire=il la lance> إلينا، لا أن [يأخذها=he takes it=se la lleve=il l'emporte] معه إلى البيت
+G I said to the client: the ball is in your court now. I hope that he throws it to us, and does not take it home with him | Le dije al cliente: la pelota está en tu campo. Espero que nos la devuelva y no se la lleve a casa | J'ai dit au client : la balle est dans votre camp. J'espère qu'il nous la renverra et ne l'emportera pas chez lui
+R سيتصل يوم الخميس | He will call on Thursday | Llamará el jueves | Il appellera jeudi
+K العميل | the client | el cliente | le client
+Y qultu li-l-ʿamīl: al-kuratu fī malʿabika l-ān. arjū an yarmiyahā ilaynā, lā an yaʾkhudhahā maʿahu ilā l-bayt
+@sports,sea haiku 5 poetic swimmer,waves
+تعود <السباحة=the swimmer=la nadadora=la nageuse>، / ويغلق {البحر=the sea=el mar=la mer} خلفها / بابه [الطويل=long=larga=longue]
+G The swimmer comes back, / and behind her the sea closes / its long door | Vuelve la nadadora, / y el mar cierra tras ella / su larga puerta | La nageuse revient, / et la mer ferme derrière elle / sa longue porte
+R المنشفة على الرمل | The towel is on the sand | La toalla está en la arena | La serviette est sur le sable
+K خلفها | behind her | tras ella | derrière elle
+Y taʿūdu s-sabbāḥa, / wa-yughliqu l-baḥru khalfahā / bābahu ṭ-ṭawīl
+@sports,weather list 2 funny bicycle,raincoat
+خوذة، خريطة، ماء، و{معطف=a coat=un abrigo=un manteau} للمطر، فنحن في [الربيع=spring=primavera=printemps] ولا <نثق=we trust=nos fiamos=on ne se fie pas> به
+G A helmet, a map, water, and a raincoat, because it is spring and we do not trust it | Casco, mapa, agua y un impermeable, porque es primavera y no nos fiamos de ella | Un casque, une carte, de l'eau et un imperméable, car c'est le printemps et on ne s'y fie pas
+R العجلات جاهزة | The wheels are ready | Las ruedas están listas | Les roues sont prêtes
+K خوذة | a helmet | un casco | un casque
+Y khūdha, kharīṭa, māʾ, wa-miʿṭafun li-l-maṭar, fa-naḥnu fī r-rabīʿi wa-lā nathiqu bih
+@technology,home riddle 1 funny robot,cat
+أنا {مدور=round=redondo=rond}، آكل [الغبار=the dust=el polvo=la poussière] تحت السرير، والقط يركب <فوقي=on top of me=encima de mí=sur moi>. أنا روبوت!
+G I am round, I eat the dust under the bed, and the cat rides on me. I am a robot! | Soy redondo, como el polvo debajo de la cama y el gato va encima de mí. ¡Soy un robot! | Je suis rond, je mange la poussière sous le lit et le chat monte sur moi. Je suis un robot !
+R أخاف من الدرج | I am afraid of the stairs | Me dan miedo las escaleras | J'ai peur de l'escalier
+K السرير | the bed | la cama | le lit
+Y anā mudawwar, ākulu l-ghubāra taḥta s-sarīr, wa-l-qiṭṭu yarkabu fawqī. anā rūbūt!
+@technology,people_family dialogue 1 funny phone,fridge
+جدتي، أين {الهاتف=the telephone=el teléfono=le téléphone}؟ في الثلاجة. كان [ساخنا=hot=caliente=chaud] <جدا=very=muy=très>!
+G Grandma, where is the phone? In the fridge. It was very hot! | Abuela, ¿dónde está el teléfono? En la nevera. ¡Estaba muy caliente! | Mamie, où est le téléphone ? Au frigo. Il était très chaud !
+R هو بجانب الحليب | It is next to the milk | Está al lado de la leche | Il est à côté du lait
+K الثلاجة | the fridge | la nevera | le frigo
+Y jaddatī, ayna l-hātif? fī th-thallāja. kāna sākhinan jiddan!
+@technology,animals pun 2 funny mouse,cat
+قطي يراقب {الفأرة=the mouse=el ratón=la souris} على [مكتبي=my desk=mi escritorio=mon bureau] منذ <ساعة=an hour=una hora=une heure>. لم يجد ذيلها، فهي حديثة
+G My cat has been watching the mouse on my desk for an hour. He has not found its tail, for it is a modern one | Mi gato vigila el ratón de mi escritorio desde hace una hora. No le encuentra la cola: es moderno | Mon chat surveille la souris sur mon bureau depuis une heure. Il n'a pas trouvé sa queue : c'est un modèle récent
+R هو صياد صبور | He is a patient hunter | Es un cazador paciente | C'est un chasseur patient
+K يراقب | watches | vigila | surveille
+!pun As in English, الفأرة is the animal and also the mouse of a computer. | Como en español, الفأرة es el animal y también el ratón del ordenador. | Comme en français, الفأرة est l'animal et aussi la souris de l'ordinateur.
+~ الفأرة [al-faʾra] | the mouse | el ratón | la souris
+Y qiṭṭī yurāqibu l-faʾrata ʿalā maktabī mundhu sāʿa. lam yajid dhaylahā, fa-hiya ḥadītha
+@technology,countries fact 4 calm abacus,book | كلمة مسافرة = kalimatun musāfira
+كلمة «خوارزمية» التي يكررها أهل الحاسوب جاءت من اسم {عالم=a scholar=un sabio=un savant} عاش في [بغداد=Baghdad=Bagdad=Bagdad] قبل ألف ومئتي <سنة=year=años=ans>
+G The word "algorithm" that computer people keep repeating came from the name of a scholar who lived in Baghdad twelve hundred years ago | La palabra «algoritmo», que tanto repite la gente de la informática, viene del nombre de un sabio que vivió en Bagdad hace mil doscientos años | Le mot « algorithme », que répètent les informaticiens, vient du nom d'un savant qui vivait à Bagdad il y a mille deux cents ans
+R هو الخوارزمي | He is al-Khwarizmi | Es al-Juarismi | C'est al-Khwarizmi
+K خوارزمية | algorithm | algoritmo | algorithme
+K اسم | name | nombre | nom
+C Wikipedia, "Algorithm"; Wikipedia, "Al-Khwarizmi"
+Y kalimatu «khawārizmiyya» llatī yukarriruhā ahlu l-ḥāsūbi jāʾat mini smi ʿālimin ʿāsha fī baghdāda qabla alfin wa-miʾatay sana
+@technology,food email 3 funny phone,spoon | تصحيح = taṣḥīḥ
+<آسف=sorry=perdón=désolé> على رسالتي الغريبة. كتبت: سأحضر الكتب، فكتب {هاتفي=my phone=mi teléfono=mon téléphone}: سأحضر [الكبة=the kibbeh=la kibbe=la kebbé]. لا تجهزوا الصحون
+G Sorry for my strange message. I wrote: I will bring the books, and my phone wrote: I will bring the kibbeh. Do not get the plates ready | Perdón por mi mensaje raro. Escribí: llevaré los libros, y mi teléfono puso: llevaré la kibbe. No preparéis los platos | Désolé pour mon drôle de message. J'ai écrit : j'apporterai les livres, et mon téléphone a mis : j'apporterai la kebbé. Ne préparez pas les assiettes
+R وصلت متأخرا وجائعا | I arrived late and hungry | Llegué tarde y con hambre | Je suis arrivé en retard et affamé
+K الكتب | the books | los libros | les livres
+!joke الكتب, the books, and الكبة, kibbeh (balls of bulgur and meat), look alike, and phones mix them up. | الكتب, los libros, y الكبة, el kibbe (bolas de trigo y carne), se parecen, y el teléfono las confunde. | الكتب, les livres, et الكبة, la kebbé (boulettes de boulgour et de viande), se ressemblent, et le téléphone les confond.
+~ الكتب [al-kutub] | the books | los libros | les livres
+~ الكبة [al-kubba] | the kibbeh | el kibbe | la kebbé
+Y āsifun ʿalā risālatī l-gharība. katabt: sa-uḥḍiru l-kutub, fa-kataba hātifī: sa-uḥḍiru l-kubba. lā tujahhizū ṣ-ṣuḥūn
+@technology,feelings saying 4 funny laptop,drawer
+<يتذكر=remembers=recuerda=se souvient> الحاسوب كل شيء حفظته. وأنا أتذكر أنني حفظته. ولا {أحد=anyone=nadie=personne} منا يعرف في أي [مجلد=folder=carpeta=dossier]
+G The computer remembers everything I saved. And I remember that I saved it. And neither of us knows in which folder | El ordenador recuerda todo lo que guardé. Y yo recuerdo que lo guardé. Y ninguno de los dos sabe en qué carpeta | L'ordinateur se souvient de tout ce que j'ai enregistré. Moi, je me souviens de l'avoir enregistré. Et aucun de nous ne sait dans quel dossier
+R اسمه: نهائي جديد جدا | It is called: final very new | Se llama: final muy nuevo | Il s'appelle : final très nouveau
+K حفظته | I saved it | lo guardé | je l'ai enregistré
+Y yatadhakkaru l-ḥāsūbu kulla shayʾin ḥafiẓtuh. wa-anā atadhakkaru annanī ḥafiẓtuh. wa-lā aḥada minnā yaʿrifu fī ayyi mujallad
+@technology,nature haiku 5 poetic phone,stars
+لا <إشارة=signal=señal=réseau> هنا. / أرفع هاتفي نحو {النجوم=the stars=las estrellas=les étoiles} / [فتجيب=and they answer=y responden=et elles répondent]
+G No signal here. / I lift my phone towards the stars, / and they answer | No hay señal. / Levanto el teléfono a las estrellas, / y responden | Pas de réseau ici. / Je lève mon téléphone vers les étoiles, / et elles répondent
+R الجبل هادئ الليلة | The mountain is quiet tonight | La montaña está en calma esta noche | La montagne est calme ce soir
+K أرفع | I lift | levanto | je lève
+Y lā ishārata hunā. / arfaʿu hātifī naḥwa n-nujūm / fa-tujīb
+@technology,numbers_math fact 2 calm computer,numbers
+<يعد=counts=cuenta=compte> الحاسوب برقمين [فقط=only=solo=seulement]: الصفر {والواحد=and the one=y el uno=et le un}. ومع ذلك يسبقني
+G The computer counts with two digits only: the zero and the one. And still it is faster than me | El ordenador cuenta solo con dos cifras: el cero y el uno. Y aun así me gana | L'ordinateur compte avec deux chiffres seulement : le zéro et le un. Et pourtant il me devance
+R عندي عشر أصابع | I have ten fingers | Tengo diez dedos | J'ai dix doigts
+K الصفر | the zero | el cero | le zéro
+C Wikipedia, "Binary number"
+Y yaʿuddu l-ḥāsūbu bi-raqmayni faqaṭ: aṣ-ṣifru wa-l-wāḥid. wa-maʿa dhālika yasbiqunī
+@technology,home sign 2 funny printer,sign | على الطابعة = ʿalā ṭ-ṭābiʿa
+الطابعة {معطلة=out of order=averiada=en panne} مرة أخرى. لا تضربوها، فهي <تشعر=she feels=siente=elle sent> [بذلك=that=eso=cela]
+G The printer is out of order again. Do not hit it, it can feel that | La impresora está averiada otra vez. No la golpeen, que lo siente | L'imprimante est encore en panne. Ne la frappez pas, elle le sent
+R الورق في الغرفة الثانية | The paper is in the other room | El papel está en la otra sala | Le papier est dans l'autre pièce
+K تضربوها | you hit it | la golpeen | vous la frappez
+Y aṭ-ṭābiʿatu muʿaṭṭalatun marratan ukhrā. lā taḍribūhā, fa-hiya tashʿuru bi-dhālik
+@technology,travel_places joke 3 funny car,sea
+قالت [الخريطة=the map=el mapa=la carte]: انعطف يمينا. ذهب أبي {يسارا=left=a la izquierda=à gauche}. سكتت قليلا ثم قالت: استمتعوا <بالبحر=the sea=del mar=de la mer>
+G The map said: turn right. My father went left. It was silent for a moment, then it said: enjoy the sea | El mapa dijo: gire a la derecha. Mi padre fue a la izquierda. Calló un momento y dijo: disfruten del mar | La carte a dit : tournez à droite. Mon père est allé à gauche. Elle s'est tue un moment, puis elle a dit : profitez de la mer
+R الماء بارد ورائع | The water is cold and wonderful | El agua está fría y estupenda | L'eau est froide et merveilleuse
+K يمينا | right | a la derecha | à droite
+Y qālati l-kharīṭa: inʿaṭif yamīnan. dhahaba abī yasāran. sakatat qalīlan thumma qālat: istamtiʿū bi-l-baḥr
+@numbers_math,food riddle 2 funny pizza,plate
+ثماني قطع [بيتزا=pizza=pizza=pizza] لأربعة أصدقاء: <لكل=for each=a cada=à chaque> واحد {قطعتان=two pieces=dos trozos=deux parts}. يقول سمير إنه لا يحب الحساب، وفمه ممتلئ
+G Eight pieces of pizza for four friends: two pieces each. Samir says that he does not like sums, and his mouth is full | Ocho trozos de pizza para cuatro amigos: dos para cada uno. Samir dice que no le gustan las cuentas, y tiene la boca llena | Huit parts de pizza pour quatre amis : deux parts chacun. Samir dit qu'il n'aime pas le calcul, et il a la bouche pleine
+R صحنه ليس فارغا | His plate is not empty | Su plato no está vacío | Son assiette n'est pas vide
+K الحساب | sums | las cuentas | le calcul
+Y thamānī qiṭaʿi bītzā li-arbaʿati aṣdiqāʾ: li-kulli wāḥidin qiṭʿatān. yaqūlu samīrun innahu lā yuḥibbu l-ḥisāb, wa-famuhu mumtaliʾ
+@numbers_math,countries fact 4 calm numbers,map | أرقام مسافرة = arqāmun musāfira
+وصلت الأرقام التي يسميها الأوروبيون عربية من {الهند=India=la India=l'Inde}، <وحملها=and carried them=y los llevaron=et les ont portés> العرب إلى [الغرب=the West=Occidente=l'Occident]
+G The digits that Europeans call Arabic came from India, and the Arabs carried them to the West | Las cifras que los europeos llaman arábigas llegaron de la India, y los árabes las llevaron a Occidente | Les chiffres que les Européens appellent arabes sont venus de l'Inde, et les Arabes les ont portés en Occident
+R الصفر سافر معها | The zero travelled with them | El cero viajó con ellas | Le zéro a voyagé avec eux
+K الأرقام | the digits | las cifras | les chiffres
+C Wikipedia, "Arabic numerals"
+Y waṣalati l-arqāmu llatī yusammīhā l-ūrubbiyyūna ʿarabiyyatan mina l-hind, wa-ḥamalahā l-ʿarabu ilā l-gharb
+@numbers_math,gardening fact 5 calm flower,numbers
+عد [بتلات=petals=los pétalos=les pétales] أقحوانة، فقد <تجد=you find=encuentras=tu trouves> أربعا وثلاثين. هذا العدد {مجموع=the sum=la suma=la somme} عددين قبله في سلسلة مشهورة
+G Count the petals of a daisy, and you may find thirty-four. This number is the sum of the two before it in a famous series | Cuenta los pétalos de una margarita y quizá encuentres treinta y cuatro. Ese número es la suma de los dos anteriores en una serie famosa | Compte les pétales d'une marguerite, tu en trouveras peut-être trente-quatre. Ce nombre est la somme des deux précédents dans une suite célèbre
+R اسمها متتالية فيبوناتشي | It is called the Fibonacci sequence | Se llama sucesión de Fibonacci | C'est la suite de Fibonacci
+K أقحوانة | a daisy | una margarita | une marguerite
+C Wikipedia, "Fibonacci sequence"
+Y ʿudda batalāti uqḥuwāna, fa-qad tajidu arbaʿan wa-thalāthīn. hādhā l-ʿadadu majmūʿu ʿadadayni qablahu fī silsilatin mashhūra
+@numbers_math,home diary 1 warm stairs,cat
+في بيتنا عشر [درجات=steps=escalones=marches]. {أعدها=I count them=los cuento=je les compte} كل يوم. القط <يقفز=jumps=salta=saute> ولا يعد!
+G In our house there are ten steps. I count them every day. The cat jumps and does not count! | En casa hay diez escalones. Los cuento cada día. ¡El gato salta y no cuenta! | Chez nous, il y a dix marches. Je les compte tous les jours. Le chat saute et ne compte pas !
+R اليوم وجدت تسعا | Today I found nine | Hoy encontré nueve | Aujourd'hui j'en ai trouvé neuf
+K عشر | ten | diez | dix
+Y fī baytinā ʿashru darajāt. aʿudduhā kulla yawm. al-qiṭṭu yaqfizu wa-lā yaʿudd!
+@numbers_math,time_calendar riddle 3 calm clock,moon
+<يدوران=they go round=giran=ils tournent> ولا يتعبان، ويلتقيان عند {الثانية=two, the second=las doce=midi} عشرة ظهرا وعند منتصف [الليل=the night=la noche=la nuit]: عقربا الساعة!
+G They go round and do not get tired, and they meet at twelve noon and at midnight: the hands of the clock! | Giran y no se cansan, y se encuentran a las doce del mediodía y a medianoche: ¡las agujas del reloj! | Elles tournent sans se fatiguer et se rencontrent à midi et à minuit : les aiguilles de l'horloge !
+R الكبير أسرع | The big one is faster | La grande es más rápida | La grande est plus rapide
+K يلتقيان | they meet | se encuentran | se rencontrent
+!usage The hands of a clock are called عقارب in Arabic: scorpions. | En árabe las agujas del reloj se llaman عقارب: escorpiones. | En arabe, les aiguilles d'une horloge s'appellent عقارب : des scorpions.
+~ عقرب [ʿaqrab] | scorpion; hand of a clock | escorpión; aguja del reloj | scorpion ; aiguille d'horloge
+Y yadūrāni wa-lā yatʿabān, wa-yaltaqiyāni ʿinda th-thāniyata ʿashrata ẓuhran wa-ʿinda muntaṣafi l-layl: ʿaqrabā s-sāʿa!
+@numbers_math,money_shopping saying 3 funny market,coins
+في [السوق=the market=el mercado=le marché] واحد زائد واحد يساوي {ثلاثة=three=tres=trois}، إذا كان <البائع=the seller=el vendedor=le vendeur> يعرف عمتي
+G At the market one plus one makes three, if the seller knows my aunt | En el mercado, uno más uno son tres, si el vendedor conoce a mi tía | Au marché, un plus un font trois, si le vendeur connaît ma tante
+R هي زبونة قديمة | She is an old customer | Es una vieja clienta | C'est une vieille cliente
+K يساوي | equals | es igual a | égale
+Y fī s-sūqi wāḥidun zāʾidun wāḥidun yusāwī thalātha, idhā kāna l-bāʾiʿu yaʿrifu ʿammatī
+@numbers_math,school_science dialogue 2 funny fingers,blackboard
+كم خمسة زائد خمسة؟ {عشرة=ten=diez=dix}! وكيف <عرفت=you knew=lo supiste=tu l'as su>؟ كانت [يداي=my two hands=mis manos=mes mains] تحت الطاولة
+G How much is five plus five? Ten! And how did you know? My hands were under the table | ¿Cuánto es cinco más cinco? ¡Diez! ¿Y cómo lo supiste? Tenía las manos debajo de la mesa | Combien font cinq plus cinq ? Dix ! Et comment l'as-tu su ? Mes mains étaient sous la table
+R ضحكت المعلمة | The teacher laughed | La maestra se rio | La maîtresse a ri
+K الطاولة | the table | la mesa | la table
+Y kam khamsatun zāʾidu khamsa? ʿashara! wa-kayfa ʿaraft? kānat yadāya taḥta ṭ-ṭāwila
+@numbers_math,animals joke 3 funny hen,egg
+اشترى جاري أربع دجاجات وحسب: أربع بيضات كل يوم، إذن [ألف=a thousand=mil=mille] بيضة وأكثر في السنة! ثم صاحت <الأولى=the first=la primera=la première>: كوكو... وكانت {ديكا=a rooster=un gallo=un coq}
+G My neighbour bought four hens and did the sum: four eggs every day, so a thousand eggs and more in a year! Then the first one crowed: cock-a-doodle-doo... and it was a rooster | Mi vecino compró cuatro gallinas y calculó: cuatro huevos al día, ¡más de mil al año! Entonces la primera cantó: quiquiriquí... y era un gallo | Mon voisin a acheté quatre poules et a calculé : quatre œufs par jour, donc plus de mille par an ! Puis la première a chanté : cocorico... et c'était un coq
+R الجيران يصحون باكرا | The neighbours wake up early | Los vecinos se despiertan temprano | Les voisins se réveillent tôt
+K دجاجات | hens | gallinas | poules
+A rooster
+Y ishtarā jārī arbaʿa dajājātin wa-ḥasab: arbaʿu bayḍātin kulla yawm, idhan alfu bayḍatin wa-aktharu fī s-sana! thumma ṣāḥati l-ūlā: kūkū... wa-kānat dīkan
+@world,people_family dialogue 2 warm door,cake
+من أين أنت؟ من هنا. وقبل ذلك؟ من <الطابق=the floor=el piso=l'étage> الثالث! أنا {جارك=your neighbour=tu vecino=ton voisin} [الجديد=new=nuevo=nouveau]
+G Where are you from? From here. And before that? From the third floor! I am your new neighbour | ¿De dónde eres? De aquí. ¿Y antes? ¡Del tercer piso! Soy tu nuevo vecino | D'où viens-tu ? D'ici. Et avant ? Du troisième étage ! Je suis ton nouveau voisin
+R تفضل، عندنا كعك | Come in, we have cake | Pasa, tenemos pastel | Entre, on a du gâteau
+Y min ayna ant? min hunā. wa-qabla dhālik? mina ṭ-ṭābiqi th-thālith! anā jāruka l-jadīd
+@world,nature diary 1 warm tree,child
+زرعنا {شجرة=a tree=un árbol=un arbre} اليوم. هي في [طولي=my height=mi altura=ma taille] الآن، وستصير <أطول=taller=más alto=plus grande>!
+G We planted a tree today. It is as tall as me now, and it will grow taller! | Hoy plantamos un árbol. Ahora es tan alto como yo, ¡y será más alto! | Nous avons planté un arbre aujourd'hui. Il a ma taille maintenant, et il sera plus grand !
+R سأسقيها كل أسبوع | I will water it every week | La regaré cada semana | Je l'arroserai chaque semaine
+K زرعنا | we planted | plantamos | nous avons planté
+Y zaraʿnā shajaratan al-yawm. hiya fī ṭūlī l-ān, wa-sa-taṣīru aṭwal!
+@world,body_health riddle 2 funny smile,baby
+يفهمها كل الناس بلا [مترجم=translator=traductor=traducteur]، <ويعرفها=and knows her=y la sabe=et le connaît> الطفل قبل الكلام: {الابتسامة=the smile=la sonrisa=le sourire}!
+G Everybody understands it without a translator, and a baby knows it before speaking: the smile! | Todos la entienden sin traductor, y el bebé la sabe antes de hablar: ¡la sonrisa! | Tout le monde le comprend sans traducteur, et le bébé le connaît avant de parler : le sourire !
+R هي مجانية أيضا | It is free, too | Y además es gratis | Et en plus, c'est gratuit
+K الناس | people | la gente | les gens
+Y yafhamuhā kullu n-nāsi bi-lā mutarjim, wa-yaʿrifuhā ṭ-ṭiflu qabla l-kalām: al-ibtisāma!
+@world,food saying 3 warm bread,grandmother
+لكل بلد {خبز=bread=pan=pain} خاص به، وكل [جدة=grandmother=abuela=grand-mère] في العالم تقول: خبزي هو <الأصلي=the original=el auténtico=le vrai>
+G Every country has its own bread, and every grandmother in the world says: my bread is the original one | Cada país tiene su pan, y cada abuela del mundo dice: el mío es el auténtico | Chaque pays a son pain, et chaque grand-mère du monde dit : le mien est le vrai
+R رائحته تصل إلى الشارع | Its smell reaches the street | Su olor llega a la calle | Son odeur arrive jusqu'à la rue
+K بلد | a country | un país | un pays
+Y li-kulli baladin khubzun khāṣṣun bih, wa-kullu jaddatin fī l-ʿālami taqūl: khubzī huwa l-aṣlī
+@world,time_calendar fact 3 calm globe,toothbrush
+حين تفطر أنت، هناك من ينظف {أسنانه=his teeth=los dientes=ses dents} في الجهة [الأخرى=other=otro=autre] من الأرض <لينام=to sleep=para dormir=pour dormir>
+G When you have breakfast, somebody on the other side of the Earth is brushing their teeth to go to sleep | Cuando tú desayunas, alguien al otro lado de la Tierra se lava los dientes para dormir | Quand tu prends ton petit déjeuner, quelqu'un de l'autre côté de la Terre se brosse les dents pour aller dormir
+R قل صباح الخير بهدوء | Say good morning quietly | Di buenos días en voz baja | Dis bonjour tout doucement
+K تفطر | you have breakfast | desayunas | tu prends ton petit déjeuner
+C Wikipedia, "Time zone"
+Y ḥīna tufṭiru ant, hunāka man yunaẓẓifu asnānahu fī l-jihati l-ukhrā mina l-arḍi li-yanām
+@world,animals fact 4 excited bird,globe
+تطير <الخرشنة=the tern=el charrán=la sterne> القطبية كل سنة من قرب {قطب=pole=polo=pôle} إلى قرب الآخر وتعود، ووزنها أقل من وزن [تفاحة=an apple=una manzana=une pomme]
+G Every year the Arctic tern flies from near one pole to near the other and back, and it weighs less than an apple | Cada año el charrán ártico vuela de cerca de un polo a cerca del otro y vuelve, y pesa menos que una manzana | Chaque année, la sterne arctique vole des abords d'un pôle à ceux de l'autre et revient, et elle pèse moins qu'une pomme
+R ترى صيفين كل عام | It sees two summers a year | Ve dos veranos al año | Elle voit deux étés par an
+K ووزنها | and its weight | y su peso | et son poids
+C Wikipedia, "Arctic tern"
+Y taṭīru l-kharshanatu l-quṭbiyyatu kulla sanatin min qurbi quṭbin ilā qurbi l-ākhari wa-taʿūd, wa-waznuhā aqallu min wazni tuffāḥa
+@world,countries fact 3 calm globe,penguin
+أكبر [قارات=continents=los continentes=des continents] العالم آسيا، وأبردها القارة {القطبية=polar=polar=polaire} الجنوبية، ولا <يسكنها=lives there=vive allí=n'y habite> أحد طوال حياته إلا البطاريق وأصحابها
+G The biggest of the world's continents is Asia and the coldest is Antarctica, and nobody lives there for a whole life but the penguins and their friends | El mayor de los continentes es Asia y el más frío, la Antártida, y nadie vive allí toda la vida salvo los pingüinos y sus amigos | Le plus grand des continents est l'Asie, le plus froid l'Antarctique, et personne n'y passe sa vie, sauf les manchots et leurs amis
+R لا توجد فيها أشجار | There are no trees there | Allí no hay árboles | Il n'y a pas d'arbres là-bas
+K وأبردها | and the coldest of them | y el más frío | et le plus froid
+C Wikipedia, "Antarctica"; Wikipedia, "Asia"
+Y akbaru qārrāti l-ʿālami āsiyā, wa-abraduhā l-qārratu l-quṭbiyyatu l-janūbiyya, wa-lā yaskunuhā aḥadun ṭawāla ḥayātihi illā l-baṭārīqu wa-aṣḥābuhā
+@world,travel_places saying 4 funny glasses,suitcase
+زار {العالم=the world=el mundo=le monde} كله، وعاد يسأل: أين [نظارتي=my glasses=mis gafas=mes lunettes]؟ وكانت على <أنفه=his nose=su nariz=son nez> في كل الصور
+G He visited the whole world, and came back asking: where are my glasses? And they were on his nose in all the pictures | Visitó el mundo entero y volvió preguntando: ¿dónde están mis gafas? Y las tenía en la nariz en todas las fotos | Il a visité le monde entier et il est revenu en demandant : où sont mes lunettes ? Elles étaient sur son nez sur toutes les photos
+R كل سفر ينتهي في البيت | Every journey ends at home | Todo viaje termina en casa | Tout voyage finit à la maison
+K الصور | the pictures | las fotos | les photos
+Y zāra l-ʿālama kullah, wa-ʿāda yasʾal: ayna naẓẓāratī? wa-kānat ʿalā anfihi fī kulli ṣ-ṣuwar
+@world,home proverb 4 warm fence,hands
+<كثرت=were many=fueron muchas=furent nombreuses> الأيدي فخف {العمل=the work=el trabajo=le travail}: طلينا السور كله في [ساعة=an hour=una hora=une heure]، وصار له خمسة ألوان
+G The hands were many, so the work was light: we painted the whole wall in an hour, and it got five colours | Con muchas manos el trabajo fue ligero: pintamos todo el muro en una hora, y quedó de cinco colores | Beaucoup de mains, et le travail fut léger : on a peint tout le mur en une heure, et il a maintenant cinq couleurs
+R الفرشاة ما زالت مبللة | The brush is still wet | La brocha sigue mojada | Le pinceau est encore mouillé
+K السور | the wall | el muro | le mur
+Y kathurati l-aydī fa-khaffa l-ʿamal: ṭalaynā s-sūra kullahu fī sāʿa, wa-ṣāra lahu khamsatu alwān
+@world,holidays email 2 warm postcard,sea
+سلام من آخر {الدنيا=the world=el mundo=le monde}! الشمس هنا [كبيرة=big=grande=grand]، والسرير صغير. <أفكر=I think=pienso=je pense> فيك
+G Greetings from the end of the world! The sun here is big and the bed is small. I think of you | ¡Saludos desde el fin del mundo! Aquí el sol es grande y la cama pequeña. Pienso en ti | Salut du bout du monde ! Le soleil est grand ici et le lit petit. Je pense à toi
+R سأعود يوم السبت | I will come back on Saturday | Vuelvo el sábado | Je rentre samedi
+K السرير | the bed | la cama | le lit
+Y salāmun min ākhiri d-dunyā! ash-shamsu hunā kabīra, wa-s-sarīru ṣaghīr. ufakkiru fīk
+@world,sea haiku 5 poetic suitcase,shell
+أفتح [الحقيبة=the suitcase=la maleta=la valise]: / قليل من {الرمل=the sand=la arena=le sable}، / ولغة <جديدة=new=nueva=nouvelle>
+G I open the suitcase: / a little sand, / and a new language | Abro la maleta: / un poco de arena / y una lengua nueva | J'ouvre la valise : / un peu de sable / et une langue nouvelle
+R البيت كما تركته | The house is as I left it | La casa está como la dejé | La maison est comme je l'ai laissée
+Y aftaḥu l-ḥaqība: / qalīlun mina r-raml, / wa-lughatun jadīda
+@world,technology diary 3 warm photo,laugh
+أرسلت إلى صديقي في كندا {صورة=a picture=una foto=une photo} شعري الجديد. بعد ثانية وصلت [ضحكته=his laugh=su risa=son rire] من خلف <المحيط=the ocean=el océano=l'océan>
+G I sent my friend in Canada a picture of my new hair. A second later his laugh arrived from across the ocean | Le mandé a mi amigo de Canadá una foto de mi nuevo peinado. Un segundo después llegó su risa desde el otro lado del océano | J'ai envoyé à mon ami au Canada une photo de ma nouvelle coupe. Une seconde après, son rire est arrivé de l'autre côté de l'océan
+R سألبس قبعة | I will wear a hat | Me pondré un gorro | Je mettrai un chapeau
+K شعري | my hair | mi pelo | mes cheveux
+Y arsaltu ilā ṣadīqī fī kanadā ṣūrata shaʿrī l-jadīd. baʿda thāniyatin waṣalat ḍaḥkatuhu min khalfi l-muḥīṭ
+@weather,clothing riddle 1 calm rain,door
+تفتحني في [المطر=the rain=la lluvia=la pluie]، وتنساني في <الحافلة=the bus=el autobús=le bus>. أنا {المظلة=the umbrella=el paraguas=le parapluie}!
+G You open me in the rain, and you forget me on the bus. I am the umbrella! | Me abres bajo la lluvia y me olvidas en el autobús. ¡Soy el paraguas! | Tu m'ouvres sous la pluie et tu m'oublies dans le bus. Je suis le parapluie !
+R أنا لا أحب الصيف | I do not like summer | No me gusta el verano | Je n'aime pas l'été
+K تنساني | you forget me | me olvidas | tu m'oublies
+Y taftaḥunī fī l-maṭar, wa-tansānī fī l-ḥāfila. anā l-miẓalla!
+@weather,animals saying 3 funny cat,window
+تقول النشرة: [مشمس=sunny=soleado=ensoleillé]. نظرت {القطة=the cat=la gata=le chat} من الباب، ثم عادت إلى السرير. أنا <أصدقها=I believe her=la creo=je le crois>
+G The forecast says: sunny. The cat looked out of the door, then went back to bed. I believe her | El pronóstico dice: soleado. La gata miró por la puerta y volvió a la cama. Yo la creo a ella | La météo dit : ensoleillé. Le chat a regardé par la porte, puis il est retourné au lit. Moi, je le crois
+R خذ المظلة الكبيرة | Take the big umbrella | Lleva el paraguas grande | Prends le grand parapluie
+K النشرة | the forecast | el pronóstico | la météo
+Y taqūlu n-nashra: mushmis. naẓarati l-qiṭṭatu mina l-bāb, thumma ʿādat ilā s-sarīr. anā uṣaddiquhā
+@weather,food joke 2 funny ice-cream,chair
+الحر شديد. حتى {المثلجات=the ice cream=el helado=la glace} طلبت [كرسيا=a chair=una silla=une chaise] في <الظل=the shade=la sombra=l'ombre>
+G It is very hot. Even the ice cream asked for a chair in the shade | Hace mucho calor. Hasta el helado pidió una silla a la sombra | Il fait très chaud. Même la glace a demandé une chaise à l'ombre
+R وكوبا من الماء | And a glass of water | Y un vaso de agua | Et un verre d'eau
+K الحر | the heat | el calor | la chaleur
+Y al-ḥarru shadīd. ḥattā l-muthallajātu ṭalabat kursiyyan fī ẓ-ẓill
+@weather,sea fact 4 calm wind,beach
+في النهار تهب النسمة من {البحر=the sea=el mar=la mer} إلى البر، وفي الليل [تعود=she returns=vuelve=elle revient] إليه. الهواء أيضا ينام في <بيته=his house=su casa=sa maison>
+G By day the breeze blows from the sea to the land, and at night it returns to it. The air too sleeps at home | De día la brisa sopla del mar a la tierra, y de noche vuelve a él. El aire también duerme en casa | Le jour, la brise souffle de la mer vers la terre, et la nuit elle y retourne. L'air aussi dort chez lui
+R قبعتي تعرف الطريق | My hat knows the way | Mi sombrero conoce el camino | Mon chapeau connaît le chemin
+K النسمة | the breeze | la brisa | la brise
+C Wikipedia, "Sea breeze"
+Y fī n-nahāri tahubbu n-nasmatu mina l-baḥri ilā l-barr, wa-fī l-layli taʿūdu ilayh. al-hawāʾu ayḍan yanāmu fī baytih
+@weather,home diary 2 calm rain,window
+<طرق=knocked=llamó=a frappé> المطر على {النافذة=the window=la ventana=la fenêtre} طوال الليل. لم [أفتح=I open=abrí=j'ai ouvert] له، فقد كان مبللا
+G The rain knocked on the window all night. I did not open to it, for it was wet | La lluvia llamó a la ventana toda la noche. No le abrí, porque estaba mojada | La pluie a frappé à la fenêtre toute la nuit. Je ne lui ai pas ouvert, elle était mouillée
+R نمنا جيدا رغم ذلك | We slept well all the same | Dormimos bien de todos modos | On a bien dormi quand même
+K الليل | the night | la noche | la nuit
+Y ṭaraqa l-maṭaru ʿalā n-nāfidhati ṭawāla l-layl. lam aftaḥ lah, fa-qad kāna mubtallan
+@weather,countries fact 3 excited palm-tree,snow
+قد ينزل {الثلج=snow=la nieve=la neige} أحيانا على حافة [الصحراء=the desert=el desierto=le désert] الكبرى في <الجزائر=Algeria=Argelia=l'Algérie>، فوق الرمل الأحمر
+G Snow sometimes falls at the edge of the Sahara in Algeria, on the red sand | A veces nieva al borde del Sáhara, en Argelia, sobre la arena roja | Il neige parfois au bord du Sahara, en Algérie, sur le sable rouge
+R الجمال لا تصدق عينيها | The camels do not believe their eyes | Los camellos no creen lo que ven | Les dromadaires n'en croient pas leurs yeux
+K حافة | the edge | el borde | le bord
+C Wikipedia, "Aïn Séfra"
+Y qad yanzilu th-thalju aḥyānan ʿalā ḥāffati ṣ-ṣaḥrāʾi l-kubrā fī l-jazāʾir, fawqa r-ramli l-aḥmar
+@weather,feelings proverb 4 warm cloud,washing-line
+لا تدوم {غيمة=a cloud=una nube=un nuage} إلى الأبد، ولا [غسيل=laundry=la colada=la lessive] فوق <الحبل=the line, the rope=la cuerda=le fil> أيضا: أدخلوه قبل المطر
+G No cloud lasts for ever, and neither does the laundry on the line: bring it in before the rain | Ninguna nube dura para siempre, ni la colada en la cuerda: éntrenla antes de la lluvia | Aucun nuage ne dure toujours, ni la lessive sur le fil : rentrez-la avant la pluie
+R السماء تتغير بسرعة | The sky changes fast | El cielo cambia rápido | Le ciel change vite
+K تدوم | lasts | dura | dure
+Y lā tadūmu ghaymatun ilā l-abad, wa-lā ghasīlun fawqa l-ḥabli ayḍan: adkhilūhu qabla l-maṭar
+@weather,time_calendar haiku 5 poetic rain,letter
+طوال العصر / يكتب المطر {رسائل=letters=cartas=des lettres} / على زجاج [نافذتي=my window=mi ventana=ma fenêtre]. / لا <عنوان=address=dirección=adresse>
+G All afternoon / the rain writes letters / on the glass of my window. / No address | Toda la tarde / la lluvia escribe cartas / en el cristal de mi ventana. / Sin dirección | Tout l'après-midi, / la pluie écrit des lettres / sur la vitre de ma fenêtre. / Pas d'adresse
+R القهوة على الطاولة | The coffee is on the table | El café está en la mesa | Le café est sur la table
+K زجاج | glass | cristal | vitre
+Y ṭawāla l-ʿaṣr / yaktubu l-maṭaru rasāʾil / ʿalā zujāji nāfidhatī. / lā ʿunwān
+@weather,nature list 1 calm autumn,winter
+<الربيع=spring=la primavera=le printemps>: زهور. الصيف: [بحر=sea=mar=mer]. الخريف: ريح. {الشتاء=winter=el invierno=l'hiver}: حساء وبطانية
+G Spring: flowers. Summer: sea. Autumn: wind. Winter: soup and a blanket | Primavera: flores. Verano: mar. Otoño: viento. Invierno: sopa y manta | Printemps : fleurs. Été : mer. Automne : vent. Hiver : soupe et couverture
+R أنا أحب الأخير | I like the last one | Me gusta el último | J'aime le dernier
+K حساء | soup | sopa | soupe
+Y ar-rabīʿ: zuhūr. aṣ-ṣayf: baḥr. al-kharīf: rīḥ. ash-shitāʾ: ḥasāʾun wa-baṭṭāniyya
+@weather,travel_places email 3 calm ship,wind | إلى المسافرين = ilā l-musāfirīn
+لن يبحر [المركب=the boat=el barco=le bateau] اليوم بسبب {الريح=the wind=el viento=le vent} القوية. استريحوا <ليلة=a night=una noche=une nuit> أخرى في الجزيرة، فالسمك طازج
+G The boat will not sail today because of the strong wind. Rest another night on the island, the fish is fresh | El barco no saldrá hoy por el fuerte viento. Descansen otra noche en la isla, el pescado está fresco | Le bateau ne partira pas aujourd'hui à cause du vent fort. Reposez-vous une nuit de plus sur l'île, le poisson est frais
+R الرحلة غدا في الثامنة | The trip is tomorrow at eight | El viaje es mañana a las ocho | Le départ est demain à huit heures
+K القوية | strong | fuerte | fort
+K الجزيرة | the island | la isla | l'île
+Y lan yubḥira l-markabu l-yawma bi-sababi r-rīḥi l-qawiyya. istarīḥū laylatan ukhrā fī l-jazīra, fa-s-samaku ṭāzaj

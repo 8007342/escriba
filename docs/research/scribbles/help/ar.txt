@@ -458,7 +458,7 @@
 @numbers_math.6
 معك | you have | tienes | tu as
 عشر | ten | diez | dix
-وأخذ | and took | y cogió | et a pris
+وأخذ | and took | y tomó | et a pris
 فماذا عندك | so what do you have | ¿qué tienes? | alors qu'as-tu
 = a quarrel | una pelea | une dispute
 !joke The teacher wants the sum, five. The pupil knows his brother: what he will have is a quarrel. | El maestro espera el resultado, cinco. El alumno conoce a su hermano: lo que tendrá es una pelea. | Le maître attend le résultat, cinq. L'élève connaît son frère : ce qu'il aura, c'est une dispute.
@@ -748,10 +748,10 @@
 شيئا | anything | nada | rien
 = it means | significa | il signifie
 @feelings.9
-كرسي | a chair | una silla | une chaise
-طوال | all through | durante todo | tout au long de
-أي مكان | any place | ningún sitio | nulle part
-= it takes you | te lleva | il t'emmène
+ضيف | a guest | un huésped | un invité
+يأتي | it comes | viene | il vient
+بلا | without | sin | sans
+= it has its fill | se sacia | il est rassasié
 @feelings.10
 = I love you | te quiero | je t'aime
 @clothing.1
@@ -1029,7 +1029,7 @@
 الماء | water | agua | de l'eau
 درس | the lesson of | la lección de | la leçon de
 = big | grande | grande
-!joke They took the big spoon, and the food is so salty that everybody is thirsty. | Cogieron la cuchara grande, y la comida está tan salada que todos tienen sed. | Ils ont pris la grande cuillère, et le plat est si salé que tout le monde a soif.
+!joke They took the big spoon, and the food is so salty that everybody is thirsty. | Tomaron la cuchara grande, y la comida está tan salada que todos tienen sed. | Ils ont pris la grande cuillère, et le plat est si salé que tout le monde a soif.
 @cooking.10
 أول من | the first who | el primero que | le premier qui
 وآخر من | and the last who | y el último que | et le dernier qui
@@ -1813,7 +1813,7 @@
 بيت | a house | una casa | une maison
 من | out of | de | en
 الكلس | lime, chalk | cal | calcaire
-= the shell | la concha | le coquillage
+= the shell | la caracola | le coquillage
 @sea.5
 =c sea | mar | mer
 ليس | is not | no es | n'est pas

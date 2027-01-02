@@ -1,0 +1,348 @@
+# Korean 2. Written by an agent, NOT checked by a native speaker.
+@actions,animals,home diary 1 funny cat,sleep
+고양이가 [잔다=sleeps=duerme=dort]. 나는 {걷는다=walk=camino=marche}, 아주 <조용히=quietly=en silencio=sans bruit>.
+G The cat sleeps. I walk, very quietly. | El gato duerme. Yo camino, muy en silencio. | Le chat dort. Je marche, tout doucement.
+R 바닥이 삐걱거린다. | The floor creaks. | El suelo cruje. | Le plancher grince.
+
+@actions,sports,sea riddle 1 calm swim,fish
+물고기는 잘하고 나는 <배워요=learn=aprendo=apprends>. 팔과 [다리=legs=piernas=jambes]를 움직여요. 뭘까요? {수영=swimming=natación=natation}!
+G Fish are good at it and I am learning it. You move your arms and legs. What is it? Swimming! | A los peces se les da bien y yo lo aprendo. Se mueven los brazos y las piernas. ¿Qué es? ¡La natación! | Les poissons y sont forts et moi, j'apprends. On bouge les bras et les jambes. Qu'est-ce que c'est ? La natation !
+R 물안경을 꼭 써요. | Always wear goggles. | Ponte siempre las gafas. | Mets toujours tes lunettes.
+
+@actions,people_family,feelings dialogue 1 warm hug,family
+"엄마, 나 좀 {안아=hug=abraza=serre dans tes bras} 줘." "몇 <초=seconds=segundos=secondes>?" "[백=a hundred=cien=cent] 초!"
+G "Mum, give me a hug." "How many seconds?" "A hundred seconds!" | «Mamá, dame un abrazo». «¿Cuántos segundos?». «¡Cien segundos!». | « Maman, fais-moi un câlin. » « Combien de secondes ? » « Cent secondes ! »
+R 엄마는 천천히 센다. | Mum counts slowly. | Mamá cuenta despacio. | Maman compte lentement.
+
+@actions,music,body_health list 1 excited dance,music
+손뼉 {치기=clapping=dar (palmas)=taper (des mains)}, 발 구르기, 한 바퀴 [돌기=turning=dar la vuelta=tourner], 그리고 크게 <웃기=laughing=reír=rire>!
+G Clap your hands, stamp your feet, turn around once, and laugh out loud! | ¡Dar palmas, zapatear, dar una vuelta y reír fuerte! | Taper dans les mains, taper des pieds, faire un tour et rire très fort !
+R 이웃집도 같이 춤춰요. | The neighbours dance too. | Los vecinos también bailan. | Les voisins dansent aussi.
+K 손뼉 | clapping hands | palmas | mains (qui tapent)
+
+@actions,weather,nature haiku 4 poetic wind,leaf
+바람이 불자 / [낙엽=fallen leaves=hojas caídas=feuilles mortes]이 먼저 / 길을 {건넌다=crosses=cruza=traverse}
+G The wind blows, / and the fallen leaves / cross the road first. | Sopla el viento / y las hojas caídas / cruzan primero. | Le vent souffle / et les feuilles mortes / traversent les premières.
+R 나는 신호를 기다린다. | I wait for the light. | Yo espero el semáforo. | Moi, j'attends le feu.
+K 먼저 | first | primero | d'abord
+
+@actions,food,time_calendar saying 3 funny spoon,clock
+우리 집에서 가장 빠른 말은 "밥 {먹자=let us eat=a comer=mangeons}!"이다. 일 [초=second=segundo=seconde] 만에 모두 <모인다=gather=se juntan=se rassemblent>.
+G The fastest words in our house are "Let's eat!" Everybody gathers within a second. | Las palabras más rápidas de mi casa son «¡A comer!». En un segundo nos juntamos todos. | Les mots les plus rapides chez nous sont « À table ! » En une seconde, tout le monde est là.
+R 설거지할 때는 아무도 없다. | At washing-up time nobody is there. | A la hora de fregar no hay nadie. | À l'heure de la vaisselle, il n'y a personne.
+
+@actions,crochet_knitting,time_calendar sign 2 warm yarn,chair
+<앉아서=sitting down=sentado=assis> 뜨개질하는 분을 {깨우지=wake=despierten=réveillez} 마세요. 자는 것이 아니라 코를 [세는=counting=contando=en train de compter] 중입니다.
+G Do not wake the person knitting in the chair. She is not asleep, she is counting stitches. | No despierten a quien teje sentado. No duerme, cuenta los puntos. | Ne réveillez pas la personne qui tricote assise. Elle ne dort pas, elle compte ses mailles.
+R 아흔아홉, 백, 어? | Ninety-nine, a hundred, huh? | Noventa y nueve, cien, ¿eh? | Quatre-vingt-dix-neuf, cent, hein ?
+K 코 | stitches | puntos | mailles
+
+@actions,technology,work joke 3 funny robot,office
+로봇에게 커피를 <부탁했다=asked for=le pedí=ai demandé>. 로봇이 말했다. "지금은 {충전=charging=carga=charge} 중입니다. 당신도 좀 [쉬세요=rest=descanse=reposez-vous]."
+G I asked the robot for a coffee. It said, "I am charging now. You should rest a little too." | Le pedí un café al robot. Dijo: «Ahora me estoy cargando. Descanse usted también». | J'ai demandé un café au robot. Il a dit : « Je suis en charge. Reposez-vous un peu, vous aussi. »
+R 우리는 나란히 앉아 있었다. | We sat side by side. | Nos quedamos sentados juntos. | On est restés assis côte à côte.
+
+@actions,school_science,sports reminder 2 excited school,running
+내일 [소풍=school outing=excursión=sortie scolaire]! {도시락=packed lunch=almuerzo para llevar=pique-nique}, 물, 모자. 그리고 오늘은 일찍 <자기=sleeping=dormir=dormir>.
+G School outing tomorrow! Packed lunch, water, hat. And go to sleep early today. | ¡Mañana, excursión! Almuerzo, agua, gorra. Y hoy, dormir temprano. | Demain, sortie ! Pique-nique, eau, chapeau. Et ce soir, dormir tôt.
+R 잠이 하나도 안 온다. | I cannot sleep at all. | No me viene el sueño. | Je n'arrive pas à dormir.
+K 모자 | hat | gorra | chapeau
+
+@actions,art_books,home riddle 2 calm book,window
+손 없이 [문=door=puerta=porte]을 열고, 발 없이 <여행=travel=viajar=voyager>해요. 앉아서 {읽기=reading=leer=lire}만 하면 돼요. 책이에요!
+G You open doors without hands and travel without feet. You only have to sit and read. It is a book! | Abres puertas sin manos y viajas sin pies. Basta con sentarse y leer. ¡Es un libro! | On ouvre des portes sans mains et on voyage sans pieds. Il suffit de s'asseoir et de lire. C'est un livre !
+R 오늘은 바닷속에 다녀왔어요. | Today I went under the sea. | Hoy estuve bajo el mar. | Aujourd'hui, je suis allé sous la mer.
+
+@people_family,body_health,colors_shapes diary 1 warm grandmother,hand
+할머니의 {손=hand=mano=main}은 [작다=is small=es pequeña=est petite]. 그리고 언제나 <따뜻하다=is warm=está caliente=est chaude>.
+G Grandma's hand is small. And it is always warm. | La mano de la abuela es pequeña. Y siempre está caliente. | La main de mamie est petite. Et elle est toujours chaude.
+R 꼭 잡고 걷는다. | We walk holding on tight. | Caminamos bien agarrados. | On marche en se tenant fort.
+K 언제나 | always | siempre | toujours
+
+@people_family,animals,numbers_math list 1 funny family,dog
+아빠, 엄마, {동생=younger sibling=hermano menor=petit frère ou petite sœur}, [강아지=puppy=cachorro=chiot] 두 마리. 의자는 <네=four=cuatro=quatre> 개.
+G Dad, Mum, my little brother, two dogs. Four chairs. | Papá, mamá, mi hermano menor y dos perros. Cuatro sillas. | Papa, maman, mon petit frère et deux chiens. Quatre chaises.
+R 나는 바닥에 앉는다. | I sit on the floor. | Yo me siento en el suelo. | Moi, je m'assois par terre.
+
+@people_family,school_science,numbers_math dialogue 2 funny school,cake
+"할아버지는 몇 {살=years old=años=ans}이에요?" "일흔이지." "우아, 그럼 공룡도 <봤어요=did you see=vio usted=vous avez vu>?" "<그럼=of course=claro=bien sûr>, 같은 반이었어."
+G "Grandpa, how old are you?" "Seventy." "Wow, then did you see the dinosaurs?" "Of course, we were in the same class." | «Abuelo, ¿cuántos años tienes?». «Setenta». «¡Hala! ¿Y viste los dinosaurios?». «Claro, íbamos a la misma clase». | « Papi, tu as quel âge ? » « Soixante-dix ans. » « Ouah, alors tu as vu les dinosaures ? » « Bien sûr, on était dans la même classe. »
+R 키가 제일 큰 친구였지. | He was the tallest friend. | Era el amigo más alto. | C'était le copain le plus grand.
+
+@people_family,music,home saying 3 funny song,bath
+우리 아빠는 욕실에서만 {가수=singer=cantante=chanteur}다. <거울=mirror=espejo=miroir>이 첫 번째 팬이고, [이웃=neighbour=vecino=voisin]이 두 번째 팬이다.
+G My dad is a singer only in the bathroom. The mirror is his first fan and the neighbour the second. | Mi papá solo es cantante en el baño. El espejo es su primer fan y el vecino, el segundo. | Mon père n'est chanteur que dans la salle de bains. Le miroir est son premier fan et le voisin, le deuxième.
+R 앙코르는 아무도 안 했다. | Nobody called for an encore. | Nadie pidió otra. | Personne n'a crié « une autre ».
+K 욕실 | bathroom | baño | salle de bains
+
+@people_family,time_calendar,clothing diary 3 warm photo,grandfather
+옛날 [사진=photo=foto=photo] 속 할아버지는 <스무=twenty=veinte=vingt> 살이다. 나와 똑같은 {코=nose=nariz=nez}, 나보다 멋진 바지.
+G In the old photo Grandpa is twenty. The same nose as mine, better trousers than mine. | En la foto antigua, el abuelo tiene veinte años. La misma nariz que yo y mejores pantalones. | Sur la vieille photo, papi a vingt ans. Le même nez que moi et un plus beau pantalon.
+R 그 바지는 아직 있을까? | I wonder if he still has them. | ¿Tendrá todavía el pantalón? | Il l'a peut-être encore, ce pantalon.
+
+@people_family,holidays,food email 4 warm party,cake
+작은아버지께, 이번 일요일은 할머니 {칠순=seventieth birthday=setenta cumpleaños=soixante-dixième anniversaire}입니다. 열두 시까지 오시고, [떡=rice cake=pastel de arroz=gâteau de riz]은 저희가 <준비=preparation=preparación=préparation>하겠습니다.
+G Dear uncle, this Sunday is Grandma's seventieth birthday. Please come by twelve; we will see to the rice cakes. | Querido tío: este domingo la abuela cumple setenta. Venga antes de las doce; nosotros nos ocupamos de los pasteles de arroz. | Cher oncle, dimanche, c'est les soixante-dix ans de mamie. Venez avant midi ; nous nous occupons des gâteaux de riz.
+R 노래도 한 곡 부탁드려요. | A song too, please. | Y una canción, por favor. | Et une chanson, s'il vous plaît.
+K 일요일 | Sunday | domingo | dimanche
+
+@home,food,animals diary 1 funny kitchen,mouse
+밤에 {부엌=kitchen=cocina=cuisine}에서 [소리=sound=ruido=bruit]가 났다. 쥐가 아니다. <언니=older sister=hermana mayor=grande sœur>다.
+G At night there was a noise in the kitchen. It is not a mouse. It is my big sister. | De noche se oyó un ruido en la cocina. No es un ratón. Es mi hermana mayor. | La nuit, il y a eu un bruit dans la cuisine. Ce n'est pas une souris. C'est ma grande sœur.
+R 언니가 치즈를 들고 있다. | She is holding the cheese. | Tiene el queso en la mano. | Elle tient le fromage.
+
+@home,weather,gardening reminder 1 calm window,rain
+비가 오면 {창문=window=ventana=fenêtre} [닫기=closing=cerrar=fermer]. 해가 나면 화분 <내놓기=putting outside=sacar=sortir>.
+G If it rains, close the window. If the sun comes out, put the flowerpots outside. | Si llueve, cerrar la ventana. Si sale el sol, sacar las macetas. | S'il pleut, fermer la fenêtre. S'il y a du soleil, sortir les pots de fleurs.
+R 오늘은 두 번 했다. | I did it twice today. | Hoy lo hice dos veces. | Aujourd'hui, je l'ai fait deux fois.
+K 화분 | flowerpot | maceta | pot de fleurs
+
+@home,feelings,travel_places poem 3 warm home,suitcase
+집은 {작아도=though small=aunque pequeña=même petite} 넓다 / [여행=trip=viaje=voyage]에서 돌아와 / <신발=shoes=zapatos=chaussures>을 벗으면
+G A home, though small, is wide / when you come back from a trip / and take off your shoes. | La casa, aunque pequeña, es amplia / cuando vuelves de un viaje / y te quitas los zapatos. | La maison, même petite, est vaste / quand on rentre de voyage / et qu'on enlève ses chaussures.
+R 내 베개가 나를 알아본다. | My pillow knows me. | Mi almohada me reconoce. | Mon oreiller me reconnaît.
+
+@home,physics,colors_shapes riddle 2 calm lamp,night
+낮에는 <쉬고=rest=descanso=me repose>, 밤에는 [방=room=cuarto=chambre]을 밝혀요. 벽의 단추를 누르면 켜져요. 뭘까요? {전등=electric light=lámpara=lampe électrique}!
+G By day I rest, by night I light up the room. Press the button on the wall and I go on. What am I? The electric light! | De día descanso y de noche ilumino el cuarto. Aprieta el botón de la pared y me enciendo. ¿Qué soy? ¡La lámpara! | Le jour, je me repose, la nuit, j'éclaire la chambre. On appuie sur le bouton du mur et je m'allume. Qui suis-je ? La lampe !
+R 나방이 나를 좋아해요. | Moths like me. | A las polillas les gusto. | Les papillons de nuit m'aiment.
+K 단추 | button | botón | bouton
+
+@home,technology,feelings joke 3 funny robot,phone
+"냉장고야, 오늘 [저녁=dinner=cena=dîner] 뭐 먹을까?" 새 냉장고가 <대답했다=answered=respondió=a répondu>. "어제 먹다 남긴 {케이크=cake=pastel=gâteau}에 대해 먼저 이야기합시다."
+G "Fridge, what shall we have for dinner?" The new fridge answered, "Let us first talk about the cake you left yesterday." | «Refrigerador, ¿qué cenamos hoy?». El refrigerador nuevo respondió: «Primero hablemos del pastel que sobró ayer». | « Frigo, on mange quoi ce soir ? » Le nouveau frigo a répondu : « Parlons d'abord du gâteau qui reste d'hier. »
+R 나는 조용히 문을 닫았다. | I quietly closed the door. | Cerré la puerta en silencio. | J'ai refermé la porte sans bruit.
+
+@body_health,sports,time_calendar diary 2 funny running,clock
+아침 여섯 시에 {일어나=getting up=levantarme=me lever} 달리기로 했다. 지금은 열 시. [내일=tomorrow=mañana=demain]의 나는 <부지런하다=is hard-working=es aplicado=est courageux>.
+G I decided to get up at six and run. It is ten now. Tomorrow's me is hard-working. | Decidí levantarme a las seis y correr. Son las diez. El yo de mañana es muy aplicado. | J'ai décidé de me lever à six heures pour courir. Il est dix heures. Mon moi de demain est courageux.
+R 운동화는 이미 신었다. | I already have my trainers on. | Ya me puse las zapatillas. | J'ai déjà mis mes baskets.
+
+@body_health,chemistry,home sign 2 serious soap,hand
+밥을 먹기 전에 {비누=soap=jabón=savon}로 손을 <씻으세요=wash=lávense=lavez>. [세균=germs=gérmenes=microbes]은 눈에 안 보입니다.
+G Wash your hands with soap before eating. You cannot see germs. | Lávense las manos con jabón antes de comer. Los gérmenes no se ven. | Lavez-vous les mains au savon avant de manger. Les microbes ne se voient pas.
+R 손가락 사이도 꼼꼼히! | Between the fingers too! | ¡También entre los dedos! | Entre les doigts aussi !
+
+@body_health,animals,numbers_math fact 3 funny elephant,bone
+사람의 목뼈는 {일곱=seven=siete=sept} 개이다. 목이 긴 [기린=giraffe=jirafa=girafe]도 똑같다. <목도리=scarf=bufanda=écharpe>만 길면 된다.
+G People have seven neck bones. So does the long-necked giraffe. Only its scarf has to be longer. | El ser humano tiene siete huesos en el cuello. La jirafa, también. Solo la bufanda ha de ser más larga. | L'être humain a sept os dans le cou. La girafe aussi, malgré son long cou. Seule l'écharpe doit être plus longue.
+R 뼈 하나가 아주 길다. | Each bone is very long. | Cada hueso es muy largo. | Chaque os est très long.
+K 목뼈 | neck bones | huesos del cuello | os du cou
+C Wikipedia, "Cervical vertebrae"; Wikipedia, "Giraffe"
+
+@body_health,music,physics fact 3 calm ear,voice
+녹음한 내 {목소리=voice=voz=voix}가 낯선 까닭은, 평소에는 [뼈=bones=huesos=os]로 전해지는 <소리=sound=sonido=son>도 함께 듣기 때문이다.
+G My recorded voice sounds strange because normally I also hear the sound that comes through my bones. | Mi voz grabada me suena rara porque normalmente oigo también el sonido que llega por los huesos. | Ma voix enregistrée me paraît étrange parce que d'habitude j'entends aussi le son qui passe par les os.
+R 친구들은 똑같다고 한다. | My friends say it is the same. | Mis amigos dicen que es igual. | Mes amis disent que c'est pareil.
+K 녹음한 | recorded | grabada | enregistrée
+C Wikipedia, "Bone conduction"
+
+@body_health,food,work proverb 4 warm bread,office
+{금강산=Mount Geumgang=el monte Geumgang=le mont Geumgang} 구경도 배가 [불러야=must be full=debe estar lleno=doit être plein] 즐겁다는데, <보고서=report=informe=rapport>는 말할 것도 없다.
+G Even the sight of Mount Geumgang pleases only a full stomach, they say; a report all the more so. | Ni el monte Geumgang se disfruta con el estómago vacío, dicen; un informe, mucho menos. | Même la vue du mont Geumgang ne plaît que le ventre plein, dit-on ; un rapport, encore moins à jeun.
+R 일단 점심부터 먹자. | Let us have lunch first. | Primero, a almorzar. | D'abord, déjeunons.
+K 배 | stomach | estómago | ventre
+
+@body_health,feelings,physics dialogue 2 warm heart,hand
+"[심장=heart=corazón=cœur]이 왜 이렇게 {빨리=fast=rápido=vite} 뛰어?" "계단으로 올라왔거든." "<거짓말=a lie=mentira=mensonge>. 우리 집은 일 층이야."
+G "Why is your heart beating so fast?" "I came up the stairs." "That is a lie. We live on the ground floor." | «¿Por qué te late tan rápido el corazón?». «Subí por la escalera». «Mentira. Vivimos en la planta baja». | « Pourquoi ton cœur bat si vite ? » « J'ai pris l'escalier. » « Menteur. On habite au rez-de-chaussée. »
+R 두 사람 얼굴이 빨개졌다. | They both went red. | Los dos se pusieron rojos. | Ils ont rougi tous les deux.
+K 계단 | stairs | escalera | escalier
+
+@clothing,weather,colors_shapes diary 1 warm hat,snow
+[눈=snow=nieve=neige]이 와요. <빨간=red=rojo=rouge> 모자, 빨간 장갑, 빨간 {코=nose=nariz=nez}!
+G It is snowing. Red hat, red gloves, red nose! | Está nevando. ¡Gorro rojo, guantes rojos, nariz roja! | Il neige. Bonnet rouge, gants rouges, nez rouge !
+R 이제 따뜻한 차를 마셔요. | Now we drink warm tea. | Ahora tomamos té caliente. | Maintenant, on boit un thé chaud.
+K 장갑 | gloves | guantes | gants
+
+@clothing,animals,actions dialogue 2 funny shoe,dog
+"내 {구두=dress shoes=zapatos de vestir=chaussures habillées}가 어디 갔지?" "강아지한테 <물어=ask=pregunta=demande> 봐." "물어봤어. 입에 물고 <있어서=because it has=porque tiene=car il a> 대답을 못 해."
+G "Where did my shoes go?" "Ask the puppy." "I did. It cannot answer, its mouth is full of them." | «¿Dónde están mis zapatos?». «Pregúntale al cachorro». «Ya le pregunté. No puede contestar, los lleva en la boca». | « Où sont mes chaussures ? » « Demande au chiot. » « C'est fait. Il ne peut pas répondre, il les a dans la gueule. »
+R 한 짝은 마당에 있다. | One of them is in the yard. | Uno está en el patio. | L'une est dans la cour.
+
+@clothing,home,physics reminder 2 funny shirt,sun
+{빨래=laundry=ropa lavada=linge} 널기. 해가 [좋은=good=bueno=beau] 날에는 두 <시간=hours=horas=heures>이면 마른다. 양말 짝 찾기는 이틀.
+G Hang out the washing. On a sunny day it dries in two hours. Pairing the socks takes two days. | Tender la ropa. Con buen sol se seca en dos horas. Emparejar los calcetines lleva dos días. | Étendre le linge. Par beau temps, il sèche en deux heures. Apparier les chaussettes prend deux jours.
+R 바람도 도와준다. | The wind helps too. | El viento también ayuda. | Le vent aide aussi.
+K 양말 | socks | calcetines | chaussettes
+
+@clothing,crochet_knitting,holidays diary 3 funny gift,yarn
+이모가 떠 준 {스웨터=sweater=suéter=pull}는 팔이 세 개다. 이모는 <미소=a smile=una sonrisa=un sourire>를 지으며 말했다. "하나는 [여유=spare room=de sobra=de la marge]야."
+G The sweater my aunt knitted has three sleeves. She smiled and said, "One is to spare." | El suéter que me tejió mi tía tiene tres mangas. Sonrió y dijo: «Una es de repuesto». | Le pull que ma tante m'a tricoté a trois manches. Elle a souri et a dit : « Il y en a une en réserve. »
+R 거기에 간식을 넣는다. | I keep snacks in it. | Ahí guardo la merienda. | J'y mets mon goûter.
+K 팔 | sleeve, arm | manga, brazo | manche, bras
+
+@clothing,money_shopping,feelings dialogue 2 funny shop,hat
+"이 모자, 저한테 {어울려요=does it suit=me queda bien=me va}?" "아주 <멋져요=great=genial=superbe>!" "그럼 [할인=discount=descuento=réduction]도 돼요?" "그건 안 어울리네요."
+G "Does this hat suit me?" "It looks great!" "And is there a discount?" "That does not suit you." | «¿Me queda bien este sombrero?». «¡Genial!». «¿Y me hace un descuento?». «Eso no le queda bien». | « Ce chapeau me va bien ? » « Superbe ! » « Et une réduction ? » « Ça, ça ne vous va pas. »
+R 그래도 모자는 샀다. | I bought the hat anyway. | Aun así, compré el sombrero. | J'ai quand même acheté le chapeau.
+
+@clothing,countries,time_calendar fact 3 calm king,hat
+조선 시대 선비의 {갓=gat (horsehair hat)=gat (sombrero de crin)=gat (chapeau de crin)}은 [말=horse=caballo=cheval]의 털과 <대나무=bamboo=bambú=bambou>로 만들어서 아주 가볍다.
+G The gat, the hat of a Joseon scholar, is made of horsehair and bamboo, so it is very light. | El gat, el sombrero de los letrados de Joseon, se hace con crin de caballo y bambú, y pesa muy poco. | Le gat, chapeau des lettrés de Joseon, est fait de crin de cheval et de bambou ; il est très léger.
+R 바람 부는 날은 끈을 꽉! | On windy days, tie it tight! | ¡Con viento, átalo fuerte! | Les jours de vent, attachez-le bien !
+K 가볍다 | is light | es ligero | est léger
+C Wikipedia, "Gat (hat)"
+
+@clothing,technology,body_health joke 3 funny shoe,phone
+새 {운동화=trainers=zapatillas=baskets}가 내 <걸음=steps=pasos=pas>을 세어 준다. 오늘은 [만=ten thousand=diez mil=dix mille] 보! 사실은 강아지에게 신겼다.
+G My new trainers count my steps. Ten thousand today! In fact I put them on the puppy. | Mis zapatillas nuevas cuentan mis pasos. ¡Hoy, diez mil! En realidad se las puse al cachorro. | Mes nouvelles baskets comptent mes pas. Dix mille aujourd'hui ! En fait, je les ai mises au chiot.
+R 나는 소파에서 응원했다. | I cheered from the sofa. | Yo animé desde el sofá. | J'ai encouragé depuis le canapé.
+
+@colors_shapes,cooking,gardening list 1 calm carrot,salad
+{초록색=green=verde=vert} 오이, 빨간색 [토마토=tomato=tomate=tomate], 주황색 <당근=carrot=zanahoria=carotte>. 맛있는 무지개!
+G Green cucumber, red tomato, orange carrot. A tasty rainbow! | Pepino verde, tomate rojo, zanahoria naranja. ¡Un arcoíris muy rico! | Concombre vert, tomate rouge, carotte orange. Un bon arc-en-ciel !
+R 밭에서 막 따 왔어요. | Just picked from the field. | Recién traído del huerto. | Tout juste cueilli au potager.
+
+@colors_shapes,art_books,school_science diary 1 warm pencil,house
+나는 {집=house=casa=maison}을 그려요. [네모=square=cuadrado=carré] 위에 세모. 세모 위에 <고양이=cat=gato=chat>.
+G I draw a house. A triangle on a square. A cat on the triangle. | Dibujo una casa. Un triángulo sobre un cuadrado. Un gato sobre el triángulo. | Je dessine une maison. Un triangle sur un carré. Un chat sur le triangle.
+R 연기도 조금 그려요. | I draw a little smoke too. | Dibujo también un poco de humo. | Je dessine aussi un peu de fumée.
+K 세모 | triangle | triángulo | triangle
+
+@colors_shapes,animals,biology fact 3 funny octopus,colour
+문어는 {피=blood=sangre=sang}가 [파란색=blue=azul=bleu]이고 심장이 <세=three=tres=trois> 개이다. 사랑에 빠지면 바쁘다.
+G The octopus has blue blood and three hearts. When it falls in love it is busy. | El pulpo tiene la sangre azul y tres corazones. Cuando se enamora, está muy ocupado. | La pieuvre a le sang bleu et trois cœurs. Quand elle tombe amoureuse, elle est très occupée.
+R 팔도 여덟 개나 된다. | It has eight arms, too. | Y tiene ocho brazos. | Et elle a huit bras.
+K 심장 | heart | corazón | cœur
+C Wikipedia, "Octopus"
+
+@colors_shapes,clothing,feelings saying 3 warm clothes,sun
+회색 <하늘=sky=cielo=ciel>에는 {노란=yellow=amarillo=jaune} 비옷이 최고다. 걸어 다니는 [해=sun=sol=soleil] 같다.
+G A yellow raincoat is best for a grey sky. It looks like a walking sun. | Para un cielo gris, lo mejor es un impermeable amarillo. Parece un sol que camina. | Pour un ciel gris, rien ne vaut un ciré jaune. On dirait un soleil qui marche.
+R 참새들도 쳐다본다. | Even the sparrows look. | Hasta los gorriones miran. | Même les moineaux regardent.
+K 비옷 | raincoat | impermeable | ciré
+
+@colors_shapes,sea,sports riddle 2 calm ball,beach
+{둥글고=round and=redondo y=rond et} 색이 많아요. 바람을 불어 넣어요. [바다=sea=mar=mer]에서도 안 <가라앉아요=sinks=se hunde=coule>. 비치볼이에요!
+G It is round and has many colours. You blow air into it. It does not sink even in the sea. It is a beach ball! | Es redonda y de muchos colores. Se llena de aire. No se hunde ni en el mar. ¡Es una pelota de playa! | Il est rond et plein de couleurs. On le gonfle d'air. Il ne coule pas, même en mer. C'est un ballon de plage !
+R 바람이 불면 도망가요. | When the wind blows it runs away. | Con el viento se escapa. | Quand il y a du vent, il s'enfuit.
+
+@colors_shapes,crochet_knitting,world diary 3 funny yarn,colour
+가게에는 {파란색=blue=azul=bleu} 실이 열두 가지나 있다. 나는 한 [시간=hour=hora=heure]을 고민하고 <회색=grey=gris=gris>을 샀다.
+G The shop has twelve kinds of blue yarn. I thought about it for an hour and bought grey. | La tienda tiene doce azules distintos de lana. Lo pensé una hora y compré gris. | La boutique a douze laines bleues différentes. J'ai hésité une heure et j'ai acheté du gris.
+R 고양이 털과 잘 맞는다. | It goes well with the cat's hair. | Combina con el pelo del gato. | Ça va bien avec les poils du chat.
+K 실 | yarn | lana, hilo | laine, fil
+
+@numbers_math,food,money_shopping dialogue 1 funny apple,market
+"{사과=apple=manzana=pomme} 세 개 주세요." "<네=yes=sí=oui>, 하나, 둘, 셋, [넷=four=cuatro=quatre]! 하나는 선물."
+G "Three apples, please." "Yes: one, two, three, four! One is a present." | «Tres manzanas, por favor». «Sí: una, dos, tres, ¡cuatro! Una es de regalo». | « Trois pommes, s'il vous plaît. » « Oui : une, deux, trois, quatre ! La dernière est un cadeau. »
+R 시장 아주머니는 셈이 다르다. | The market lady counts differently. | La señora del mercado cuenta distinto. | La dame du marché compte autrement.
+
+@numbers_math,animals,school_science riddle 2 funny spider,number
+[거미=spider=araña=araignée] 한 마리와 새 한 마리. 다리는 모두 {열=ten=diez=dix} 개! 그런데 <새=bird=pájaro=oiseau>가 배고프다면?
+G One spider and one bird. Ten legs in all! But what if the bird is hungry? | Una araña y un pájaro. ¡Diez patas en total! ¿Y si el pájaro tiene hambre? | Une araignée et un oiseau. Dix pattes en tout ! Mais si l'oiseau a faim ?
+R 그럼 다리는 두 개. | Then it is two legs. | Entonces, dos patas. | Alors, deux pattes.
+
+@numbers_math,time_calendar,work sign 2 calm clock,office
+일 년은 {열두=twelve=doce=douze} 달, 하루는 스물네 <시간=hours=horas=heures>, 점심은 [한=one=una=une] 시간. 점심만 짧습니다.
+G A year has twelve months, a day twenty-four hours, lunch one hour. Only lunch is short. | Un año tiene doce meses; un día, veinticuatro horas; el almuerzo, una. Solo el almuerzo es corto. | Un an a douze mois, un jour vingt-quatre heures, le déjeuner une heure. Seul le déjeuner est court.
+R 문은 한 시에 다시 엽니다. | We open again at one. | Abrimos de nuevo a la una. | On rouvre à une heure.
+K 점심 | lunch | almuerzo | déjeuner
+
+@numbers_math,sports,physics fact 3 calm football,number
+축구공은 보통 오각형 {열두=twelve=doce=douze} 개와 [육각형=hexagon=hexágono=hexagone] 스무 개로 되어 있다. 발은 그것을 <모른다=does not know=no lo sabe=l'ignore>.
+G The classic football is made of twelve pentagons and twenty hexagons. Feet do not know that. | El balón clásico tiene doce pentágonos y veinte hexágonos. Los pies no lo saben. | Le ballon classique est fait de douze pentagones et de vingt hexagones. Les pieds n'en savent rien.
+R 머리로는 셀 수 있다. | A head can count them. | Con la cabeza se pueden contar. | Avec la tête, on peut compter.
+K 축구공 | football | balón de fútbol | ballon de foot
+C Wikipedia, "Ball (association football)"
+
+@numbers_math,home,cooking dialogue 3 funny cake,knife
+"케이크를 {똑같이=equally=en partes iguales=en parts égales} 나눠 줘." 동생이 [자=ruler=regla=règle]를 가져왔다. 그리고 <저울=scales=balanza=balance>도 가져왔다.
+G "Divide the cake equally, please." My little brother fetched a ruler. And then he fetched the scales. | «Reparte el pastel en partes iguales». Mi hermanito trajo una regla. Y también trajo la balanza. | « Partage le gâteau en parts égales. » Mon petit frère est allé chercher une règle. Et puis la balance.
+R 그 사이에 강아지가 먹었다. | Meanwhile the puppy ate it. | Mientras tanto se lo comió el cachorro. | Pendant ce temps, le chiot l'a mangé.
+K 동생 | little brother | hermanito | petit frère
+K 나눠 | divide | reparte | partage
+
+@time_calendar,holidays,feelings diary 1 excited calendar,birthday
+내 {생일=birthday=cumpleaños=anniversaire}은 내일이에요. [오늘=today=hoy=aujourd'hui]은 너무 <길어요=is long=es largo=est long>!
+G My birthday is tomorrow. Today is too long! | Mi cumpleaños es mañana. ¡Hoy es larguísimo! | Mon anniversaire, c'est demain. Aujourd'hui est trop long !
+R 시계만 보고 있어요. | I keep looking at the clock. | Solo miro el reloj. | Je ne fais que regarder l'heure.
+A cake
+
+@time_calendar,nature,gardening list 1 calm flower,tree
+봄에는 [꽃=flower=flor=fleur], 여름에는 잎, <가을=autumn=otoño=automne>에는 열매, {겨울=winter=invierno=hiver}에는 잠.
+G In spring flowers, in summer leaves, in autumn fruit, in winter sleep. | En primavera, flores; en verano, hojas; en otoño, frutos; en invierno, sueño. | Au printemps, des fleurs ; en été, des feuilles ; en automne, des fruits ; en hiver, le sommeil.
+R 나무는 바쁘고 느긋하다. | A tree is busy and relaxed. | El árbol está ocupado y tranquilo. | L'arbre est occupé et tranquille.
+
+@time_calendar,school_science,feelings haiku 5 poetic school,bicycle
+{방학=school holidays=vacaciones=vacances scolaires} 마지막 날 / [자전거=bicycle=bicicleta=vélo]가 / 대문 앞을 안 <떠난다=leaves=se va=quitte>
+G Last day of the holidays: / the bicycle will not leave / the front gate. | Último día de vacaciones: / la bicicleta no se va / de la puerta. | Dernier jour de vacances : / le vélo ne quitte pas / le portail.
+R 숙제는 아직 가방에 있다. | The homework is still in the bag. | Los deberes siguen en la mochila. | Les devoirs sont encore dans le sac.
+
+@time_calendar,technology,work joke 3 funny clock,computer
+컴퓨터가 "일 {분=minute=minuto=minute} 남았습니다"라고 한다. 벌써 [삼십=thirty=treinta=trente] 분째 <같은=same=misma=même> 말이다.
+G The computer says "One minute left." It has been saying the same for thirty minutes. | La computadora dice «Queda un minuto». Lleva treinta minutos diciendo lo mismo. | L'ordinateur dit « Il reste une minute ». Il dit la même chose depuis trente minutes.
+R 나는 커피를 두 잔 마셨다. | I drank two coffees. | Me tomé dos cafés. | J'ai bu deux cafés.
+
+@time_calendar,astronomy,world fact 3 calm globe,clock
+한국이 {아침=morning=mañana=matin} 아홉 시일 때 런던은 [밤=night=noche=nuit] 열두 시이다. <해=sun=sol=soleil>는 한 번에 한쪽만 깨운다.
+G When it is nine in the morning in Korea, it is midnight in London. The sun wakes only one side at a time. | Cuando en Corea son las nueve de la mañana, en Londres es medianoche. El sol solo despierta un lado a la vez. | Quand il est neuf heures du matin en Corée, il est minuit à Londres. Le soleil ne réveille qu'un côté à la fois.
+R 여름에는 런던이 한 시이다. | In summer it is one o'clock in London. | En verano, en Londres es la una. | En été, il est une heure à Londres.
+C Wikipedia, "Korea Standard Time"
+
+@weather,animals,actions riddle 1 calm frog,rain
+<비=rain=lluvia=pluie>가 오면 나는 [노래=song=canción=chanson]해요. 개굴개굴! 나는 누구일까요? {개구리=frog=rana=grenouille}!
+G When it rains I sing. Gaegul-gaegul! Who am I? The frog! | Cuando llueve, canto. ¡Gaegul-gaegul! ¿Quién soy? ¡La rana! | Quand il pleut, je chante. Gaegul-gaegul ! Qui suis-je ? La grenouille !
+R 우산은 필요 없어요. | I need no umbrella. | No necesito paraguas. | Je n'ai pas besoin de parapluie.
+
+@weather,clothing,travel_places dialogue 2 funny umbrella,train
+"<우산=umbrella=paraguas=parapluie>은 어디 있어?" "{지하철=underground=metro=métro}에 있어." "너는?" "나는 [여기=here=aquí=ici], 비 맞고 있지."
+G "Where is the umbrella?" "On the underground." "And you?" "I am here, getting wet." | «¿Dónde está el paraguas?». «En el metro». «¿Y tú?». «Yo, aquí, mojándome». | « Où est le parapluie ? » « Dans le métro. » « Et toi ? » « Moi, ici, sous la pluie. »
+R 올해만 벌써 네 번째다. | The fourth one this year. | Ya es el cuarto este año. | C'est déjà le quatrième cette année.
+
+@weather,food,countries fact 3 warm rain,pancake
+한국 사람들은 [비=rain=lluvia=pluie] 오는 날에 {파전=spring onion pancake=tortita de cebolleta=crêpe à la ciboule}을 즐겨 먹는다. <부치는=frying=al freírse=à la cuisson> 소리가 <빗소리=sound of rain=sonido de lluvia=bruit de pluie>와 <닮았다고=is like=se parece=ressemble>들 한다.
+G Koreans like to eat pajeon on rainy days. People say that its sizzle sounds like rain. | A los coreanos les gusta comer pajeon los días de lluvia. Dicen que al freírse suena como la lluvia. | Les Coréens aiment manger du pajeon les jours de pluie. On dit que son grésillement ressemble à la pluie.
+R 냄새는 비보다 좋다. | It smells better than rain. | Huele mejor que la lluvia. | Ça sent meilleur que la pluie.
+C Search results: pajeon on rainy days
+
+@weather,physics,home riddle 3 calm wind,window
+나는 {손=hands=manos=mains}이 없어도 [문=door=puerta=porte]을 닫고, 입이 없어도 <휘파람=whistling=silbido=sifflement>을 불어요. 바람이에요!
+G I have no hands but I shut doors; I have no mouth but I whistle. I am the wind! | No tengo manos y cierro puertas; no tengo boca y silbo. ¡Soy el viento! | Je n'ai pas de mains et je ferme les portes ; pas de bouche et je siffle. Je suis le vent !
+R 모자를 조심하세요. | Watch your hat. | Cuidado con el sombrero. | Attention à ton chapeau.
+K 입 | mouth | boca | bouche
+
+@weather,feelings,crochet_knitting haiku 5 poetic snow,yarn
+[첫눈=first snow=primera nieve=première neige] 오는 밤 / {뜨개질=knitting=punto, tejer=tricot}을 하던 손이 / 잠깐 <멈춘다=stops=se detiene=s'arrête>
+G Night of the first snow: / the hands that were knitting / stop for a moment. | Noche de la primera nieve: / las manos que tejían / se detienen un momento. | Nuit de première neige : / les mains qui tricotaient / s'arrêtent un instant.
+R 실뭉치가 굴러간다. | The ball of yarn rolls away. | El ovillo rueda. | La pelote roule.
+
+@weather,sea,work email 4 serious wind,boat
+안녕하십니까. 바람이 강하여 오늘 {배=boat, ship=barco=bateau}는 <출발=departure=salida=départ>하지 않습니다. 섬에서 하루 [더=more=más=de plus] 쉬어 가시기 바랍니다.
+G Hello. Because of strong wind no boat will leave today. Please enjoy one more day on the island. | Hola. Por el viento fuerte, hoy no sale ningún barco. Disfruten de un día más en la isla. | Bonjour. En raison du vent fort, aucun bateau ne part aujourd'hui. Profitez d'un jour de plus sur l'île.
+R 나쁜 소식은 아니네요. | That is not bad news. | No es mala noticia. | Ce n'est pas une mauvaise nouvelle.
+K 섬 | island | isla | île
+
+@gardening,food,animals diary 2 funny strawberry,garden
+딸기가 <열=ten=diez=dix> 개 열렸다. 새가 여섯 개, [달팽이=snail=caracol=escargot]가 세 개, 나는 {한=one=una=une} 개 먹었다.
+G Ten strawberries grew. The birds ate six, the snail three and I ate one. | Salieron diez fresas. Los pájaros se comieron seis, el caracol tres y yo una. | Dix fraises ont poussé. Les oiseaux en ont mangé six, l'escargot trois et moi une.
+R 정말 달았다. | It was really sweet. | Estaba dulcísima. | Elle était vraiment sucrée.
+K 딸기 | strawberry | fresa | fraise
+
+@gardening,biology,actions riddle 1 calm seed,sun
+작아요. <땅속=underground=bajo tierra=sous terre>에서 <자요=sleeps=duerme=dort>. [물=water=agua=eau]을 주면 일어나요. 뭘까요? {씨앗=seed=semilla=graine}!
+G It is small. It sleeps in the ground. Water it and it gets up. What is it? A seed! | Es pequeña. Duerme bajo la tierra. Si la riegas, se levanta. ¿Qué es? ¡Una semilla! | Elle est petite. Elle dort sous la terre. Si on l'arrose, elle se lève. Qu'est-ce que c'est ? Une graine !
+R 서두르지 마세요. | Do not rush it. | No la apures. | Ne la pressez pas.
+
+@gardening,people_family,time_calendar saying 4 warm tree,grandfather
+할아버지가 [심은=planted=plantado=planté] 감나무의 {감=persimmon=caqui=kaki}은 내가 먹는다. 나도 누군가를 위해 한 <그루=tree (counter)=árbol (contador)=arbre (compteur)> 심어야겠다.
+G I eat the persimmons of the tree that my grandfather planted. I should plant one for somebody too. | Yo me como los caquis del árbol que plantó mi abuelo. También yo debería plantar uno para alguien. | Je mange les kakis de l'arbre que mon grand-père a planté. Je devrais en planter un pour quelqu'un, moi aussi.
+R 꼭대기의 것은 까치 몫이다. | The top ones are for the magpies. | Los de arriba son para las urracas. | Ceux du haut sont pour les pies.
+
+@gardening,home,work joke 3 funny plant,office
+사무실 {화분=potted plant=planta en maceta=plante en pot}이 아주 건강하다. 석 [달=months=meses=mois] 동안 물을 준 사람은 <없다=there is none=no hay=il n'y a>. 플라스틱이었다.
+G The plant in the office is in perfect health. Nobody has watered it for three months. It was plastic. | La planta de la oficina está sanísima. Nadie la regó en tres meses. Era de plástico. | La plante du bureau est en pleine forme. Personne ne l'a arrosée depuis trois mois. Elle était en plastique.
+R 그래도 이름은 있다. | Still, it has a name. | Aun así, tiene nombre. | Elle a quand même un nom.
+
+@gardening,weather,money_shopping reminder 2 warm flower,shop
+[장날=market day=día de mercado=jour de marché]에 사 올 것: 고추 모종, 꽃삽, {장화=rubber boots=botas de goma=bottes en caoutchouc}. 비가 오면 마지막 것<부터=first of all=primero=d'abord>!
+G To buy on market day: chilli seedlings, a trowel, rubber boots. If it rains, the last thing first! | Comprar el día de mercado: plantones de chile, una palita, botas de goma. Si llueve, ¡primero lo último! | À acheter au marché : plants de piment, petite pelle, bottes. S'il pleut, d'abord la dernière chose !
+R 모종은 다섯 포기면 된다. | Five seedlings will do. | Con cinco plantones basta. | Cinq plants suffisent.
+K 모종 | seedling | plantón | plant
+
+@gardening,nature,body_health poem 4 poetic garden,worm
+[흙=soil=tierra=terre] 묻은 손톱 / 비누로도 안 지는 / {여름=summer=verano=été} 한 <줄=line=línea=ligne>
+G Soil under my nails, / a line of summer / that no soap removes. | Tierra en las uñas, / una línea de verano / que ni el jabón quita. | De la terre sous les ongles, / une ligne d'été / que le savon n'enlève pas.
+R 오이는 두 개 열렸다. | Two cucumbers have grown. | Salieron dos pepinos. | Deux concombres ont poussé.
+K 비누 | soap | jabón | savon

@@ -1,0 +1,362 @@
+# Made by tool/scribbles/plenty.lua from ../plenty: change it there.
+@actions.101
+= sits down | se sienta | s'assoit
+@actions.102
+= to swim | nadar | nager
+@actions.103
+= pull | tirar | tirer
+@actions.104
+= turn over | dan la vuelta | on tourne
+@actions.105 no
+= on the way | en camino | en route
+@actions.106
+= to wait | esperar | attendre
+@actions.107
+= dance | baila | danse
+@actions.108
+= bite | morder | mordre
+@actions.109
+= in the mirror | en el espejo | dans le miroir
+@actions.110
+= shhh | chsss | chut
+@actions.111
+= you | tú | toi
+@actions.112 no
+= a mountain | una montaña | une montagne
+@actions.113
+= a bulb | una bombilla | une ampoule
+@actions.114
+= is digging | cava | creuse
+@astronomy.101 no
+= walks | camina | marche
+@astronomy.102
+= eight | ocho | huit
+@astronomy.103
+= the moon | la Luna | la Lune
+@astronomy.104
+= red | rojo | rouge
+!usage The Hebrew name of Mars, מאדים, comes from the same root as אדום, red. | El nombre hebreo de Marte, מאדים, viene de la misma raíz que אדום, rojo. | Le nom hébreu de Mars, מאדים, vient de la même racine que אדום, rouge.
+@astronomy.105
+= the rooms | las habitaciones | les chambres
+@astronomy.106
+= electricity (הפסקת חשמל: power cut) | electricidad (הפסקת חשמל: apagón) | électricité (הפסקת חשמל: panne de courant)
+@astronomy.107
+= a telescope | un telescopio | un télescope
+@astronomy.108
+= pulls | tira | tire
+@astronomy.109
+= star; (with לכת) planet | estrella; planeta | étoile ; planète
+@biology.101
+= the egg | el huevo | l'œuf
+@biology.102
+= live | vivimos | habitons
+@biology.103
+= leaves | se va de | quitte
+@biology.104
+= water | agua | de l'eau
+@biology.105
+= colour | color | couleur
+@biology.106
+= the banana | el plátano | la banane
+@biology.107
+= from Dad | de papá | de papa
+@biology.108
+= lentils | lentejas | des lentilles
+@biology.109
+= in the microscope | en el microscopio | au microscope
+@biology.110
+= the heart | el corazón | le cœur
+@body_health.101
+= a giraffe | una jirafa | une girafe
+@body_health.102
+= to eat | comer | manger
+@body_health.103
+= thousands (עשרת אלפים: ten thousand) | miles (עשרת אלפים: diez mil) | milliers (עשרת אלפים: dix mille)
+@body_health.104
+= talk | se hablan | se parlent
+@body_health.105
+= wash | lavar | laver
+@body_health.106
+= laughter | la risa | le rire
+@body_health.107
+= eight | ocho | huit
+@body_health.108 no
+= the barber; the book | el barbero; el libro | le coiffeur ; le livre
+!pun Without vowel signs ספר can be read sapar, a barber, or sefer, a book. | Sin vocales, ספר puede leerse sapar, barbero, o sefer, libro. | Sans voyelles, ספר peut se lire sapar, le coiffeur, ou sefer, le livre.
+~ ספר [sapar] | a barber | un barbero | un coiffeur
+~ ספר [sefer] | a book | un libro | un livre
+@cooking.101 no
+= flour | harina | de la farine
+@cooking.102
+= the plates | los platos | les assiettes
+@cooking.103
+= the stove | la cocina | la cuisinière
+@cooking.104
+= a cup | una taza | une tasse
+@cooking.105 no
+= in the microwave | en el microondas | au micro-ondes
+@cooking.106
+= the soup | la sopa | la soupe
+@cooking.107
+= the butter | la mantequilla | le beurre
+@cooking.108 no
+= the kitchen | la cocina | la cuisine
+@cooking.109
+= olives | aceitunas | des olives
+@cooking.110
+= the first | la primera | la première
+@crochet_knitting.101
+= the wool | la lana | la laine
+@crochet_knitting.102
+= a hat | un gorro | un bonnet
+@crochet_knitting.103
+= a square | un cuadrado | un carré
+@crochet_knitting.104
+= sit | sentarse | s'asseoir
+@crochet_knitting.105
+= a hundred | cien | cent
+@crochet_knitting.106
+= the shirt, the top | la camiseta | le haut
+@crochet_knitting.107
+= talked | hablaron | ont parlé
+@crochet_knitting.108
+= snow | nieve | neige
+@crochet_knitting.109
+= two | dos | deux
+@crochet_knitting.110 no
+= a scarf | una bufanda | une écharpe
+@crochet_knitting.111
+= button | botón | bouton
+@crochet_knitting.112
+= one | uno | un
+@crochet_knitting.113 no
+= the needles | las agujas | les aiguilles
+@home.101
+= the internet | internet | internet
+@home.102
+= go up | subes | montes
+@home.103
+= bring in | meter | rentrer
+@home.104
+= the trumpet | la trompeta | la trompette
+@home.105
+= opened | abrí | ouvert
+@world.101
+= bread | pan | pain
+@world.102
+= snow | nieve | de la neige
+@world.103
+= morning (ארוחת בוקר: breakfast) | mañana (ארוחת בוקר: desayuno) | matin (ארוחת בוקר: petit déjeuner)
+@world.104
+= than an apple | que una manzana | qu'une pomme
+@world.105
+= the biggest | el más grande | le plus grand
+@world.106
+= understands | entiende | comprend
+@world.107
+= called | llamó | a appelé
+@world.108
+= sand | arena | du sable
+@world.109
+= the world | el mundo | le monde
+@world.110
+= a tree | un árbol | un arbre
+@world.111
+= thank you | gracias | merci
+@world.112 no
+= run out | se acaban | s'arrêtent
+@holidays.101 no
+= forty | cuarenta | quarante
+@holidays.102
+= small | pequeño | petit
+@holidays.103
+= read | leo | lis
+@holidays.104
+= powders | polvos | des poudres
+@holidays.105
+= the price | el precio | le prix
+@holidays.106
+= laughs | ríe | rit
+@holidays.107
+= the fireworks | los fuegos artificiales | le feu d'artifice
+@holidays.108
+= last | último | dernier
+@holidays.109
+= how many | cuántos | combien
+@physics.101
+= the magnet | el imán | l'aimant
+@physics.102
+= light | luz | de la lumière
+@physics.103
+= the ship | el barco | le bateau
+@physics.104
+= slowly | despacio | lentement
+@physics.105
+= a rainbow | un arcoíris | un arc-en-ciel
+@physics.106
+= friction | rozamiento | de frottement
+@physics.107
+= the lake | el lago | le lac
+@physics.108
+= the light | la luz | la lumière
+@physics.109
+= ball; (with פורח) balloon | pelota; globo | ballon ; montgolfière
+@physics.110
+= the sugar | el azúcar | le sucre
+@chemistry.101
+= burns | quema | brûle
+@chemistry.102
+= an onion | una cebolla | un oignon
+@chemistry.103
+= a medicine | una medicina | un médicament
+@chemistry.104
+= sea | mar | mer
+@chemistry.105
+= soap | jabón | savon
+@chemistry.106
+= oil | aceite | l'huile
+@chemistry.107
+= cold | frío | froid
+@chemistry.108
+= into gold | en oro | en or
+@gardening.101
+= the lettuce | la lechuga | la salade
+@gardening.102
+= in the ground | en la tierra | dans la terre
+@gardening.103
+= the worm | la lombriz | le ver de terre
+@gardening.104
+= eighty | ochenta | quatre-vingts
+@gardening.105
+= watering | riegas | arroses
+@gardening.106
+= shekels | séqueles | shekels
+@gardening.107
+= the plant | la planta | la plante
+@gardening.108
+= in the drawer | en el cajón | dans le tiroir
+@gardening.109
+= the football | del fútbol | de football
+@money_shopping.101
+= the apple | la manzana | la pomme
+@money_shopping.102
+= milk | leche | du lait
+@money_shopping.103
+= the price | el precio | le prix
+@money_shopping.104
+= saving money | el ahorro | l'épargne
+@money_shopping.105
+= shirts | camisas | chemises
+@money_shopping.106
+= a table | una mesa | une table
+@work.101
+= the ninth | la novena | la neuvième
+@work.102
+= work | trabajo | travaille
+@work.103
+= a rise | un aumento | une augmentation
+@work.104
+= the printer | la impresora | l'imprimante
+@work.105
+= when you are | cuando seas | quand tu seras
+@work.106
+= are pruned | se podan | on taille
+@work.107
+= the fish | los peces | les poissons
+@work.108
+= speed | la velocidad | la vitesse
+@work.109
+= take | toma | prends
+!pun קח את הזמן means "do not hurry", word for word "take the time". He took it, clock and all. | קח את הזמן significa «no te apures», literalmente «toma el tiempo». Él se lo llevó, con reloj y todo. | קח את הזמן veut dire « prends ton temps ». Il l'a pris au mot, avec l'horloge.
+~ קח את הזמן [kach et hazman] | do not hurry; take the time | no te apures; toma el tiempo | ne te presse pas ; prends le temps
+@business.101
+= pulling (משיכת חבל: tug of war) | tirar (משיכת חבל: tira y afloja) | tirer (משיכת חבל: tir à la corde)
+@business.102 no
+= ten | diez | dix
+@business.103
+= the bill | la cuenta | l'addition
+@business.104 no
+= tomorrow | mañana | demain
+@school_science.101
+= rain | lluvia | la pluie
+@school_science.102 no
+= an exercise book | un cuaderno | un cahier
+@school_science.103
+= come back | vuelven | reviennent
+@school_science.104
+= four | cuatro | quatre
+@school_science.105
+= the robot | el robot | le robot
+@sports.101
+= last | la última | dernière
+@sports.102
+= with us | con nosotros | avec nous
+@sports.103
+= five | cinco | cinq
+@sports.104
+= football | fútbol | du football
+@sports.105
+= the swimmer | la nadadora | la nageuse
+@sports.106
+= expensive | cara | cher
+@music.101
+= a teacher | maestro | professeur
+@music.102
+= sings | canta | chante
+@music.103
+= the violin | el violín | du violon
+@music.104
+= rehearsal | ensayo | répétition
+@music.105
+= wonderful | estupendo | formidable
+@technology.101
+= the mouse | el ratón | la souris
+!pun In Hebrew too עכבר is both the animal and the thing on the desk. | También en hebreo עכבר es el animal y el aparato de la mesa. | En hébreu aussi, עכבר est l'animal et l'objet sur le bureau.
+~ עכבר [achbar] | a mouse, the animal and the one on the desk | un ratón, el animal y el del ordenador | une souris, l'animal et celle du bureau
+@technology.102
+= the computer | el ordenador | l'ordinateur
+@technology.103
+= dots | puntos | points
+@time_calendar.101
+= the last | la última | la dernière
+@art_books.101
+= white | blanco | blanc
+@art_books.102 no
+= names | nombres | des noms
+@art_books.103
+= a plane | un avión | un avion
+@art_books.104
+= the autumn | el otoño | l'automne
+@numbers_math.101
+= run | corremos | courons
+@numbers_math.102
+= count | cuenten | comptez
+@feelings.101
+= passes | pasa | passe
+@feelings.102
+= a hug | un abrazo | un câlin
+@feelings.103
+= a sofa | un sofá | un canapé
+@colors_shapes.101
+= a horse | un caballo | un cheval
+@countries.101
+= road | carretera | route
+@crochet_knitting.114
+= holes | agujeros | trous
+@astronomy.110
+= in the blood | en la sangre | dans le sang
+@astronomy.111
+= of cheese | de queso | en fromage
+@biology.111
+= grows | crece | pousse
+@colors_shapes.102
+= a circle | un círculo | un cercle
+@cooking.111
+= garlic | ajo | d'ail
+!pun In Hebrew a clove of garlic is a tooth: שן שום. | Como en español, el ajo tiene dientes: שן שום. | En hébreu, une gousse d'ail est une dent : שן שום.
+~ שן [shen] | a tooth | un diente | une dent
+~ שן שום [shen shum] | a clove of garlic | un diente de ajo | une gousse d'ail
+@holidays.110
+= wonderful | estupendo | merveilleux
+@school_science.106
+= scientists | científicos | des savants

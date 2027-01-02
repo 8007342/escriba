@@ -84,7 +84,9 @@ or | o | ou
 !pun The small dark spots on a potato are called its "eyes". | Las manchitas oscuras de la papa, donde salen los brotes, se llaman en inglés «eyes», ojos. | Les petites taches de la pomme de terre, d'où sortent les germes, s'appellent en anglais « eyes », les yeux.
 ~ eyes | what you see with; also: the spots on a potato | ojos; también: los brotes de la papa | les yeux ; aussi : les germes d'une pomme de terre
 @food.7
-not really | en realidad no | pas vraiment
+cook | cocinero | cuisinier
+scientist | científico | scientifique
+plant | planta | plante
 because | porque | parce que
 True | verdad | vrai
 @food.8
@@ -123,7 +125,8 @@ spoon | cucharada | cuillerée
 > Lemonade | limonada | limonade
 @food.15
 visit | visitan | visitent
-about | unos, más o menos | environ
+may | pueden | peuvent
+big | grande | grand
 million | millones | millions
 Thank | da las gracias a | remercie
 = miel | miel
@@ -240,7 +243,7 @@ before | antes de | avant
 nobody | nadie | personne
 today | hoy | aujourd'hui
 = pierna | jambe
-!idiom "Break a leg!" is only a wish of good luck before you go on stage. Nobody is to be hurt. | «Break a leg!» solo es desear buena suerte antes de salir a escena, como «¡mucha mierda!». Nadie debe hacerse daño. | « Break a leg! » souhaite seulement bonne chance avant de monter sur scène, comme « merde ! » au théâtre. Personne ne doit se blesser.
+!idiom "Break a leg!" is only a wish of good luck before you go on stage. Nobody is to be hurt. | «Break a leg!» solo es desear buena suerte antes de salir a escena. Nadie debe hacerse daño. | « Break a leg! » souhaite seulement bonne chance avant de monter sur scène. Personne ne doit se blesser.
 @body_health.9
 looks | parece | a l'air
 every | todos, cada | tous, chaque
@@ -276,9 +279,9 @@ sea | mar | mer
 big | grande | grande
 say | dijo | a dit
 > there | ahí | là
-= capullo; amigo | bouton de fleur ; mon pote
-!pun A "bud" is a flower that has not opened yet. "Bud" is also a friendly word for a friend, short for "buddy". | «Bud» es un capullo, la flor sin abrir, y también una forma amistosa de decir amigo, de «buddy». | « Bud », c'est un bouton de fleur, et aussi un mot familier pour un ami, de « buddy ».
-~ bud | a flower before it opens | capullo | bouton de fleur
+= brote; amigo | bouton de fleur ; mon pote
+!pun A "bud" is a flower that has not opened yet. "Bud" is also a friendly word for a friend, short for "buddy". | «Bud» es un brote, la flor sin abrir, y también una forma amistosa de decir amigo, de «buddy». | « Bud », c'est un bouton de fleur, et aussi un mot familier pour un ami, de « buddy ».
+~ bud | a flower before it opens | brote, botón | bouton de fleur
 ~ bud, buddy | friend, in friendly talk | amigo, colega | copain, pote
 @nature.5
 can | puedes | tu peux
@@ -376,10 +379,9 @@ asks | pregunta | demande
 ~ hoo | the call of an owl | el canto del búho | le cri du hibou
 @animals.13
 bird | pájaro | oiseau
-second | segundo | deuxième
-mouse | ratón | souris
+late | tarde, tardío | en retard
 = lombriz, gusano | ver
-!idiom "The early bird catches the worm": who starts early has the best chance. The joke: the first mouse walks into the trap, so the second one gets the cheese. | «The early bird catches the worm»: a quien madruga, Dios le ayuda. La broma: el primer ratón cae en la trampa, y el segundo se lleva el queso. | « The early bird catches the worm » : l'avenir appartient à ceux qui se lèvent tôt. La blague : la première souris tombe dans le piège, la deuxième a le fromage.
+!idiom "The early bird catches the worm": who starts early has the best chance. The joke: whoever sleeps late has breakfast at the table. | «The early bird catches the worm»: a quien madruga, Dios le ayuda. La broma: quien duerme hasta tarde desayuna en la mesa. | « The early bird catches the worm » : l'avenir appartient à ceux qui se lèvent tôt. La blague : celui qui dort tard déjeune à table.
 @animals.14 no
 raining < to rain
 part | parte | partie
@@ -1422,8 +1424,10 @@ does | (pregunta) | (question)
 ~ eclipse | the sun or the moon goes dark | eclipse | éclipse
 ~ he clips | he cuts short | él recorta | il coupe court
 @astronomy.4
-On | en | sur
-than | que | que
+turns | gira | tourne
+so | tan | si
+lasts | dura | dure
+almost | casi | presque
 that | ese | ce
 Monday | lunes | lundi
 Venus | Venus | Vénus
@@ -2070,7 +2074,7 @@ What | qué | que
 at | a, en | à
 has | tiene, toma | a, prend
 = ordenador | ordinateur
-!pun A byte is a small piece of data in a computer. It sounds like "bite". "To have a bite" is to eat something small. | Un «byte» es una pequeña unidad de datos. Suena como «bite», bocado. «To have a bite» es comer algo. | Un « byte », un octet, est une petite unité de données. Cela sonne comme « bite », bouchée. « To have a bite », c'est manger un morceau.
+!pun A byte is a small piece of data in a computer. It sounds like "bite". "To have a bite" is to eat something small. | Un «byte» es una pequeña unidad de datos. Suena como la palabra inglesa para bocado. | Un « byte », un octet, est une petite unité de données. En anglais, cela sonne comme le mot qui veut dire bouchée.
 ~ byte | eight bits of data | byte, ocho bits | octet, huit bits
 ~ bite | a piece that you take with your teeth | bocado | bouchée
 @technology.3
@@ -2356,9 +2360,9 @@ just | solo | seulement
 ~ wave | to move your hand as a greeting | saludar con la mano | saluer de la main
 @sea.4
 on | en | sur, au
-= conchas | coquillages
+= conchas de mar | coquillages
 !usage A tongue twister: S and SH take turns. | Un trabalenguas: se alternan S y SH. | Un virelangue : S et SH alternent.
-~ seashells | the empty houses of sea animals | conchas | coquillages
+~ seashells | the empty houses of sea animals | conchas de mar | coquillages
 ~ seashore | the land beside the sea | orilla del mar | bord de mer
 @sea.5
 blue | azul | bleue

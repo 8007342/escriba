@@ -318,7 +318,7 @@ hermano | brother | frère
 @animals.1
 duerme < dormir
 tengo | I have | j'ai
-= (female) cat | chatte
+= (female) cat | chat (femelle)
 @animals.2
 Digo | I say | je dis
 doy < dar
@@ -359,7 +359,8 @@ trigal | wheat field | champ de blé
 !usage It is there for the tongue: "tr" seven times. | C'est pour la langue : « tr » revient sept fois.
 @animals.10
 =b to fly | voler
-puede | can | peut
+sabe | knows how to | sait
+de verdad | really | vraiment
 Pesa < pesar
 carta | letter | lettre
 @animals.11
@@ -1540,7 +1541,6 @@ respira < respirar
 crías | young | petits
 = mammal | mammifère
 @biology.8
-Cerca de | about | près de
 respeto | respect | respect
 desayuno | breakfast | petit déjeuner
 = genes | gènes

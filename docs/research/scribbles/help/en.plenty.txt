@@ -1,0 +1,418 @@
+# Made by tool/scribbles/plenty.lua from ../plenty: change it there.
+@actions.101
+= caminar | marcher
+@actions.102
+= empuja | pousse
+@actions.103
+= salto | saute
+@actions.104
+= nadar | nager
+@actions.105
+= gritar | crier
+@actions.106
+= bostezar | bâiller
+@actions.107
+= muerde | mords
+@actions.108
+= apagas (turn off); pasas (turn) | éteins (turn off) ; tournes (turn)
+!pun You turn a page, and you turn off a light: one short verb for two different things. | «Turn a page» es pasar la página y «turn off a light» es apagar la luz: un mismo verbo para dos cosas. | « Turn a page », c'est tourner la page ; « turn off a light », c'est éteindre : un seul verbe pour deux choses.
+~ turn | to move a page over | pasar (la página) | tourner (la page)
+~ turn off | to stop a light or a machine | apagar | éteindre
+@actions.109
+= nunca | jamais
+@actions.110
+= toalla | serviette
+!idiom To throw in the towel means to give up. It comes from boxing. Here he has a real one with him. | «Throw in the towel» es rendirse, igual que «tirar la toalla». Viene del boxeo. Aquí, además, lleva una de verdad. | « Throw in the towel » veut dire abandonner, comme « jeter l'éponge ». Cela vient de la boxe. Ici, il a une vraie serviette avec lui.
+@actions.111
+= baila | danse
+@actions.112
+= desatas | dénoues
+@actions.113
+= respirar | respirer
+@art_books.101
+= dibujo | dessine
+@art_books.102
+= a dormir | dodo
+@art_books.103
+= goma de borrar | gomme
+@art_books.104
+= con hambre | affamé
+@art_books.105
+= final | fin
+@art_books.106
+= verde | vert
+@art_books.107
+= oso | ours
+!joke Both pictures are just white: a white animal in white snow cannot be seen. | Los dos cuadros son blancos sin más: un animal blanco en la nieve no se ve. | Les deux tableaux sont tout blancs : un animal blanc dans la neige ne se voit pas.
+@art_books.108
+= palabras | mots
+@art_books.109
+= tarde | tard
+!idiom To turn over a new leaf means to start again and do better. A leaf is also a sheet of a book. | «Turn over a new leaf» es empezar de nuevo y hacerlo mejor. «Leaf» es hoja, también la de un libro. | « Turn over a new leaf », c'est repartir du bon pied. « Leaf », c'est une feuille, aussi celle d'un livre.
+@art_books.110
+= página | page
+@astronomy.101
+= la luna | la lune
+@astronomy.102
+= contamos | comptons
+@astronomy.103
+= rojo | rouge
+@astronomy.104
+= atrapar | attraper
+@astronomy.105
+= Júpiter | Jupiter
+@astronomy.106
+= mareas | marées
+@astronomy.107
+= estrellas | étoiles
+@astronomy.108
+= Plutón | Pluton
+!usage In 2006 astronomers decided that Pluto is a dwarf planet: round, but too small to clear its path. | En 2006 los astrónomos decidieron que Plutón es un planeta enano: redondo, pero demasiado pequeño para limpiar su camino. | En 2006, les astronomes ont décidé que Pluton est une planète naine : ronde, mais trop petite pour dégager son chemin.
+@astronomy.109
+= naciste | né
+@astronomy.110
+= el sol | le soleil
+@astronomy.111 no
+= luna | lune
+!idiom Over the moon means very, very happy. | «Over the moon» quiere decir loca de alegría, contentísima. | « Over the moon » veut dire folle de joie, aux anges.
+@biology.101 no
+= cabrito (y también: niño) | chevreau (et aussi : enfant)
+!pun Kid is a young goat, and in everyday English also a child. | «Kid» es un cabrito y, en el inglés de cada día, también un niño. | « Kid », c'est un chevreau et, dans l'anglais de tous les jours, un enfant.
+~ kid | a young goat | cabrito | chevreau
+~ kid | a child | niño, niña | enfant
+@biology.102
+= luz | lumière
+@biology.103
+= huesos | os
+@biology.104
+= croac | coâ
+@biology.105
+= plátano, banana | banane
+@biology.106
+= cuerda | corde
+@biology.107 no
+= bancos de peces (y también: escuelas) | bancs de poissons (et aussi : écoles)
+!pun A school is where children learn, and also a large group of fish. | «School» es una escuela y también un banco de peces. | « School », c'est une école, et aussi un banc de poissons.
+~ school | a place to learn | escuela | école
+~ school | a big group of fish | banco de peces | banc de poissons
+@biology.108
+= los árboles | les arbres
+@biology.109
+= color | couleur
+@biology.110
+= corazón | cœur
+@biology.111 no
+= dedos | doigts
+!idiom To have green fingers means that plants grow well for you. In American English it is a green thumb. | «Tener dedos verdes» es tener buena mano para las plantas. En Estados Unidos se dice «green thumb», pulgar verde. | « Avoir les doigts verts », c'est avoir la main verte. Aux États-Unis, on dit « green thumb », le pouce vert.
+@chemistry.101
+= bebas | bois
+@chemistry.102
+= comemos | mangeons
+@chemistry.103
+= verdes | vertes
+@chemistry.104
+= abre | ouvre
+@chemistry.105
+= lágrimas | larmes
+@chemistry.106
+= la sal | le sel
+@chemistry.107
+= agua | eau
+!idiom People like oil and water do not mix: they do not get on. Soap makes oil and water mix after all. | Dos personas como el agua y el aceite no se llevan bien. El jabón, en cambio, consigue que los dos se mezclen. | Deux personnes comme l'huile et l'eau ne s'entendent pas. Le savon, lui, arrive à les mélanger.
+@chemistry.108
+= error | erreur
+@chemistry.109
+= convertido | changé
+@cooking.101
+= huevos | œufs
+@cooking.102
+= caliente | chaude
+@cooking.103
+= arroz | riz
+@cooking.104
+= perro | chien
+@cooking.105
+= corteza | croûte
+@cooking.106
+= cocinero | cuisinier
+@cooking.107
+= calor | chaud
+!untrue The kitchen is not really hotter than the stove. It only says how hot the day is. | La cocina no está de verdad más caliente que la estufa. Solo dice cuánto calor hace. | La cuisine n'est pas vraiment plus chaude que la cuisinière. Ça dit juste combien il fait chaud.
+@cooking.108
+= media | la moitié de
+@cooking.109
+= salsa | sauce
+@cooking.110
+= microondas | micro-ondes
+@cooking.111
+= canción | chanson
+@crochet_knitting.101
+= oveja | mouton
+@crochet_knitting.102
+= lana | laine
+@crochet_knitting.103
+= suéter | pull
+@crochet_knitting.104
+= segundos | secondes
+@crochet_knitting.105
+= dos | deux
+@crochet_knitting.106
+= calcetín | chaussette
+!joke Winter wool is thick and summer wool is thin: the pair does not match. | La lana de invierno es gruesa y la de verano fina: los dos no hacen pareja. | La laine d'hiver est épaisse et celle d'été fine : la paire ne va pas ensemble.
+@crochet_knitting.107
+= bufanda | écharpe
+@crochet_knitting.108
+= hacer ganchillo | faire du crochet
+@crochet_knitting.109
+= riéndome | rire
+@crochet_knitting.110
+= lana | laine
+!joke People count sheep to fall asleep. Whoever knits sees sweaters instead. | La gente cuenta ovejas para dormirse. Quien teje ve suéteres. | On compte les moutons pour s'endormir. Qui tricote voit des pulls.
+~ count sheep | to imagine sheep, one after another, until you sleep | contar ovejas para dormirse | compter les moutons pour s'endormir
+@crochet_knitting.111
+= lavar | laver
+!joke Wool that is washed hot gets much smaller. | La lana lavada con agua caliente encoge mucho. | La laine lavée à l'eau chaude rétrécit beaucoup.
+@crochet_knitting.112
+= nieve | neige
+@holidays.101
+= cumpleaños | anniversaire
+@holidays.102
+= sorpresa | surprise
+!joke Boxes do not bark, but a puppy does. | Las cajas no ladran; un cachorro sí. | Les boîtes n'aboient pas ; un chiot, si.
+@holidays.103
+= fantasma | fantôme
+@holidays.104
+= Año Nuevo | nouvel an
+@holidays.105
+= precio | prix
+@holidays.106
+= polvo | poudre
+@holidays.107
+= tortitas | crêpes
+@holidays.108
+= ruido | bruit
+@holidays.109
+= pájaro | oiseau
+@holidays.110
+= fuegos artificiales | feux d'artifice
+@music.101
+= canción | chanson
+@music.102
+= guitarra | guitare
+@music.103
+= pájaro | oiseau
+@music.104
+= voz | voix
+@music.105
+= agua | eau
+@music.106
+= grave | grave
+@music.107 no
+= mermelada (y también: tocar improvisando) | confiture (et aussi : bœuf, jouer en improvisant)
+!pun Jam is sweet fruit for your bread. A jam session is when musicians meet and play without a plan. | «Jam» es mermelada. Una «jam session» es cuando los músicos se juntan a tocar sin plan. | « Jam », c'est la confiture. Une « jam session », c'est quand des musiciens jouent ensemble sans rien préparer.
+~ jam | sweet cooked fruit for bread | mermelada | confiture
+~ jam session | musicians playing together without a plan | músicos que improvisan juntos | des musiciens qui improvisent ensemble
+@music.108
+= toca | joue
+@music.109
+= tren | métro
+@music.110
+= corazones | cœurs
+@music.111
+= tocar, soplar | souffler dans
+!idiom To blow your own trumpet means to praise yourself. | «Tocar la propia trompeta» es alabarse a uno mismo, echarse flores. | « Souffler dans sa propre trompette », c'est se vanter, se lancer des fleurs.
+@music.112
+= piano | piano
+@clothing.101
+= botas | bottes
+@clothing.102
+= botón | bouton
+@clothing.103
+= bolsillo | poche
+@clothing.104
+= corbata | cravate
+@physics.101
+= noche | nuit
+@physics.102
+= se cae | tombe
+@physics.103
+= arena | sable
+@physics.104
+= aire | air
+@physics.105
+= arcoíris | arc-en-ciel
+@physics.106
+= seguro | sûr
+!usage It is the fridge talking: its light goes out when the door closes. | Habla el refrigerador: su luz se apaga al cerrar la puerta. | C'est le frigo qui parle : sa lumière s'éteint quand on ferme la porte.
+@physics.107
+= alto | haut
+@physics.108
+= luz | lumière
+@physics.109
+= terminó | a fini
+@physics.110
+= abajo | descendre
+@physics.111
+= oído | oreille
+@physics.112
+= anillos | ronds
+@sports.101
+= pelota, balón | ballon
+@sports.102
+= corras | cours
+@sports.103
+= impermeable | imperméable
+!joke July should be dry and sunny. Where the writer lives it rains all the same. | En julio debería hacer sol. Donde vive quien escribe llueve igual. | En juillet, il devrait faire beau. Là où habite l'auteur, il pleut quand même.
+@sports.104
+= amor | amour
+!usage In tennis, love is the word for no points. | En el tenis, «love» quiere decir cero puntos. | Au tennis, « love » veut dire zéro point.
+@sports.105
+= meta | arrivée
+@sports.106
+= pagues | paies
+@sports.107
+= negras | noires
+@sports.108
+= se llama | s'appelle
+@sports.109
+= paso | pas
+@sports.110
+= nadadora | nageuse
+@sports.111 no
+= postes de la portería | poteaux de but
+!idiom To move the goalposts means to change the rules after the game has begun. | «Mover los postes de la portería» es cambiar las reglas cuando el juego ya ha empezado. | « Déplacer les poteaux de but », c'est changer les règles une fois le jeu commencé.
+@work.101
+= café | café
+@work.102
+= panadero | boulanger
+@work.103
+= gato | chat
+@work.104
+= bombera, bombero | pompier
+@work.105
+= des patadas | donnes de coups de pied
+@work.106
+= jubilado | à la retraite
+@work.107
+= urgente | urgent
+@work.108
+= jefa | cheffe
+@work.109
+= amor | amour
+@work.110
+= herramientas | outils
+!joke The real proverb stops after the first sentence: a good worker does not look for excuses. | El refrán de verdad acaba en la primera frase: quien trabaja bien no busca excusas. | Le vrai proverbe s'arrête à la première phrase : un bon ouvrier ne cherche pas d'excuses.
+@work.111
+= lámpara | lampe
+@world.101
+= Asia | l'Asie
+@world.102
+= más alto | plus grand
+@world.103
+= vecino | voisin
+@world.104
+= mejor | meilleur
+@world.105
+= ríes | ris
+@world.106
+= dientes | dents
+@world.107
+= polo | pôle
+@world.108
+= manos | mains
+@world.109
+= mundo | monde
+@technology.101
+= teléfono | téléphone
+@technology.102
+= robot | robot
+@technology.103
+= sin | sans
+!pun Soon and spoon differ by one letter, and the phone corrected what was right. | «Soon» (pronto) y «spoon» (cuchara) se distinguen por una letra, y el teléfono corrigió lo que estaba bien. | « Soon » (bientôt) et « spoon » (cuillère) n'ont qu'une lettre de différence, et le téléphone a corrigé ce qui était juste.
+~ soon | in a short time | pronto | bientôt
+~ spoon | a tool for eating soup | cuchara | cuillère
+@technology.104
+= insecto, error | insecte, bogue
+@technology.105
+= calcetín | chaussette
+@technology.106
+= computadora | ordinateur
+@technology.107
+= señal | réseau
+@money_shopping.101
+= euros | euros
+@money_shopping.102
+= lleno | plein
+@money_shopping.103
+= zapatos | chaussures
+@money_shopping.104
+= paraguas | parapluie
+@money_shopping.105
+= la felicidad | le bonheur
+@gardening.101
+= llorando | pleures
+@gardening.102
+= las lombrices | les vers de terre
+@gardening.103
+= rojos | rouges
+!joke Tomatoes go red when they are ripe. People go red when they are embarrassed. | Los tomates se ponen rojos al madurar. La gente, cuando le da vergüenza. | Les tomates rougissent quand elles sont mûres. Les gens, quand ils sont gênés.
+@gardening.104
+= jardín | jardin
+mint | menta | menthe
+!joke Mint grows so fast that it soon leaves the garden. | La menta crece tan deprisa que pronto sale del jardín. | La menthe pousse si vite qu'elle sort bientôt du jardin.
+@gardening.105 no
+= cosa | truc
+!idiom To call a spade a spade means to say things as they are. | «Llamar pala a la pala» es decir las cosas como son: al pan, pan, y al vino, vino. | « Appeler une pelle une pelle », c'est dire les choses comme elles sont : appeler un chat un chat.
+@numbers_math.101
+= pares | paires
+@numbers_math.102
+= decenas, de diez en diez | dizaines
+@numbers_math.103
+= dos | deux
+@numbers_math.104
+= suma | somme
+@sea.101
+= mar | mer
+@sea.102 no
+= cangrejo | crabe
+!pun Shellfish, animals with a shell, sounds like selfish, thinking only of yourself. | «Shellfish» (marisco) suena como «selfish» (egoísta). | « Shellfish » (crustacé) sonne comme « selfish » (égoïste).
+~ shellfish | sea animals with a shell | marisco | crustacés
+~ selfish | thinking only of yourself | egoísta | égoïste
+@sea.103
+= barcos | bateaux
+@sea.104
+= caracola | coquillage
+@countries.101
+= Japón | le Japon
+@countries.102
+= México | au Mexique
+@countries.103
+= libros | livres
+@countries.104
+= Argentina | l'Argentine
+@business.101
+= cuenta | addition
+@business.102
+= oír | entendre
+@business.103
+= confirmar | confirmer
+@biology.112
+= verde | vert
+!pun The word leaves is there twice: to leave is to go away, and leaves grow on trees. | «Leaves» está dos veces: «to leave» es irse y «leaves» son las hojas. | « Leaves » y est deux fois : « to leave », c'est partir, et « leaves », ce sont les feuilles.
+~ leaves | goes away | se va | s'en va
+~ leaves | the green parts of a tree | hojas | feuilles
+@biology.113
+= perro | chien
+@biology.114
+= genes | gènes
+@weather.101
+= abril | avril
+!usage On the first of April people play tricks: April Fools' Day. | El uno de abril se gastan bromas, como el 28 de diciembre en España. | Le premier avril, on fait des farces : le poisson d'avril.
+@weather.102
+= gato | chat
+@nature.101
+= nido | nid
+@travel_places.101
+= maleta | valise
+@home.101
+= suelo | sol
