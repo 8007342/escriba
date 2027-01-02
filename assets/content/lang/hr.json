@@ -464,8 +464,8 @@
           "text": "tlo",
           "meanings": {
             "en": "soil",
-            "es": "tierra",
-            "fr": "terre"
+            "es": "tierra (suelo)",
+            "fr": "terre (sol)"
           }
         }
       ],
@@ -665,8 +665,8 @@
           "text": "list",
           "meanings": {
             "en": "leaf",
-            "es": "hoja",
-            "fr": "feuille"
+            "es": "hoja (de planta)",
+            "fr": "feuille (de plante)"
           }
         }
       ],
@@ -975,7 +975,7 @@
         {
           "text": "gol",
           "meanings": {
-            "en": "goal",
+            "en": "goal (sport)",
             "es": "gol",
             "fr": "but"
           }

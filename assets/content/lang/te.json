@@ -625,8 +625,8 @@
           "text": "ఆకు",
           "meanings": {
             "en": "leaf",
-            "es": "hoja",
-            "fr": "feuille"
+            "es": "hoja (de planta)",
+            "fr": "feuille (de plante)"
           },
           "translit": "āku"
         }
@@ -668,7 +668,7 @@
           "meanings": {
             "en": "map",
             "es": "mapa",
-            "fr": "carte"
+            "fr": "carte (géographique)"
           },
           "translit": "paṭaṁ"
         }
@@ -710,7 +710,7 @@
           "meanings": {
             "en": "room",
             "es": "habitación",
-            "fr": "pièce"
+            "fr": "pièce (de la maison)"
           },
           "translit": "gadi"
         }
@@ -2070,7 +2070,7 @@
           "meanings": {
             "en": "story",
             "es": "cuento",
-            "fr": "histoire"
+            "fr": "histoire (récit)"
           },
           "translit": "katha"
         }
@@ -3494,7 +3494,7 @@
       "meaning": {
         "en": "story",
         "es": "cuento",
-        "fr": "histoire"
+        "fr": "histoire (récit)"
       },
       "translit": "katha"
     },
