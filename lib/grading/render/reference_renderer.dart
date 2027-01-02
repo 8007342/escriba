@@ -1,8 +1,10 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
 
+import '../arabic_dots.dart';
 import '../geometry/raster.dart';
 import '../input.dart';
 import '../reference_mask.dart';
@@ -76,7 +78,7 @@ class ReferenceMaskRenderer {
   Future<ReferenceMask> _render(String glyph, TextStyle style, GradingFrame frame, String styleKey, GRect? layoutBox) async {
     final hi = await renderGlyphMask(glyph, style, frame,
         alphaThreshold: alphaThreshold, factor: kHiResFactor, layoutBox: layoutBox);
-    return ReferenceMask.fromMask(glyph, styleKey, downsample(hi, kHiResFactor), hiRes: hi);
+    return ReferenceMask.fromMask(glyph, styleKey, downsample(hi, kHiResFactor), hiRes: hi, em: frame.unit * GridMapping(frame).scale);
   }
 }
 
@@ -135,11 +137,17 @@ Future<Mask> renderGlyphMask(
 /// [kWordHiRes]× that) with room for ink around it.
 Future<WordReference> renderWordReference(String word, TextStyle style, {int alphaThreshold = 100}) async {
   const f = kWordHiRes;
+  final plain = style.copyWith(fontSize: kCanonicalUnit, color: const Color(0xFF000000), height: 1.0);
+  // Each letter of an Arabic word in a colour of its own, which does not
+  // change how they join: so it is known whose dots are whose, where one
+  // letter stands on another (ريح) or its dots touch the one before (جزيرة).
+  final runes = word.runes.toList(), tinted = isArabic(word) && runes.any((r) => kArabicDots.containsKey(String.fromCharCode(r)));
   final painter = TextPainter(
-    text: TextSpan(
-      text: word,
-      style: style.copyWith(fontSize: kCanonicalUnit, color: const Color(0xFF000000), height: 1.0),
-    ),
+    text: !tinted
+        ? TextSpan(text: word, style: plain)
+        : TextSpan(style: plain, children: [
+            for (final (i, r) in runes.indexed) TextSpan(text: String.fromCharCode(r), style: TextStyle(color: _tint(i))),
+          ]),
     textDirection: _direction(word),
   )..layout();
   const k = kWordEm / kCanonicalUnit;
@@ -158,13 +166,25 @@ Future<WordReference> renderWordReference(String word, TextStyle style, {int alp
   picture.dispose();
   final bytes = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
   image.dispose();
-  final mask = Mask(w * f, h * f);
+  final mask = Mask(w * f, h * f), owner = tinted ? Uint8List(mask.data.length) : null;
   if (bytes != null) {
     for (var i = 0; i < mask.data.length; i++) {
-      if (bytes.getUint8(i * 4 + 3) > alphaThreshold) mask.data[i] = 1;
+      final a = bytes.getUint8(i * 4 + 3);
+      if (a <= alphaThreshold) continue;
+      mask.data[i] = 1;
+      if (owner == null) continue;
+      for (var c = 0; c < 3; c++) {
+        if (bytes.getUint8(i * 4 + c) * 2 > a) owner[i] |= 1 << c;
+      }
     }
   }
-  return WordReference.fromMask(word, mask, centreX: w / 2, baselineY: above);
+  return WordReference.fromMask(word, mask, centreX: w / 2, baselineY: above, owner: owner);
+}
+
+/// Seven colours, told apart by which of red, green and blue are in them.
+Color _tint(int letter) {
+  final c = letterTint(letter);
+  return Color.fromARGB(255, c & 1 == 0 ? 0 : 255, c & 2 == 0 ? 0 : 255, c & 4 == 0 ? 0 : 255);
 }
 
 TextDirection _direction(String s) {
