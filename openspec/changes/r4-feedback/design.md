@@ -202,12 +202,74 @@ Bars, for each script by itself: a red note that names a cause 90 %; on right in
 
 What the harness cannot show is said in the research (7): almost all of it is simulated ink, one fault at a time. So before the notes of D2 are switched on for a script, **replay real ink**: the pen bench of `r3-reading` keeps refused attempts with their ink; run `findCauses` over every saved refusal, lay the note beside the picture of the ink, and look at each. The owner's Arabic ink is the first set. A note that looks wrong on five of fifty is silent for that script, whatever the harness says.
 
+## D11 What measuring changed
+
+Measured on the result of `r4-marks`. Tuned on the simulated hands of seeds 1 to 9 and, for Arabic, Hebrew, Cyrillic, Japanese and Latin, 13 to 21; tested on hands never looked at before. The first test (seeds 10 to 12) had too few firings to judge by, so it was made longer (22 to 30) before anything was decided, and both are counted together. Tool: `tool/feedback/causes.sh` and `causes.lua`.
+
+**What is refused now.** With dots and marks read apart from their letter, dots out of their place seldom refuse a letter: 62 of 1440 Arabic letters in the test, all 62 told only "not right yet" before. In Arabic words it is still common (942 of 2320 refused): 622 were told "not right yet", 245 that the dots were misplaced, 65 that dots were missing although they were there.
+
+| Note | Script | Right when it fires, tuning | Test on unseen hands | Shown |
+|---|---|---|---|---|
+| dots too high | Arabic words | 415 of 415 | 326 of 326 | yes |
+| dots too low | Arabic words | 430 of 430 | 324 of 324 | yes |
+| dots too low | Arabic letters | 91 of 100 | 91 % of 74 | yes |
+| dots too high | Arabic letters | 27 of 28 | 73 % of 11 | no |
+| mark too high | Greek | 94 % of 34 | 91 % of 45 | yes |
+| mark too low | Greek | 98 % of 105 | 98 % of 142 | yes |
+| mark too low | Spanish, French | 95 % of 382 | 94 % of 199 (seeds 31 to 39) | yes |
+| mark too high | Spanish, French | 8 firings | 5 firings | no, too seldom |
+| mark too high | Japanese | 91 % of 54 | 87 % of 31 | no |
+| mark too low | Japanese | 80 % of 30 | 77 % of 30 | no |
+| mark too low | Cyrillic | 88 % of 25 | 92 % of 24 | no |
+| too narrow | Cyrillic letters | 94 % of 279 | 95 % of 187 | yes |
+| too narrow | Cyrillic words | 82 % of 39 | 78 % of 23 | no |
+| too narrow | Greek letters | 93 % of 102 | 90 % of 146, later 98 % of 92 | yes |
+| too narrow | Greek words | 24 of 24 | 30 of 30, later 78 % of 32 | no |
+| too narrow | Hebrew | 94 % of 289 | 96 % of 170 | yes |
+| too narrow | Korean | 90 % of 93, words 16 of 16 | 94 % of 119, words 21 of 21 | yes |
+| too narrow | Arabic, Latin, Japanese, Chinese, Devanagari | 51, about 25, 68, 85, 80 % | 58, 28, 74 %, the last two too seldom | no |
+| too wide | everywhere | 47 to 89 % | | no |
+| leans | everywhere | 26 to 88 % | | no |
+| too high or low, with the letter it then reads as | everywhere | 1 to 20 firings a script | | no, too seldom to tell |
+
+On right ink a note that is shown fired in at most 1 of 360 attempts. Hebrew points were met too seldom to be measured.
+
+**What was changed by it**
+
+- A cause about marks counts from 0.12 to 0.55 of the letter: less is no fault, and marks further off belong to another letter.
+- A copy with its marks put back must fit at least as well as before. Without this, í for î and ï for another letter were explained by their marks: 89 % on the first test, under the bar. The rule was found on the tuning hands and tested on new ones.
+- The place shown for the marks was within 0.12 of the letter of where they had been in 98 % of Arabic words and letters and 95 % of Greek, but only 86 % of the Latin letters. There it can be a little beside the best place; the letter passes with its mark put there, because that is how the cause was proven.
+- The search runs before the verdict is shown, not after it: at most 150 ms, given up when the pen comes down. So the sentence changes once for each check and not twice. On this computer it took 1 to 11 ms in the middle and 24 to 36 ms in 95 of 100 cases. The iPad is not measured.
+- It also runs on writing that looks unfinished. Dots far from their letter were counted as not there, and the learner was told to add dots that were on the page.
+- A proven cause is named although another fault of an earlier rank stands beside it. It is all that keeps the letter from passing, so the other one is not what refuses it. By the letter of D3 the earlier rank was named in 99 of 100 cases in Japanese and always in Devanagari and Chinese, but in well under nine of ten cases in Arabic, Cyrillic, Hebrew, Greek and Korean (a line too many beside a letter that is too narrow). The bar of task 8 is not met as it was written, on purpose.
+- The green line: of 78 times it was shown, it named what had been put right 78 times, and it was never shown in 991 trials where nothing had been put right. It is rare outside Japanese, Korean and Chinese.
+- A whole word too high or too low is left out: a word moved by 0.3 of its height is hardly ever refused (4 of 360 in Arabic, at most 14 of 360 elsewhere), so there is nothing to explain.
+- Unfinished writing counts as a refusal when the learner asked for the check or what it lacks is known. Else somebody who always forgets the same dot never gets more help.
+- The model is offered at the fifth refusal and never forced, as the owner decided. Help and letting go are written in amber, without a cross beside the letting go.
+- A remark for a first meeting comes only where the model is shown, and at least two cards after the last one. After a refusal it stays for as long as the card does.
+- й without its hat is still told only "not right yet": its look-alike и is not read surely enough to be named. Worth a look another time.
+
+**Not done:** task 17 and the iPad parts of tasks 7 and 13 need real ink and the iPad. Everything above is from simulated hands. Task 18 was left out.
+
+## D12 Words that shine
+
+A word had no measure of beauty, so it never earned more than a tick. Now size, proportions and place on the line are measured over its letters (`word_quality.dart`), each letter counting the same; a word judged as one line has the proportion and the place of the whole. Fluency and smoothness are left out, because what they should be in words was never measured. The value is handed to the rewards only: it is no part of the assessment, so no verdict, no record and no taste learns from it.
+
+- *Good*: mean 0.80, weakest 0.60, fit 0.90. *Woah*: 0.90, 0.75 and 0.94 (0.97 for Latin words, whose fit is measured against real hands), first try, without help.
+- Of 60 right words of neat simulated hands, a woah: Arabic 15, Hebrew and Spanish 6, Devanagari 5, Greek 3, Korean and Chinese 2, Cyrillic 1.
+- Words are asked all day long. So a word is a woah only where the shared gap between two effects has passed (`RewardBackoff`: after three first tries, and the gap doubles each time); else it is good.
+- Dots more than 0.15 of a letter from their place are read, but the word is then no more than right.
+
+## D13 "But I wrote it right!"
+
+A quiet button on a refusal. It keeps the ink, what was asked and the verdict, on this device only (`disputes.dart`, a preference of the device that no sharing reads), twenty pieces at most, the oldest leaving first. "My data" in the settings shows the newest with a way to delete each, and saves all as a file of the pen bench. The app sends nothing. Erasing everything erases them. Verdict, level and record stay as they were.
+
 ## Choices made here
 
 - Two lines can show under a refused attempt (lead and sentence, or sentence and remark), never three: at the third refusal the lead is dropped for the remark.
 - The model is laid on the ink without a tap from the second refusal. It is the strongest hint there is of where the ink leaves the model, and the learner who saw it once can still switch it off.
 - `headlineMissing`, `strokeShort`, `outOfPlace` and `closeTo` stay silent: nothing here measures them better.
-- Greek has remarks but no measurements of its own in the harness (its letters did not load there): every note of D2 is silent in Greek until it is measured.
+- Greek is measured since D11.
 
 ## For the owner
 

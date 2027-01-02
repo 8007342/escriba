@@ -21,6 +21,7 @@ import '../sync/stamp.dart';
 import 'adapters.dart';
 import 'platform/pwa_install.dart';
 import 'launch_ink.dart';
+import 'disputes.dart';
 import 'script_info.dart';
 import 'section.dart' show PracticeLeaf;
 import 'sentence_words.dart';
@@ -329,6 +330,9 @@ class AppServices extends ChangeNotifier {
 
   final Catalog catalog;
   final Repository repo;
+
+  /// What the learner said was right all the same; on this device only.
+  late final Disputes disputes = Disputes(repo);
 
   /// Whether changes are stamped, to be shared with the learner's other
   /// devices. Nothing in the app switches it on yet
@@ -1025,6 +1029,7 @@ class AppServices extends ChangeNotifier {
   Future<void> _startAgain(Stamp? generation) async {
     await repo.eraseAll(keep: generation == null ? const {} : _stamps!.erased(generation));
     erasures++;
+    disputes.erased();
     await _load();
     notifyListeners();
   }

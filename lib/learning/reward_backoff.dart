@@ -14,6 +14,14 @@ class RewardConfig {
     this.woahWeakest = 0.75,
     this.woahMatch = 0.85,
     this.woahFeatures = 4,
+    this.woahWordMean = 0.90,
+    this.woahWordWeakest = 0.75,
+    this.woahWordMatch = 0.94,
+    this.woahWordLikeness = 0.97,
+    this.goodWordMarks = 0.15,
+    this.goodWordMean = 0.80,
+    this.goodWordWeakest = 0.60,
+    this.goodWordMatch = 0.90,
     this.praiseFrom = 0.90,
     this.praiseUsual = 0.75,
     this.praiseRest = 20,
@@ -31,6 +39,16 @@ class RewardConfig {
   /// A woah; with one or two strokes there is less to get wrong, so it needs
   /// [woahFewStrokesBeauty].
   final double woahBeauty, woahFewStrokesBeauty, woahWeakest, woahMatch;
+
+  /// Of a word: the mean and the weakest of its size, proportions and place on
+  /// the line, and how well it fits the model.
+  /// [goodWordMarks]: how far a mark may be from its place, as a share of the
+  /// letter.
+  final double goodWordMarks;
+
+  /// [woahWordLikeness]: of a word compared with real hands, which are all
+  /// more alike.
+  final double woahWordMean, woahWordWeakest, woahWordMatch, woahWordLikeness, goodWordMean, goodWordWeakest, goodWordMatch;
 
   /// Qualities that must have been measured for a woah.
   final int woahFeatures;

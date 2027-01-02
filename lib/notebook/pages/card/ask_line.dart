@@ -2,17 +2,22 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../../../app/remarks.dart' show Remark;
 import '../../../app/view_models.dart';
 import '../../../notebook_ui/notebook_ui.dart';
 import '../common.dart';
 import 'card_ask.dart';
 import 'card_theme.dart';
+import 'remark_line.dart';
 
 /// The question in words on the two rules above the spot, near to it. The
 /// movement hint of a joined script gets the first of them; where it needs
 /// both to stay readable, the question is left to the title and the icon.
 class AskLine extends StatelessWidget {
-  const AskLine({super.key, required this.card, this.mirrored = false});
+  const AskLine({super.key, required this.card, this.remark, this.mirrored = false});
+
+  /// Something about the script, in the place of the movement hint.
+  final Remark? remark;
 
   /// Ends over the spot's end, for a left hand.
   final bool mirrored;
@@ -47,6 +52,11 @@ class AskLine extends StatelessWidget {
             strutStyle: StrutStyle(fontFamily: style.fontFamily, fontSize: style.fontSize, height: m.lineSpacing / style.fontSize!, forceStrutHeight: true),
           ),
         );
+        if (remark case final r?) {
+          final beside = c.maxWidth - RemarkLine.headOf(m), fits = beside / FitLine.widthOf(ask, style.merge(bold), TextDirection.ltr);
+          if (fits < 0.72 || RemarkLine.shareOn(context, r, c.maxWidth) < 0.8) return RemarkLine(r);
+          return RemarkLine(r, lines: 1, below: question(1, fits < 1 ? _less(ink, fits * 0.97) : ink));
+        }
         if (hint != null) {
           if (share(hint) < 0.72 || share(ask) < 0.72) {
             return HandText(hint, key: const Key('movement-hint'), maxLines: 2, style: _toFit(hint, style, bold, c.maxWidth));

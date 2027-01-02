@@ -863,6 +863,10 @@ class SessionPlanner {
     _comeBack(_issuedKeys.last);
   }
 
+  /// The open card was refused so often that it is let go for now: its item
+  /// waits longer than after any other answer. What was recorded stays.
+  void letGo() => _heldUntil[_issuedKeys.last] = _issued.length + 3 * config.helpedGap;
+
   /// Asks for [key] again after some cards on other items.
   void _comeBack(String key) {
     _heldUntil[key] = _issued.length + config.helpedGap;

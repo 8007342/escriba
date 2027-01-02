@@ -25,6 +25,7 @@ const untidyHint = 'I can read it. Compare the shape with the model.';
 const noteTexts = <String, String>{
   'tapOnly': 'That is only a tap. Write the whole letter.',
   'tapOnly.word': 'That is only a tap. Write the whole word.',
+  'unreadInk': 'The faint ink is outside the box. Write inside it.',
   'scribble': 'There are extra lines over it. Write it once, cleanly.',
   'readsAs': 'This reads as {other}, not {asked}.',
   'readsAs.letter': 'This {letter} reads as {other}.',
@@ -57,6 +58,32 @@ const noteTexts = <String, String>{
   'missingPart.letter': '{letter} is missing a part. Add the dashed line.',
   'extraPart': 'The ringed line does not belong here. Leave it out.',
   'extraPart.letter': 'The ringed line is not part of {letter}. Leave it out.',
+  // Proven causes. `.above`, `.below`: where the dots belong; `.mark`: of other
+  // scripts; `.word`: of an Arabic word.
+  'marksHigh': 'The dots sit too high. Move them to the dashed ring.',
+  'marksHigh.one': 'The dot sits too high. Move it to the dashed ring.',
+  'marksHigh.below': 'The dots sit too high. Put them lower, clear of the letter.',
+  'marksHigh.below.one': 'The dot sits too high. Put it lower, clear of the letter.',
+  'marksHigh.above': 'The dots sit too high. Bring them down, closer to the letter.',
+  'marksHigh.above.one': 'The dot sits too high. Bring it down, closer to the letter.',
+  'marksHigh.mark': 'The small mark sits too high. Move it to the dashed ring.',
+  'marksHigh.word': 'The ringed dots sit too high. Bring them down to the dashed ring.',
+  'marksHigh.word.one': 'The ringed dot sits too high. Bring it down to the dashed ring.',
+  'marksLow': 'The dots sit too low. Move them to the dashed ring.',
+  'marksLow.one': 'The dot sits too low. Move it to the dashed ring.',
+  'marksLow.below': 'The dots sit too low. Bring them up, closer to the letter.',
+  'marksLow.below.one': 'The dot sits too low. Bring it up, closer to the letter.',
+  'marksLow.above': 'The dots sit too low. Lift them clear of the letter.',
+  'marksLow.above.one': 'The dot sits too low. Lift it clear of the letter.',
+  'marksLow.mark': 'The small mark sits too low. Move it to the dashed ring.',
+  'marksLow.word': 'The ringed dots sit too low. Lift them up to the dashed ring.',
+  'marksLow.word.one': 'The ringed dot sits too low. Lift it up to the dashed ring.',
+  'narrow': 'It is too narrow to read. Make it as wide as the model.',
+  'narrow.letter': 'The {letter} is too narrow to read. Make it as wide as the model.',
+  'wide': 'It is too wide to read. Make it as narrow as the model.',
+  'wide.letter': 'The {letter} is too wide to read. Make it as narrow as the model.',
+  'tooHigh.red': 'Up here it reads as {other}. Bring it down to the line.',
+  'tooLow.red': 'Down here it reads as {other}. Lift it up to the line.',
   'strokeShort': 'The ringed stroke is too short. Carry it to its end.',
   'letterUnclear': 'The {letter} is not clear yet. Compare it with the green model.',
   // Big and small letters. `{word}` the word as it is spelt, `{in}` its
@@ -84,6 +111,47 @@ const noteTexts = <String, String>{
   'strokeOrder': 'The marked stroke should be number {want}.',
   'strokeOrder.letter': 'In {letter}, the marked stroke is number {want}.',
   'different': 'This is not right yet. Compare it with the green model.',
+  'cannotTell': 'I cannot tell what is off. Write over the model once.',
+  'traceOnce': 'Let us do this one together. Write over the model once.',
+  'letGo': 'Enough of this one for now. It will come back.',
+  // The same fault again, said another way.
+  'again.dotMissing': 'Still short of dots. They go in the red ring.',
+  'again.dotMissing.one': 'The dot is still missing. It goes in the red ring.',
+  'again.dotExtra': 'Still too many dots. Leave out what is ringed.',
+  'again.marksHigh': 'The dots are still too high. Follow the arrow.',
+  'again.marksHigh.one': 'The dot is still too high. Follow the arrow.',
+  'again.marksHigh.mark': 'The small mark is still too high. Follow the arrow.',
+  'again.marksLow': 'The dots are still too low. Follow the arrow.',
+  'again.marksLow.one': 'The dot is still too low. Follow the arrow.',
+  'again.marksLow.mark': 'The small mark is still too low. Follow the arrow.',
+  'again.readsAs': 'It still reads as {other}. Look at the green model.',
+  'again.readsAs.letter': 'The {letter} still reads as {other}. Look at the green model.',
+  'again.tooHigh': 'Still too high: it reads as {other}. Down to the line.',
+  'again.tooLow': 'Still too low: it reads as {other}. Up to the line.',
+  'again.missingPart': 'The dashed part is still missing. Add it.',
+  'again.extraPart': 'The ringed line is still there. Leave it out.',
+  'again.narrow': 'Still too narrow. Match the width of the green model.',
+  'again.wide': 'Still too wide. Match the width of the green model.',
+  'again.letterUnclear': 'The {letter} is still not clear. Write it like the green one.',
+  'again.letterMissing': 'The {letter} is still missing. The green model shows its place.',
+  'again.stretch': 'That part is still not right. Look where you leave the model.',
+  'again.different': 'Still not right. Look where your ink leaves the green model.',
+  // Checked before it looked finished, where what is missing is known.
+  'unfinished.dots': 'It looks unfinished. Add the dots.',
+  'unfinished.dots.one': 'It looks unfinished. Add the dot.',
+  'unfinished.mark': 'It looks unfinished. The small mark is still to come.',
+  'unfinished.strokes': 'It looks unfinished. A stroke is still to come.',
+  'unfinished.headline': 'It looks unfinished. Add the line on top.',
+  // Before a red sentence: what is right now, at most 30 characters.
+  'lead': 'That part is right now.',
+  'lead.letter': 'The {letter} is clear now.',
+  'lead.dots': 'The dots are right now.',
+  'lead.dots.one': 'The dot is right now.',
+  'lead.mark': 'The small mark is right now.',
+  'lead.missing': 'Every part is there now.',
+  'lead.extra': 'No extra lines this time.',
+  'lead.strokes': 'The number of strokes fits.',
+  'lead.height': 'It sits on the line now.',
   'closeTo': 'It is close to {other}. Keep the two apart.',
   'larger': 'Write it larger. Fill the lines.',
   'larger.box': 'Write it larger. Fill the box.',
@@ -107,6 +175,7 @@ const noteTexts = <String, String>{
   'fixed.strokeOrder': 'The strokes come in the right order now.',
   'fixed.strokeDirection': 'Every stroke starts at the right end now.',
   'fixed.headline': 'The top line is whole now.',
+  'fixed.mark': 'The small mark is in its place now.',
   'fixed.missing': 'Every part is there now.',
   'fixed.extra': 'No extra lines this time.',
   'fixed.place': 'Every part is in its place now.',
@@ -117,6 +186,35 @@ const noteTexts = <String, String>{
   'fixed.lean': 'It stands straight now.',
   'fixed.movement': 'That was one smooth movement.',
 };
+
+/// What is missing in writing that was checked before it looked finished
+/// ([missing]: keys of `MissingKeys`, [dots]: how many the letter has, null: a
+/// word, or not known).
+String unfinishedText(Set<String> missing, {int? dots, bool arabic = true}) {
+  if (missing.contains('dots')) return noteTexts[!arabic ? 'unfinished.mark' : dots == 1 ? 'unfinished.dots.one' : 'unfinished.dots']!;
+  if (missing.contains('headline')) return noteTexts['unfinished.headline']!;
+  if (missing.contains('strokes')) return noteTexts['unfinished.strokes']!;
+  return unfinishedHint;
+}
+
+/// At most this long, so that the red sentence after it keeps its room.
+const longestLead = 30;
+
+/// The green words before a red sentence: [n], the fault that is gone.
+String leadText(TeacherNote n) {
+  final key = n.letter != null
+      ? 'lead.letter'
+      : switch (n.was) {
+          NoteId.dotMissing || NoteId.dotExtra || NoteId.dotsMisplaced => n.want == 1 && !n.word ? 'lead.dots.one' : 'lead.dots',
+          NoteId.marksHigh || NoteId.marksLow => n.want == null ? 'lead.mark' : n.want == 1 ? 'lead.dots.one' : 'lead.dots',
+          NoteId.missingPart => 'lead.missing',
+          NoteId.extraPart || NoteId.scribble => 'lead.extra',
+          NoteId.strokeCount || NoteId.oneStrokeTooMany => 'lead.strokes',
+          NoteId.tooHigh || NoteId.tooLow => 'lead.height',
+          _ => 'lead',
+        };
+  return noteTexts[key]!.replaceAll('{letter}', _own(n.letter ?? ''));
+}
 
 const _where = {true: ' above', false: ' below'};
 
@@ -134,7 +232,25 @@ String noteText(TeacherNote n, {bool print = true, bool cells = false}) {
       .replaceAll('{have}', '${n.have}')
       .replaceAll('{where}', _where[n.above] ?? '');
   final id = n.id.name, named = n.letter != null;
+  final one = n.want == 1;
+  if (n.again) {
+    final marked = n.id == NoteId.marksHigh || n.id == NoteId.marksLow;
+    for (final key in [
+      if (named) 'again.$id.letter',
+      if (marked && n.want == null) 'again.$id.mark',
+      // Only where a place for it is ringed.
+      if (one && (marked || n.id == NoteId.dotMissing && n.marks.isNotEmpty && !n.word)) 'again.$id.one',
+      if (n.id != NoteId.dotMissing && n.id != NoteId.dotExtra || n.marks.isNotEmpty) 'again.$id',
+    ]) {
+      if (noteTexts.containsKey(key)) return fill(key);
+    }
+  }
   switch (n.id) {
+    case NoteId.marksHigh || NoteId.marksLow:
+      final side = switch (n.above) { true => '.above', false => '.below', null => '' };
+      return fill('$id${n.want == null ? '.mark' : '${n.word ? '.word' : side}${one ? '.one' : ''}'}');
+    case NoteId.tooHigh || NoteId.tooLow when n.tone == NoteTone.red && n.other != null:
+      return fill('$id.red');
     case NoteId.readsAs:
       final said = fill(named ? 'readsAs.letter' : 'readsAs');
       final how = print ? letterDifference(n.letter ?? n.asked ?? '', n.other ?? '') : null;
@@ -157,6 +273,8 @@ String noteText(TeacherNote n, {bool print = true, bool cells = false}) {
       return fill(switch (n.was) {
         NoteId.readsAs when n.asked != null && !n.word => 'fixed.readsAs',
         NoteId.dotMissing || NoteId.dotExtra || NoteId.dotsMisplaced || NoteId.dotsCheck => 'fixed.dots',
+        NoteId.marksHigh || NoteId.marksLow => n.want == null ? 'fixed.mark' : 'fixed.dots',
+        NoteId.narrow || NoteId.wide => 'fixed.width',
         NoteId.strokeCount || NoteId.oneStrokeTooMany => 'fixed.strokeCount',
         NoteId.strokeOrder => 'fixed.strokeOrder',
         NoteId.strokeDirection => 'fixed.strokeDirection',

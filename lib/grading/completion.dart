@@ -893,6 +893,14 @@ class CompletionDetector {
     _graceUntil = null;
   }
 
+  /// The commit gave no verdict: the ink stays open, without another check by
+  /// itself before the pen has written more.
+  void waitOn() {
+    if (_phase != CheckPhase.committed) return;
+    _phase = CheckPhase.writing;
+    _graceUntil = null;
+  }
+
   /// Call at [nextWake]: may commit or end the grace window.
   CheckAction? tick() {
     final now = clock();
