@@ -108,6 +108,12 @@ sometimes, even when the guide is traced with great care.
     one, over the words that are there. Never over the missing word: that one
     comes once the answer is accepted.
 
+66. Scribbles start at words, for everyone. No Scribble asks for a single letter
+    any more: a letter in the middle of a word was hard to read (Arabic) and
+    confuses learners. This replaces the letter step in 37, 46 and 47; the steps
+    are word, a box for each word, several words. Regular Practice still teaches
+    single letters of a new alphabet.
+
 Offered, not yet answered: a button "but I wrote it right!" that saves a refused
 word on the device, to be sent only by the learner's own choice.
 
