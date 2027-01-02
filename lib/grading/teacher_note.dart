@@ -456,6 +456,9 @@ bool _speaks(TeacherNote n) => !NoteLimits.silent.contains(n.id);
 
 // ---------------------------------------------------------------- errors
 
+/// How many dots the Arabic letter [text] has (null: none, or another script).
+int? dotsOf(String text) => kArabicDots[text]?.$1;
+
 /// Which fault is spoken of first, the lower the earlier (`r4-feedback` D3):
 /// nothing to judge, another letter, missing or too many, out of place, the
 /// whole shape, the movement, cannot tell.

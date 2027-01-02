@@ -7,7 +7,6 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:escriba/app/script_info.dart';
-import 'package:escriba/grading/cause.dart';
 import 'package:escriba/grading/grading.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';

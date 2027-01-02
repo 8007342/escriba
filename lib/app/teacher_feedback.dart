@@ -8,6 +8,7 @@ import 'dart:ui' show Offset;
 import '../grading/grading_core.dart';
 import 'note_texts.dart';
 import 'practice_controller.dart' show paceNoteFor;
+import 'remarks.dart';
 import 'rewards.dart';
 import 'view_models.dart';
 
@@ -28,7 +29,16 @@ List<List<P2>> pointsOfInk(List<GradingStroke> strokes) => [
 /// What the teacher says of assessment [a]: one sentence, the marks that
 /// belong to it, and the model.
 class TeacherVerdict {
-  const TeacherVerdict._(this.note, this.context, {this.untidy = false, this.woah = false, this.unfinished = false});
+  const TeacherVerdict._(
+    this.note,
+    this.context, {
+    this.untidy = false,
+    this.woah = false,
+    this.unfinished = false,
+    this.missing = const {},
+    this.help,
+    this.remark,
+  });
 
   factory TeacherVerdict.of(
     Assessment a, {
@@ -36,15 +46,38 @@ class TeacherVerdict {
     AttemptFacts? facts,
     bool untidy = false,
     bool unfinished = false,
+    Set<String> missing = const {},
+    List<Cause> causes = const [],
+    Remark? Function(TeacherNote n)? remarkOn,
   }) {
     final woah = a.legible && !unfinished && facts != null && levelOf(facts) == RewardLevel.woah;
-    var note = chooseNote(a, context);
+    var note = chooseNote(a, context, causes: causes);
     // A woah needs no notes. One that stopped too early is told what is
     // missing where that is known, else only that.
     if (woah && note?.tone == NoteTone.yellow && note?.id != NoteId.letterCase) note = null;
     if (unfinished && !_missing.contains(note?.id)) note = null;
     if (untidy && note?.id == NoteId.different) note = null;
-    return TeacherVerdict._(note, context, untidy: untidy, woah: woah, unfinished: unfinished);
+    FeedbackHelp? help;
+    Remark? remark;
+    if (!a.legible && !untidy && !unfinished && note != null) {
+      (note, help, remark) = _ladder(note, context, remarkOn);
+    }
+    return TeacherVerdict._(note, context, untidy: untidy, woah: woah, unfinished: unfinished, missing: missing, help: help, remark: remark);
+  }
+
+  /// Refusals in a row at which more help comes (`r4-feedback` D5).
+  static const remarkFrom = 3, writeOverAt = 5, letGoAt = 10;
+
+  /// What is said and offered at this refusal, counted in [NoteContext.memory].
+  static (TeacherNote, FeedbackHelp?, Remark?) _ladder(TeacherNote n, NoteContext c, Remark? Function(TeacherNote)? remarkOn) {
+    final row = c.memory?.refusals(c.itemKey) ?? 0;
+    TeacherNote say(NoteId id) => TeacherNote(id, NoteTone.yellow, asked: c.text, word: c.isWord);
+    if (row >= letGoAt) return (say(NoteId.letGo), FeedbackHelp.letGo, null);
+    // Ink that cannot be judged is not a letter that is hard.
+    if (row < remarkFrom || rankOf(n) == 0) return (n, null, null);
+    if (row == writeOverAt) return (say(NoteId.traceOnce), FeedbackHelp.writeOver, null);
+    if (!c.memory!.named(c.itemKey)) return (say(NoteId.cannotTell), FeedbackHelp.writeOver, null);
+    return (n, row > writeOverAt ? FeedbackHelp.writeOver : null, remarkOn?.call(n));
   }
 
   static const _missing = {
@@ -59,6 +92,17 @@ class TeacherVerdict {
   final NoteContext context;
   final bool untidy, woah, unfinished;
 
+  /// What the unfinished writing still lacks (`MissingKeys`).
+  final Set<String> missing;
+  final FeedbackHelp? help;
+  final Remark? remark;
+
+  /// The green words before the sentence; a remark takes their room.
+  FeedbackNote? get lead => switch (note?.lead) {
+    final l? when remark == null => FeedbackNote(leadText(l), FeedbackTone.good),
+    _ => null,
+  };
+
   /// The sentence (null: nothing to say).
   FeedbackNote? get hint {
     final n = note;
@@ -69,7 +113,8 @@ class TeacherVerdict {
       );
     }
     if (untidy) return const FeedbackNote(untidyHint, FeedbackTone.maybe);
-    return unfinished ? const FeedbackNote(unfinishedHint, FeedbackTone.maybe) : null;
+    if (!unfinished) return null;
+    return FeedbackNote(unfinishedText(missing, dots: context.isWord ? null : dotsOf(context.text), arabic: context.script == 'arab'), FeedbackTone.maybe);
   }
 
   /// The marks on the ink and the model of [glyph] placed on it (null: nothing
@@ -78,14 +123,16 @@ class TeacherVerdict {
     final h = a.highlight, t = h.fontTransform;
     final view = InkHighlightView(
       marks: [
-        for (final m in note?.marks ?? const <NoteMark>[])
-          InkMark(
-            m.form,
-            [for (final p in m.points) Offset(p.x, p.y)],
-            tone: untidy ? FeedbackTone.maybe : feedbackToneFor(note!.tone),
-            radius: m.radius,
-            main: m.main,
-          ),
+        for (final n in [if (lead != null) note!.lead!, ?note])
+          for (final m in n.marks)
+            InkMark(
+              m.form,
+              [for (final p in m.points) Offset(p.x, p.y)],
+              tone: untidy ? FeedbackTone.maybe : feedbackToneFor(n.tone),
+              radius: m.radius,
+              main: m.main,
+              strokes: m.strokes,
+            ),
       ],
       model: t == null ? [for (final l in h.model) [for (final p in l) Offset(p.x, p.y)]] : const [],
       modelGlyph: t == null ? null : glyph,
@@ -143,6 +190,9 @@ AttemptFeedbackView toneFeedback({
         else if (level == RewardLevel.pass)
           const FeedbackNote('easy to read', FeedbackTone.good),
     ],
+    lead: teacher?.lead,
+    help: teacher?.help,
+    remark: teacher?.remark,
     paceRatio: paceRatio,
     paceNote: paceRatio == null || slow || paceRatio < 0.8 && !(legible && formed) ? null : paceNoteFor(paceRatio),
     paceTone: paceRatio == null || legible && paceRatio < 0.8 && !formed ? FeedbackTone.good : paceToneFor(paceRatio, legible: legible),

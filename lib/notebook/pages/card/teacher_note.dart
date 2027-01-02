@@ -3,11 +3,14 @@
 /// shrunk to fit a line or cut.
 library;
 
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 import '../../../app/view_models.dart';
 import '../../../notebook_ui/notebook_ui.dart';
 import 'praise_note.dart';
+import 'remark_line.dart';
 
 /// The note that asks for something, if there is one: it needs its room.
 FeedbackNote? _sentenceOf(AttemptFeedbackView fb) {
@@ -20,7 +23,21 @@ FeedbackNote? _sentenceOf(AttemptFeedbackView fb) {
 /// [text] on at most two rules, after [lead] (the praise) when both have room.
 /// The words shrink before they are cut.
 class SentenceOnRules extends StatelessWidget {
-  const SentenceOnRules(this.note, {super.key, this.lead});
+  const SentenceOnRules(this.note, {super.key, this.lead, this.lines = 2});
+
+  final int lines;
+
+  /// The smallest the words get before [lines] of them are too few.
+  static const least = 15.0;
+
+  /// Whether [text] stays easy to read on one rule of [width].
+  static bool fitsOneRule(RuleMetrics m, String text, double width) {
+    final p = TextPainter(text: TextSpan(text: text, style: HandStyles.body(m).copyWith(fontSize: math.max(least, m.smallSize))), textDirection: TextDirection.ltr, maxLines: 1)
+      ..layout(maxWidth: math.max(0, width));
+    final ok = !p.didExceedMaxLines;
+    p.dispose();
+    return ok;
+  }
 
   final FeedbackNote note;
   final TextSpan? lead;
@@ -51,7 +68,7 @@ class SentenceOnRules extends StatelessWidget {
           ],
         );
         bool fits(TextSpan s) {
-          final p = TextPainter(text: s, textDirection: TextDirection.ltr, maxLines: 2)..layout(maxWidth: c.maxWidth);
+          final p = TextPainter(text: s, textDirection: TextDirection.ltr, maxLines: lines)..layout(maxWidth: c.maxWidth);
           final ok = !p.didExceedMaxLines;
           p.dispose();
           return ok;
@@ -72,7 +89,7 @@ class SentenceOnRules extends StatelessWidget {
         return Text.rich(
           best ?? span(sizes.last, withLead: false),
           key: const Key('feedback-note-0'),
-          maxLines: 2,
+          maxLines: lines,
           textScaler: TextScaler.noScaling,
           strutStyle: StrutStyle(fontSize: m.bodySize, height: m.lineSpacing / m.bodySize, forceStrutHeight: true),
         );
@@ -85,6 +102,36 @@ class SentenceOnRules extends StatelessWidget {
 TextSpan _praiseSpan(RuleMetrics m, RewardView r) {
   final t = praiseText(m, r) as Text;
   return TextSpan(text: t.data, style: t.style);
+}
+
+/// The sentence of the check before while the learner rewrites, at half
+/// strength and where it stood: no verdict beside it.
+class KeptNote extends StatelessWidget {
+  const KeptNote(this.fb, {super.key});
+
+  final AttemptFeedbackView fb;
+
+  @override
+  Widget build(BuildContext context) {
+    final m = RulesScope.of(context);
+    return Row(
+      key: const Key('feedback-kept'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(width: m.lineSpacing * 1.4),
+        Expanded(child: Opacity(opacity: 0.5, child: SentenceOnRules(fb.hints.first))),
+      ],
+    );
+  }
+}
+
+/// Whether the remark of [fb] has room under its sentence on a strip of
+/// [width]; otherwise it stands lower on the page.
+bool remarkUnderNote(BuildContext context, AttemptFeedbackView fb, double width) {
+  final r = fb.remark, say = _sentenceOf(fb);
+  if (r == null || say == null) return false;
+  final m = RulesScope.of(context), room = width - m.lineSpacing * 1.4;
+  return SentenceOnRules.fitsOneRule(m, say.text, room) && RemarkLine.shareOn(context, r, room) >= 0.85;
 }
 
 /// The teacher's coloured pens: ✓ / ✗ and the verdict, the pace, at most
@@ -187,7 +234,10 @@ class TeacherNoteStrip extends StatelessWidget {
     // there is room.
     if (_sentenceOf(fb) case final say? when !woah && !fb.compare) {
       final lead = !fb.legible
-          ? null
+          ? switch (fb.lead) {
+              final l? => TextSpan(text: l.text, style: pen(l.tone)),
+              _ => null,
+            }
           : reward?.note != null
           ? _praiseSpan(m, reward!)
           : TextSpan(text: fb.verdictWord, style: pen(fb.verdictTone));
@@ -211,9 +261,20 @@ class TeacherNoteStrip extends StatelessWidget {
         builder: (context, c) => Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            mark(1.1),
+            // Letting go is no verdict.
+            if (fb.help == FeedbackHelp.letGo) SizedBox(width: m.lineSpacing * 1.1) else mark(1.1),
             SizedBox(width: m.lineSpacing * 0.3),
-            Expanded(child: SentenceOnRules(say, lead: lead)),
+            Expanded(
+              child: !remarkUnderNote(context, fb, c.maxWidth)
+                  ? SentenceOnRules(say, lead: lead)
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        SizedBox(height: m.lineSpacing, child: SentenceOnRules(say, lines: 1)),
+                        SizedBox(height: m.lineSpacing, child: RemarkLine(fb.remark!, lines: 1)),
+                      ],
+                    ),
+            ),
             if (fb.legible) rate(c.maxWidth),
           ],
         ),

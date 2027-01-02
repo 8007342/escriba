@@ -42,7 +42,10 @@ class Cause {
 abstract final class CauseLimits {
   /// Below these a deviation is not worth a word: of marks in letter sizes,
   /// of the width as a logarithm, of the place in letter sizes.
-  static const marks = 0.10, width = 0.25, place = 0.15;
+  static const marks = 0.12, width = 0.25, place = 0.15;
+
+  /// Marks further off than this belong to another letter.
+  static const marksMost = 0.55;
 
   /// Copies graded for one attempt, at most.
   static const copies = 8;
@@ -50,11 +53,22 @@ abstract final class CauseLimits {
   /// The search is given up after this: the note is then the plain one.
   static const time = Duration(milliseconds: 150);
 
-  /// Causes that were not right often enough for a script when they were
-  /// measured (`tool/feedback/causes_test.dart`), never named there.
-  static const silentIn = <String, Set<CauseId>>{};
+  /// Where a cause was right in nine of ten cases or more when it was measured
+  /// (`tool/feedback/causes_test.dart`, `r4-feedback` design D11). Everywhere
+  /// else it stays silent, also where it was met too seldom to tell.
+  static const speaksIn = <CauseId, Set<String>>{
+    CauseId.marksHigh: {'arab', 'grek', 'jpan'},
+    CauseId.marksLow: {'arab', 'grek', 'latn'},
+    CauseId.narrow: {'cyrl', 'grek', 'hebr', 'hang'},
+  };
 
-  static bool speaks(String script, CauseId id) => !(silentIn[script]?.contains(id) ?? false);
+  /// Of these it is silent for a letter by itself.
+  static const silentAlone = <CauseId, Set<String>>{
+    CauseId.marksLow: {'arab'},
+  };
+
+  static bool speaks(String script, CauseId id, {bool word = false}) =>
+      (speaksIn[id]?.contains(script) ?? false) && (word || !(silentAlone[id]?.contains(script) ?? false));
 }
 
 /// Grades other ink (canvas coordinates) as the attempt was graded.
@@ -70,7 +84,7 @@ Future<List<Cause>> findCauses(Assessment a, NoteContext c, Regrade grade, {Look
   final out = <Cause>[];
   var copies = 0;
   Future<void> prove(_Suspect s, Assessment of, List<List<P2>> Function(List<List<P2>> repaired) whole, bool Function(Assessment) passes, {String? letter, int? at}) async {
-    if (!all && !CauseLimits.speaks(c.script, s.id) || copies >= CauseLimits.copies) return;
+    if (!all && !CauseLimits.speaks(c.script, s.id, word: c.isWord) || copies >= CauseLimits.copies) return;
     copies++;
     await l.rest();
     final b = await grade(whole(s.repaired));
@@ -130,7 +144,7 @@ List<_Suspect> _suspects(Assessment a, List<List<P2>> ink, {required bool word})
   // A wrong number of marks is a fault of its own.
   if (d.dots == null || d.dots!.fault == DotFault.misplaced) {
     for (final m in d.marks) {
-      if (m.off.y.abs() < CauseLimits.marks || m.strokes.isEmpty) continue;
+      if (m.off.y.abs() < CauseLimits.marks || m.off.y.abs() > CauseLimits.marksMost || m.strokes.isEmpty) continue;
       final by = m.home - m.at;
       List<P2> back(List<P2> s) => [for (final p in s) P2(p.x, p.y + by.y)];
       out.add((

@@ -139,8 +139,9 @@ const noteTexts = <String, String>{
   // Checked before it looked finished, where what is missing is known.
   'unfinished.dots': 'It looks unfinished. Add the dots.',
   'unfinished.dots.one': 'It looks unfinished. Add the dot.',
+  'unfinished.mark': 'It looks unfinished. The small mark is still to come.',
+  'unfinished.strokes': 'It looks unfinished. A stroke is still to come.',
   'unfinished.headline': 'It looks unfinished. Add the line on top.',
-  'unfinished.strokes': 'It looks unfinished. One stroke is still to come.',
   // Before a red sentence: what is right now, at most 30 characters.
   'lead': 'That part is right now.',
   'lead.letter': 'The {letter} is clear now.',
@@ -189,9 +190,10 @@ const noteTexts = <String, String>{
 /// What is missing in writing that was checked before it looked finished
 /// ([missing]: keys of `MissingKeys`, [dots]: how many the letter has, null: a
 /// word, or not known).
-String unfinishedText(Set<String> missing, {int? dots}) {
-  if (missing.contains('dots')) return noteTexts[dots == 1 ? 'unfinished.dots.one' : 'unfinished.dots']!;
+String unfinishedText(Set<String> missing, {int? dots, bool arabic = true}) {
+  if (missing.contains('dots')) return noteTexts[!arabic ? 'unfinished.mark' : dots == 1 ? 'unfinished.dots.one' : 'unfinished.dots']!;
   if (missing.contains('headline')) return noteTexts['unfinished.headline']!;
+  if (missing.contains('strokes')) return noteTexts['unfinished.strokes']!;
   return unfinishedHint;
 }
 

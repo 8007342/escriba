@@ -1,12 +1,12 @@
 -- Counts the rows of causes_test.dart:
---   lua tool/feedback/causes.lua rows1.tsv rows2.tsv ... [limit=marksHigh:0.15 ...]
+--   lua tool/feedback/causes.lua rows1.tsv rows2.tsv ... [limit=marksHigh:0.15 most=marksHigh:0.5 ...]
 -- For each script and cause: how often it was named, how often rightly, on
 -- how much right ink, and what else had been planted when it was wrong. Only
 -- the cause that helped most counts as named.
-local limit, files = {}, {}
+local limit, most, files = {}, {}, {}
 for _, a in ipairs(arg) do
-  local id, by = a:match("^limit=(%w+):([%d.]+)$")
-  if id then limit[id] = tonumber(by) else files[#files + 1] = a end
+  local which, id, by = a:match("^(%a+)=(%w+):([%d.]+)$")
+  if id then (which == "most" and most or limit)[id] = tonumber(by) else files[#files + 1] = a end
 end
 local function split(s, sep)
   local t = {}
@@ -34,7 +34,9 @@ for _, f in ipairs(files) do
     if legible ~= "true" and r[11] ~= "true" then
       add(at(notes, key, kind), note)
       for id, by in said:gmatch("(%w+):(%-?[%d.]+):") do
-        if math.abs(tonumber(by)) >= (limit[id] or 0) then
+        -- Of two faults at once only the first has its sign written down.
+        local unclear = kind == "marks moved + width" and (id == "narrow" or id == "wide") or kind == "marks moved + lean" and id:sub(1, 5) == "leans"
+        if not unclear and math.abs(tonumber(by)) >= (limit[id] or 0) and math.abs(tonumber(by)) <= (most[id] or 9) then
           local t = at(tally, key, id)
           local w = want[id]
           local ok = kind:sub(1, #w[1]) == w[1] and sign == w[2] or kind == "word moved" and id:sub(1, 3) == "too" and sign == w[2]

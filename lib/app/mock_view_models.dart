@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
+import '../bench/bench_file.dart' show BenchRecord;
+import 'remarks.dart' show Remark;
 import 'section.dart' show PracticeLeaf;
 import 'view_models.dart';
 
@@ -129,6 +131,24 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
 
   @override
   InkController inkFor(PracticeSlot slot) => _ink.putIfAbsent(slot, InkController.new);
+
+  @override
+  AttemptFeedbackView? get keptFeedback => null;
+
+  @override
+  Remark? get remark => null;
+
+  @override
+  void writeOver() {}
+
+  @override
+  bool get canDispute => false;
+
+  @override
+  bool get disputed => false;
+
+  @override
+  void dispute() {}
 
   @override
   bool get cwcCovered => false;
@@ -719,6 +739,18 @@ class MockProgress extends ChangeNotifier implements ProgressViewModel {
 }
 
 class MockSettings extends ChangeNotifier implements SettingsViewModel {
+  @override
+  List<BenchRecord> disputes = [];
+
+  @override
+  void removeDispute(BenchRecord r) {
+    disputes = [for (final x in disputes) if (!identical(x, r)) x];
+    notifyListeners();
+  }
+
+  @override
+  Future<bool> saveDisputes() async => true;
+
   final Map<String, Object?> _settings = {};
 
   @override

@@ -21,6 +21,7 @@ class ErrorHighlightPainter extends CustomPainter {
     required this.unit,
     required this.baselineY,
     this.showModel = true,
+    this.faint = false,
     this.modelFont,
     this.direction = TextDirection.ltr,
   });
@@ -32,6 +33,9 @@ class ErrorHighlightPainter extends CustomPainter {
   final double unit;
   final double baselineY;
   final bool showModel;
+
+  /// Of the check before, while the learner rewrites: at half strength.
+  final bool faint;
   final String? modelFont;
   final TextDirection direction;
 
@@ -53,7 +57,7 @@ class ErrorHighlightPainter extends CustomPainter {
     }
   }
 
-  static double _strength(InkMark m) => m.main ? 1 : 0.5;
+  double _strength(InkMark m) => (m.main ? 1 : 0.5) * (faint ? 0.5 : 1);
 
   void _swash(Canvas canvas, InkMark m, double width) => _polylines(
     canvas,
@@ -241,6 +245,7 @@ class ErrorHighlightPainter extends CustomPainter {
       old.unit != unit ||
       old.baselineY != baselineY ||
       old.showModel != showModel ||
+      old.faint != faint ||
       old.modelFont != modelFont ||
       old.direction != direction;
 }

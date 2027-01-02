@@ -22,6 +22,7 @@ import 'card/look_alikes.dart';
 import 'card/rail.dart';
 import 'card/slot_layers.dart';
 import 'card/spot.dart';
+import 'card/remark_line.dart';
 import 'card/teacher_note.dart';
 import 'card/word_art.dart';
 import 'common.dart';
@@ -652,7 +653,7 @@ class _WritingPageState extends State<_WritingPage> {
     final k = card.known, t = card.target;
     final pen = vm.quickSettings.pen;
     final left = pen.leftHanded;
-    final fb = vm.feedback;
+    final fb = vm.feedback, kept = vm.keptFeedback;
     final rtl = t.direction == TextDirection.rtl;
     if (!identical(_modelFor, fb)) {
       _modelFor = fb;
@@ -736,13 +737,16 @@ class _WritingPageState extends State<_WritingPage> {
                 layout.notes,
                 IgnorePointer(
                   child: AnimatedOpacity(
-                    opacity: fb == null ? 1 : 0,
+                    opacity: fb == null && kept == null ? 1 : 0,
                     duration: Duration(milliseconds: fb == null || reduceMotion(context) ? 0 : 100),
-                    child: AskLine(card: card, mirrored: left),
+                    child: AskLine(card: card, remark: vm.remark, mirrored: left),
                   ),
                 ),
               ),
-              if (fb != null) at(layout.notes, TeacherNoteStrip(fb: fb, vm: vm, portrait: widget.portrait)),
+              if (fb != null)
+                at(layout.notes, TeacherNoteStrip(fb: fb, vm: vm, portrait: widget.portrait))
+              else if (kept != null)
+                at(layout.notes, IgnorePointer(child: KeptNote(kept))),
               if (known != null) ...[
                 at(layout.knownLabel!, FitLine('first ${k.glyph}, as you know it', direction: TextDirection.ltr, style: HandStyles.small(m))),
                 at(
@@ -774,7 +778,10 @@ class _WritingPageState extends State<_WritingPage> {
                 ),
               ),
               if ((layout.drawing, wordArtFor(card)) case (final room?, final art?)) at(room, WordArt(art)),
-              at(layout.lift, LiftHint(key: const Key('lift-hint'), card: card)),
+              if (fb?.remark case final r? when !remarkUnderNote(context, fb!, layout.notes.width))
+                at(layout.lift, IgnorePointer(child: RemarkLine(r)))
+              else
+                at(layout.lift, LiftHint(key: const Key('lift-hint'), card: card)),
               at(
                 layout.rail,
                 CardRail(
@@ -819,7 +826,7 @@ class _WritingPageState extends State<_WritingPage> {
                   vm: vm,
                   nibWidth: t.nibWidth,
                   nibAngle: t.nibAngle,
-                  mark: fb,
+                  mark: fb ?? kept,
                   showModel: showModel,
                   strokeHint: vm.strokeHint?.glyph == t.glyph ? vm.strokeHint : null,
                   pen: pen,
@@ -847,6 +854,22 @@ class _WritingPageState extends State<_WritingPage> {
       child: ScribbleButton(small: true, key: Key(id), label: label, arrow: false, color: NotebookPalette.pencil, onPressed: onPressed),
     );
     final ways = [
+      if (vm.disputed)
+        // Said here, where it was tapped.
+        Padding(
+          padding: EdgeInsets.only(right: m.lineSpacing * 0.3),
+          child: Text('kept, only on this device: see My data', key: const Key('practice-disputed'), style: HandStyles.small(m, color: NotebookPalette.pencil)),
+        )
+      else if (vm.canDispute)
+        button('practice-dispute', 'but I wrote it right!', vm.dispute),
+      if (vm.feedback?.help case final help?)
+        Padding(
+          padding: EdgeInsets.only(right: m.lineSpacing * 0.5),
+          child: switch (help) {
+            FeedbackHelp.writeOver => ScribbleButton(small: true, key: const Key('practice-write-over'), label: 'write over the model', onPressed: vm.writeOver),
+            FeedbackHelp.letGo => ScribbleButton(small: true, key: const Key('practice-let-go'), label: 'on to the next', onPressed: vm.next),
+          },
+        ),
       if (card.isReading) ...[
         if (vm.feedback == null) button('practice-cannot-read', "I can't read it", vm.cannotRead),
       ] else if (vm.canSkip) ...[
@@ -1107,6 +1130,7 @@ class PracticeSlotView extends StatelessWidget {
                   unit: frame.unit,
                   baselineY: frame.baselineY,
                   showModel: showModel,
+                  faint: mark!.kept,
                   modelFont: font,
                   direction: direction,
                 ),
@@ -1123,7 +1147,7 @@ class PracticeSlotView extends StatelessWidget {
             ),
           ),
         ...layers(layersOverInk),
-        if (mark case final fb?)
+        if (mark case final fb? when !fb.kept && fb.help != FeedbackHelp.letGo)
           Positioned(
             left: amongText
                 ? (pen.leftHanded ? box.right - markSide * 0.9 : box.left - markSide * 0.1)

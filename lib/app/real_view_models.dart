@@ -6,6 +6,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
+import '../bench/bench_file.dart' show BenchRecord;
 import '../axolotl/first_launch.dart' show FirstLaunch;
 import '../audio/audio.dart' show letterSoundCue;
 import '../content/catalog.dart';
@@ -13,6 +14,7 @@ import '../content/language.dart';
 import '../content/model.dart' as content;
 import '../learning/learning.dart' as learning;
 import 'adapters.dart' show worldWords;
+import 'platform/save_text.dart';
 import 'practice_controller.dart';
 import 'rewards.dart';
 import 'script_info.dart';
@@ -628,7 +630,29 @@ const webVoiceAttributions = <Attribution>[
 ];
 
 class RealSettings extends _ServicesVm implements SettingsViewModel {
-  RealSettings(super.s);
+  RealSettings(super.s) {
+    s.disputes.addListener(notifyListeners);
+    unawaited(s.disputes.load());
+  }
+
+  @override
+  void dispose() {
+    s.disputes.removeListener(notifyListeners);
+    super.dispose();
+  }
+
+  @override
+  List<BenchRecord> get disputes => s.disputes.records;
+
+  @override
+  void removeDispute(BenchRecord r) => unawaited(s.disputes.remove(r));
+
+  @override
+  Future<bool> saveDisputes() {
+    final now = s.clock();
+    String two(int n) => '$n'.padLeft(2, '0');
+    return saveText('escriba-pen-mine-${now.year}-${two(now.month)}-${two(now.day)}.json', s.disputes.encode(describeDevice()));
+  }
 
   @override
   Object? setting(String key) => s.profile.settings[key];
