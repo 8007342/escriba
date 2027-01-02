@@ -52,6 +52,29 @@ void main() {
     }
   });
 
+  test('no word that is harmless in one country and rude in another', () {
+    // Spanish: coger, concha alone, capullo, ... French: chatte, gosse.
+    final es = RegExp(r'(?<![\p{L}])(cog(er|e|es|en|emos|ido|ida|ió|í)|coj(o|a|as|an)|conchas?(?! de mar)|capullos?|pollas?|pijas?|cajetas?|pinches?|culos?|mierda|coños?|vergas?)(?![\p{L}])', unicode: true, caseSensitive: false);
+    final fr = RegExp(r'(?<![\p{L}])(chattes?|gosses?|merde|foufounes?)(?![\p{L}])', unicode: true, caseSensitive: false);
+    for (final m in all) {
+      expect(es.stringMatch(m.es), isNull, reason: m.at);
+      expect(fr.stringMatch(m.fr), isNull, reason: m.at);
+    }
+    for (final f in Directory('assets/scribbles').listSync().whereType<File>()) {
+      final name = f.uri.pathSegments.last;
+      final own = name.startsWith('es.');
+      // Each file as its lines: a sentence with all that explains it. Korean
+      // romanized ("pija", pizza) is no Spanish.
+      if (!name.endsWith('.json') || name == 'ko.json') continue;
+      for (final line in f.readAsLinesSync()) {
+        if (own || name.endsWith('.es.json') || name.split('.').length == 2) {
+          expect(es.stringMatch(line), isNull, reason: '$name: $line');
+        }
+        if (!name.startsWith('es.en')) expect(fr.stringMatch(line), isNull, reason: '$name: $line');
+      }
+    }
+  });
+
   test('a note keeps to one pair of brackets behind the word', () {
     for (final m in all) {
       for (final s in [m.en, m.es, m.fr]) {
