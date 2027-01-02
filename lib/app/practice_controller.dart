@@ -116,7 +116,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   bool _hintRevealed = false;
 
   @override
-  final HintSequence hint = HintSequence();
+  final HintSequence hint = HintSequence(
+    // Time to look at the whole model before its strokes come (`r4-ink` D3).
+    config: const learning.HintTimingConfig(fullBase: 2.5, fullBaseNew: 2, fullMax: 8),
+  );
 
   late final Rewards _rewards = Rewards(s);
   RewardView? _reward;

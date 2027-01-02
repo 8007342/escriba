@@ -19,4 +19,4 @@ The owner's requests 45, 54, 55 and 56 of `plan/notebook-round-four.md`, found o
 
 ## Impact
 
-`lib/ink/scribble_erase.dart`, `ink_controller.dart`; `lib/notebook/pages/card/` (`erased_ink`, `wipe_layer`, `breath_layer`, `bling_layer`), `practice_page.dart`, `stroke_demo.dart`; `lib/app/hint_sequence.dart`, `demo_loader.dart`, `word_strokes.dart`, `script_info.dart`; `lib/learning/hint_timing.dart` (three numbers); `lib/scribbles/hint_flow.dart`, `hint_layer.dart`, `scribble_controller.dart`; `tool/refs/`, `assets/refs/arab`, new `assets/refs/kanji_words`.
+`lib/ink/scribble_erase.dart`, `ink_controller.dart`; `lib/notebook/pages/card/` (`erased_ink`, `wipe_layer`, `breath_layer`, `bling_layer`), `practice_page.dart`, `stroke_demo.dart`; `lib/app/hint_sequence.dart`, `demo_loader.dart`, `word_strokes.dart`, `script_info.dart`; `lib/scribbles/hint_flow.dart`, `hint_layer.dart`, `scribble_controller.dart`; `tool/refs/`, `assets/refs/arab`, new `assets/refs/kanji_words`.

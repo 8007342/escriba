@@ -146,9 +146,10 @@ class HintFlow extends ChangeNotifier {
   /// What comes next if nobody touches the page, and after how long.
   (Duration, VoidCallback)? get _next {
     final p = prefs();
-    // The model is there: the learner asked for it, or it has come last.
+    // The model is there: the learner asked for it, or it has come last. Its
+    // strokes never come over writing by themselves.
     if (box.step == HintStep.fadeIn || box.step == HintStep.full) {
-      if (box.canTap && p.upTo(HintProgress.strokes)) return (_strokes, box.tap);
+      if (box.strokesByThemselves && box.canTap && p.upTo(HintProgress.strokes)) return (_strokes, box.tap);
     }
     if (_notes == ScribbleHints.off) {
       return p.upTo(HintProgress.glimpse) ? (_calm, () => _show(ScribbleHints.low)) : null;

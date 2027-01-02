@@ -25,13 +25,17 @@ enum HintIcon { closedEye, openEye, pencil }
 /// asks for frames only while [moving]. It stands still until a layer is
 /// there ([attach]), so a page nobody sees leaves no timer behind.
 ///
+/// The strokes come by themselves only before the learner writes: after the
+/// first [penDown] only [tap] brings them, until [start] or [restart].
+///
 /// Who owns the ink calls [start], [penDown], [penRest], [finish] and
 /// [restart]; the rail's third icon calls [tap].
 class HintSequence extends ChangeNotifier {
   HintSequence({this.config = const HintTimingConfig(), this.strokesYield = false});
 
-  /// The strokes go as soon as the pen comes down, all of them, and a rest of
-  /// the pen brings them back. Otherwise they stay and are wiped around it.
+  /// The strokes go as soon as the pen comes down, all of them. Otherwise
+  /// they go only while they are still being played; once played they stay
+  /// and are wiped around it.
   final bool strokesYield;
 
   final HintTimingConfig config;
@@ -48,6 +52,9 @@ class HintSequence extends ChangeNotifier {
 
   final _model = _Ramp(), _sweep = _Ramp(), _red = _Ramp();
   bool _strokes = false, _ready = false, _strokesDue = false;
+
+  /// The strokes were drawn to their end; the learner wrote since the start.
+  bool _played = false, _penned = false;
   int _run = 0;
 
   /// The wait or fade under way, and the pen's rest.
@@ -90,6 +97,12 @@ class HintSequence extends ChangeNotifier {
 
   /// The red strokes are shown.
   bool get strokes => _strokes;
+
+  /// Whether the strokes may still come without being asked for.
+  bool get strokesByThemselves => !_penned;
+
+  /// The layer that plays the strokes has drawn the last one.
+  void strokesPlayed() => _played = true;
 
   /// Counts the times the strokes were played: each play starts afresh.
   int get strokesRun => _run;
@@ -238,8 +251,9 @@ class HintSequence extends ChangeNotifier {
       case HintStep.strokes:
         _reach(HintStep.strokes);
     }
-    _writing = true;
-    final yields = strokesYield && _strokes;
+    _writing = _penned = true;
+    _strokesDue = false;
+    final yields = _strokes && (strokesYield || !_played);
     if (yields) {
       _strokes = false;
       _step = HintStep.full;
@@ -258,8 +272,7 @@ class HintSequence extends ChangeNotifier {
       HintStep.blank => _prefs.upTo(reduceMotion ? HintProgress.letter : HintProgress.glimpse),
       HintStep.flash || HintStep.blankAgain => _prefs.upTo(HintProgress.letter),
       HintStep.fadeIn => true,
-      HintStep.full => _ready && _prefs.upTo(HintProgress.strokes),
-      HintStep.strokes => false,
+      HintStep.full || HintStep.strokes => false,
     };
   }
 
@@ -335,12 +348,13 @@ class HintSequence extends ChangeNotifier {
       case HintStep.full:
         _model.set(1);
         _sweep.set(1);
-        if (waits && _prefs.upTo(HintProgress.strokes)) _after(_paced(_waits.full), _wantStrokes);
+        if (waits && !_penned && _prefs.upTo(HintProgress.strokes)) _after(_paced(_waits.full), _wantStrokes);
       case HintStep.strokes:
         _model.set(1);
         _sweep.set(1);
         _red.set(1);
         _strokes = true;
+        _played = false;
         _run++;
     }
     if (!_writing) _keepPromise();
@@ -422,15 +436,12 @@ class HintSequence extends ChangeNotifier {
           _blankOver();
         case HintStep.blankAgain:
           if (_prefs.upTo(HintProgress.letter)) _enter(HintStep.fadeIn);
-        case HintStep.full:
-          _racing = false;
-          if (_prefs.upTo(HintProgress.strokes)) _wantStrokes();
-        case HintStep.fadeIn:
+        case HintStep.fadeIn || HintStep.full:
           _racing = false;
         case HintStep.flash || HintStep.strokes:
           break;
       }
-      // Nothing is on its way after all (no stroke data).
+      // Nothing more is on its way: the model came meanwhile.
       if (_timer == null) _keepPromise();
       notifyListeners();
     });
@@ -455,10 +466,11 @@ class HintSequence extends ChangeNotifier {
     _sweep.set(_sweep.value);
   }
 
-  /// Back on screen: the step it was in begins again.
+  /// Back on screen: the step it was in begins again, but no strokes are
+  /// played over writing.
   void _resume() {
     if (!_running || _finished) return;
-    _enter(_step);
+    _enter(_penned && _step == HintStep.strokes ? HintStep.full : _step);
     if (_resting) _armRest();
   }
 
@@ -473,7 +485,7 @@ class HintSequence extends ChangeNotifier {
   }
 
   /// The learner writes on after the check: the grey model is back where it
-  /// was, the strokes only when asked for or after a rest.
+  /// was, the strokes only when asked for.
   void _reopen() {
     _stopWaiting();
     _gone?.complete();
@@ -501,7 +513,7 @@ class HintSequence extends ChangeNotifier {
     _endRest();
     _gone?.complete();
     _gone = null;
-    _finished = _writing = _racing = _strokes = _strokesDue = _glimpsed = _promised = false;
+    _finished = _writing = _penned = _racing = _strokes = _strokesDue = _glimpsed = _promised = false;
     _model.set(0);
     _sweep.set(0);
     _red.set(0);

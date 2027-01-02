@@ -153,7 +153,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
   @override
   final HintSequence hint = HintSequence(
     // Longer on the whole model than a card stands before the strokes come.
-    config: const HintTimingConfig(fullBase: 2.4, fullBaseNew: 1.6, fullMax: 8),
+    config: const HintTimingConfig(fullBase: 4.5, fullBaseNew: 3.5, fullMax: 10),
     strokesYield: true,
   );
 
