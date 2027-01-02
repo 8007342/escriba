@@ -206,7 +206,7 @@ What the harness cannot show is said in the research (7): almost all of it is si
 
 Measured on the result of `r4-marks`. Tuned on the simulated hands of seeds 1 to 9 and, for Arabic, Hebrew, Cyrillic, Japanese and Latin, 13 to 21; tested on hands never looked at before. The first test (seeds 10 to 12) had too few firings to judge by, so it was made longer (22 to 30) before anything was decided, and both are counted together. Tool: `tool/feedback/causes.sh` and `causes.lua`.
 
-**What is refused now.** With dots and marks read apart from their letter, dots out of their place seldom refuse a letter: 62 of about 1500 Arabic letters in the test, all 62 told only "not right yet" before. In Arabic words it is still common (942 refused): 622 were told "not right yet", 245 that the dots were misplaced, 65 that dots were missing although they were there.
+**What is refused now.** With dots and marks read apart from their letter, dots out of their place seldom refuse a letter: 62 of 1440 Arabic letters in the test, all 62 told only "not right yet" before. In Arabic words it is still common (942 of 2320 refused): 622 were told "not right yet", 245 that the dots were misplaced, 65 that dots were missing although they were there.
 
 | Note | Script | Right when it fires, tuning | Test on unseen hands | Shown |
 |---|---|---|---|---|
@@ -241,13 +241,13 @@ On right ink a note that is shown fired in at most 1 of 360 attempts. Hebrew poi
 - The place shown for the marks was within 0.12 of the letter of where they had been in 98 % of Arabic words and letters and 95 % of Greek, but only 86 % of the Latin letters. There it can be a little beside the best place; the letter passes with its mark put there, because that is how the cause was proven.
 - The search runs before the verdict is shown, not after it: at most 150 ms, given up when the pen comes down. So the sentence changes once for each check and not twice. On this computer it took 1 to 11 ms in the middle and 24 to 36 ms in 95 of 100 cases. The iPad is not measured.
 - It also runs on writing that looks unfinished. Dots far from their letter were counted as not there, and the learner was told to add dots that were on the page.
-- A proven cause is named although another fault of an earlier rank stands beside it. It is all that keeps the letter from passing, so the other one is not what refuses it. By the letter of D3 the earlier rank was named in 99 of 100 cases in Japanese and always in Devanagari and Chinese, but seldom in Cyrillic, Hebrew, Greek and Korean (a line too many beside a letter that is too narrow). The bar of task 8 is not met as it was written, on purpose.
+- A proven cause is named although another fault of an earlier rank stands beside it. It is all that keeps the letter from passing, so the other one is not what refuses it. By the letter of D3 the earlier rank was named in 99 of 100 cases in Japanese and always in Devanagari and Chinese, but in well under nine of ten cases in Arabic, Cyrillic, Hebrew, Greek and Korean (a line too many beside a letter that is too narrow). The bar of task 8 is not met as it was written, on purpose.
 - The green line: of 78 times it was shown, it named what had been put right 78 times, and it was never shown in 991 trials where nothing had been put right. It is rare outside Japanese, Korean and Chinese.
-- A whole word too high or too low is left out: an Arabic word moved by 0.3 of its height is hardly ever refused, so there is nothing to explain.
+- A whole word too high or too low is left out: a word moved by 0.3 of its height is hardly ever refused (4 of 360 in Arabic, at most 14 of 360 elsewhere), so there is nothing to explain.
 - Unfinished writing counts as a refusal when the learner asked for the check or what it lacks is known. Else somebody who always forgets the same dot never gets more help.
 - The model is offered at the fifth refusal and never forced, as the owner decided. Help and letting go are written in amber, without a cross beside the letting go.
 - A remark for a first meeting comes only where the model is shown, and at least two cards after the last one. After a refusal it stays for as long as the card does.
-- The texts for the accent of й, when it is missing altogether: the note is still silent ("not right yet"), because the look-alike и is not read surely enough. Worth a look another time.
+- й without its hat is still told only "not right yet": its look-alike и is not read surely enough to be named. Worth a look another time.
 
 **Not done:** task 17 and the iPad parts of tasks 7 and 13 need real ink and the iPad. Everything above is from simulated hands. Task 18 was left out.
 
