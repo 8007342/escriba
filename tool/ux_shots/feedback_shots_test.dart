@@ -108,6 +108,7 @@ void main() {
     Map<int, Spoil> spoil = const {},
     Spoil? all,
     bool thenRight = false,
+    String? written,
     int seed = 3,
     bool scribble = false,
   }) {
@@ -144,7 +145,7 @@ void main() {
           }
         }
 
-        await attempt(await hand(tester, b, text, seed, spoil, all));
+        await attempt(await hand(tester, b, written ?? text, seed, spoil, all));
         if (thenRight) {
           p.resetInk();
           await tester.pump(const Duration(milliseconds: 600));
@@ -173,6 +174,11 @@ void main() {
   shot('word-red', 'cyrl', 'медведь', spoil: {3: last, 6: last});
   shot('word-yellow', 'hans', '大学生', all: (i, b) => [i[0], i[1], i[2].reversed.toList(), ...i.skip(3)]);
   shot('word-green', 'cyrl', 'медведь', spoil: {3: last, 6: last}, thenRight: true);
+  if (extra != null) {
+    shot('case-big', 'latn-en', 'green', written: 'Green');
+    shot('case-all', 'latn-en', 'green', written: 'GREEN');
+    shot('case-letter', 'latn-en', 'g', written: 'G');
+  }
   shot('arabic-red', 'arab', 'بيت', all: last);
   shot('arabic-yellow', 'arab', 'بيت', all: small);
   shot('arabic-green', 'arab', 'بيت', all: last, thenRight: true);

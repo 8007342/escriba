@@ -12,6 +12,7 @@ import 'geometry/geometry.dart';
 import 'latin_judge.dart';
 import 'latin_marks.dart';
 import 'latin_word_config.dart';
+import 'letter_case.dart';
 import 'letter_net.dart';
 
 enum WordAnswer { right, wrong, unsure }
@@ -36,7 +37,7 @@ class LetterReading {
 }
 
 class WordVerdict {
-  const WordVerdict(this.answer, this.letters, {this.nearest, this.cost = 0, this.worst = 0, this.margin = 0});
+  const WordVerdict(this.answer, this.letters, {this.nearest, this.cost = 0, this.worst = 0, this.margin = 0, this.otherCase = const [], this.read});
 
   final WordAnswer answer;
 
@@ -49,6 +50,14 @@ class WordVerdict {
   /// The mean and the largest cost of a letter, and how much more the word
   /// costs than [nearest] (negative: less).
   final double cost, worst, margin;
+
+  /// The letters that surely were written big where a small one was asked, or
+  /// the other way round (`r4-capitals`).
+  final List<int> otherCase;
+
+  /// The word with its letters big and small as they were read (null: as
+  /// asked).
+  final String? read;
 }
 
 /// Letters prepared for quick comparison.
@@ -178,6 +187,12 @@ class LatinWordJudge {
   });
   final Map<String, ({int body, LatinMark? mark, bool dotted, String place})?> _forms = {};
 
+  List<int> _seen(List<String> letters) => {
+    for (final l in letters) ...[_letters.names[_formOf(l)!.body], if (l == 'i') l],
+    LetterNet.marked,
+    LetterNet.junk,
+  }.map(net.names.indexOf).toList();
+
   static ({String base, LatinMark mark})? _markedCapital(String letter) {
     final m = markedLetter(letter.toLowerCase());
     return m == null || letter == letter.toLowerCase() ? null : (base: m.base.toUpperCase(), mark: m.mark);
@@ -186,29 +201,24 @@ class LatinWordJudge {
   /// Judges [strokes] (y down) as [word], among the letters of [alphabet].
   /// Null: no ink, or a letter nobody wrote for us.
   WordVerdict? judge(List<List<P2>> strokes, String word, {Iterable<String> alphabet = WordConfig.plain}) {
-    final asked = lettersIn(word);
-    if (asked.isEmpty || !knows(word)) return null;
-    final others = {...asked, for (final l in alphabet) if (_formOf(l) != null) l}.toList();
     final ink = [for (final s in strokes) if (s.isNotEmpty) s];
-    if (ink.isEmpty) return null;
-    final first = _Reading(this, ink, asked, others, cut: false);
-    var v = first.verdict();
-    if (v != null && v.answer == WordAnswer.right) return v;
-    final second = _Reading(this, ink, asked, others, cut: true);
-    if (second.pieces.length > first.pieces.length) {
-      final w = second.verdict();
-      if (w != null && (v == null || w.answer == WordAnswer.right || w.cost < v.cost)) v = w;
+    WordVerdict? best;
+    for (final w in _ways(ink, word, alphabet)) {
+      final first = _Reading(this, ink, w, cut: false);
+      var v = first.verdict();
+      if (v?.answer != WordAnswer.right) {
+        final second = _Reading(this, ink, w, cut: true);
+        if (second.pieces.length > first.pieces.length) v = _better(v, second.verdict(), by: 0);
+      }
+      best = _better(best, v, by: WordConfig.caseCost);
+      if (best?.answer == WordAnswer.right) return best;
     }
-    return v ?? WordVerdict(WordAnswer.wrong, [for (final l in asked) LetterReading(l, const [], right: false, closeness: 0)], cost: double.infinity);
+    return best ?? _none(ink, word);
   }
 
   /// [judge] in pieces, with [rest] between them.
   Future<WordVerdict?> judgeInPieces(List<List<P2>> strokes, String word, Future<void> Function() rest, {Iterable<String> alphabet = WordConfig.plain}) async {
-    final asked = lettersIn(word);
-    if (asked.isEmpty || !knows(word)) return null;
-    final others = {...asked, for (final l in alphabet) if (_formOf(l) != null) l}.toList();
     final ink = [for (final s in strokes) if (s.isNotEmpty) s];
-    if (ink.isEmpty) return null;
     Future<WordVerdict?> read(_Reading r) async {
       await r.prepare(rest);
       final v = r.verdict();
@@ -216,21 +226,60 @@ class LatinWordJudge {
       return v;
     }
 
-    final first = _Reading(this, ink, asked, others, cut: false);
-    var v = await read(first);
-    if (v != null && v.answer == WordAnswer.right) return v;
-    final second = _Reading(this, ink, asked, others, cut: true);
-    if (second.pieces.length > first.pieces.length) {
-      final w = await read(second);
-      if (w != null && (v == null || w.answer == WordAnswer.right || w.cost < v.cost)) v = w;
+    WordVerdict? best;
+    for (final w in _ways(ink, word, alphabet)) {
+      final first = _Reading(this, ink, w, cut: false);
+      var v = await read(first);
+      if (v?.answer != WordAnswer.right) {
+        final second = _Reading(this, ink, w, cut: true);
+        if (second.pieces.length > first.pieces.length) v = _better(v, await read(second), by: 0);
+      }
+      best = _better(best, v, by: WordConfig.caseCost);
+      if (best?.answer == WordAnswer.right) return best;
     }
-    return v ?? WordVerdict(WordAnswer.wrong, [for (final l in asked) LetterReading(l, const [], right: false, closeness: 0)], cost: double.infinity);
+    return best ?? _none(ink, word);
   }
+
+  /// The verdict that stands: [b] when it is right, or nearer to the ink by
+  /// more than [by] a letter.
+  static WordVerdict? _better(WordVerdict? a, WordVerdict? b, {required double by}) =>
+      b != null && (a == null || b.answer == WordAnswer.right || b.cost < a.cost - by) ? b : a;
+
+  WordVerdict? _none(List<List<P2>> ink, String word) => ink.isEmpty || word.trim().isEmpty || !knows(word)
+      ? null
+      : WordVerdict(WordAnswer.wrong, [for (final l in lettersIn(word)) LetterReading(l, const [], right: false, closeness: 0)], cost: double.infinity);
+
+  /// As it is asked; then with every letter big or small; then all big.
+  Iterable<_Way> _ways(List<List<P2>> ink, String word, Iterable<String> alphabet) sync* {
+    final asked = lettersIn(word);
+    if (ink.isEmpty || asked.isEmpty || !knows(word)) return;
+    String? turned(String l) => switch (turnedCase(l)) {
+      final o? when _formOf(o) != null => o,
+      _ => null,
+    };
+    final others = [for (final l in alphabet) if (_formOf(l) != null) l];
+    yield _Way(asked, asked, const [], {...asked, ...others}.toList());
+    final either = [for (final l in asked) turned(l)];
+    if (either.every((l) => l == null)) return;
+    yield _Way(asked, asked, either, {...asked, ...either.nonNulls, ...others, ...others.map(turned).nonNulls}.toList());
+    String big(String l) => isBig(l) ? l : turned(l) ?? l;
+    final all = [for (final l in asked) big(l)];
+    if (all.length > 1) yield _Way(asked, all, const [], {...all, ...others.map(big)}.toList());
+  }
+}
+
+/// How a word is read: the letters as they are [spelt], as they are looked for
+/// ([asked]), and each in its other case where that will do too ([either]);
+/// [others]: what may stand in their place.
+class _Way {
+  const _Way(this.spelt, this.asked, this.either, this.others);
+  final List<String> spelt, asked, others;
+  final List<String?> either;
 }
 
 /// One reading of one ink.
 class _Reading {
-  _Reading(this.judge, List<List<P2>> ink, this.asked, this.others, {required bool cut}) {
+  _Reading(this.judge, List<List<P2>> ink, this.way, {required bool cut}) {
     final heights = [for (final s in ink) Bounds.of(s)!.height]..sort();
     // About as tall as an x: most strokes are.
     size = math.max(heights[heights.length ~/ 2], heights.last * 0.35);
@@ -254,8 +303,8 @@ class _Reading {
       for (var j = i + 1; j <= math.min(pieces.length, i + _most); j++) {
         final g = group(i, j);
         if (g == null) continue;
-        for (final l in asked.toSet()) {
-          cost(g, l, null);
+        for (var i = 0; i < asked.length; i++) {
+          _own(g, i, null);
         }
         await rest();
       }
@@ -263,18 +312,115 @@ class _Reading {
   }
 
   final LatinWordJudge judge;
-  final List<String> asked, others;
+  final _Way way;
+  List<String> get asked => way.asked;
+  List<String> get others => way.others;
 
+  /// What it costs to read [g] as the letter [i] of the word, in the case that
+  /// suits it better.
+  double _own(_Group g, int i, _Line? line) {
+    final c = cost(g, asked[i], line);
+    if (way.either.isEmpty) return c;
+    final o = way.either[i];
+    return o == null ? c : math.min(c, cost(g, o, line) + _turned(i));
+  }
+
+  /// What the other case costs: little at the start of a word, more inside it,
+  /// and most for an I there, which is an l to the eye.
+  double _turned(int i) => i == 0 || !isBig(way.either[i]!)
+      ? WordConfig.caseCost
+      : way.either[i] == 'I'
+      ? WordConfig.caseOfI
+      : WordConfig.caseInside;
+
+  /// The letters asked, each in the case [shares] suit better.
+  List<String> _written(_Shares shares, _Line? line) => way.either.isEmpty
+      ? asked
+      : [
+          for (final (i, (a, b)) in shares.indexed)
+            if (way.either[i] case final o? when group(a, b) != null && cost(group(a, b)!, o, line) + _turned(i) < cost(group(a, b)!, asked[i], line)) o else asked[i],
+        ];
+
+  /// Whether the ink of letter [i] is clearly [one] and not [other], its other
+  /// case, on the line of the rest. [tall]: its height says so too.
+  bool _surely(String one, String other, int i, List<String> written, _Shares shares, {bool tall = false}) {
+    final g = group(shares[i].$1, shares[i].$2)?.among([one, other]);
+    if (g == null) return false;
+    final line = written.length > 2 ? _fit([...written]..removeAt(i), [...shares]..removeAt(i)) : null;
+    return cost(g, one, line) + WordConfig.caseSure < cost(g, other, line) && (!tall || line == null || _asTallAs(g, one, other, line));
+  }
+
+  /// Whether a word that was not read as asked is surely [written] in another
+  /// case. Every letter that may be either big or small is one more chance for
+  /// a wrong one to pass: so the other case must be seen, not only allowed.
+  bool _seenIn(List<String> written, _Shares shares) {
+    if (identical(written, way.spelt)) return true;
+    var sure = 0, all = 0;
+    for (final (i, l) in way.spelt.indexed) {
+      if (written[i] == l) continue;
+      if (isBig(written[i]) && _isTwice(l, written[i], shares[i])) return false;
+      if (!twoShapes(l)) {
+        // One in two sizes: only the first letter has a size of its own.
+        if (way.either.isNotEmpty && i > 0) return false;
+        continue;
+      }
+      // A bar is an l as well, and says nothing of the others.
+      if (way.either.isEmpty && written[i] == 'I') continue;
+      all++;
+      if (_surely(written[i], l, i, written, shares)) {
+        sure++;
+      } else if (way.either.isNotEmpty) {
+        return false;
+      }
+    }
+    return way.either.isNotEmpty ? written.indexed.any((e) => e.$2 != way.spelt[e.$1]) : all > 0 && sure >= 0.7 * all;
+  }
+
+  /// Whether the ink read as [big] is [small] written twice: two h make an H.
+  bool _isTwice(String small, String big, (int, int) share) {
+    final (a, b) = share;
+    final whole = group(a, b);
+    if (whole == null) return false;
+    final c = cost(whole, big, null);
+    for (var k = a + 1; k < b; k++) {
+      final one = group(a, k), two = group(k, b);
+      if (one != null && two != null && (cost(one, small, null) + cost(two, small, null)) / 2 < c + WordConfig.caseTwice) return true;
+    }
+    return false;
+  }
+
+  /// Whether [g] is nearer in height to [one] than to [other], where the two
+  /// differ: some draw a big A as a tall a, and a small e as a low E.
+  bool _asTallAs(_Group g, String one, String other, _Line line) {
+    double? top(String l) => WordConfig.places[judge._formOf(l)!.place]?.$1;
+    final a = top(one), b = top(other);
+    if (a == null || b == null || math.min(a, b) > 1 || (a - b).abs() < 0.15) return true;
+    final form = judge._formOf(one)!, split = form.mark == null && one != 'j' ? null : g.above;
+    final box = split == null ? g.box : g.bodyBox(split), t = (line.at(box.centerX) - box.minY) / line.x;
+    return (t - a).abs() < (t - b).abs();
+  }
+
+  /// The letters whose ink is surely the other case of what is spelt: each
+  /// compared with its two shapes alone, on the line of the rest.
+  List<int> _otherCase(List<String> written, _Shares shares) {
+    final out = <int>[];
+    for (final (i, l) in way.spelt.indexed) {
+      final o = turnedCase(l);
+      if (o != null && twoShapes(l) && judge._formOf(o) != null && _surely(o, l, i, written, shares, tall: true)) out.add(i);
+    }
+    // A word that reads as it is spelt: one big letter inside is rather the
+    // stroke that joins it. Half of them big is a word in capitals.
+    bool inside(int i) => i > 0 && !isBig(way.spelt[i]);
+    final may = [for (var i = 0; i < written.length; i++) if (inside(i) && twoShapes(way.spelt[i])) i];
+    if (identical(written, way.spelt) && out.where(inside).length * 2 < may.length) out.removeWhere(inside);
+    return out;
+  }
 
   late double size;
 
   /// What the net may see: the shapes the letters are made of, a letter with
   /// a mark, and no letter.
-  late final List<int> seen = {
-    for (final l in others) ...[judge._letters.names[judge._formOf(l)!.body], if (l == 'i') l],
-    LetterNet.marked,
-    LetterNet.junk,
-  }.map(judge.net.names.indexOf).toList();
+  late final List<int> seen = judge._seen(others);
   late final List<_Piece> pieces;
 
   /// Stroke [k] cut at its highest and lowest points when it is wide enough
@@ -410,7 +556,7 @@ class _Reading {
           if (f[i - 1][k].isInfinite) continue;
           final g = group(k, j);
           if (g == null) continue;
-          final c = f[i - 1][k] + cost(g, asked[i - 1], line);
+          final c = f[i - 1][k] + _own(g, i - 1, line);
           if (c < f[i][j]) {
             f[i][j] = c;
             from[i][j] = k;
@@ -436,7 +582,7 @@ class _Reading {
           if (b[i + 1][k].isInfinite) continue;
           final g = group(j, k);
           if (g == null) continue;
-          final c = b[i + 1][k] + cost(g, asked[i], line);
+          final c = b[i + 1][k] + _own(g, i, line);
           if (c < b[i][j]) b[i][j] = c;
         }
       }
@@ -527,11 +673,15 @@ class _Reading {
     if (shares == null) return null;
     _Line? line;
     for (var again = 0; again < 2; again++) {
-      line = _fit(asked, shares!);
+      line = _fit(_written(shares!, line), shares);
       (f, from) = _forward(line);
       shares = _shares(f, from)!;
     }
-    final own = _together(asked, shares!), sum = own.fold(0.0, (a, c) => a + c);
+    final written = _written(shares!, line);
+    if (!_seenIn(written, shares)) return null;
+    final own = _together(written, shares);
+    final turned = [for (var i = 0; i < n; i++) written[i] == asked[i] ? 0.0 : _turned(i)], allTurned = turned.fold(0.0, (a, c) => a + c);
+    final sum = own.fold(0.0, (a, c) => a + c) + allTurned;
     final b = _backward(line);
 
     // Every word one letter away: where it differs, with what, and the cost.
@@ -573,9 +723,11 @@ class _Reading {
     _Rival? nearest;
     var least = double.infinity;
     for (final r in rivals.take(WordConfig.rivals)) {
-      final (word, where) = _apply(r, from, line);
+      final (word, where) = _apply(r, written, from, line);
       if (where == null) continue;
-      final c = _together(word, where).fold(0.0, (a, c) => a + c) + (r.what == '-' ? WordConfig.oneLess : r.what.startsWith('+') && r.what.length > 1 ? WordConfig.oneMore : 0);
+      final c = _together(word, where).fold(0.0, (a, c) => a + c) + (r.what == '-' ? WordConfig.oneLess : r.what.startsWith('+') && r.what.length > 1 ? WordConfig.oneMore : 0) +
+          // The other letters are in the case they are in, whatever stands here.
+          allTurned - (r.what.startsWith('+') && r.what.length > 1 ? 0 : turned[r.at]);
       if (c < least) {
         least = c;
         nearest = r;
@@ -589,7 +741,7 @@ class _Reading {
     return WordVerdict(
       answer,
       [
-        for (final (i, l) in asked.indexed)
+        for (final (i, l) in way.spelt.indexed)
           LetterReading(
             l,
             inkOf(shares[i].$1, shares[i].$2),
@@ -598,15 +750,17 @@ class _Reading {
             looksLike: answer == WordAnswer.right || off?.at != i ? null : off!.what.length > 1 || off.what == '-' ? LetterReading.notThere : off.what,
           ),
       ],
-      nearest: nearest == null ? null : _apply(nearest, from, line).$1.join(),
+      nearest: nearest == null ? null : _apply(nearest, written, from, line).$1.join(),
       cost: mean,
       worst: worst,
       margin: margin,
+      otherCase: wrong ? const [] : _otherCase(written, shares),
+      read: identical(written, way.spelt) ? null : written.join(),
     );
   }
 
   /// The letters of the word [r] stands for, and the pieces of each.
-  (List<String>, _Shares?) _apply(_Rival r, List<Int32List> from, _Line? line) {
+  (List<String>, _Shares?) _apply(_Rival r, List<String> asked, List<Int32List> from, _Line? line) {
     final added = r.what.length > 1 && r.what.startsWith('+'), less = r.what == '-';
     final word = [
       ...asked.sublist(0, r.at),
@@ -642,7 +796,7 @@ class _Reading {
         if (b[i + 1][k].isInfinite) continue;
         final g = group(j, k);
         if (g == null) continue;
-        final c = b[i + 1][k] + cost(g, asked[i], line);
+        final c = b[i + 1][k] + _own(g, i, line);
         if (c < best) {
           best = c;
           to = k;
@@ -676,6 +830,10 @@ class _Rival {
 class _Group {
   _Group(this._judge, this._seen, this.ink, this.box, this._whole, this.above, this._under, this.below, this._over, this.cuts);
   final LatinWordJudge _judge;
+
+  /// The same ink, when it can only be one of [letters].
+  _Group among(List<String> letters) => _Group(_judge, _judge._seen(letters), ink, box, _whole, above, _under, below, _over, cuts);
+
   final List<int> _seen;
   final List<List<P2>> ink;
   final Bounds box;

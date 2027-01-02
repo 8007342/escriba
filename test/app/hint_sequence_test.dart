@@ -602,8 +602,9 @@ void main() {
           final (p, grader, _) = await halfway(t, word: word);
           final total = await time(t, () => p.feedback != null);
           expect(total, closeTo(rest + check, 100));
-          // A word that is wrong in one hand is looked at in the other too.
-          expect((p.feedback!.legible, grader.calls), (false, word ? 2 : 1));
+          // A word that is wrong in one hand is looked at in the other too, a
+          // letter as the big one, to say so.
+          expect((p.feedback!.legible, grader.calls), (false, 2));
         });
       }
 

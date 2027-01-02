@@ -21,6 +21,7 @@ import '../scribbles/scribble_controller.dart';
 import 'adapters.dart';
 import 'arabic_joining.dart';
 import 'ask_name.dart';
+import 'case_reason.dart';
 import 'demo_loader.dart';
 import 'e2e.dart';
 import 'help_credit.dart';
@@ -2082,6 +2083,20 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           a = there;
         }
       }
+      // The big letter, where the small one is taught: no other letter.
+      if (word == null && !a.legible && twoShapes(item!.glyph) && turnedAlone(item.glyph) != null) {
+        final big = await s.gradeWord(
+          strokes: gradingStrokes(ink),
+          frame: gradingFrame(frame),
+          word: turnedCase(item.glyph)!,
+          style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
+          styleKey: style.id,
+          script: StyleProfile.defaultFor(info.gradingKey).script,
+          track: c.script,
+        );
+        // It is that one as it stands, not the small one again.
+        if (big.legible && big.otherCase.isEmpty) a = a.copyWith(otherCase: const [0]);
+      }
       final byEye = a.byEye;
       // The hand it was written in, where its record is kept.
       final written = (c.hand == null) == (a.otherHand == null) ? null : c.hand ?? second?.id ?? ScriptInfo.of(c.script).secondHand?.id;
@@ -2142,6 +2157,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           print: written == null,
           memory: _notes,
           itemKey: facts.itemKey,
+          spelling: word == null ? null : (at) => speltWord(word.text, at, lang: s.catalog.track(c.script)?.language?.tag ?? ''),
         ),
         facts: facts,
         untidy: untidy,

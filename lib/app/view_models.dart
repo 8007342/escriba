@@ -741,7 +741,11 @@ class InkHighlightView {
     this.modelGlyph,
     this.modelTransform,
     this.ownShape = false,
+    this.spelling = false,
   });
+
+  /// Right but for a big or a small letter: the model shows how it is spelt.
+  final bool spelling;
 
   /// The places the teacher's sentence is about: red, yellow or green.
   final List<InkMark> marks;
@@ -759,7 +763,7 @@ class InkHighlightView {
 
   /// Only the model, where the sentence is not about a place.
   InkHighlightView get withoutMarks =>
-      InkHighlightView(model: model, modelGlyph: modelGlyph, modelTransform: modelTransform, ownShape: ownShape);
+      InkHighlightView(model: model, modelGlyph: modelGlyph, modelTransform: modelTransform, ownShape: ownShape, spelling: spelling);
 
   /// A right letter unlike the model: the model is laid over it only when the
   /// learner asks.
@@ -822,6 +826,10 @@ class AttemptFeedbackView {
 
   /// No verdict: the learner compares the ink with the model laid over it.
   final bool compare;
+
+  /// The model is shown unasked: the answer was not right, or right but for a
+  /// big or a small letter.
+  bool get showsModel => !legible || (highlight?.spelling ?? false);
 
   AttemptFeedbackView withHighlight(InkHighlightView? h) => AttemptFeedbackView(
     legible: legible,

@@ -9,6 +9,7 @@ import 'assessment.dart';
 import 'config.dart';
 import 'detail.dart';
 import 'geometry/geometry.dart';
+import 'letter_case.dart';
 import 'style_profile.dart' show QualityFeature;
 
 enum NoteId {
@@ -28,6 +29,10 @@ enum NoteId {
   extraPart,
   strokeShort,
   letterUnclear,
+
+  /// The big letter where a card teaches the small one, or a word right but
+  /// for a big or a small letter (`r4-capitals`).
+  letterCase,
 
   /// A letter of the word was not written.
   letterMissing,
@@ -52,6 +57,20 @@ enum NoteId {
   movement,
   // Progress.
   fixed,
+}
+
+/// Why a letter is big, or small.
+enum CaseReason { sentence, country, name, day, month, language, pronoun, big, small, smallDay, smallMonth, smallLanguage, inside, allBig, onlyFirst }
+
+/// A word as it is spelt, and why its letter [at] has the case it has.
+class SpeltWord {
+  const SpeltWord(this.word, this.at, this.why, this.lang);
+  final String word;
+  final int at;
+  final CaseReason why;
+  final String lang;
+
+  String get letter => word[at];
 }
 
 enum NoteTone { red, yellow, green }
@@ -91,7 +110,7 @@ class NoteMark {
 }
 
 class TeacherNote {
-  const TeacherNote(this.id, this.tone, {this.asked, this.letter, this.other, this.want, this.have, this.above, this.was, this.word = false, this.marks = const []});
+  const TeacherNote(this.id, this.tone, {this.asked, this.letter, this.other, this.want, this.have, this.above, this.was, this.spelt, this.word = false, this.marks = const []});
 
   final NoteId id;
   final NoteTone tone;
@@ -112,6 +131,9 @@ class TeacherNote {
   /// [NoteId.fixed]: the fault that is gone (null: whatever it was).
   final NoteId? was;
 
+  /// [NoteId.letterCase]: the word and its rule (null: a letter by itself).
+  final SpeltWord? spelt;
+
   /// The attempt was a word.
   final bool word;
   final List<NoteMark> marks;
@@ -126,6 +148,7 @@ class TeacherNote {
     have: have,
     above: above,
     was: was,
+    spelt: spelt,
     word: word ?? this.word,
     marks: marks ?? this.marks,
   );
@@ -205,6 +228,7 @@ class NoteContext {
     this.print = true,
     this.memory,
     this.itemKey = '',
+    this.spelling,
   });
 
   final String text;
@@ -226,6 +250,10 @@ class NoteContext {
   final bool print;
   final NoteMemory? memory;
   final String itemKey;
+
+  /// The word the letter at a place belongs to, and its rule (null: the case
+  /// is not spoken of).
+  final SpeltWord Function(int at)? spelling;
 
   /// Written in square cells, where the strokes are part of the character.
   bool get cells => const {'hani', 'hans', 'hant', 'jpan', 'hang'}.contains(script);
@@ -259,8 +287,10 @@ TeacherNote? chooseNote(Assessment a, NoteContext c) {
   if (a.byEye) return null;
   final before = c.memory?._last[c.itemKey];
   final mild = <NoteId>{};
-  TeacherNote? note;
-  if (!a.legible) {
+  TeacherNote? note = _caseNote(a, c);
+  if (note != null) {
+    // What is spelt another way comes first: the rest was good enough.
+  } else if (!a.legible) {
     note = redNote(a, c);
   } else {
     note = _progress(a, c, before) ?? yellowNotes(a, c, before: before?.mild ?? const {}, mild: mild).where(_speaks).firstOrNull;
@@ -275,6 +305,33 @@ TeacherNote? chooseNote(Assessment a, NoteContext c) {
     c.memory?._green = null;
   }
   return note;
+}
+
+/// What to say of letters in the wrong case: one thing, whatever their number.
+TeacherNote? _caseNote(Assessment a, NoteContext c) {
+  final off = a.otherCase;
+  if (off.isEmpty) return null;
+  if (!a.legible) {
+    final other = turnedCase(c.text);
+    return c.isWord || other == null ? null : TeacherNote(NoteId.letterCase, NoteTone.red, asked: c.text, other: other);
+  }
+  final spelling = c.spelling;
+  if (spelling == null) return null;
+  final letters = c.text.replaceAll(' ', '').split('');
+  final small = [for (final (i, l) in letters.indexed) if (!isBig(l) && twoShapes(l)) i];
+  // A big letter that is missing says more than a small one written big.
+  final missing = [for (final i in off) if (isBig(letters[i])) i];
+  final at = missing.firstOrNull ?? off.first;
+  var spelt = spelling(at);
+  if (missing.isEmpty && off.length > 1 && off.length * 2 > small.length) {
+    spelt = SpeltWord(spelt.word, spelt.at, isBig(spelt.word[0]) ? CaseReason.onlyFirst : CaseReason.allBig, spelt.lang);
+  }
+  return TeacherNote(NoteId.letterCase, NoteTone.yellow, asked: c.text, letter: letters[at], word: c.isWord, spelt: spelt, marks: [
+    if (a.reading case final r? when r.length == letters.length && spelt.why != CaseReason.allBig && spelt.why != CaseReason.onlyFirst)
+      for (final (k, i) in [at, ...off.where((i) => i != at)].take(NoteLimits.places).indexed)
+        if (Bounds.of([for (final s in r[i].ink) ...s]) case final b?)
+          NoteMark(MarkForm.underline, [P2(b.minX, b.maxY), P2(b.maxX, b.maxY)], main: k == 0),
+  ]);
 }
 
 /// Of people's own Latin letters a part was missing in 34 of 39 cases: too few.
