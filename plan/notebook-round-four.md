@@ -146,6 +146,16 @@ A first try (qwen2.5:14b in the forge, http://inference:11434): 4 of 4 English a
 Spanish translations judged right, with the false friends; of 4 replaceable words
 it refused 2 good ones (food for meal, hogar for casa).
 
+## Found by the research on feedback (docs/research/feedback-after-grading.md)
+
+The b was refused for its dot, not its height: single letters are fitted together
+with their dots, so a dot slightly too near pulls the letter off the model. A near
+dot is no longer to be refused (builder marks). 69 to 92% of refusals say nothing
+of the cause. A cause can be proven by undoing it on a copy of the ink and grading
+the copy. Chosen for the builder until the owner says otherwise: the card lets go
+after ten refusals and comes back later; at the fifth, writing over the model is
+offered, not forced; a green line for the step done may stand before the next one.
+
 ## Builders
 
 Rules as in `plan/notebook-round-two-builders.md`. Worktree `r4-<name>`, branch
@@ -153,7 +163,7 @@ Rules as in `plan/notebook-round-two-builders.md`. Worktree `r4-<name>`, branch
 
 | name | requests | owns | when |
 |---|---|---|---|
-| feedback-research (Fable) | 40 to 44 | `docs/research/feedback-after-grading.md`, `openspec/changes/r4-feedback/`; no code | now |
+| feedback-research (Fable) | 40 to 44 | `docs/research/feedback-after-grading.md`, `openspec/changes/r4-feedback/`; no code | done, df049fb |
 | marks | 39 | `lib/grading/`, reading of dots and marks | now |
 | pace | 37, 38 | `lib/learning/`, `lib/scribbles/level.dart` and its steps | now |
 | ink | 45, 54, 55, 56 | `pages/card/`, erasing, `stroke_demo.dart`, `hint_flow.dart` | now |
