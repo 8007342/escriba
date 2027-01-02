@@ -53,33 +53,33 @@ The gain is at the start, where the letters were in the way. After ten sessions 
 
 | pair | learner | words met by 10 | by 30 | known at 30 | reviews a session, 11-30 |
 |---|---|---|---|---|---|
-| en -> es | able | 123 -> 150 -> 220 | 328 -> 335 -> 474 | 308 -> 316 -> 430 | 6.6 -> 7.1 -> 12.6 |
-| en -> es | average | 106 -> 111 -> 150 | 241 -> 256 -> 314 | 223 -> 234 -> 279 | 11.2 -> 10.9 -> 13.4 |
-| en -> es | struggling | 64 -> 65 -> 83 | 136 -> 132 -> 165 | 128 -> 120 -> 153 | 9.8 -> 10.9 -> 9.8 |
-| es -> fr | able | 123 -> 149 -> 205 | 314 -> 347 -> 533 | 299 -> 328 -> 491 | 7.5 -> 6.7 -> 7.1 |
-| es -> fr | average | 99 -> 128 -> 149 | 236 -> 258 -> 375 | 223 -> 238 -> 337 | 9.9 -> 11.4 -> 8.8 |
-| es -> fr | struggling | 61 -> 88 -> 89 | 140 -> 146 -> 180 | 129 -> 129 -> 164 | 9.1 -> 9.7 -> 9.1 |
-| fr -> it (209 words in all) | able | 125 -> 134 -> 208 | 209 -> 209 -> 209 | 200 -> 199 -> 198 | 7.2 -> 7.1 -> 6.2 |
-| fr -> it (209 words in all) | average | 105 -> 108 -> 149 | 207 -> 209 -> 209 | 199 -> 201 -> 191 | 11.8 -> 12.2 -> 12.4 |
-| fr -> it (209 words in all) | struggling | 67 -> 70 -> 81 | 141 -> 116 -> 149 | 135 -> 111 -> 139 | 10.3 -> 11.3 -> 10.5 |
-| es -> ru (263 in all) | able | 89 -> 96 -> 126 | 263 -> 260 -> 263 | 248 -> 246 -> 246 | 6.7 -> 6.9 -> 10.3 |
-| es -> ru (263 in all) | average | 67 -> 76 -> 89 | 193 -> 208 -> 235 | 183 -> 197 -> 216 | 9.0 -> 9.9 -> 11.7 |
-| es -> ru (263 in all) | struggling | 42 -> 44 -> 39 | 114 -> 115 -> 119 | 106 -> 105 -> 111 | 7.3 -> 7.1 -> 6.5 |
-| en -> el (203 in all) | able | 92 -> 96 -> 130 | 203 -> 203 -> 203 | 191 -> 192 -> 193 | 7.6 -> 6.5 -> 9.0 |
-| en -> el (203 in all) | average | 70 -> 75 -> 78 | 199 -> 199 -> 203 | 189 -> 189 -> 188 | 9.2 -> 9.7 -> 11.4 |
-| en -> el (203 in all) | struggling | 39 -> 40 -> 40 | 111 -> 112 -> 120 | 104 -> 105 -> 112 | 6.8 -> 7.1 -> 7.0 |
-| en -> ar (352 in all) | able | 107 -> 109 -> 128 | 290 -> 296 -> 347 | 273 -> 278 -> 318 | 6.4 -> 6.3 -> 11.9 |
-| en -> ar (352 in all) | average | 79 -> 72 -> 79 | 221 -> 214 -> 242 | 205 -> 200 -> 219 | 9.2 -> 8.9 -> 11.1 |
-| en -> ar (352 in all) | struggling | 39 -> 40 -> 37 | 136 -> 136 -> 132 | 116 -> 117 -> 120 | 6.1 -> 5.3 -> 5.8 |
-| en -> he | able | 81 -> 84 -> 112 | 292 -> 301 -> 365 | 273 -> 282 -> 334 | 5.4 -> 5.5 -> 9.7 |
-| en -> he | average | 59 -> 64 -> 64 | 223 -> 224 -> 246 | 204 -> 206 -> 221 | 7.8 -> 8.0 -> 9.0 |
-| en -> he | struggling | 37 -> 42 -> 38 | 120 -> 103 -> 125 | 106 -> 89 -> 113 | 6.4 -> 5.7 -> 5.8 |
-| es -> ko | able | 67 -> 74 -> 83 | 246 -> 255 -> 331 | 233 -> 243 -> 301 | 4.7 -> 5.1 -> 8.6 |
-| es -> ko | average | 51 -> 59 -> 63 | 188 -> 179 -> 236 | 169 -> 163 -> 204 | 4.8 -> 6.3 -> 8.0 |
-| es -> ko | struggling | 31 -> 38 -> 37 | 115 -> 127 -> 123 | 68 -> 86 -> 82 | 4.0 -> 4.1 -> 4.6 |
-| en -> ja | able | 58 -> 69 -> 77 | 153 -> 165 -> 220 | 124 -> 131 -> 198 | 2.5 -> 2.5 -> 6.6 |
-| en -> ja | average | 50 -> 51 -> 54 | 149 -> 156 -> 172 | 100 -> 103 -> 131 | 3.6 -> 3.6 -> 5.9 |
-| en -> ja | struggling | 34 -> 34 -> 32 | 117 -> 122 -> 111 | 60 -> 63 -> 68 | 4.1 -> 4.4 -> 4.6 |
+| en -> es | able | 133 -> 150 -> 220 | 334 -> 333 -> 519 | 314 -> 315 -> 466 | 6.9 -> 7.3 -> 10.2 |
+| en -> es | average | 113 -> 114 -> 150 | 244 -> 269 -> 356 | 227 -> 243 -> 312 | 10.7 -> 10.6 -> 10.1 |
+| en -> es | struggling | 63 -> 70 -> 87 | 128 -> 130 -> 174 | 121 -> 121 -> 162 | 8.9 -> 10.8 -> 9.0 |
+| es -> fr | able | 120 -> 143 -> 209 | 303 -> 339 -> 560 | 288 -> 321 -> 515 | 7.6 -> 7.0 -> 5.8 |
+| es -> fr | average | 100 -> 128 -> 153 | 230 -> 260 -> 412 | 218 -> 243 -> 367 | 9.9 -> 10.8 -> 5.1 |
+| es -> fr | struggling | 61 -> 90 -> 88 | 142 -> 146 -> 176 | 130 -> 128 -> 162 | 9.3 -> 10.3 -> 8.2 |
+| fr -> it (209 words in all) | able | 125 -> 134 -> 209 | 209 -> 209 -> 209 | 200 -> 199 -> 199 | 7.2 -> 7.1 -> 5.6 |
+| fr -> it (209 words in all) | average | 105 -> 108 -> 149 | 207 -> 209 -> 209 | 199 -> 201 -> 190 | 11.8 -> 12.2 -> 9.5 |
+| fr -> it (209 words in all) | struggling | 67 -> 70 -> 81 | 141 -> 116 -> 162 | 135 -> 111 -> 150 | 10.3 -> 11.3 -> 9.1 |
+| es -> ru (263 in all) | able | 89 -> 96 -> 123 | 263 -> 260 -> 263 | 248 -> 246 -> 247 | 6.7 -> 6.9 -> 11.3 |
+| es -> ru (263 in all) | average | 67 -> 76 -> 89 | 193 -> 208 -> 250 | 183 -> 197 -> 227 | 9.0 -> 9.9 -> 10.9 |
+| es -> ru (263 in all) | struggling | 42 -> 44 -> 39 | 114 -> 115 -> 116 | 106 -> 105 -> 109 | 7.3 -> 7.1 -> 5.9 |
+| en -> el (203 in all) | able | 92 -> 96 -> 129 | 203 -> 203 -> 203 | 191 -> 192 -> 195 | 7.6 -> 6.5 -> 10.1 |
+| en -> el (203 in all) | average | 70 -> 75 -> 81 | 199 -> 199 -> 203 | 189 -> 189 -> 188 | 9.2 -> 9.7 -> 11.1 |
+| en -> el (203 in all) | struggling | 39 -> 40 -> 40 | 111 -> 112 -> 116 | 104 -> 105 -> 109 | 6.8 -> 7.1 -> 6.2 |
+| en -> ar (352 in all) | able | 107 -> 109 -> 126 | 290 -> 296 -> 346 | 273 -> 278 -> 318 | 6.4 -> 6.3 -> 12.0 |
+| en -> ar (352 in all) | average | 79 -> 72 -> 79 | 221 -> 214 -> 247 | 205 -> 200 -> 224 | 9.2 -> 8.9 -> 10.2 |
+| en -> ar (352 in all) | struggling | 39 -> 40 -> 37 | 136 -> 136 -> 132 | 116 -> 117 -> 122 | 6.1 -> 5.3 -> 5.6 |
+| en -> he | able | 85 -> 89 -> 113 | 312 -> 309 -> 380 | 291 -> 288 -> 346 | 5.3 -> 5.3 -> 9.5 |
+| en -> he | average | 60 -> 66 -> 70 | 231 -> 229 -> 254 | 211 -> 209 -> 230 | 8.0 -> 8.2 -> 8.7 |
+| en -> he | struggling | 36 -> 42 -> 37 | 109 -> 108 -> 120 | 98 -> 93 -> 111 | 5.4 -> 6.1 -> 5.1 |
+| es -> ko | able | 66 -> 76 -> 82 | 238 -> 254 -> 349 | 226 -> 242 -> 318 | 4.8 -> 5.0 -> 7.6 |
+| es -> ko | average | 56 -> 59 -> 64 | 185 -> 191 -> 246 | 163 -> 174 -> 216 | 4.7 -> 6.4 -> 7.5 |
+| es -> ko | struggling | 35 -> 37 -> 35 | 120 -> 124 -> 124 | 69 -> 75 -> 83 | 4.4 -> 4.6 -> 5.1 |
+| en -> ja | able | 60 -> 68 -> 75 | 157 -> 168 -> 209 | 126 -> 134 -> 190 | 2.4 -> 2.3 -> 6.5 |
+| en -> ja | average | 52 -> 55 -> 56 | 153 -> 160 -> 183 | 102 -> 105 -> 145 | 3.6 -> 3.5 -> 6.7 |
+| en -> ja | struggling | 35 -> 35 -> 35 | 117 -> 120 -> 118 | 59 -> 62 -> 73 | 4.3 -> 4.4 -> 4.3 |
 
 **Twice is not reached.** The able learner of a near language meets about 1.7 times the words of 1.3.0 by session 10 and 1.5 to 1.7 times by session 30, and knows that much more too. By session 10 about 210 of 300 cards are already new words; the rest are the easy cards a round opens and closes with, what was missed, and letters like ñ. By session 30 the reviews of so many words need their place. Some decks end before: see the words in all.
 
@@ -87,27 +87,27 @@ The gain is at the start, where the letters were in the way. After ten sessions 
 
 | learner | rule | words by 10 / 30 / 60 | reviews 11-30 / 31-60 | known at 30 / 60 | due after 60 |
 |---|---|---|---|---|---|
-| es -> fr, struggling | two recalls for every word | 85 / 145 / 220 | 9 / 14 | 129 / 198 | 16 |
-| es -> fr, struggling | one for near words only | 91 / 178 / 259 | 9 / 15 | 159 / 232 | 23 |
-| es -> fr, struggling | back after 3 and 8 days | 90 / 168 / 240 | 10 / 15 | 151 / 222 | 25 |
-| es -> fr, struggling | back after 5 and 15 days (chosen) | 86 / 181 / 243 | 9 / 16 | 164 / 225 | 28 |
-| es -> fr, struggling | back after 8 and 20 days | 88 / 183 / 255 | 9 / 15 | 164 / 232 | 34 |
-| es -> fr, struggling | reviews never more than a third | 86 / 180 / 302 | 9 / 12 | 162 / 277 | 81 |
-| es -> fr, struggling | reviews always first | 87 / 163 / 228 | 10 / 16 | 148 / 209 | 15 |
-| es -> fr, average | two recalls for every word | 130 / 262 / 426 | 12 / 15 | 240 / 373 | 14 |
-| es -> fr, average | one for near words only | 139 / 359 / 471 | 8 / 19 | 324 / 426 | 25 |
-| es -> fr, average | back after 3 and 8 days | 145 / 299 / 473 | 15 / 19 | 282 / 429 | 35 |
-| es -> fr, average | back after 5 and 15 days (chosen) | 145 / 379 / 497 | 9 / 22 | 341 / 449 | 36 |
-| es -> fr, average | back after 8 and 20 days | 150 / 375 / 492 | 9 / 21 | 336 / 426 | 81 |
-| es -> fr, average | reviews never more than a third | 145 / 377 / 584 | 9 / 17 | 341 / 489 | 230 |
-| es -> fr, average | reviews always first | 145 / 378 / 455 | 9 / 23 | 339 / 412 | 26 |
-| es -> fr, able | two recalls for every word | 147 / 339 / 555 | 7 / 13 | 320 / 516 | 6 |
-| es -> fr, able | one for near words only | 197 / 479 / 656 | 4 / 19 | 442 / 594 | 34 |
-| es -> fr, able | back after 3 and 8 days | 198 / 440 / 673 | 14 / 18 | 413 / 621 | 24 |
-| es -> fr, able | back after 5 and 15 days (chosen) | 202 / 542 / 696 | 6 / 23 | 498 / 628 | 60 |
-| es -> fr, able | back after 8 and 20 days | 201 / 585 / 746 | 4 / 22 | 530 / 654 | 47 |
-| es -> fr, able | reviews never more than a third | 202 / 554 / 785 | 6 / 18 | 508 / 666 | 322 |
-| es -> fr, able | reviews always first | 202 / 507 / 674 | 8 / 22 | 469 / 615 | 19 |
+| es -> fr, struggling | two recalls for every word | 88 / 142 / 216 | 10 / 14 | 124 / 196 | 13 |
+| es -> fr, struggling | one for near words only | 89 / 178 / 266 | 7 / 14 | 165 / 247 | 26 |
+| es -> fr, struggling | back after 3 and 8 days | 87 / 159 / 244 | 9 / 15 | 149 / 230 | 30 |
+| es -> fr, struggling | back after 5 and 15 days (chosen) | 86 / 171 / 239 | 8 / 15 | 156 / 221 | 37 |
+| es -> fr, struggling | back after 8 and 20 days | 87 / 186 / 277 | 8 / 13 | 171 / 251 | 30 |
+| es -> fr, struggling | reviews never more than a third | 86 / 171 / 300 | 8 / 11 | 156 / 270 | 79 |
+| es -> fr, struggling | reviews always first | 87 / 172 / 245 | 8 / 16 | 158 / 225 | 19 |
+| es -> fr, average | two recalls for every word | 128 / 259 / 422 | 11 / 16 | 241 / 377 | 18 |
+| es -> fr, average | one for near words only | 142 / 393 / 509 | 4 / 21 | 352 / 445 | 40 |
+| es -> fr, average | back after 3 and 8 days | 142 / 310 / 495 | 13 / 17 | 291 / 451 | 27 |
+| es -> fr, average | back after 5 and 15 days (chosen) | 153 / 415 / 497 | 5 / 23 | 369 / 442 | 74 |
+| es -> fr, average | back after 8 and 20 days | 141 / 405 / 558 | 5 / 20 | 359 / 470 | 138 |
+| es -> fr, average | reviews never more than a third | 153 / 415 / 623 | 5 / 17 | 369 / 508 | 291 |
+| es -> fr, average | reviews always first | 148 / 399 / 491 | 5 / 22 | 357 / 442 | 56 |
+| es -> fr, able | two recalls for every word | 144 / 346 / 579 | 7 / 12 | 327 / 537 | 7 |
+| es -> fr, able | one for near words only | 209 / 508 / 683 | 3 / 19 | 470 / 628 | 31 |
+| es -> fr, able | back after 3 and 8 days | 208 / 457 / 706 | 12 / 18 | 429 / 651 | 34 |
+| es -> fr, able | back after 5 and 15 days (chosen) | 211 / 553 / 684 | 6 / 24 | 508 / 625 | 48 |
+| es -> fr, able | back after 8 and 20 days | 206 / 603 / 771 | 2 / 22 | 547 / 675 | 47 |
+| es -> fr, able | reviews never more than a third | 211 / 564 / 887 | 5 / 15 | 518 / 751 | 370 |
+| es -> fr, able | reviews always first | 211 / 549 / 682 | 6 / 23 | 505 / 622 | 44 |
 
 Chosen: 5 and 15 days, and reviews a third until 15 are due. Shorter waits cost the able learner a fifth of the words. Longer ones give more still, but leave real people alone with a new word for three weeks on the word of a simulator. Keeping reviews at a third always gives most words, and a pile of 200 to 300 due ones. After session 30 reviews take two thirds of the cards, against half before: that is the price of the words met by then.
 
