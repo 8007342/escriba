@@ -117,6 +117,10 @@ As a last look the 14B model judged all 2,654 listed words. It refused 149; I re
 them a real mistake in Arabic (a cat's sentence given to a dog). The other 129 I kept: one more reason to
 let it point, not decide.
 
+Hebrew has only words I was sure of; the doubtful ones wait for a native reader in
+`docs/research/scribbles/also/he.doubtful.txt`, which does not ship. Japanese is short on purpose (146 gaps, 9 KB): the
+learner of Japanese already loads the largest files.
+
 For new sentences: `propose.lua` lets the 14B model propose and rank words, a person reads them, `build.lua` ships them.
 
 ## 3. What every further word costs the reader
@@ -134,10 +138,15 @@ Time until the verdict, in ms, middle / slowest 5%:
 | French | 22 / 58 | 44 / 105 | 66 / 159 | 90 / 217 | 140 / 343 | 209 / 505 |
 | Arabic | 5 / 11 | 10 / 21 | 16 / 31 | 21 / 39 | 33 / 53 | 51 / 73 |
 | Korean | 12 / 51 | 28 / 86 | 45 / 107 | 62 / 132 | 95 / 188 | 143 / 285 |
+| Hebrew | 25 / 58 | 51 / 113 | 76 / 165 | 101 / 227 | 155 / 324 | 232 / 481 |
+| Japanese | 13 / 32 | 27 / 58 | 41 / 83 | 56 / 111 | 83 / 166 | 129 / 241 |
 
 A quite different wrong word taken for one of them, tidy writing: English, Spanish and French 0% at any number; Arabic 0%
 up to five, 1.7% at eight; Korean 0.8% with one, 1.7% with three, 2.5% with five, 4.2% with eight. Careless writing: at
-most 0.8% in Latin letters, 2.5% in Arabic with five.
+most 0.8% in Latin letters, 2.5% in Arabic with five. Japanese: none at any number.
+
+**Hebrew is the exception**: 2.5% with no further word, 6.7% with two, 9.2% with three, 10.8% with five (tidy; careless
+0.8, 5.0, 5.8, 10.0%). Each further word adds about two points, as the reader of Hebrew words is loose.
 
 ### A word one letter off
 
@@ -165,8 +174,19 @@ Being stricter with the lists alone was tried on the same ink and costs more tha
 | and a match of 0.80 | 30.9% / 2.5% | 88.7% / 18.4% |
 | and a match of 0.85 | 21.8% / 0.5% | 76.0% / 7.4% |
 
+Hebrew and Japanese, measured the same way when their lists were made (about 305 and 100 pieces of ink in each box):
+
+| One letter off, accepted in the end | Hebrew, tidy | careless | Japanese, tidy | careless |
+|---|---|---|---|---|
+| The asked word, no lists | **43.1%** | **15.5%** | **8.7%** | **5.8%** |
+| The same ink, with the lists | 44.4% | 17.8% | 8.7% | 5.8% |
+| Another word, judged alone | 41.3% | 18.0% | 10.1% | 6.1% |
+| Another word, with the whole list | 43.9% | 20.7% | 10.1% | 6.1% |
+
+Hebrew is like Korean: loose without the lists, one to three points looser with them.
+
 Leaving out every word with a real word one letter away would drop 115 of 436 Korean words and 221 of 417 Arabic ones,
-and the asked words have such neighbours too. So nothing was changed here. The remedy is the reader of Korean.
+and the asked words have such neighbours too. So nothing was changed here. The remedy is the reader of Korean, and of Hebrew.
 
 So: about 25 ms and almost no wrong accepts for each further word. Five is a good limit. The app pays it only when
 the ink is not plainly the word asked for, and the lists mostly have one to three.

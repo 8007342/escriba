@@ -56,8 +56,8 @@ void main() {
       expect(await OtherAnswers.load('xx'), isNull);
     });
 
-    test('ships for five languages, every gap with one to five other words', () {
-      for (final lang in ['en', 'es', 'fr', 'ar', 'ko']) {
+    test('ships for every language, every gap with one to five other words', () {
+      for (final lang in ['en', 'es', 'fr', 'ar', 'ko', 'he', 'ja']) {
         final l = OtherAnswers.parse(File('assets/scribbles/$lang.also.json').readAsStringSync());
         expect(l.ids.length, greaterThan(50), reason: lang);
         // Each belongs to a gap as it ships, with the word it was made for.

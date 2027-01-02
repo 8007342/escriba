@@ -1,0 +1,983 @@
+# Other answers that fit as well. id, the missing word = other words ~ other forms and spellings of it.
+# An id with its word alone: looked at, and only that word is right. Checked and shipped by tool/scribbles/also/build.lua.
+people_family.3b סבתא = אמא, דודה
+people_family.6b סבא
+people_family.8b סבתא = אמא
+people_family.9 רבים = משחקים, מתווכחים
+food.1 גבינה = חמאה, ירקות
+food.1b לחם = פיתות, אורז
+food.1c חלב = מיץ, חמאה
+food.1d ביצים = עגבניות, תפוחים, ירקות
+food.2 חלב = סוכר, קצף
+food.2b לימון = סוכר, נענע, דבש
+food.5 מלפפון = פלפל, גזר
+food.5b בצל = פלפל, שום
+food.12 הצלחת = הקערה, הקופסה
+food.14b ביצים = עגבניות
+food.18 לתפוח = לנוח
+home.2 השולחן = הכיסא, המדף, הארון
+home.2b המפתח = הספר, הכובע, הטלפון, העט, הארנק
+home.4 החלון = הדלת, התריס
+home.4c הגג = הגדר
+home.6b כלים = צלחות, כוסות
+home.6c כביסה = חולצות, בגדים, מגבות, סדינים
+home.8b שקט = לישון
+home.8c הנגינה = השירה, המוזיקה
+body_health.1b האוכל = הארוחה, הבישול
+body_health.3 הראש = הגב, הגרון
+body_health.3b לישון = לנוח, הביתה
+nature.2c בלילה = בשמיים
+nature.6 ההר = המגדל, הגבעה, הצוק
+nature.6b הים = העיר, הכפר, הנהר, האגם
+animals.7 כבש = תיש, כלב, חתול
+animals.7b סוס = חמור, עז
+animals.7c פרה = עז, חמור
+animals.11 לבוא = לחזור
+animals.11b לשבת = לשכב, לעמוד, להתגלגל
+animals.19 בקרים = ימים, רגעים, לילות
+animals.19b בגינה = בחצר, ביער
+animals.19c שלום = בוקר טוב
+colors_shapes.2 אדום = ירוק, צהוב, מתוק, טעים, גדול
+colors_shapes.2b תפוח = פלפל, תות, רימון
+colors_shapes.6 נגמר = אזל, נעלם, נשבר
+numbers_math.8c מאה = אלף, חמישים, שלושים
+time_calendar.3c בבוקר = בערב
+travel_places.1 יוצאת = מגיעה, עוצרת, נוסעת, חוזרת
+travel_places.1b הרכבת = הספינה, המונית
+travel_places.1c בבוקר = בערב, בדיוק
+travel_places.2b מזוודה = תיק, תרמיל, מצלמה
+travel_places.2c כרטיס = מפה, כסף, מצלמה
+travel_places.4 קטנים = זעירים
+travel_places.4b המטוס = ההר, המגדל, הגג
+travel_places.4c הבתים = האנשים, העצים
+travel_places.5 במלון = בבית, בצימר, בכפר, באוהל
+travel_places.5b הים = הנהר, היער, האגם, ההר
+travel_places.9 מקולקלת = תקועה, שבורה
+travel_places.10 התפריט = העיתון, ההוראות, השלטים
+travel_places.10b ספרים = עיתונים, רומנים
+travel_places.11c לחיפה = לאילת, לירושלים, לתל אביב, לעכו
+travel_places.12 מונית = הסעה
+travel_places.12b הטיסה = הרכבת, ההפלגה
+travel_places.13b סירות = גונדולות
+travel_places.18 המזכרות = המתנות
+work.1 בעבודה = במשרד, בגינה, בחנות
+work.1b בבית = במשרד, בגינה, בחנות
+work.4b האוטובוס = המונית, הרכבת, המשאית
+work.4c בוקר = ערב
+work.8b המשרד = החדר, השולחן, הכיסא
+school_science.1 ספר = סרגל, עיפרון, מחדד
+school_science.1b עט = עיפרון, סרגל
+school_science.1c מחברת = עיפרון, סרגל, קלמר
+school_science.2b ההפסקה = המבחן, הטיול, החופשה
+school_science.3 ללמוד = להתכונן, לקרוא
+school_science.3b מבחן = בוחן
+school_science.10 המבחן = הבוחן, השיעור
+school_science.10b המחשבון = הספר, המחברת, הסרגל, העיפרון
+school_science.10c להחזיר = לתת, להביא
+feelings.1 שמח = מאושר, עליז
+feelings.1b חבר = כלב, שכן, מורה
+feelings.1c חדש = טוב, נחמד, אמיתי
+feelings.2b הירח = השמש, השמיים, הכוכבים, הים
+feelings.3b בוכה = עצובה, כועסת
+feelings.3c חזר = שב
+feelings.4 עייפה = תשושה, מותשת, ישנונית
+feelings.5b פחדתי = חששתי, התביישתי
+feelings.5c למים = לבריכה
+feelings.11c ביחד = ~ יחד
+clothing.1 מעיל = סוודר, צעיף, כובע, כפפות
+clothing.1b קר = קפוא
+clothing.1c בחוץ = היום, מאוד, פה, כאן
+clothing.2 הנעליים = הסנדלים, המגפיים, התיק, הכובע, המעיל
+clothing.2b כאן = פה, שם, בארון
+clothing.4b בחולצה = במעיל, בסוודר
+clothing.7 נוחות = יפות, מבריקות, חדשות, שחורות
+clothing.7b עניבה = פפיון, כובע
+clothing.9b הסוודר = הכובע, הצעיף, המעיל
+clothing.9c גדול = רחב, ארוך
+clothing.10 כובע = מגבת, מטפחת
+clothing.11 סוודרים = מעילים, כובעים, צעיפים
+clothing.11b במזוודה = בתיק, בתרמיל
+weather.1b המטרייה = המעיל, הכובע
+weather.2 חם = לוהט
+weather.2b לים = לבריכה, לחוף
+weather.4b הכובע = הצעיף, הבלון, העיתון
+weather.4c לעץ = לים, לכלב, לשכן, לענן
+weather.6b לבן = רך, קר
+weather.6c גלידה = אבטיח, ארטיק, פלאפל
+actions.1b לאכול = להתלבש, להתרחץ, לשתות
+actions.1c האוטובוס = הרכבת, ההסעה
+actions.2 לשחק = לרוץ, לקפץ, להשתולל
+actions.2b הילדים = הכלבים, החתולים, הגורים
+actions.3 לרוץ = לקפוץ, להחליק, לרקוד
+actions.3c אסור = מסוכן
+actions.4 ישן = נח, מנמנם
+actions.4b החתול = הכלב, התינוק
+actions.7c סבא = אמא
+gardening.2 ורד = פרח, צבעוני
+gardening.2b אדום = לבן, צהוב, ורוד, גדול
+gardening.4 סבלנות = אהבה, שמש
+gardening.6 יער = ג'ונגל, שדה
+gardening.7 העציצים = הפרחים, הצמחים
+gardening.7c הדגים = החתול, הכלב, הציפורים
+crochet_knitting.1 צעיף = סוודר, מעיל
+crochet_knitting.1b ארוך = חם, כחול, אדום, יפה, צבעוני
+crochet_knitting.1c סורגת = קונה, עושה, תופרת
+crochet_knitting.2 צמר = נייר, גומי
+crochet_knitting.3c כפתורים = בד, סיכות, רוכסן
+crochet_knitting.8 מהתחלה = מחדש
+crochet_knitting.8b טעיתי = התבלבלתי, שגיתי
+crochet_knitting.8c משקפיים = סבלנות
+crochet_knitting.10 סוודר = מעיל, חולצה
+cooking.1 מבשל = מכין, מגיש, מחמם
+cooking.1b מרק = אורז, פסטה, קוסקוס
+cooking.4 חם = לוהט, רותח, דולק
+cooking.4b התנור = הסיר, הקומקום, המגהץ
+cooking.4c לגעת = להתקרב
+cooking.6 התנור = האור, הגז, המזגן
+cooking.7b מלח = סוכר, פלפל, שום, לימון
+cooking.8 פיצה = פסטה, סלט
+cooking.8b המתכון = ההוראות
+cooking.8c הזמנו = קנינו, אכלנו
+music.1 לומד = אוהב, מנסה, יודע, רוצה, מתחיל
+music.1b בגיטרה = בפסנתר, בכינור, בחליל, בתופים
+music.2b השכן = אבא, סבא, המורה
+music.6 המקלות = התופים
+music.6c ברביעי = בשישי, בשלישי, מחר, בחמישי
+sports.2 רוכב = נוסע
+sports.3 לשחות = לים, לבריכה
+sports.3b מגבת = כובע, כפכפים, סנורקל
+sports.4b עצים = תיקים, כיסאות
+sports.5 האוטובוס = הרכבת, הכלב, הכדור, המונית
+sports.6b מים = אוכל
+sports.6c מגבת = כובע, בגדים
+astronomy.1b עגול = מלא, יפה, גדול, צהוב, בהיר
+astronomy.10b לבנה = עבה, כבדה, מיוחדת
+world.1 קפה = תה, שוקו, אספרסו
+world.1b חלב = סוכר, קצף, קרח, קינמון
+world.3 סרט = סדרה
+world.3b פופקורן = שוקולד, תה, חטיפים, שוקו
+world.3c לבחור = למצוא
+world.6c יגיע = יבוא
+world.7c המורה = השכן, השכנה, הרופא, החבר
+chemistry.5b כפפות = מסכה, סינר
+chemistry.11 דביקה = רטובה, מלוכלכת
+chemistry.17b להחזיר = להכניס
+chemistry.17c ניסוי = שיעור, יום
+physics.9c התקרה = הגג, השמיים, העננים
+biology.1 הפרח = הוורד, העלה, החלון
+biology.1b הדבורה = החיפושית, הצרעה
+countries.4b מברזיל = מצרפת, מספרד, מיפן, מאיטליה, מארגנטינה
+countries.12b קרואסון = קפה, בגט, עוגה
+countries.15b לצרף = להוסיף, לשלוח
+business.1b העזרה = התמיכה, הסבלנות, המתנה
+business.2 פגישה = שיחה, ישיבה
+business.2b להדפיס = להכין, לבדוק, לסיים, להביא
+business.2c בעשר = בתשע, בשמונה, מחר, בצהריים
+business.3 הקובץ = המסמך, הקישור, התמונה, הכתובת, החשבונית
+business.3b לשלוח = להעביר
+business.4 המנהל = הבוס, המזכירה, הרופא
+business.5 האיחור = העיכוב
+business.5b סליחה = מצטערת, מצטער, מתנצל, מתנצלת
+business.5c הרכבת = הטיסה, המונית
+business.6c שאלה = בקשה, פנייה
+business.7 סוף = אמצע
+business.7b תשובתכם = הצעתכם, החלטתכם
+business.7c השבוע = החודש, השנה, היום
+business.8 מתאים = נוח
+business.8b בבוקר = בערב, בדיוק
+business.10 החוזה = ההסכם, המסמך
+business.12 דחופים = חשובים, בוערים
+business.12b בחופשה
+business.13 שאלות = הערות
+business.13b לכולם = לכם, רבה
+business.13c נעים = טוב, שקט, רגוע, שמח
+business.14 סיכום = פירוט, רשימה
+business.14b מאתמול = מהבוקר, הטלפונית, האחרונה
+business.16b התקלה = הבעיה, הליקוי
+business.17c בצהריים = בערב, בבוקר, בחצות
+business.19 בהקדם = בקרוב, מחר, השבוע
+business.19b הצעתכם
+business.20b הבא = האחרון, השני
+technology.1 המסך = הטלפון, המחשב
+technology.1b שחור = כבוי, חשוך, ריק
+technology.1c להדליק = להפעיל, לחבר
+technology.2 ריקה = חלשה
+technology.2b המטען = הכבל, השקע, התקע
+technology.4 להדליק = להפעיל
+technology.4b המחשב = הטלפון, הנתב, המסך
+technology.6b לבריכה = למים, לים, לאסלה, לאמבטיה
+technology.6c הטיול = הקיץ, החג
+technology.8b ברח = יצא, נעלם, נמלט
+technology.9 הודעה = תמונה, הזמנה, שאלה
+technology.9b שלחתי = כתבתי, השארתי
+technology.10 הכפתור = הלחצן, המתג
+technology.10b הירוק = האדום, הכחול, הגדול, העגול
+money_shopping.4 סל = ארגז, תיק
+money_shopping.4b לחם = גבינה, תפוחים, ביצים, מלפפונים
+money_shopping.4c גדול = ענק, ריק
+money_shopping.6 הקבלה = החשבונית
+money_shopping.6c הסוודר = המעיל, החולצה, הנעליים, המכנסיים, השמלה
+art_books.1 ספר = סיפור, מכתב, שיר
+art_books.1b קורא = כותב, קונה, מחפש
+art_books.2b כתם = לכלוך, קשקוש
+art_books.5c המדריך = הספר
+art_books.10 בסדר = כשורה
+art_books.10b ציור = פסל
+art_books.10c השומר = המדריך, המנהל, הסדרן
+holidays.1b שש = חמש, שבע, ארבע, שמונה, עשר
+holidays.2 נרות = תותים, דובדבנים
+holidays.2c חמישה = שישה, שלושה, ארבעה, שבעה, עשרה
+holidays.4c אדום = כחול, זהוב, ורוד, לבן, ירוק
+holidays.5 הפתעה = יום הולדת
+holidays.5b לחתול = לכלב, לתוכי, לשכנים
+holidays.5c לאבא = לדוד
+sea.1 כחול = רגוע, יפה, גדול, חם
+sea.1b שקט = רגוע, קר, עמוק, גדול, יפה
+sea.2b הדג = הברווז, הדולפין, הצב
+sea.2c במים = באקווריום, בקערה, בבריכה, באגם
+sea.3 הגל = הכלב, הים, אחי
+sea.3b בחול
+sea.3c ארמון = מגדל, בית, מבצר
+sea.4 אבטיח = מיץ, תה, מלון, קפה
+sea.4b מגבת = קרם, כפכפים, מטקות
+sea.4c קר = מתוק, גדול, חתוך
+sea.9b הבטן = הראש, הלב, הקיבה
+actions.101 יושבת = נופלת, עוצרת
+actions.102 לשחות = לצלול
+actions.108 לנגוס = לנשוך
+actions.110 ששש = שקט
+actions.110b לוחשים = קוראים, לומדים, שותקים
+actions.114b עצם = כדור, צעצוע, אוצר, אוכל
+astronomy.101 הולך = מטייל
+astronomy.101b הביתה = הלילה, ברחוב
+astronomy.109b בפגישות = במסיבות, בישיבות, בשיעורים
+biology.101b ואומר = וקורא, ושר, וצועק
+biology.102 גרות = חיות
+biology.104b ואור = ושמש, ואדמה
+biology.108 עדשים = שעועית, חומוס
+biology.108b יצא = צמח, הציץ, הופיע
+biology.109b המורה = אמא, נועה, דנה, אחותי
+body_health.101b צעיף = סוודר, צווארון
+body_health.102 לאכול = לשתות
+body_health.103b ניענעתי = הזזתי
+body_health.105 לרחוץ = לשטוף, לנקות
+body_health.105b סבון = מים
+cooking.101 קמח = סוכר, מלח, חלב
+cooking.101b סבתא = אמא, דודה
+cooking.102 הצלחות = הכלים, הסירים, הקערות
+cooking.102b הכלב = החתול, סבא, אחי
+cooking.103 הכיריים = הגז, השולחן
+cooking.103b לטעום = להריח
+cooking.105 במיקרוגל = במטבח, במשרד
+cooking.109 זיתים = חמוצים, טחינה, סלטים
+cooking.109b ירקות = סלט, גבינות, טחינה, חצילים
+cooking.110b נפלה = נמעכה, נשברה, נקרעה
+crochet_knitting.101b עשב = דשא
+crochet_knitting.102 כובע = צעיף, סוודר
+crochet_knitting.102b סורג = עושה, מכין
+crochet_knitting.104b המסרגות = הסיכות, המחטים, המשקפיים
+crochet_knitting.105 מאה = חמישים, מאתיים, שלושים, אלף
+crochet_knitting.111b קופסת = ערכת
+home.102b עייפות = כועסות
+home.103 להכניס = להוריד, לאסוף
+home.103b הכביסה = הבגדים, הכלב, החתול, הכריות, הילדים
+home.104 החצוצרה = הגיטרה, המוזיקה, הנגינה, השירה
+world.102 שלג = גשם, קר, חורף
+world.102b שמש = חם, קיץ
+world.110 עץ = ברוש, אורן, זית
+holidays.101 ארבעים = חמישים, שישים, שלושים
+holidays.103 קורא = בודק, פותח
+holidays.109b שבעים = שמונים, שישים, תשעים
+physics.103b מפלדה = מברזל, ממתכת
+chemistry.101b הלשון = הפה, המוח
+chemistry.103b בטעות = במקרה
+gardening.106 שקל = ~ שקלים
+money_shopping.101 התפוח = האגס, האפרסק, המלפפון
+money_shopping.101b חיוך = שיר, נשיקה, חיבוק
+money_shopping.102b אדומות = חדשות, כחולות, ירוקות, יקרות
+money_shopping.105 חולצות = עוגות, שמלות, כריות, עניבות
+money_shopping.106 שולחן = ארון, כיסא, ספסל
+work.101 התשיעית = השמינית, העשירית, השביעית
+work.101b צאו = בואו
+work.102b יושב = שוכב, ישן, הולך, דורך
+business.104 מחר = היום, בשלישי
+business.104b לבנה = חגיגית, נקייה, מגוהצת, חדשה
+school_science.102 מחברת = ספר, כדור, קלמר, עט
+school_science.102b כריך = תפוח, בננה
+school_science.103b חמישי = ראשון, שני, שלישי, רביעי, שישי
+sports.104 כדורגל = טניס
+sports.104b הבאתי = לקחתי
+music.101b העץ = הגג, הענף, הגדר
+music.103 בכינור = בגיטרה, בחליל, בסקסופון, באקורדיון
+art_books.102b התינוק = הילד, האיש, הפעוט
+feelings.103 ספה = כורסה, כרית
+feelings.103b וחתול = וספר, ומוזיקה, ועוגה, וסרט
+biology.111 גדל = צומח, נוטה
+holidays.110 נפלא = נהדר, מצוין, יפה, מושלם, רגוע
+holidays.110b שוחים = קוראים, מטיילים, רוקדים
+people_family.1 אבא
+people_family.1b אמא
+people_family.2 אח
+people_family.2b אמא
+people_family.3 אליה
+people_family.3c פעמים
+people_family.6 צוחקים
+people_family.6c בדיחה
+people_family.8 לנרות
+people_family.8c סוד
+people_family.8d העוגה
+people_family.9b ישנים
+people_family.9c מיטה
+people_family.11 סבתא
+food.2c בקפה
+food.4 בננה
+food.4b צהובה
+food.4c הקוף
+food.5c עגבנייה
+food.6 שלי
+food.6b העוגה
+food.6c ספרתי
+food.7 ענב
+food.7b בשמש
+food.9 בחמאה
+food.9b פיל
+food.9c במקרר
+food.12b לטעום
+food.12c עכשיו
+food.13 עץ
+food.13b ירוקים
+food.14 מתחת
+food.14c לאבטיח
+food.15 טעמתי
+food.15b אכלת
+food.15c לפני
+food.16 כתומים
+food.16b גזרים
+food.16c סגולים
+food.18b הבצק
+food.18c לכסות
+home.1 הבאים
+home.1b לבית
+home.3 דלת
+home.3b סוגרים
+home.4b החתול
+home.6 הגרב
+home.8 מעדיפה
+home.10 ההד
+home.10b עונה
+home.10c רהיטים
+body_health.1 ידיים
+body_health.1c לפני
+body_health.2 אף
+body_health.2b עיניים
+body_health.2c פה
+body_health.4 השיניים
+body_health.4b סוסים
+body_health.4c אדומה
+body_health.6 הרגל
+body_health.6b מהר
+body_health.7 הירך
+body_health.7b הארוכה
+body_health.7c בגוף
+body_health.9 לא
+body_health.9b הגב
+nature.2 כוכבים
+nature.2b ירח
+nature.3 עץ
+nature.3b בקיץ
+nature.3c בחורף
+nature.5 עקבות
+nature.5b תמונות
+nature.5c לוקחים
+nature.7 אגם
+nature.7b מלוח
+nature.10 הרצפה
+nature.10b התקרה
+nature.10c עולים
+animals.1 הפרה
+animals.1b חלב
+animals.2 חתול
+animals.2b כלב
+animals.3 הציפור
+animals.3b הדג
+animals.3c רץ
+animals.4 צב
+animals.4b ארבע
+animals.4c הגב
+animals.9 זרועות
+animals.9b שמונה
+animals.9c לבבות
+animals.10 פרחים
+animals.10b הדבורה
+animals.10c רוקדת
+animals.11c יד
+animals.12 ילקק
+animals.12b כלב
+animals.12c ראש
+animals.13 הזכר
+animals.13b הביצים
+animals.13c בטנו
+animals.14 ורוד
+animals.14b אפור
+animals.14c האוכל
+animals.17 רעש
+animals.17b הינשוף
+animals.17c הנוצות
+animals.18 צב
+animals.18b חיה
+animals.18c המילה
+colors_shapes.1 כחולים
+colors_shapes.1b ירוק
+colors_shapes.1c השמיים
+colors_shapes.3 ורוד
+colors_shapes.3b אדום
+colors_shapes.3c לבן
+colors_shapes.4 עיגול
+colors_shapes.4b פינות
+colors_shapes.4c סוף
+colors_shapes.6b שמש
+colors_shapes.6c הצהוב
+colors_shapes.7 ריבוע
+colors_shapes.7b לקובייה
+colors_shapes.7c שש
+colors_shapes.9 שמונה
+colors_shapes.9b לתמרור
+colors_shapes.9c צלעות
+numbers_math.2 שתי
+numbers_math.2b אצבעות
+numbers_math.2c ידיים
+numbers_math.3 שמונה
+numbers_math.3b רגליים
+numbers_math.3c גרביים
+numbers_math.4 עשר
+numbers_math.4b חצי
+numbers_math.4c חמש
+numbers_math.7 בכולם
+numbers_math.7b חודשים
+numbers_math.7c ימים
+numbers_math.8 שמות
+numbers_math.8b כבשים
+numbers_math.9 ושמונים
+numbers_math.9b הזוויות
+numbers_math.9c במשולש
+time_calendar.1 מחר
+time_calendar.1b היום
+time_calendar.2 בשבוע
+time_calendar.2b שבעה
+time_calendar.2c ימים
+time_calendar.3 לרופאת
+time_calendar.3b השיניים
+time_calendar.4 שעון
+time_calendar.4b הולך
+time_calendar.4c הבית
+time_calendar.7 הגיל
+time_calendar.7b עולה
+time_calendar.7c יורד
+time_calendar.8 דצמבר
+time_calendar.8b הקצר
+time_calendar.8c בחודש
+travel_places.2 דרכון
+travel_places.6 שמאלה
+travel_places.6b ימינה
+travel_places.6c לשאול
+travel_places.7 הדרך
+travel_places.7b מעיר
+travel_places.9b המעלית
+travel_places.9c המדרגות
+travel_places.10c קראתי
+travel_places.11 ושוב
+travel_places.11b כרטיס
+travel_places.12c להזמין
+travel_places.13 מכוניות
+travel_places.13c גשרים
+travel_places.15 הבוקר
+travel_places.15b חדר
+travel_places.15c במחיר
+travel_places.16 שמאל
+travel_places.16b נוהגים
+travel_places.16c הכביש
+travel_places.18b בתור
+travel_places.18c בחנות
+work.2 עבודה
+work.2b חופש
+work.3 האופה
+work.3b לחם
+work.3c מקמח
+work.4 הנהג
+work.8 הקפה
+school_science.2 שאלה
+school_science.3c להתחיל
+school_science.5 מחברת
+school_science.5b ריקה
+school_science.5c מלאה
+school_science.7 לשמאל
+school_science.7b מימין
+school_science.7c כותבים
+feelings.2 אוהב
+feelings.3 החיוך
+feelings.4b ישנתי
+feelings.4c הלילה
+feelings.5 לצאת
+feelings.10 דלת
+feelings.10b נשמע
+feelings.10c שנטרקת
+feelings.11 ניתן
+feelings.11b ידיים
+clothing.3 גרביים
+clothing.3b בזוגות
+clothing.3c הכביסה
+clothing.4 כפתור
+clothing.4c הבטן
+clothing.7c נעליים
+clothing.9 בשתי
+clothing.10b שמש
+clothing.10c הראש
+clothing.11c לגרב
+weather.1 גשם
+weather.3 קשת
+weather.3b הגשם
+weather.3c צבעים
+weather.4 הרוח
+weather.6 שלג
+weather.7 שש
+weather.7b חמש
+weather.8 הברק
+weather.8b הרעם
+weather.8c מאחר
+actions.1 לרוץ
+actions.3b הרצפה
+actions.4c בלילה
+actions.7 שומעים
+actions.7b הודעה
+gardening.1 מים
+gardening.3 זרע
+gardening.3b גשם
+gardening.3c באדמה
+gardening.4b זרעים
+gardening.4c מים
+gardening.6b שתלתי
+gardening.6c קטן
+gardening.7b להשקות
+gardening.8 פרי
+gardening.8b זרעים
+gardening.8c העגבנייה
+crochet_knitting.2b כדור
+crochet_knitting.3 מספריים
+crochet_knitting.3b מחט
+crochet_knitting.4 מחט
+crochet_knitting.4b חדה
+crochet_knitting.4c זנב
+crochet_knitting.6 הסוף
+crochet_knitting.6b שורה
+crochet_knitting.6c להפוך
+crochet_knitting.10b בחוט
+crochet_knitting.10c חצי
+cooking.2 כף
+cooking.2b סלט
+cooking.2c מזלג
+cooking.3 ביצים
+cooking.3b בצל
+cooking.3c עגבניות
+cooking.6b לכבות
+cooking.6c לבדוק
+cooking.7 פחות
+music.2 התוף
+music.3 פסנתר
+music.3b קלידים
+music.3c גדול
+music.6b להביא
+music.7 מיתרים
+music.7b לגיטרה
+music.7c שישה
+music.8 שמע
+music.8b מוזיקה
+music.8c לכתוב
+music.10 נשפים
+music.10b פתחתי
+music.10c המטבח
+sports.1 הכדור
+sports.1b ניצחנו
+sports.2b אופניים
+sports.4 כדורגל
+sports.4c שער
+sports.5b שרצתי
+sports.5c האמת
+sports.6 נעלי
+sports.9 קילומטרים
+sports.9b במרתון
+sports.9c רצים
+astronomy.1 הירח
+astronomy.3 השמש
+astronomy.3b ביום
+astronomy.3c כוכב
+astronomy.5 טבעות
+astronomy.5b קרח
+astronomy.6 משאלה
+astronomy.6b כוכב
+astronomy.6c ראינו
+astronomy.7 כוכבי
+astronomy.7b כבד
+astronomy.8 לרחף
+astronomy.8b השינה
+astronomy.8c לקיר
+astronomy.10 חליפה
+astronomy.10c לאסטרונאוט
+world.2 מונית
+world.2b התעופה
+world.4 הפנדה
+world.4b אוכלת
+world.4c במבוק
+world.6 דקה
+world.6b האוטובוס
+world.7 קטן
+world.7b עולם
+world.9 צ'כי
+world.9b המילה
+chemistry.1 מלח
+chemistry.1b סוכר
+chemistry.1c לבנים
+chemistry.2 קפאו
+chemistry.2b מים
+chemistry.2c קרח
+chemistry.3 כלום
+chemistry.4 נמס
+chemistry.4b הסוכר
+chemistry.4c החם
+chemistry.5 משקפי
+chemistry.5c לבן
+chemistry.6 הליום
+chemistry.6b גז
+chemistry.6c הבלון
+chemistry.9 חמצן
+chemistry.9b מימן
+chemistry.9c אחד
+chemistry.10 מחלידה
+chemistry.10b מזהב
+chemistry.10c בים
+chemistry.11b לבקבוק
+chemistry.11c התקרה
+chemistry.12 אדום
+chemistry.12b כחול
+chemistry.12c נייר
+chemistry.13 בועות
+chemistry.13b חומץ
+chemistry.13c קטנות
+chemistry.14 מפחמן
+chemistry.14b היהלום
+chemistry.14c שבעיפרון
+chemistry.15 ריקים
+chemistry.15b בטבלה
+chemistry.15c מקומות
+chemistry.17 הנעול
+chemistry.18 מתפשטים
+chemistry.18b קופאים
+chemistry.18c המים
+chemistry.20 חם
+chemistry.20b קר
+chemistry.20c זכוכית
+chemistry.21 הסלעים
+chemistry.21b מלוח
+chemistry.21c הים
+physics.1 קלה
+physics.1b הנוצה
+physics.1c האבן
+physics.2 ברזל
+physics.2b המגנט
+physics.2c מעץ
+physics.3 חושך
+physics.3b רואים
+physics.3c פחות
+physics.5 הקול
+physics.5b האור
+physics.5c רעם
+physics.7 שישית
+physics.7b הירח
+physics.9 גבוה
+physics.9b הכדור
+physics.10 מכסה
+physics.10b סיר
+physics.10c החום
+biology.2 רגליים
+biology.2b ארבע
+biology.2c לחתול
+biology.3 הלב
+biology.3b לילה
+biology.3c דלת
+biology.4 ראשן
+biology.4b צפרדע
+biology.4c זנב
+biology.5 כלורופיל
+biology.5b ירוקים
+biology.6 ריקה
+biology.6b המים
+biology.6c מלאה
+biology.8 שש
+biology.8b העכביש
+biology.8c רגליים
+biology.9 לאדמה
+biology.9b ביער
+biology.9c קטן
+biology.10 הזרע
+biology.10b שתה
+biology.10c זנב
+countries.1 פריז
+countries.1b צרפת
+countries.1c בירת
+countries.2 איטליה
+countries.2b גלידה
+countries.2c רומא
+countries.3 מקלות
+countries.3b מזלג
+countries.3c ביפן
+countries.4 את
+countries.5 במצרים
+countries.5b הפירמידות
+countries.6 אדום
+countries.6b הדגל
+countries.6c עלה
+countries.7 ריבוע
+countries.7b הדגלים
+countries.7c מלבנים
+countries.9 מגף
+countries.9b בכדור
+countries.9c איטליה
+countries.10 קרחונים
+countries.10b לראות
+countries.10c געש
+countries.11 אמריקה
+countries.11b נהר
+countries.11c דרום
+countries.12 באנגלית
+countries.12c בצרפתית
+countries.13 פיורדים
+countries.13b צרים
+countries.13c הרים
+countries.14 קילט
+countries.14b חצאית
+countries.14c גברים
+countries.15 הדרכון
+countries.15c תמונה
+countries.16 הקטנה
+countries.16b בעולם
+countries.16c העיר
+countries.17 הכתב
+countries.17b לקרוא
+countries.17c עיתון
+countries.18 שחורים
+countries.18b לבנים
+countries.18c הברבורים
+countries.19 נולד
+countries.19b הטנגו
+countries.19c הנמל
+countries.20 באירופה
+countries.20b לאכול
+countries.20c באסיה
+business.1 רבה
+business.3c תודה
+business.4b לדבר
+business.4c רגע
+business.6 הצעת
+business.6b המחיר
+business.10b לקרוא
+business.11 השתק
+business.11b קול
+business.11c מדבר
+business.12c לפנות
+business.14c הנקודות
+business.15 המחיר
+business.15b גבוה
+business.15c התקציב
+business.16 הנוחות
+business.17 האחרון
+business.17b דקה
+business.20 להסכים
+technology.2c הסוללה
+technology.4c לכבות
+technology.6 התמונות
+technology.8 הדלת
+technology.8c פתוחה
+money_shopping.1 עולה
+money_shopping.1b כמה
+money_shopping.2 זולה
+money_shopping.2b יקר
+money_shopping.6b לשמור
+money_shopping.7 בחינם
+money_shopping.7b חמישים
+art_books.2 ציור
+art_books.2c אמנות
+art_books.5 זמן
+art_books.5b לספרייה
+art_books.6 חמניות
+art_books.6b צהובות
+art_books.6c צייר
+holidays.1 טוב
+holidays.2b העוגה
+holidays.4 מתנה
+holidays.4b סרט
+holidays.6 סביבון
+holidays.6b סופגניות
+holidays.6c אוכלים
+holidays.7 רוקדים
+holidays.7b בקרנבל
+holidays.7c רחובות
+holidays.9 שמן
+holidays.9b הבתים
+holidays.9c מנורות
+holidays.10 לאשר
+holidays.10b לחגוג
+sea.2 שוחה
+sea.5 לווייתן
+sea.5b דג
+sea.5c אוויר
+sea.6 מוח
+sea.6b הים
+sea.9 לא
+actions.101b הולכת
+actions.102b מים
+actions.103 למשוך
+actions.103b לדחוף
+actions.104 הופכים
+actions.104b זזים
+actions.108b פה
+actions.109 במראה
+actions.109b מחייך
+actions.111 אתה
+actions.111b אוכל
+actions.114 חופר
+astronomy.102 שמונה
+astronomy.102b צדק
+astronomy.103 הירח
+astronomy.103b פחות
+astronomy.104 אדום
+astronomy.104b חלודה
+astronomy.107 טלסקופ
+astronomy.107b זמן
+astronomy.108 מושך
+astronomy.108b גאות
+astronomy.109 כוכב
+biology.101 הביצה
+biology.102b לעור
+biology.103 עוזב
+biology.103b הצהוב
+biology.104 מים
+biology.105 צבע
+biology.105b משנייה
+biology.106 הבננה
+biology.106b התות
+biology.109 במיקרוסקופ
+body_health.101 ג'ירפה
+body_health.102b חצי
+body_health.103 אלפים
+cooking.104 כוס
+cooking.104b שתי
+cooking.105b אכול
+cooking.110 הראשונה
+crochet_knitting.101 הצמר
+crochet_knitting.104 לשבת
+crochet_knitting.105b צלצל
+crochet_knitting.106 החולצה
+crochet_knitting.106b שרוולים
+crochet_knitting.109 שתיים
+crochet_knitting.109b אחת
+crochet_knitting.111 כפתור
+home.101 האינטרנט
+home.101b תיהנו
+home.102 עולה
+home.104b יותר
+home.105 פתחתי
+home.105b סגרתי
+world.103 בוקר
+world.103b העולם
+world.104 מתפוח
+world.104b שנה
+world.105 הגדולה
+world.105b אסיה
+world.106 מבין
+world.106b יודע
+world.110b שלי
+world.111 תודה
+world.111b חיוך
+holidays.101b ומצאו
+holidays.102 קטן
+holidays.102b שעווה
+holidays.103b נשמו
+holidays.104 אבקות
+holidays.104b ואף
+holidays.105 המחיר
+holidays.105b שעוטפים
+holidays.109 כמה
+physics.101 המגנט
+physics.101b ולא
+physics.102 אור
+physics.102b שוב
+physics.103 הספינה
+physics.104 לאט
+physics.104b עבה
+physics.105 קשת
+physics.105b מאחוריכם
+physics.106 חיכוך
+physics.106b תודה
+physics.109 כדור
+physics.109b הברווז
+physics.110 הסוכר
+physics.110b החלב
+chemistry.101 שורף
+chemistry.102 בצל
+chemistry.102b גז
+chemistry.103 תרופה
+chemistry.104 ים
+chemistry.104b המים
+chemistry.105 סבון
+chemistry.105b נגעתי
+gardening.102 באדמה
+gardening.102b הארנב
+gardening.103 התולעת
+gardening.103b מגיע
+gardening.105 משקה
+gardening.105b שני
+gardening.106b עגבניות
+gardening.109 הכדורגל
+gardening.109b אינם
+money_shopping.102 חלב
+money_shopping.105b שלוש
+money_shopping.106b בגודל
+work.102 עובד
+work.105 כשתהיה
+work.105b סבא
+work.106 גוזמים
+work.106b נשאר
+business.103 חשבון
+business.103b משלם
+school_science.103 חוזרים
+school_science.104 ארבעה
+school_science.104b שניים
+sports.102 איתנו
+sports.102b הכדור
+sports.103 חמש
+sports.103b אדומה
+music.101 מורה
+music.102 שרה
+music.102b הזמרים
+music.103b הבאה
+music.104 חזרה
+music.104b הקולות
+technology.102 המחשב
+technology.102b ספרות
+art_books.102 שמות
+numbers_math.101 רצים
+numbers_math.101b בשתים
+numbers_math.102 ספרו
+numbers_math.102b שלושים
+colors_shapes.101 סוס
+colors_shapes.101b שחור
+crochet_knitting.114 חורים
+crochet_knitting.114b תופר
+astronomy.110 בדם
+astronomy.110b זמן
+astronomy.111 מגבינה
+astronomy.111b מאבן
+biology.111b העציץ
+cooking.111 שום
+cooking.111b שן
+school_science.106 מדענים
+school_science.106b נקראת

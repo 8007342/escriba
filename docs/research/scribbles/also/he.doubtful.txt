@@ -1,0 +1,24 @@
+# For a native reader of Hebrew: words that may fit as well, but that the writer was not sure of.
+# Nothing here ships. id, the missing word = other words # what the doubt is. Right ones go into he.txt.
+food.5c עגבנייה = גמבה # heard for a red pepper; as a word of a shopping list?
+food.18 לתפוח = לעלות # said of dough?
+animals.17 רעש = קול # "without a sound": the same as without noise here?
+feelings.4 עייפה = גמורה # slang; too strong?
+feelings.11 ניתן = נחזיק # "let us hold hands": the same tense and tone?
+home.8 מעדיפה = מבקשת # asks for quiet, in a friendly note
+chemistry.3 כלום = דבר # "לא טועמים דבר": too bookish on a sign?
+biology.102 גרות = יושבות # said of bones under the skin?
+biology.103 עוזב = נוטש # leaves the leaves: too dramatic?
+astronomy.101 הולך = צועד # said of the moon?
+cooking.103 הכיריים = האש # "the soup is on the fire": still said of a stove?
+crochet_knitting.104 לשבת = להתיישב # with "לא" on a sign
+crochet_knitting.105b צלצל = רטט # a phone on silent
+crochet_knitting.111b קופסת = סלסלת # the basket for sewing things
+technology.10 הכפתור = החץ # pressed, or clicked?
+world.6c יגיע = יצא # the board says when it leaves, not when it comes
+business.1 רבה = ענקית # "תודה ענקית": good in a message?
+business.20b הבא = השלישי # the third item, when none was named
+sports.1b ניצחנו = הבקענו # scored, for won
+sports.4 כדורגל = הוקי # with trees for a goal
+holidays.10 לאשר = לציין # asks the guests to say that they come
+physics.106 חיכוך = אחיזה # grip, for friction
