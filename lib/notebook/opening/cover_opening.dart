@@ -398,6 +398,9 @@ class CoverOpeningState extends State<CoverOpening> with TickerProviderStateMixi
   /// there from the start; the desk stays on the left until the leaf lies.
   Widget _over(ClosedCoverLayout l) {
     final t = Curves.easeInOutCubic.transform((_turn.value / _tabsFrom).clamp(0.0, 1.0));
+    // The leaf lies. What is under it looks the same, and the left page's
+    // tabs come out from there.
+    if (t >= 1) return const SizedBox.shrink();
     final theta = t * math.pi;
     final lift = math.sin(theta);
     final front = theta < math.pi / 2;

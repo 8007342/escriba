@@ -178,6 +178,31 @@ void main() {
       await pumpUntil(tester, () => phase(tester) == CoverPhase.open);
     });
 
+    testWidgets('nothing lies over the tabs while they come out', (tester) async {
+      screen(tester, ipadWide);
+      late Animation<double> reveal;
+      await tester.pumpWidget(
+        CoverOpening(
+          page: () => null,
+          pictures: (_, _) => Future.value(),
+          open: (r) {
+            reveal = r;
+            return const SizedBox();
+          },
+        ),
+      );
+      await pumpUntil(tester, () => phase(tester) == CoverPhase.turning);
+      expect(find.byType(ClosedDesk), findsOneWidget);
+      var seen = 0;
+      await pumpUntil(tester, () {
+        if (reveal.value > 0 && phase(tester) == CoverPhase.turning) {
+          seen++;
+          expect(find.byType(ClosedDesk), findsNothing);
+        }
+        return phase(tester) == CoverPhase.open;
+      });
+      expect(seen, greaterThan(10));
+    });
     testWidgets('a late frame delays the turn and jumps over nothing', (tester) async {
       screen(tester, ipadWide);
       await start(tester, () async => mockViewModels());
