@@ -29,16 +29,33 @@ The word is read as asked first, exactly as before: what passed still passes. On
 
 The better reading gives the verdict and the note, so that a word with a small h and a bad y is told about the y.
 
-Then, for a word that passed, the ink of each letter that has two shapes is compared with both; the other case is named only when it is nearer by a clear margin.
+Every letter that may be big as well is one more chance for a wrong word to pass: hh is an H, cc a wide C. So the other case must be seen and not only allowed. A capital inside a word must be one by a clear margin and not fit two small letters; a word in capitals must have seven in ten of its telling letters clearly big, a bar not counted.
+
+Then, for a word that passed, the ink of each letter that has two shapes is compared with both; the other case is named only when it is nearer by a clear margin, in shape and in height (many draw a big A as a tall a). A single big letter inside a word that reads as it is spelt is not spoken of: there it is rather the stroke that joins it.
 
 ## D4 Joined words, Cyrillic, Greek
 
-They are judged by outline. One that does not pass is compared with its own word small, with a big first letter, and all big. The letters that differ and have two shapes are the ones named.
+They are judged by outline. One that does not pass is compared with its own word small, with a big first letter, and all big, and passes where one of them fits clearly better. The letters that differ and have two shapes are the ones named. One that passes as it stands is not looked at again, so its case is then not spoken of.
 
 ## D5 Reasons
 
-`lib/app/letter_case.dart` finds the reason from short lists of days, months, languages and countries in English, Spanish and French, "I", and the place in the sentence; else a word with a capital "is a name". It never calls a city a country: what is not in a list is a name.
+`lib/app/case_reason.dart` finds the reason from short lists of days, months, languages and countries in English, Spanish and French, "I", and the place in the sentence; else a word with a capital "is a name". It never calls a city a country: what is not in a list is a name.
+
+`caseCue` says beforehand what is wanted: a word card without its model asks "Write the word for this, with a big first letter:", a letter card "Write the small letter ...". For the page of Scribbles `ScribbleController.caseCue` gives the same words ("with a big first letter", "with a big I", "a big letter"; null for most). Its place there is the page builder's: small, in pencil, under the box at its left, from the start and not as a hint, since the sentence of a gap in the middle shows nothing of it; and the first letter of the grey model big.
+
+After a pass with a case note the model lies over the ink at once, as after a miss: it shows how the word is spelt.
 
 ## D6 Measured
 
-Filled in with the numbers of `tool/uji/capitals_test.dart`.
+Print words of writers whose ink trained nothing, 240 each, passed in a hundred (`tool/uji/capitals_test.dart`; the limits were chosen on half the writers, and the other half does not differ by more than chance):
+
+| asked | written | before | after | its case spoken of |
+|---|---|---|---|---|
+| Uncle | Uncle | 81.7 | 84.6 | never wrongly |
+| Uncle | uncle | 15.0 | 87.5 | 67.9 |
+| Uncle | UNCLE | 9.2 | 76.3 | 65.8 |
+| uncle | uncle | 91.3 | 91.3 | never wrongly |
+| uncle | Uncle | 38.3 | 80.4 | 57.9 |
+| uncle | UNCLE | 2.9 | 75.0 | 70.8 |
+
+What must not get worse, before and after: right words of 720 passed 86.5 and 86.5 in a hundred (`print_words_test.dart`, EACH=12); wrong ones passed: one like letter 2.8 and 2.9, any letter 0.6 and 0.9, one left out 0.0 and 0.1, one doubled 3.3 and 3.5, an accent 1.4 and 1.4, another word 0 and 0. Simulated hands: Latin words with one letter off 38 and 42 of 580, Cyrillic 23 and 23 of 390, all right ones the same. The page's own judge (`real_judge_test.dart`): the same verdicts for right and wrong Latin words. A word takes longer, as every refused one is read again: 29 and 47 ms in the middle, 95 and 145 at the slowest twentieth, on a busy computer. Simulated words of Cyrillic and Greek in another case pass 88 to 100 in a hundred (Greek before: 0 to 25).
