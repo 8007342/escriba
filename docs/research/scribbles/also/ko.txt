@@ -99,3 +99,179 @@ holidays.7 등불 = 촛불
 holidays.8 집들이 = 파티, 잔치
 sea.2 모자 = 수건, 튜브, 선크림
 sea.4 수영 = 입수, 물놀이
+food.4 피자 = 라면, 치킨
+travel_places.15 방 = 객실
+work.1 회사 = 사무실, 직장
+work.5 월급 = 보너스
+work.9 연차 = 반차
+astronomy.8 빛 = 햇빛
+chemistry.5 반응
+biology.2 씨앗 ~ 씨
+business.8 가격 = 값, 단가
+business.14 장소 = 위치
+sea.3 파도 = 바닷물, 물결
+biology.3 피 = 혈액
+work.3 소방관 = 소방대원
+technology.1 충전하기 ~ 충전
+food.23 잘 먹겠습니다
+home.11 다녀오겠습니다 = 갔다 올게요 ~ 다녀올게요
+feelings.11 고마워요 = 착하네요 ~ 고맙네요, 고맙습니다
+animals.6 거북 ~ 거북이
+people_family.2 이모
+people_family.3 엄마
+people_family.9 사촌
+people_family.11 깨워
+food.2 물
+food.6 수박
+food.7 콩
+food.8 셀프
+food.17 볶는다
+food.21 냉장고
+home.1 신발
+home.3 열쇠
+home.4 침대
+home.5 있잖아
+home.6 온돌
+home.10 계단
+body_health.2 눈
+body_health.4 목
+body_health.6 심장
+nature.3 별
+nature.6 나이테
+nature.7 발자국
+nature.8 화산
+animals.1 고양이
+animals.3 사자
+animals.5 코끼리
+animals.8 숨
+animals.13 수컷
+animals.16 목
+animals.19 다람쥐
+colors_shapes.3 빨간불
+colors_shapes.6 보라색
+colors_shapes.8 육각형
+colors_shapes.9 흑백
+numbers_math.1 둘
+numbers_math.2 하나
+numbers_math.3 여덟
+numbers_math.6 도
+numbers_math.8 소수
+time_calendar.1 목요일
+time_calendar.2 내일
+time_calendar.3 시
+time_calendar.5 이월
+time_calendar.9 동지
+travel_places.1 공항
+travel_places.5 내리실
+travel_places.6 다리
+travel_places.8 배
+travel_places.9 맡기기
+travel_places.12 광화문
+travel_places.13 횡단보도
+travel_places.19 백록담
+school_science.4 분필
+school_science.7 전원
+school_science.10 감사
+feelings.4 눈물
+clothing.1 장갑
+clothing.3 모자
+clothing.4 입어
+clothing.6 한복
+weather.1 비
+weather.2 눈
+weather.4 여름
+weather.5 비
+weather.6 번개
+weather.8 열대야
+actions.3 앉으면
+actions.9 눌러도
+gardening.2 장미
+gardening.3 물
+gardening.6 해바라기
+gardening.7 밟지
+gardening.8 잔소리
+gardening.9 지렁이
+crochet_knitting.2 고양이
+crochet_knitting.5 한
+crochet_knitting.7 오후
+cooking.2 냄비
+cooking.3 먹는다
+cooking.4 설탕
+cooking.6 양파
+music.1 노래
+music.2 피아노
+music.6 가야금
+music.7 춤
+sports.2 축구
+sports.4 준비
+sports.6 태권도
+sports.7 손
+sports.9 씨름
+astronomy.1 달
+astronomy.3 지구
+astronomy.4 토성
+astronomy.6 화성
+world.2 판다
+world.5 배달
+world.9 비타민
+chemistry.2 소금
+chemistry.3 실험
+chemistry.6 산소
+chemistry.10 녹
+chemistry.11 식초
+chemistry.12 유산균
+chemistry.14 탄소
+chemistry.15 선생님
+chemistry.16 헬륨
+chemistry.18 분자
+chemistry.21 주기율표
+physics.1 그림자
+physics.2 자석
+physics.3 거울
+physics.4 소리
+physics.6 정전기
+physics.8 동시
+physics.9 열
+biology.1 뿌리
+biology.4 꽃가루
+biology.5 광합성
+biology.7 귀
+biology.8 유산균
+countries.1 나라
+countries.2 안녕하세요
+countries.3 서울
+countries.4 파리
+countries.5 동그라미
+countries.6 태극기
+countries.7 여권
+countries.8 이탈리아
+countries.9 이집트
+countries.11 아이슬란드
+countries.12 시차
+countries.13 네덜란드
+countries.14 여권
+countries.15 이스탄불
+countries.17 나일강
+countries.19 지게
+countries.20 네팔
+business.2 명함
+business.6 마이크
+business.15 할인
+technology.6 일
+technology.8 서버
+money_shopping.1 얼마
+money_shopping.7 지폐
+money_shopping.8 영수증
+art_books.1 두
+art_books.4 책
+art_books.6 시조
+holidays.1 축하
+holidays.4 떡국
+holidays.5 추석
+holidays.9 백
+sea.1 문어
+sea.5 소금
+sea.6 바다
+sea.7 게
+people_family.12 잘 자
+travel_places.21 가세요

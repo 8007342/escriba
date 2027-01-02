@@ -103,3 +103,614 @@ holidays.8 danser = chanter
 holidays.9 gâteaux = pâtisseries, biscuits, douceurs
 sea.1 serviette = parasol, chapeau
 sea.2 froide = glacée, fraîche
+people_family.1b dimanche = samedi, demain, lundi, jeudi
+people_family.1c mamie = mémé, papi, tata
+people_family.2b sœur = cousine, fille, nièce
+people_family.6c chien = chat, bébé
+people_family.7b père = papa
+people_family.8b bonbons = chocolats, biscuits, caramels
+people_family.8c poche = veste, manche, main
+people_family.9b maison = ferme
+people_family.9c cousins = amis, voisins
+people_family.9d tentes = duvets, hamacs
+food.3b baguette = brioche, tarte
+food.5b lécher = goûter
+food.7b carafe = bouteille, cruche
+food.11b clients = gens, serveurs, cuisiniers
+food.12b soupe = salade, limonade
+food.12c mouche = abeille, araignée, fourmi
+food.14b tarte = confiture, compote, dessert
+food.19b plat = dessert, gâteau
+food.19c assiettes = boissons, verres, couverts
+home.1b porte = maison, voiture
+home.4b musique = radio
+home.4c éponge = seau, serpillière, chiffon, aspirateur
+home.6b chat = chien
+home.6c soupe = tisane
+home.7b mouillée = humide, trempée
+home.8b meuble = lit
+home.8c samedi = demain, dimanche, lundi, jeudi
+home.9b trois = deux, quatre, cinq, dix
+home.9c meuble = lit, placard
+body_health.2b mal = froid
+body_health.7b respirations = pompes
+nature.2b pont = moulin, village, lac, barrage
+nature.2c Bottes = Casquette, Chapeau
+nature.4 fleurs = pissenlits
+nature.4b abeilles = papillons, insectes, bourdons
+animals.1b chapeau = panier, lit, sac, fauteuil
+animals.2c chien = chat, lapin, chiot
+animals.2b blanc = noir, brun, roux, gris
+animals.11b promenade = balade, câlin, réveil
+animals.11c facteur = chat, voisin
+animals.21b perroquet = perruche
+numbers_math.1b jeudi = lundi, mardi, vendredi
+numbers_math.5b pommes = poires, cerises, oranges, prunes
+numbers_math.6b nombre = chiffre
+time_calendar.1b dix = onze, neuf
+time_calendar.2b café = thé
+time_calendar.2c rue = ville, maison
+time_calendar.4c piscine = judo, danse, foot
+time_calendar.4d dentiste = piano, judo, danse
+travel_places.1b Passeport = Serviette, Pyjama, Billets
+travel_places.3b gare = mairie, poste, plage, mer
+travel_places.3c gauche = droite
+travel_places.6c samedi = dimanche
+travel_places.8b glaces = crêpes, moules, gaufres
+travel_places.8c papa = maman, tonton
+travel_places.9 réveil = pull
+travel_places.9b billets = cartes, plans
+travel_places.13b Pizza = Pâtes, Café
+travel_places.13c musée = église, balade, café
+travel_places.16 minuit
+travel_places.16b train = avion, bus, vol, bateau, car
+travel_places.16c chambre = clé
+travel_places.18b villages = maisons, lumières, gares, villes, fenêtres
+work.1b Réunion = Rendez-vous
+work.3c pain = croissants
+work.7b clous = vis, pinces, scie
+work.7c doigts = pouces, mains
+work.10b jeudi = vendredi, lundi, mardi, demain
+school_science.1b bibliothèque = maîtresse, médiathèque
+school_science.2b crayon = stylo, cahier, compas
+school_science.2c gâteau = pain, biscuit, croissant
+school_science.4b père = frère, papa
+school_science.6c chien = chat, lapin, hamster
+school_science.8b classe = salle, maîtresse
+school_science.8c Respirer = Sourire
+feelings.1b beau = chaud, doux
+feelings.5c feuilles = bois, champs
+feelings.8c thé = café, tilleul
+clothing.1b gants = manteau, bottes, moufles
+clothing.1c Bonnet = Manteau, Bottes, Chapeau
+weather.3b portes = volets, fenêtres
+actions.1b jouer = courir, sortir
+actions.1c Dormir = Rêver, Manger
+actions.4b cent = dix, vingt, trente, mille
+actions.9c tutoriel ~ tuto
+gardening.1b tomates = fleurs, salades, courgettes, fraises, plantes
+gardening.1c hérisson = voisin, chat, crapaud
+gardening.2b Limaces = Escargots, Lapins
+gardening.8b pots = outils
+gardening.8c chat = chien
+crochet_knitting.1c bleue = rouge, verte, blanche, grise
+crochet_knitting.2b prêt = terminé
+crochet_knitting.5b ciseaux = aiguille
+crochet_knitting.5c coton = laine, lin
+cooking.3b gants = maniques
+cooking.3c plat = gratin, gâteau
+cooking.5b carottes = navets, courgettes, patates
+cooking.5c poireaux = navets, oignons, courgettes, champignons
+cooking.8b bananes = fraises, fruits, tomates
+cooking.8c mixeur
+music.1b partitions = notes
+music.2b danse = écoute, applaudis
+music.2c chante = siffle
+music.6b chat = chien, voisin, perroquet
+music.6c violon = piano
+music.8c casseroles = poêles, trompettes, tambours
+sports.4b bonnet = maillot, savon, tongs
+sports.4c pièce = monnaie
+sports.11b terrain = stade, gymnase
+sports.11c palmes = bottes, maillots
+astronomy.2b astronaute = cosmonaute, spationaute
+astronomy.5b bille = boule, perle
+astronomy.11c vendredi = lundi, mardi, demain, samedi
+world.1b bureau = travail, boulot, lit, jardin
+world.5b noms = dates, lieux, prénoms
+chemistry.6c éponge = serviette
+chemistry.9b trous = bulles
+chemistry.12b Vendredi = Lundi, Mardi, Jeudi, Samedi
+chemistry.19 essai = usage
+chemistry.19b protocole = document, tableau, rapport
+chemistry.19c doses = quantités, mesures
+physics.6c cri
+physics.8b pile = batterie
+biology.5b bébés = petits, œufs
+biology.9c petits = bébés
+biology.10c courte = brève
+countries.2b dessiner = peindre, retenir, colorier
+countries.8b volcans = geysers
+countries.11b route = ville
+countries.15b tramway ~ tram
+countries.15c colline = rue, côte
+business.1b lundi = mardi, jeudi, demain, vendredi
+business.3b facture = commande
+business.3c bureau = magasin, dossier
+business.5b chaises = tables, lampes
+business.6b vendredi = lundi, mardi, jeudi, demain
+business.6c minute = seconde, heure
+business.8b mercredi = jeudi, vendredi, lundi
+business.8c mardi = jeudi, lundi, vendredi
+business.10b notes = photos
+business.11b client = directeur, patron
+business.11c projet = site, chantier
+business.12 facture = commande
+business.12b erreur = omission
+business.16b offre
+business.18b devis = offre, courrier, réunion
+business.18c mars = mai, juin, avril, juillet
+business.20 salutations = sentiments
+business.21b plaisir = honneur
+technology.1b tablette = montre, lampe, console
+technology.6b mari = chat, patron, chef
+technology.7b voiture = montre, moto
+technology.8c écrire = taper
+money_shopping.1b poires = pommes, fraises, cerises, tomates, carottes
+money_shopping.1c bouquet = melon, ananas, chou
+money_shopping.2 euros = francs, dollars
+money_shopping.6b pull = pantalon, manteau, pyjama
+money_shopping.6c petit = grand, large, court, serré
+art_books.1b chat = chien, cheval, lapin
+art_books.1c patate = saucisse, citrouille
+art_books.2b dix = deux, trois, cent, vingt
+art_books.2c lire = écrire
+art_books.5b tableaux = portraits, statues, peintures
+holidays.2b musique = chansons, bonbons, guirlandes
+holidays.2c frigo = chocolat ~ réfrigérateur
+holidays.8b dimanche = samedi, vendredi, demain
+holidays.9b voisins = amis, cousins, enfants, invités
+sea.1b frites = glaces, lunettes, livres, jeux
+sea.1c pelle = râteau, ballon, parasol
+sea.2b vague = mer
+sea.8b mouettes = goélands, touristes, pêcheurs
+sea.8c ponton = quai, pont
+people_family.1 ans
+people_family.2 dent
+people_family.3b mère
+people_family.3c fille
+people_family.6 devant
+people_family.6b derrière
+people_family.7c cinq
+people_family.8 semblant
+food.1b farine
+food.1c lait
+food.2b Fromage
+food.3 pain
+food.4 citron
+food.4b jaune
+food.7 eau
+food.7c sauce
+food.14 légume
+food.15b pommes
+food.15c pâte
+food.16 aussi
+food.16b soufflé
+food.16c moral
+food.17 fois
+food.17b cuit
+food.17c Biscuit
+home.1c lumière
+home.2 entrer
+home.2b Frapper
+home.2c merci
+home.3 chaise
+home.3b marche
+home.3c pieds
+home.7 serviette
+body_health.1 dents
+body_health.1b langue
+body_health.3 nez
+body_health.3b visage
+body_health.3c froid
+body_health.4 pouce
+body_health.4b main
+body_health.4c doigts
+body_health.8 peau
+body_health.8b corps
+body_health.8c grand
+nature.1 lune
+nature.1b ronde
+nature.3 arbre
+nature.3b branches
+nature.3c lunettes
+nature.8b arbre
+nature.8c âge
+animals.2 appelle
+animals.3 vache
+animals.3b lait
+animals.3c herbe
+animals.5 maison
+animals.5b dos
+animals.5c loyer
+animals.6 rouge
+animals.6b poisson
+animals.6c boîte
+animals.8 empreintes
+animals.8b zèbre
+animals.8c rayures
+animals.12 bleu
+animals.12b cœurs
+animals.12c bras
+animals.17 éléphant
+animals.17b chat
+animals.17c cheval
+animals.20 adopté
+animals.20b oreille
+animals.20c famille
+animals.21 répète
+colors_shapes.2 vert
+colors_shapes.2b jaune
+colors_shapes.2c Bleu
+colors_shapes.3 triangle
+colors_shapes.3b côtés
+colors_shapes.4b rose
+colors_shapes.4c cassé
+colors_shapes.6 rayon
+colors_shapes.6b soleil
+colors_shapes.7 carré
+colors_shapes.7b échiquier
+numbers_math.1 table
+numbers_math.1c Maths
+numbers_math.2 un
+numbers_math.2b Cinq
+numbers_math.2c trois
+numbers_math.4 douzaine
+numbers_math.4b œufs
+numbers_math.4c dix
+numbers_math.5 Combien
+numbers_math.5c table
+numbers_math.6 zéro
+numbers_math.7 dix
+numbers_math.7b lettre
+numbers_math.9 degrés
+numbers_math.9b triangle
+numbers_math.9c angles
+time_calendar.1 samedi
+time_calendar.1c vendredi
+time_calendar.2 heures
+time_calendar.3 février
+time_calendar.3b court
+time_calendar.4 Mercredi
+time_calendar.4b Mardi
+time_calendar.7 jours
+time_calendar.7b cent
+travel_places.1 maillot
+travel_places.1c dents
+travel_places.2 train
+travel_places.2b quai
+travel_places.3 droit
+travel_places.4 carte
+travel_places.4b villes
+travel_places.4c eau
+travel_places.5 nuages
+travel_places.5b avion
+travel_places.5c coton
+travel_places.6 nuits
+travel_places.6b chambre
+travel_places.7 monter
+travel_places.7b descendre
+travel_places.8 soleil
+travel_places.8d mer
+travel_places.10b route
+travel_places.10c bus
+travel_places.13 soleil
+travel_places.17b minuit
+work.2 quatorze
+work.2b retour
+work.2c midi
+work.3 boulanger
+work.3b nuit
+work.4 pompier
+work.4b eau
+work.4c casques
+work.6 retard
+work.6b École
+work.10 services
+work.10c ans
+school_science.1c pages
+school_science.4 aider
+school_science.6b vent
+school_science.7 chapeau
+school_science.7b accent
+school_science.10 déborder
+school_science.10b glaçon
+school_science.10c eau
+feelings.2b joue
+feelings.4 peur
+feelings.5b pain
+feelings.8 jour
+feelings.8b Demain
+clothing.2b lit
+clothing.2c dormons
+clothing.3 neuf
+clothing.3b chaussettes
+clothing.6 manche
+clothing.6b pantalon
+clothing.6c Monsieur
+clothing.9b serge
+weather.1 pleuvoir
+weather.1b midi
+weather.2 neige
+weather.2b dehors
+weather.2c nez
+weather.3 vent
+weather.7 éclair
+weather.7b tonnerre
+weather.7c lumière
+actions.2b parle
+actions.3b yeux
+actions.3c bouche
+actions.7 arroser
+actions.7b plante
+actions.7c moins
+actions.9b étagère
+actions.11 encore
+actions.11b jamais
+gardening.2 entrée
+gardening.3 graine
+gardening.3b fleur
+gardening.3c terre
+gardening.7 coccinelle
+gardening.7b rouge
+gardening.7c pucerons
+gardening.9 soleil
+gardening.9b tournesols
+gardening.9c tête
+crochet_knitting.1 laine
+crochet_knitting.1b pelotes
+crochet_knitting.2c manches
+crochet_knitting.3 aiguilles
+crochet_knitting.3b sœurs
+crochet_knitting.3c deux
+crochet_knitting.6 maille
+crochet_knitting.9b maille
+crochet_knitting.10 crochet
+crochet_knitting.10b outil
+crochet_knitting.10c aiguilles
+cooking.1 sel
+cooking.1b eau
+cooking.2 sucre
+cooking.2b farine
+cooking.2c œufs
+cooking.2d huile
+cooking.3 four
+cooking.4 fourchette
+cooking.4b dents
+cooking.7 moule
+cooking.7b four
+cooking.7c gâteau
+cooking.8 couvercle
+cooking.9b huile
+cooking.9c moutarde
+music.3 guitare
+music.3b balai
+music.5 fa
+music.5b mi
+music.8b oreilles
+music.9 bois
+music.9b trompette
+music.9c saxophone
+sports.1 maillot
+sports.1b numéro
+sports.3 vélo
+sports.3b jambes
+sports.7b minutes
+sports.8 trente
+sports.8b quarante
+sports.9 droite
+sports.9b gauche
+sports.9c Deux
+sports.11d eau
+astronomy.1b étoiles
+astronomy.1c nuit
+astronomy.3 huit
+astronomy.3b Soleil
+astronomy.5 Terre
+astronomy.5c espace
+astronomy.6 anneaux
+astronomy.6b planète
+astronomy.6c Saturne
+astronomy.7 Soleil
+astronomy.7b Lune
+astronomy.8 filante
+astronomy.8b poussière
+astronomy.9 polaire
+astronomy.9b nord
+astronomy.9c étoile
+astronomy.11b Soleil
+world.3 panda
+world.3b bambou
+world.3c ours
+world.7 cacao
+world.7b chocolat
+world.7c fèves
+world.8 partout
+world.10 peau
+chemistry.1 sel
+chemistry.2 gants
+chemistry.2b lunettes
+chemistry.3 eau
+chemistry.3b formule
+chemistry.5 glace
+chemistry.5b froide
+chemistry.5c eau
+chemistry.6 vinaigre
+chemistry.6b rouge
+chemistry.9 gaz
+chemistry.9c pain
+chemistry.10 rouille
+chemistry.10b eau
+chemistry.10c fer
+chemistry.11 or
+chemistry.11b jaune
+chemistry.11c symbole
+chemistry.12 matière
+chemistry.13b citron
+chemistry.13c savon
+chemistry.13d rouge
+chemistry.15 transforme
+chemistry.15b crée
+chemistry.16 carbone
+chemistry.16b crayon
+chemistry.16c diamant
+chemistry.20 métal
+chemistry.20b température
+chemistry.20c mercure
+physics.1 ombre
+physics.1b soleil
+physics.2 miroir
+physics.3 sud
+physics.3b nord
+physics.5b plumes
+physics.5c lourd
+physics.6b espace
+physics.7b paille
+physics.7c eau
+physics.8c circuit
+physics.9 prisme
+physics.9b pluie
+physics.9c couleurs
+physics.11 levier
+physics.11b monde
+biology.1 racines
+biology.1b plante
+biology.3b tambour
+biology.4 papillon
+biology.5c hippocampe
+biology.6 cellules
+biology.7 poussin
+biology.7b père
+biology.7c mère
+biology.8 feuilles
+biology.8b lumière
+biology.8c plante
+biology.9 mammifère
+biology.9b oiseau
+biology.10 journée
+biology.10b vie
+biology.11 plante
+biology.11b champignon
+biology.11c lumière
+countries.1 Rome
+countries.1b Paris
+countries.1c Japon
+countries.2 blanc
+countries.2c rouge
+countries.3 bonjour
+countries.3b hello
+countries.4 tour
+countries.4b Paris
+countries.5 Italie
+countries.5b carte
+countries.6 pyramides
+countries.6b Égypte
+countries.8 Islande
+countries.8c glaciers
+countries.9 français
+countries.9b italien
+countries.9c Suisse
+countries.10 tajine
+countries.10b chapeau
+countries.10c Maroc
+countries.11 kangourou
+countries.11c Australie
+countries.12 feuille
+countries.12b milieu
+countries.13 Gracias
+countries.13b espagnol
+countries.13c rien
+countries.14 France
+countries.14b voyelle
+countries.14c milieu
+countries.16 Asie
+countries.16b pied
+countries.16c Europe
+countries.17b neige
+countries.17c plage
+countries.18b art
+countries.19 îles
+countries.19b archipel
+countries.19c équateur
+countries.21 longtemps
+countries.21b nuit
+countries.21c année
+business.2b reçu
+business.4 passe
+business.4b madame
+business.7 badge
+business.7b registre
+business.7c Bienvenue
+business.9 signature
+business.9b page
+business.10 rendu
+business.11 équipe
+business.17 ordre
+business.17b jour
+business.18 sujet
+business.19b vue
+business.21c lundi
+technology.3 souris
+technology.3b fromage
+technology.3c table
+technology.4 envers
+technology.7 satellites
+technology.8b bisous
+technology.10 bug
+technology.10b erreur
+technology.10c anglais
+money_shopping.2b combien
+money_shopping.3b prix
+money_shopping.3c moitié
+money_shopping.4 tirelire
+money_shopping.4b pièces
+money_shopping.4c dos
+art_books.3 livre
+art_books.3b ventre
+art_books.3c feuilles
+art_books.6 opposée
+art_books.6b citron
+art_books.6c violet
+art_books.8 syllabes
+art_books.8b haïku
+art_books.10 cigale
+art_books.10b hiver
+art_books.10c été
+holidays.1 bougies
+holidays.1b ans
+holidays.1c huit
+holidays.5b maisons
+holidays.5c huile
+holidays.6 fève
+holidays.6b couronne
+holidays.6c galette
+holidays.7 dragon
+holidays.7b rues
+holidays.7c papier
+holidays.8c ans
+holidays.10 bougie
+holidays.10b huitième
+holidays.11 numéro
+holidays.11b minutes
+sea.3 crabe
+sea.3b deux
+sea.5 poisson
+sea.5b baleine
+sea.5c respirer
+sea.6 Lune
+sea.6b mer
+sea.6c monter
+sea.7 coquillage
+sea.7b oreille
+sea.7c mer
+sea.8 interdite

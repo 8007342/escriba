@@ -2,11 +2,12 @@
 -- How often a model is right about the hand-made answers in trial/.
 --   lua tool/scribbles/also/trial.lua [LANG ...]            asks what was not asked yet, and prints the tables
 --   lua tool/scribbles/also/trial.lua --wrong WAY [LANG..]  the answers it judges wrongly
+--   lua tool/scribbles/also/trial.lua --only 14b [LANG..]   only the ways with this in their name
 local here = arg[0]:match('^(.*)/[^/]*$') or '.'
 package.path = here .. '/?.lua;' .. package.path
 local judges = require('judges')
-local langs, wrong = {}, nil
-do local i = 1 while arg[i] do if arg[i] == '--wrong' then i = i + 1 wrong = arg[i] else langs[#langs + 1] = arg[i] end i = i + 1 end end
+local langs, wrong, only = {}, nil, nil
+do local i = 1 while arg[i] do if arg[i] == '--wrong' then i = i + 1 wrong = arg[i] elseif arg[i] == '--only' then i = i + 1 only = arg[i] else langs[#langs + 1] = arg[i] end i = i + 1 end end
 if #langs == 0 then langs = { 'en', 'es', 'fr', 'ar', 'ko' } end
 
 local cases = {}
@@ -32,12 +33,17 @@ local ways = {
   { 'plain 7b', 'plain', M7 }, { 'shots 7b', 'shots', M7 }, { 'split 7b', 'split', M7 },
   { 'plain 3b', 'plain', S }, { 'shots 3b', 'shots', S }, { 'split 3b', 'split', S },
   { 'plain 0.5b', 'plain', XS }, { 'shots 0.5b', 'shots', XS },
-  { 'weigh 14b', 'weigh', L }, { 'weigh 3b', 'weigh', S }, { 'weigh 0.5b', 'weigh', XS },
+  { 'weigh 3b', 'weigh', S }, { 'weigh 0.5b', 'weigh', XS },
   { 'words bge-m3', 'words', 'bge-m3' }, { 'texts bge-m3', 'texts', 'bge-m3' },
   { 'words qwen3-e', 'words', 'qwen3-embedding:4b' }, { 'texts qwen3-e', 'texts', 'qwen3-embedding:4b' },
   { 'think 14b', 'think', L },
 }
 local began, thinks = os.time(), 12
+if only then
+  local some = {}
+  for _, w in ipairs(ways) do if w[1]:find(only, 1, true) then some[#some + 1] = w end end
+  ways = some
+end
 for _, way in ipairs(ways) do
   for _, c in ipairs(cases) do
     -- Thinking aloud takes seconds: only some gaps of the half kept apart.
@@ -75,6 +81,7 @@ local function apart(c) return c.g.apart end
 
 -- The lowest limit with at most one wrong accept in fifty, on the first half.
 local limits = {}
+for _, x in ipairs(all) do for _, n in ipairs(x[2]) do limits[n] = math.huge end end
 for _, way in ipairs(ways) do
   local n, vs, best = way[1], {}, math.huge
   for _, c in ipairs(cases) do if c[n] and not c.g.apart then vs[#vs + 1] = c[n] end end

@@ -5,10 +5,13 @@
 -- by hand.
 --
 --   lua tool/scribbles/also/propose.lua LANG [--content DIR] [--all] [--most N]
+--   lua tool/scribbles/also/propose.lua LANG [--content DIR] --listed
 --
 -- --content: the writers' files of another worktree. --all: also those already
 -- looked at. --most: stop after N gaps. Answers are kept (ask.lua), so a
 -- second run only asks what is new, and a run that was stopped goes on.
+-- --listed: judges the words of the writer's file instead, and prints those the
+-- model would refuse: the ones to read twice.
 -- Prints for each gap: its id and word, the sentence, what passed and, after
 -- "no:", what did not, each with the lowest of its marks.
 local here = arg[0]:match('^(.*)/[^/]*$') or '.'
@@ -16,12 +19,13 @@ package.path = here .. '/?.lua;' .. package.path
 local ask, gaps, judges = require('ask'), require('gaps'), require('judges')
 local txt = require('text')
 local L = 'qwen2.5:14b'
-local lang, content, all, most = nil, nil, false, math.huge
+local lang, content, all, most, listed = nil, nil, false, math.huge, false
 do
   local i = 1
   while arg[i] do
     if arg[i] == '--content' then i = i + 1 content = arg[i]
     elseif arg[i] == '--all' then all = true
+    elseif arg[i] == '--listed' then listed = true
     elseif arg[i] == '--most' then i = i + 1 most = tonumber(arg[i])
     else lang = arg[i] end
     i = i + 1
@@ -54,15 +58,30 @@ end
 
 local list, _ = gaps.read(lang, content)
 local _, done = gaps.lists(lang)
+local function mark(g, w)
+  local p = judges.shots(L, g, w)
+  return p >= 0.5 and math.min(p, judges.split(L, g, w)) or p
+end
 local n = 0
+if listed then
+  local of = 0
+  for _, g in ipairs(list) do
+    for _, w in ipairs(done[g.id] and done[g.id].seed == g.seed and done[g.id].words or {}) do
+      local p = mark(g, w)
+      of = of + 1
+      if p < 0.5 then n = n + 1 print(('%.2f %s %s: %s'):format(p, g.id, w, (g.text:gsub('\n', ' / '):gsub('{}', '[' .. g.seed:gsub('%%', '%%%%') .. ']')))) end
+    end
+  end
+  io.stderr:write(('%s: %d of %d words refused\n'):format(lang, n, of))
+  return
+end
 for _, g in ipairs(list) do
   local old = done[g.id]
   if not g.exact and (all or not old or old.seed ~= g.seed) and n < most then
     n = n + 1
     local yes, no = {}, {}
     for _, w in ipairs(candidates(g)) do
-      local p = judges.shots(L, g, w)
-      if p >= 0.5 then p = math.min(p, judges.split(L, g, w)) end
+      local p = mark(g, w)
       local t = p >= 0.5 and yes or no
       t[#t + 1] = ('%s %.2f'):format(w, p)
     end
