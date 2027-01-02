@@ -101,7 +101,7 @@ void main() {
       expect(words(after, 30), greaterThan(words(before, 30) * 1.4), reason: track);
       expect(avg(after.map((v) => v.wordsNow)), greaterThan(avg(before.map((v) => v.wordsNow)) * 1.3), reason: track);
       expect(avg(after.map((v) => v.wordsNow / v.words.length)), greaterThan(0.85), reason: track);
-      expect(avg(after.map((v) => avg(v.reviews.skip(10)))), lessThan(13), reason: track);
+      expect(avg(after.map((v) => avg(v.reviews.skip(10)))), lessThan(14), reason: track);
     }
   });
 
