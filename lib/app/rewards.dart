@@ -88,9 +88,24 @@ class AttemptFacts {
     this.bestBeauty,
     this.hand,
     this.unfinished = false,
+    this.wordQuality,
+    this.mayShine = true,
   });
 
   final Assessment assessment;
+
+  /// Of a word: how finely it is written (`wordQuality`).
+  final QualityResult? wordQuality;
+
+  /// Of a word: whether the last woah is long enough ago. Words are asked all
+  /// day long, and each of them must stay something special.
+  final bool mayShine;
+
+  QualityResult? get quality => assessment.quality ?? wordQuality;
+
+  /// How well it fits the model; words that were read letter by letter in real
+  /// hands have only their likeness.
+  double get match => assessment.scores.match > 0 || !isWord ? assessment.scores.match : assessment.scores.shape;
 
   /// Track id, and the key the item's state is stored under.
   final String script, itemKey;
@@ -126,13 +141,13 @@ class AttemptFacts {
 /// The measured qualities of [f], 0..1, by key. What the device or the
 /// script does not measure is absent.
 Map<String, double> qualitiesOf(AttemptFacts f) {
-  final a = f.assessment, q = a.quality;
+  final a = f.assessment, q = f.quality;
   if (!a.legible || q == null) return const {};
   final o = a.order;
   return {
     for (final e in q.scores.entries)
       if (handQualities.contains(e.key)) e.key: e.value,
-    if (!a.ownShape && a.scores.match > 0) matchQuality: a.scores.match,
+    if (!a.ownShape && f.match > 0) matchQuality: f.match,
     if (o != null) orderQuality: [o.countScore, o.orderScore, o.directionScore].reduce(math.min),
   };
 }
@@ -142,19 +157,20 @@ bool _orderRight(StrokeOrderResult o) => o.countOk && o.orderErrors.isEmpty && o
 /// The level of [f] (null: not legible). It reads the measured beauty, never
 /// the learner's taste, and no setting changes it.
 ///
-/// A word passes, no more, until its letters' scores arrive (design D2,
-/// "Words").
+/// A word is known by its form alone: what its movement should be like was
+/// never measured. It is a woah only now and then ([AttemptFacts.mayShine]).
 RewardLevel? levelOf(AttemptFacts f, {RewardConfig config = const RewardConfig()}) {
-  final a = f.assessment, q = a.quality;
+  final a = f.assessment, q = f.quality;
   if (!a.legible) return null;
-  if (f.isWord || q == null || f.unfinished) return RewardLevel.pass;
+  if (q == null || f.unfinished) return RewardLevel.pass;
+  if (f.isWord) return _levelOfWord(f, q, config);
   final weights = StyleProfile.defaultFor(ScriptInfo.of(f.script).gradingKey).weights;
   final measured = [
     for (final e in q.scores.entries)
       if ((weights[e.key] ?? 0) > 0) e.value,
   ];
   if (measured.isEmpty) return RewardLevel.pass;
-  final weakest = measured.reduce(math.min), match = a.scores.match;
+  final weakest = measured.reduce(math.min), match = f.match;
   final o = a.order;
   final fine = f.strokes <= 2 ? config.woahFewStrokesBeauty : config.woahBeauty;
   if (!a.ownShape &&
@@ -176,15 +192,31 @@ RewardLevel? levelOf(AttemptFacts f, {RewardConfig config = const RewardConfig()
       : RewardLevel.pass;
 }
 
+RewardLevel _levelOfWord(AttemptFacts f, QualityResult q, RewardConfig config) {
+  final form = [for (final k in const [QualityFeature.size, QualityFeature.aspect, QualityFeature.baseline]) ?q.scores[k]];
+  // Dots that are read, but far from their letter, are not fine.
+  final astray = f.assessment.detail.marks.any((m) => m.off.length > config.goodWordMarks);
+  if (form.isEmpty || astray || f.assessment.confusedWith != null) return RewardLevel.pass;
+  final mean = form.reduce((a, b) => a + b) / form.length, weakest = form.reduce(math.min);
+  if (f.mayShine &&
+      f.firstTry &&
+      f.reached.index < HintStep.fadeIn.index &&
+      mean >= config.woahWordMean &&
+      weakest >= config.woahWordWeakest &&
+      f.match >= (f.assessment.ownShape ? config.woahWordLikeness : config.woahWordMatch)) {
+    return RewardLevel.woah;
+  }
+  return mean >= config.goodWordMean && weakest >= config.goodWordWeakest && f.match >= config.goodWordMatch ? RewardLevel.good : RewardLevel.pass;
+}
+
 /// The effects [f] at [level] has earned, whatever the backoff says. [still]:
 /// reduced motion, where a glint would be nothing at all.
 List<Effect> earnedEffects(AttemptFacts f, RewardLevel level, {bool goldInk = false, bool still = false}) {
-  if (f.isWord) return const []; // Words come with design D2, "Words".
   final q = qualitiesOf(f);
   double of(String key) => q[key] ?? 0;
   final wellPlaced = of(QualityFeature.size) >= 0.90 && of(QualityFeature.aspect) >= 0.90;
   final o = f.assessment.order;
-  final golden = (f.assessment.quality?.beauty ?? 0) >= 0.93;
+  final golden = (f.quality?.beauty ?? 0) >= 0.93;
   final out = [
     for (final e in Effect.values)
       if (e.level == level &&
@@ -368,6 +400,9 @@ class Rewards {
     );
   }
 
+  /// Whether a word written now may be a woah ([AttemptFacts.mayShine]).
+  bool get mayShine => _cardEffect == null && _backoff.allowsNext(services.clock());
+
   /// What to show for [f]. Called when the verdict appears. It stores
   /// nothing: the learner may reopen the attempt and be judged again.
   RewardView? decide(AttemptFacts f) {
@@ -479,6 +514,8 @@ class Rewards {
   /// The thermometer and the averages with the first try [f] (null: it
   /// measured nothing).
   Map<String, Object?>? _measured(AttemptFacts f) {
+    // The thermometer is of letters.
+    if (f.isWord) return null;
     final q = qualitiesOf(f);
     if (q.isEmpty) return null;
     final all = services.profile.settings[RewardKeys.thermo];

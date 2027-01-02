@@ -5,7 +5,9 @@ library;
 
 import 'dart:math' as math;
 
+import 'arabic_dots.dart' show kArabicDots;
 import 'assessment.dart';
+import 'cause.dart';
 import 'config.dart';
 import 'detail.dart';
 import 'geometry/geometry.dart';
@@ -15,6 +17,9 @@ import 'style_profile.dart' show QualityFeature;
 enum NoteId {
   // What went wrong.
   tapOnly,
+
+  /// Ink was left out of the check because it lies outside the box.
+  unreadInk,
   scribble,
   readsAs,
   dotMissing,
@@ -27,6 +32,12 @@ enum NoteId {
   outOfPlace,
   missingPart,
   extraPart,
+
+  /// Proven causes (`cause.dart`); [tooHigh] and [tooLow] can be too.
+  marksHigh,
+  marksLow,
+  narrow,
+  wide,
   strokeShort,
   letterUnclear,
 
@@ -42,6 +53,11 @@ enum NoteId {
 
   /// It sees a difference and cannot name it.
   different,
+
+  // After several refusals (`r4-feedback` D5): help instead of a fault.
+  cannotTell,
+  traceOnce,
+  letGo,
   // What could be better.
   closeTo,
   larger,
@@ -92,10 +108,16 @@ enum MarkForm {
 
   /// Where a stroke starts.
   dot,
+
+  /// A dashed ring: where something belongs.
+  place,
+
+  /// From the first point to the last.
+  arrow,
 }
 
 class NoteMark {
-  const NoteMark(this.form, this.points, {this.radius = 0, this.main = true});
+  const NoteMark(this.form, this.points, {this.radius = 0, this.main = true, this.strokes = const {}});
 
   final MarkForm form;
   final List<P2> points;
@@ -106,11 +128,31 @@ class NoteMark {
   /// The place the sentence is about; the others are drawn fainter.
   final bool main;
 
-  NoteMark aside() => NoteMark(form, points, radius: radius, main: false);
+  /// The written strokes it lies on, by their place in the ink that was graded
+  /// (empty: on none, it shows what is still to come).
+  final Set<int> strokes;
+
+  NoteMark aside() => NoteMark(form, points, radius: radius, main: false, strokes: strokes);
+
+  /// With the strokes of [ink] it lies on.
+  NoteMark on(List<List<P2>> ink) {
+    if (strokes.isNotEmpty || points.isEmpty || form == MarkForm.ghost || form == MarkForm.place) return this;
+    bool lies(List<P2> s) {
+      if (s.isEmpty) return false;
+      final b = Bounds.of(s)!;
+      return switch (form) {
+        MarkForm.underline => b.centerX >= points.first.x - 1 && b.centerX <= points.last.x + 1,
+        MarkForm.ring when points.length < 2 => centroid(s).distanceTo(points.first) <= 1.2 * radius,
+        _ => points.any((p) => s.any((q) => q.distanceTo(p) < 0.5)),
+      };
+    }
+
+    return NoteMark(form, points, radius: radius, main: main, strokes: {for (final (i, s) in ink.indexed) if (lies(s)) i});
+  }
 }
 
 class TeacherNote {
-  const TeacherNote(this.id, this.tone, {this.asked, this.letter, this.other, this.want, this.have, this.above, this.was, this.spelt, this.word = false, this.marks = const []});
+  const TeacherNote(this.id, this.tone, {this.asked, this.letter, this.other, this.want, this.have, this.above, this.was, this.spelt, this.word = false, this.again = false, this.lead, this.marks = const []});
 
   final NoteId id;
   final NoteTone tone;
@@ -136,9 +178,18 @@ class TeacherNote {
 
   /// The attempt was a word.
   final bool word;
+
+  /// The same fault as last time: it is said another way.
+  final bool again;
+
+  /// Before a red sentence: what was wrong last time and is right now.
+  final TeacherNote? lead;
   final List<NoteMark> marks;
 
-  TeacherNote _with({String? letter, bool? word, List<NoteMark>? marks}) => TeacherNote(
+  /// About the same fault of the same letter.
+  bool sameAs(TeacherNote o) => o.id == id && o.tone == tone && o.letter == letter;
+
+  TeacherNote _with({String? letter, bool? word, bool? again, TeacherNote? lead, List<NoteMark>? marks}) => TeacherNote(
     id,
     tone,
     asked: asked,
@@ -150,6 +201,8 @@ class TeacherNote {
     was: was,
     spelt: spelt,
     word: word ?? this.word,
+    again: again ?? this.again,
+    lead: lead ?? this.lead,
     marks: marks ?? this.marks,
   );
 }
@@ -229,6 +282,8 @@ class NoteContext {
     this.memory,
     this.itemKey = '',
     this.spelling,
+    this.unread = false,
+    this.counts = true,
   });
 
   final String text;
@@ -255,24 +310,62 @@ class NoteContext {
   /// is not spoken of).
   final SpeltWord Function(int at)? spelling;
 
+  /// A good part of the ink lies outside the box and was not read.
+  final bool unread;
+
+  /// A refusal of this attempt is one more in the row (false: it only looked
+  /// unfinished).
+  final bool counts;
+
   /// Written in square cells, where the strokes are part of the character.
   bool get cells => const {'hani', 'hans', 'hant', 'jpan', 'hang'}.contains(script);
 }
 
 class _Last {
-  _Last(this.note, this.legible, this.mild);
+  _Last(this.note, this.legible, this.mild, {this.refusals = 0, this.same = 0, this.named = false, this.before});
   final TeacherNote? note;
   final bool legible;
   final Set<NoteId> mild;
+
+  /// Refusals in a row in this visit of the card, how many of the last of them
+  /// named the same fault, and whether any named a fault at all.
+  final int refusals, same;
+  final bool named;
+
+  /// What was known before this attempt.
+  final _Last? before;
 }
 
 /// The last note of each item, for as long as the app runs: praise for a fault
-/// that is gone, and patience with one that is only mild.
+/// that is gone, patience with one that is only mild, and the refusals in a
+/// row, which change what help is offered (`r4-feedback` D5).
 class NoteMemory {
   final Map<String, _Last> _last = {};
   (String, NoteId?)? _green;
 
   static const _most = 200;
+
+  /// Refusals in a row of [key] since its card was opened or it last passed.
+  int refusals(String key) => _last[key]?.refusals ?? 0;
+
+  /// Whether any of them named a fault.
+  bool named(String key) => _last[key]?.named ?? false;
+
+  /// The card is left: the count is over.
+  void leave() {
+    for (final k in _last.keys.toList()) {
+      final l = _last[k]!;
+      if (l.refusals > 0) _last[k] = _Last(l.note, l.legible, l.mild);
+    }
+  }
+
+  /// The last attempt at [key] is written on within its grace: it was no
+  /// refusal yet. What was said stays known.
+  void reopened(String key) {
+    final l = _last[key], b = l?.before;
+    if (l == null || l.legible) return;
+    _last[key] = _Last(l.note, l.legible, l.mild, refusals: b?.refusals ?? 0, same: b?.same ?? 0, named: b?.named ?? false);
+  }
 
   void _keep(String key, _Last l) {
     _last
@@ -282,8 +375,13 @@ class NoteMemory {
   }
 }
 
-/// The note for [a], or null: the verdict says enough.
-TeacherNote? chooseNote(Assessment a, NoteContext c) {
+/// Whether the note says what unfinished writing still lacks.
+bool saysMissing(NoteId? id) =>
+    const {NoteId.tapOnly, NoteId.missingPart, NoteId.dotMissing, NoteId.headlineMissing, NoteId.letterMissing}.contains(id);
+
+/// The note for [a], or null: the verdict says enough. [causes]: those that
+/// were proven (`cause.dart`).
+TeacherNote? chooseNote(Assessment a, NoteContext c, {List<Cause> causes = const []}) {
   if (a.byEye) return null;
   final before = c.memory?._last[c.itemKey];
   final mild = <NoteId>{};
@@ -291,11 +389,33 @@ TeacherNote? chooseNote(Assessment a, NoteContext c) {
   if (note != null) {
     // What is spelt another way comes first: the rest was good enough.
   } else if (!a.legible) {
-    note = redNote(a, c);
+    final last = before == null || before.legible ? null : before.note;
+    note = redNote(a, c, causes: causes, last: last);
+    final again = last != null && note.sameAs(last);
+    if (last != null && !again && _goneYet(last, a, c)) {
+      note = note._with(lead: TeacherNote(NoteId.fixed, NoteTone.green, was: last.id, asked: c.text, letter: last.letter, want: last.want, word: c.isWord, marks: _green(last, a, c)));
+    }
+    if (again) note = note._with(again: true);
   } else {
     note = _progress(a, c, before) ?? yellowNotes(a, c, before: before?.mild ?? const {}, mild: mild).where(_speaks).firstOrNull;
   }
-  c.memory?._keep(c.itemKey, _Last(note?.tone == NoteTone.green ? null : note, a.legible, mild));
+  // What only looks unfinished is told so, and this note is not shown.
+  if (a.legible || c.counts || saysMissing(note?.id)) {
+    c.memory?._keep(
+      c.itemKey,
+      a.legible
+          ? _Last(note?.tone == NoteTone.green ? null : note, true, mild)
+          : _Last(
+              note,
+              false,
+              mild,
+              refusals: (before?.refusals ?? 0) + 1,
+              same: note!.again ? before!.same + 1 : 1,
+              named: (before?.named ?? false) || note.id != NoteId.different,
+              before: before == null ? null : _Last(before.note, before.legible, before.mild, refusals: before.refusals, same: before.same, named: before.named),
+            ),
+    );
+  }
   if (note?.tone == NoteTone.green) {
     // The same praise twice running is not heard.
     final said = ('', note!.was);
@@ -304,7 +424,7 @@ TeacherNote? chooseNote(Assessment a, NoteContext c) {
   } else {
     c.memory?._green = null;
   }
-  return note;
+  return note == null || c.memory == null ? note : note._with(marks: [for (final m in note.marks) m.on(c.ink)]);
 }
 
 /// What to say of letters in the wrong case: one thing, whatever their number.
@@ -342,12 +462,91 @@ bool _speaks(TeacherNote n) => !NoteLimits.silent.contains(n.id);
 
 // ---------------------------------------------------------------- errors
 
-/// The one red sentence for an attempt that failed.
-TeacherNote redNote(Assessment a, NoteContext c) {
+/// How many dots the Arabic letter [text] has (null: none, or another script).
+int? dotsOf(String text) => kArabicDots[text]?.$1;
+
+/// Which fault is spoken of first, the lower the earlier (`r4-feedback` D3):
+/// nothing to judge, another letter, missing or too many, out of place, the
+/// whole shape, the movement, cannot tell.
+int rankOf(TeacherNote n) => switch (n.id) {
+  NoteId.tapOnly || NoteId.unreadInk || NoteId.scribble => 0,
+  NoteId.letterMissing || NoteId.readsAs || NoteId.dotMissing || NoteId.dotExtra || NoteId.dotsMisplaced || NoteId.dotsCheck || NoteId.letterCase => 1,
+  NoteId.strokeCount || NoteId.oneStrokeTooMany => (n.have ?? 0) > (n.want ?? 0) ? 1 : 2,
+  // Only one that is proven is ever red.
+  NoteId.tooHigh || NoteId.tooLow => n.tone == NoteTone.red && n.other != null ? 1 : 4,
+  NoteId.missingPart || NoteId.extraPart || NoteId.headlineMissing || NoteId.strokeShort => 2,
+  NoteId.marksHigh || NoteId.marksLow || NoteId.outOfPlace => 3,
+  NoteId.strokeDirection || NoteId.strokeOrder || NoteId.movement => 5,
+  NoteId.different || NoteId.cannotTell || NoteId.traceOnce || NoteId.letGo => 6,
+  _ => 4,
+};
+
+/// The first of [found] by rank; the one named [last] before the others of its
+/// rank, so that the learner can finish one step.
+TeacherNote? _firstOf(Iterable<TeacherNote> found, TeacherNote? last) {
+  TeacherNote? best;
+  for (final n in found) {
+    final by = best == null ? -1 : rankOf(n).compareTo(rankOf(best));
+    if (by < 0 || by == 0 && last != null && n.sameAs(last) && !best!.sameAs(last)) best = n;
+  }
+  return best;
+}
+
+/// The one red sentence for an attempt that failed. A proven cause is all that
+/// keeps its letter from passing, so what else seems to be off in it is only
+/// what the cause makes it look like.
+TeacherNote redNote(Assessment a, NoteContext c, {List<Cause> causes = const [], TeacherNote? last}) {
   final d = a.detail;
-  if (d.letters.isNotEmpty) return _redWord(a, c);
-  final all = redNotes(a, c).where((n) => _speaks(n) && (c.isWord || !_silentAlone(n, c))).toList();
-  return all.firstOrNull ?? _different(c);
+  if (c.unread) return TeacherNote(NoteId.unreadInk, NoteTone.red, asked: c.text, word: c.isWord);
+  if (d.letters.isNotEmpty) return _redWord(a, c, causes, last);
+  if (causes.isNotEmpty) return _firstOf([for (final x in causes) _ofCause(x, a, c)], last)!;
+  return _firstOf(redNotes(a, c).where((n) => _speaks(n) && (c.isWord || !_silentAlone(n, c))), last) ?? _different(c);
+}
+
+/// What to say of a proven cause: what is off, where it belongs, and the way.
+TeacherNote _ofCause(Cause x, Assessment a, NoteContext c) {
+  final id = switch (x.id) {
+    CauseId.marksHigh => NoteId.marksHigh,
+    CauseId.marksLow => NoteId.marksLow,
+    CauseId.narrow => NoteId.narrow,
+    CauseId.wide => NoteId.wide,
+    CauseId.tooHigh => NoteId.tooHigh,
+    CauseId.tooLow => NoteId.tooLow,
+  };
+  final at = {for (final (i, s) in c.ink.indexed) if (s.isNotEmpty && x.ink.any((o) => o.length == s.length && o.first == s.first && o.last == s.last)) i};
+  final from = Bounds.of(x.ink.expand((s) => s))!, to = Bounds.of(x.goal.expand((s) => s))!;
+  final body = Bounds.of([for (final (i, s) in c.ink.indexed) if (!at.contains(i)) ...s]);
+  final marks = <NoteMark>[];
+  if (id == NoteId.marksHigh || id == NoteId.marksLow) {
+    final p = P2(from.centerX, from.centerY), q = P2(to.centerX, to.centerY);
+    final r = math.max(diagonal(from) / 2 * 1.3, 0.09 * math.max(a.detail.home?.height ?? 0, diagonal(from)));
+    marks.addAll([
+      NoteMark(MarkForm.ring, [p], radius: r, strokes: at),
+      NoteMark(MarkForm.place, [q], radius: r),
+      NoteMark(MarkForm.arrow, [p, q], radius: r, strokes: at),
+    ]);
+  } else if (id == NoteId.tooHigh || id == NoteId.tooLow) {
+    // The foot it has, and the foot it should have.
+    marks.addAll([
+      NoteMark(MarkForm.underline, [P2(from.minX, to.maxY), P2(from.maxX, to.maxY)]),
+      NoteMark(MarkForm.arrow, [P2(from.centerX, from.maxY), P2(to.centerX, to.maxY)], strokes: at),
+    ]);
+  }
+  final line = Bounds.of(c.ink.expand((s) => s))!;
+  // A dash may stand for two dots.
+  final dots = c.script != 'arab' ? null : kArabicDots[x.letter ?? c.text]?.$1 ?? (x.ink.length == 1 && math.max(from.width, from.height) > 0.1 * line.height ? 2 : x.ink.length);
+  return TeacherNote(
+    id,
+    NoteTone.red,
+    asked: x.letter ?? c.text,
+    letter: x.letter,
+    other: x.rival,
+    want: dots,
+    // Inside the letter (ج) it has no side.
+    above: body == null ? null : to.centerY < body.minY ? true : to.centerY > body.maxY ? false : null,
+    word: c.isWord,
+    marks: marks,
+  );
 }
 
 TeacherNote _different(NoteContext c) => TeacherNote(NoteId.different, NoteTone.red, word: c.isWord);
@@ -495,21 +694,29 @@ NoteMark? _under(List<List<P2>> ink, [MarkForm form = MarkForm.underline]) {
 
 /// A word judged letter by letter: up to [NoteLimits.places] letters marked,
 /// the sentence about the one that matters most.
-TeacherNote _redWord(Assessment a, NoteContext c) {
+TeacherNote _redWord(Assessment a, NoteContext c, List<Cause> causes, TeacherNote? last) {
   final letters = a.detail.letters;
   final off = [for (final l in letters) if (!l.assessment.legible) l];
+  final proven = {for (final x in causes.reversed) ?x.at: x};
   if (off.isEmpty || off.length > NoteLimits.places || off.length > math.max(1, letters.length / 3)) return _different(c);
   final notes = [
     for (final l in off)
       (
         l,
+        proven[letters.indexOf(l)] is Cause ? _ofCause(proven[letters.indexOf(l)]!, l.assessment, c) :
         redNotes(l.assessment, NoteContext(text: l.letter, script: c.script, ink: l.ink))
             .where((n) => _speaks(n) && n.id != NoteId.tapOnly && n.id != NoteId.scribble)
             .firstOrNull,
       ),
   ];
   List<NoteMark> marksOf(LetterDetail l, TeacherNote? n) => [?_under(l.ink), ...?n?.marks];
+  bool stays(LetterDetail l, TeacherNote? n) =>
+      last != null && last.letter == l.letter && (n?.id ?? NoteId.letterUnclear) == last.id;
   notes.sort((x, y) {
+    final byRank = (x.$2 == null ? 4 : rankOf(x.$2!)).compareTo(y.$2 == null ? 4 : rankOf(y.$2!));
+    if (byRank != 0) return byRank;
+    final staying = (stays(x.$1, x.$2) ? 0 : 1).compareTo(stays(y.$1, y.$2) ? 0 : 1);
+    if (staying != 0) return staying;
     final byKind = (x.$2?.id.index ?? 99).compareTo(y.$2?.id.index ?? 99);
     return byKind != 0 ? byKind : x.$1.assessment.scores.match.compareTo(y.$1.assessment.scores.match);
   });
@@ -709,6 +916,27 @@ bool _gone(TeacherNote last, Assessment a, NoteContext c) {
     NoteId.movement => a.quality != null && _flow(a.quality!) >= NoteLimits.right,
     // A letter, its dots or a stretch: they are what passed now.
     _ => true,
+  };
+}
+
+/// Whether the fault of [last] is surely gone from an attempt that is still
+/// refused: only what was seen to be right, never what merely was not found.
+bool _goneYet(TeacherNote last, Assessment a, NoteContext c) {
+  final d = a.detail, form = Form.of(a, c);
+  final dotsRight = d.dots == null && !a.feedbackKeys.contains(FeedbackKeys.confusableDots) && d.marks.isNotEmpty;
+  if (last.letter != null) {
+    final own = [for (final l in d.letters) if (l.letter == last.letter) l];
+    return own.isNotEmpty && own.every((l) => l.assessment.legible);
+  }
+  double most(List<List<P2>> l, double of) => l.fold(0.0, (m, s) => math.max(m, of <= 0 ? 1 : pathLength(s) / of));
+  return switch (last.id) {
+    NoteId.dotMissing || NoteId.dotExtra || NoteId.dotsMisplaced => dotsRight,
+    NoteId.marksHigh || NoteId.marksLow => dotsRight && d.marks.every((m) => m.off.y.abs() < CauseLimits.marks),
+    NoteId.missingPart => d.letters.isEmpty && a.scores.coverage >= 0.85 && most(a.highlight.missing, d.modelLength) <= NoteLimits.noRun,
+    NoteId.extraPart || NoteId.scribble => d.letters.isEmpty && a.scores.extraInk <= 0.1 && most(a.highlight.extra, d.inkLength) <= NoteLimits.noRun,
+    NoteId.strokeCount || NoteId.oneStrokeTooMany => a.order?.countOk ?? false,
+    NoteId.tooHigh || NoteId.tooLow => form != null && form.lineOff <= NoteLimits.rightShare,
+    _ => false,
   };
 }
 

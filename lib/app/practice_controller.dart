@@ -10,6 +10,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 import '../audio/audio.dart';
+import '../bench/bench_file.dart' show BenchRecord, Said;
 import '../content/enrichment.dart' as enrich;
 import '../content/explain.dart';
 import '../content/language.dart';
@@ -29,6 +30,7 @@ import 'hint_sequence.dart';
 import 'nearness.dart';
 import 'practice_variety.dart';
 import 'reading_margin.dart';
+import 'remarks.dart';
 import 'rewards.dart';
 import 'rivals.dart';
 import 'script_info.dart';
@@ -159,6 +161,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       ..start(_hintInputs(c))
       ..setShown(_cardShown);
     _rewards.cardShown();
+    _remarkFor(c);
   }
 
   HintInputs _hintInputs(learning.Card c) {
@@ -354,6 +357,116 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   /// What the teacher said last of each item.
   final _notes = NoteMemory();
+
+  /// The item whose refusal was counted and may still be reopened.
+  String? _counted;
+
+  /// The check that is being rewritten, its ink, and what is shown of it.
+  (AttemptFeedbackView, List<InkStroke>)? _keptFrom;
+  Set<int> _keptGone = const {};
+  bool _keptEmpty = false;
+  AttemptFeedbackView? _kept;
+
+  @override
+  AttemptFeedbackView? get keptFeedback => _feedback == null ? _kept : null;
+
+  /// The ink of the verdict on the page.
+  List<InkStroke> _checkedInk = const [];
+
+  /// The attempt is open again: the verdict goes, its sentence stays until the
+  /// next check.
+  void _openAgain() {
+    final fb = _feedback;
+    if (fb != null && _assessment != null) {
+      _keptFrom = (fb, _checkedInk);
+      _keptGone = const {};
+      _keptEmpty = false;
+      _kept = fb.whileRewriting();
+    }
+    _feedback = null;
+    _assessment = null;
+    _rating = null;
+    _unmarkRubbedOut();
+  }
+
+  /// Marks go with the strokes they lie on. The view stays the same object as
+  /// long as nothing of it changes, so that nothing is drawn again.
+  void _unmarkRubbedOut() {
+    final from = _keptFrom;
+    if (from == null || _kept == null) return;
+    final now = _target.inkStrokes.toSet();
+    final gone = {for (final (i, s) in from.$2.indexed) if (!now.contains(s)) i};
+    final empty = now.isEmpty;
+    // What was rubbed out does not come back with new ink.
+    if (_keptGone.containsAll(gone) && (!empty || _keptEmpty)) return;
+    _keptGone = _keptGone.union(gone);
+    _keptEmpty = _keptEmpty || empty;
+    _kept = from.$1.whileRewriting(gone: _keptGone, empty: _keptEmpty);
+  }
+
+  void _forgetKept() {
+    _keptFrom = null;
+    _kept = null;
+  }
+
+  // ------------------------------------------------ remarks, and the learner's word
+
+  Remark? _remark;
+  int _cardsSinceRemark = 1;
+  String? _lastRemark;
+
+  @override
+  Remark? get remark => _remark;
+
+  Set<String> get _seenRemarks => {
+    if (s.profile.settings['remarks'] case final List l) ...l.cast<String>(),
+  };
+
+  void _saw(Remark r) {
+    _lastRemark = r.id;
+    _cardsSinceRemark = 0;
+    if (_seenRemarks.contains(r.id)) return;
+    unawaited(s.setSetting('remarks', [..._seenRemarks, r.id]));
+  }
+
+  /// The remark for the card that opens, met for the first time: where the
+  /// model is there to look at, and not on every card.
+  void _remarkFor(learning.Card c) {
+    _remark = null;
+    final text = _item?.glyph ?? _word?.text;
+    final rested = ++_cardsSinceRemark > 2;
+    if (text == null || !rested || c.reads != null || c.isProbe || _view!.hidesModel || c.purpose == learning.CardPurpose.claim) return;
+    final r = firstRemark(script: ScriptInfo.of(c.script).gradingKey, track: c.script, text: text, hand: c.hand, seen: _seenRemarks);
+    if (r == null) return;
+    _remark = r;
+    _saw(r);
+  }
+
+  @override
+  void writeOver() {
+    if (_card == null || _busy) return;
+    startOverShape();
+    if (hint.canTap) hint.tap();
+  }
+
+  BenchRecord? _refused;
+  bool _disputed = false;
+
+  @override
+  bool get canDispute => _refused != null && _feedback != null && !_disputed;
+
+  @override
+  bool get disputed => _disputed && _feedback != null;
+
+  @override
+  void dispute() {
+    final r = _refused;
+    if (r == null || !canDispute) return;
+    _disputed = true;
+    _cancelAutoAdvance();
+    unawaited(s.disputes.add(r));
+    notifyListeners();
+  }
   Assessment? _assessment;
   int? _attemptId;
   bool? _rating;
@@ -801,12 +914,11 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _detector.reset();
     _configureDetector(c);
     _strokeHint = null;
-    _feedback = null;
-    _assessment = null;
-    _rating = null;
+    _openAgain();
     _attemptId = null;
     hint.restart(shape: shape);
     _target.startAttempt(presentedAt: s.clock());
+    _unmarkRubbedOut();
     notifyListeners();
   }
 
@@ -831,6 +943,12 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _word = null;
     _view = null;
     _feedback = null;
+    _forgetKept();
+    _notes.leave();
+    _counted = null;
+    _remark = null;
+    _refused = null;
+    _disputed = false;
     _assessment = null;
     _attemptId = null;
     _rating = null;
@@ -1814,6 +1932,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         });
       case InkEvent.undo:
         _cancelAutoAdvance();
+        _unmarkRubbedOut();
         if (_target.inkStrokes.isEmpty) {
           final a = _detector.undo(null);
           if (a != null) _handle(a);
@@ -1832,7 +1951,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         final answered = _answered;
         _answered = null;
         if (e == InkEvent.erase && answered != null) unawaited(answered());
-        // The verdict was about other ink: it goes at once.
+        _unmarkRubbedOut();
+        // The verdict was about other ink: it goes at once. What it asked for
+        // stays.
         if (_detector.phase == CheckPhase.recorded) hint.penDown(null);
         final a = _detector.clear();
         _strokeHint = null;
@@ -1850,6 +1971,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         notifyListeners();
       case InkEvent.clear:
         _cancelAutoAdvance();
+        _unmarkRubbedOut();
         final a = _detector.clear();
         _strokeHint = null;
         if (_cwcCovered && _feedback == null) _cwcCovered = false;
@@ -1987,15 +2109,13 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       case ReopenAction():
         // Within the grace window: hide the verdict, record nothing.
         _pendingRecord = null;
-        _feedback = null;
-        _assessment = null;
-        _rating = null;
+        if (_counted case final key?) _notes.reopened(key);
+        _counted = null;
+        _openAgain();
         _target.unread = const {};
         E2e.log('auto-check reopened');
       case RetryAction():
-        _feedback = null;
-        _assessment = null;
-        _rating = null;
+        _openAgain();
         _attemptId = null;
         _target.unread = const {};
         E2e.log('auto-check retry');
@@ -2055,8 +2175,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       // A word is graded against the font rendering of the whole word, and
       // in windows along it (design D12): no confusables, no stroke order.
       final ref = item != null && _refStrokes?.glyph == item.glyph ? _refStrokes : null;
-      Future<Assessment> gradeWord(ScriptStyle style) => s.gradeWord(
-        strokes: gradingStrokes(ink),
+      Future<Assessment> gradeWord(ScriptStyle style, [List<GradingStroke>? other]) => s.gradeWord(
+        strokes: other ?? gradingStrokes(ink),
         frame: gradingFrame(frame),
         word: word!.text,
         style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
@@ -2064,10 +2184,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         script: StyleProfile.defaultFor(info.gradingKey).script,
         track: c.script,
       );
-      var a = word != null
-          ? await gradeWord(style)
-          : await s.grade(
-              strokes: gradingStrokes(ink),
+      Future<Assessment> gradeInk(List<GradingStroke> strokes, ScriptStyle style) => word != null
+          ? gradeWord(style, strokes)
+          : s.grade(
+              strokes: strokes,
               frame: gradingFrame(frame),
               glyph: item!.glyph,
               style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
@@ -2077,6 +2197,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
               profile: StyleProfile.forStyle(style.id, info.gradingKey),
               reference: ref,
             );
+      var a = await gradeInk(gradingStrokes(ink), style);
       // The right word in the other hand is right.
       final second = planner.hasTwoHands(c) && c.reads == null ? s.secondHandOf(c.script) : null;
       if (word != null && second != null && !a.legible && !a.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) {
@@ -2103,11 +2224,27 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         if (big.legible && big.otherCase.isEmpty) a = a.copyWith(otherCase: const [0]);
       }
       final byEye = a.byEye;
+      final inkPoints = pointsOfInk(gradingStrokes(ink));
+      // Why it was refused, before it is shown, so that the sentence changes
+      // once for each check. Given up when the ink changes meanwhile.
+      bool stale() => !identical(c, _card) || n != _checks || _detector.phase != CheckPhase.committed && _detector.phase != CheckPhase.recorded;
+      final causes = a.legible || byEye || a.otherCase.isNotEmpty || stale()
+          ? const <Cause>[]
+          : await findCauses(
+              a,
+              NoteContext(text: word?.text ?? item!.glyph, script: info.gradingKey, ink: inkPoints, isWord: word != null),
+              (other) => gradeInk([for (final s in other) GradingStroke([for (final p in s) GPoint(p.x, p.y)])], style),
+              look: Look(limit: CauseLimits.time, cancelled: stale),
+            );
       // The hand it was written in, where its record is kept.
       final written = (c.hand == null) == (a.otherHand == null) ? null : c.hand ?? second?.id ?? ScriptInfo.of(c.script).secondHand?.id;
       // Reopened, rubbed out and checked again, or moved on while grading:
       // drop this verdict.
-      if (!identical(c, _card) || n != _checks || _detector.phase != CheckPhase.committed && _detector.phase != CheckPhase.recorded) {
+      if (stale()) return;
+      // The learner is still rewriting: what was asked for stays on the page,
+      // and no new fault is found in half a letter.
+      if (_kept != null && commit.unfinished && commit.reason == CommitReason.stall && !a.legible) {
+        _detector.waitOn();
         return;
       }
       final now = s.clock();
@@ -2137,7 +2274,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         bestBeauty: before?.bestBeauty,
         hand: written,
         // Judged against the wrong hand, it only looked unfinished.
-        unfinished: commit.unfinished && a.otherHand == null,
+        // And what is all there but out of its place only seems to lack a part.
+        unfinished: commit.unfinished && a.otherHand == null && causes.isEmpty,
+        wordQuality: word == null ? null : wordQuality(a, gradingStrokes(ink), StyleProfile.forStyle(style.id, info.gradingKey), letters: word.text.runes.length),
+        mayShine: _rewards.mayShine,
       );
       _assessment = a;
       // Known, but written so that it could be missed: neither right nor wrong.
@@ -2150,12 +2290,19 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           learning.knownUntidy(a, met: facts.met || facts.state.isAcquiredOrBetter, config: config);
       // Ink too far outside the box was not read: it says so by being faint.
       _target.unread = ink.length == _target.inkStrokes.length ? const {} : _target.inkStrokes.toSet().difference(ink.toSet());
+      final counts = !facts.unfinished || commit.reason == CommitReason.manual;
+      final refusals = _notes.refusals(facts.itemKey);
       final teacher = TeacherVerdict.of(
         a,
+        causes: causes,
+        missing: commit.estimate.missing,
+        remarkOn: (n) => remarkFor(n, script: info.gradingKey, track: c.script, text: facts.text, hand: written, last: _cardsSinceRemark == 0 ? null : _lastRemark),
         context: NoteContext(
           text: facts.text,
           script: info.gradingKey,
-          ink: pointsOfInk(gradingStrokes(ink)),
+          ink: inkPoints,
+          unread: _unreadShare(ink) > 0.2,
+          counts: counts,
           isWord: facts.isWord,
           met: facts.met,
           calligraphy: s.calligraphyFeedback,
@@ -2168,6 +2315,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         untidy: untidy,
         unfinished: facts.unfinished,
       );
+      _counted = _notes.refusals(facts.itemKey) > refusals ? facts.itemKey : null;
       _feedback = (byEye
           ? const AttemptFeedbackView(legible: false, verdictTone: FeedbackTone.maybe, compare: true)
           : toneFeedback(
@@ -2178,6 +2326,22 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         untidy: untidy,
         facts: facts,
       )).withHighlight(teacher.highlight(a, facts.text));
+      if (teacher.remark case final r?) _saw(r);
+      _checkedInk = ink;
+      _forgetKept();
+      _disputed = false;
+      _refused = a.legible || byEye || untidy
+          ? null
+          : BenchRecord(
+              asked: facts.text,
+              track: c.script,
+              at: now,
+              frame: frame,
+              surface: (_target.surfaceWidth, _target.surfaceHeight),
+              strokes: [..._target.inkStrokes],
+              said: Said.right,
+              result: {'legible': false, 'style': style.id, 'said': ?teacher.hint?.text, 'scores': a.scores.toJson()},
+            );
       final reward = _reward = byEye ? null : _rewards.decide(facts);
       E2e.log(
         'attempt graded legible=${a.legible} ${c.script}:${c.itemId} reason=${commit.reason.name}${retry ? ' retry' : ''}',
@@ -2337,6 +2501,15 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     }
   }
 
+  /// The share of the ink in the box's surface that lies too far outside the
+  /// box to be read.
+  double _unreadShare(List<InkStroke> read) {
+    if (read.length == _target.inkStrokes.length) return 0;
+    double length(Iterable<InkStroke> l) => l.fold(0, (sum, s) => sum + pathLength([for (final p in s.samples) P2(p.x, p.y)]));
+    final all = length(_target.inkStrokes);
+    return all <= 0 ? 0 : 1 - length(read) / all;
+  }
+
   /// Where the record of [c], written in [hand], is kept: a letter in its
   /// second hand has its own.
   String _keyOf(learning.Card c, [String? hand]) {
@@ -2439,6 +2612,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       _stripTargets = null;
       _stripResults = [];
     }
+    if (_feedback?.help == FeedbackHelp.letGo && identical(_planner?.issued.lastOrNull, c)) _planner!.letGo();
     _advance();
     notifyListeners();
   }

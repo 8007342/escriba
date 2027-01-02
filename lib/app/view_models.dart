@@ -16,6 +16,7 @@ import 'package:flutter/painting.dart';
 
 import '../axolotl/first_launch.dart' show FirstLaunch;
 import '../grading/teacher_note.dart' show MarkForm;
+import '../bench/bench_file.dart' show BenchRecord;
 import '../ink/ink_controller.dart';
 import '../ink/render/ink_painters.dart' show GuideKind;
 import '../ink/render/pen.dart' show PenSettings;
@@ -24,6 +25,7 @@ import '../learning/practice_focus.dart' show PracticeMode;
 import '../notebook_ui/theme.dart' show FeedbackTone;
 import '../scribbles/scribble_controller.dart' show ScribbleController;
 import 'hint_sequence.dart';
+import 'remarks.dart' show Remark;
 import 'rewards.dart' show RewardView;
 import 'script_info.dart' show HandChoice;
 import 'section.dart' show PracticeLeaf;
@@ -717,7 +719,7 @@ class FeedbackNote {
 /// One mark of the teacher on the ink, in the writing slot's coordinates.
 @immutable
 class InkMark {
-  const InkMark(this.form, this.points, {required this.tone, this.radius = 0, this.main = true});
+  const InkMark(this.form, this.points, {required this.tone, this.radius = 0, this.main = true, this.strokes = const {}});
 
   final MarkForm form;
   final List<Offset> points;
@@ -728,6 +730,9 @@ class InkMark {
 
   /// The place the sentence is about; the others are drawn fainter.
   final bool main;
+
+  /// The checked strokes it lies on, by their place in the ink (empty: none).
+  final Set<int> strokes;
 }
 
 /// The marks on a checked attempt, in the writing slot's coordinates
@@ -761,6 +766,9 @@ class InkHighlightView {
   /// `(sx, kx, sy, dx, dy)`: x' = sx·x + kx·y + dx, y' = sy·y + dy.
   final (double, double, double, double, double)? modelTransform;
 
+  /// Only [marks], without the model.
+  InkHighlightView only(List<InkMark> marks) => InkHighlightView(marks: marks, ownShape: ownShape);
+
   /// Only the model, where the sentence is not about a place.
   InkHighlightView get withoutMarks =>
       InkHighlightView(model: model, modelGlyph: modelGlyph, modelTransform: modelTransform, ownShape: ownShape, spelling: spelling);
@@ -771,6 +779,15 @@ class InkHighlightView {
 
   bool get hasMarks => marks.isNotEmpty;
   bool get hasModel => modelGlyph != null && modelTransform != null || model.isNotEmpty;
+}
+
+/// What is offered after several refusals in a row: never forced.
+enum FeedbackHelp {
+  /// To write over the model once.
+  writeOver,
+
+  /// To go on: the letter is let go for now and comes back later.
+  letGo,
 }
 
 /// Feedback on the last attempt (immediate-feedback requirement). Every
@@ -789,6 +806,10 @@ class AttemptFeedbackView {
     this.spokenGloss,
     this.untidy = false,
     this.compare = false,
+    this.lead,
+    this.help,
+    this.remark,
+    this.kept = false,
   }) : verdictTone = verdictTone ?? (legible ? FeedbackTone.good : FeedbackTone.problem),
        paceTone = paceTone ?? FeedbackTone.good;
 
@@ -827,9 +848,44 @@ class AttemptFeedbackView {
   /// No verdict: the learner compares the ink with the model laid over it.
   final bool compare;
 
+  /// Green words before the sentence of a refusal: a step that is right now.
+  final FeedbackNote? lead;
+
+  /// What is offered after several refusals (null: nothing).
+  final FeedbackHelp? help;
+
+  /// A remark about the script that helps with this fault.
+  final Remark? remark;
+
+  /// Of the check before, while the attempt is open again: only its sentence
+  /// and its marks, fainter.
+  final bool kept;
+
+  /// What of this stays on the page while the learner rewrites: the sentence
+  /// and the marks whose strokes are still there. [gone]: the checked strokes
+  /// that are not; [empty]: no ink is left, so that no mark has a place. Null:
+  /// it asked for nothing.
+  AttemptFeedbackView? whileRewriting({Set<int> gone = const {}, bool empty = false}) {
+    final say = hints.where((h) => h.tone == FeedbackTone.problem || h.tone == FeedbackTone.maybe).firstOrNull;
+    if (say == null || compare || help == FeedbackHelp.letGo) return null;
+    final marks = [
+      if (!empty)
+        for (final m in highlight?.marks ?? const <InkMark>[])
+          if (m.tone != FeedbackTone.good && !m.strokes.any(gone.contains)) m,
+    ];
+    return AttemptFeedbackView(
+      legible: legible,
+      hints: [say],
+      verdictTone: verdictTone,
+      untidy: untidy,
+      kept: true,
+      highlight: marks.isEmpty ? null : highlight!.only(marks),
+    );
+  }
+
   /// The model is shown unasked: the answer was not right, or right but for a
   /// big or a small letter.
-  bool get showsModel => !legible || (highlight?.spelling ?? false);
+  bool get showsModel => !kept && (!legible || (highlight?.spelling ?? false));
 
   AttemptFeedbackView withHighlight(InkHighlightView? h) => AttemptFeedbackView(
     legible: legible,
@@ -842,6 +898,10 @@ class AttemptFeedbackView {
     untidy: untidy,
     spokenGloss: spokenGloss,
     compare: compare,
+    lead: lead,
+    help: help,
+    remark: remark,
+    kept: kept,
   );
 
   AttemptFeedbackView withHints(List<FeedbackNote> notes) => AttemptFeedbackView(
@@ -868,6 +928,10 @@ class AttemptFeedbackView {
     spokenGloss: gloss,
     untidy: untidy,
     compare: compare,
+    lead: lead,
+    help: help,
+    remark: remark,
+    kept: kept,
   );
 
   /// The verdict word in the verdict's tone.
@@ -1012,6 +1076,23 @@ abstract interface class PracticeViewModel implements WritingBoxView {
 
   /// Ink of a writing slot.
   InkController inkFor(PracticeSlot slot);
+
+  /// The sentence and the marks of the check before, while the attempt is open
+  /// again (null: none, or there is a [feedback]).
+  AttemptFeedbackView? get keptFeedback;
+
+  /// A remark about the script, on the first card it is true of.
+  Remark? get remark;
+
+  /// Starts again with the whole model in the box and its strokes shown.
+  void writeOver();
+
+  /// "But I wrote it right!": whether it is offered for the open refusal, and
+  /// whether the learner said so. [dispute] keeps the writing on this device
+  /// and changes nothing else.
+  bool get canDispute;
+  bool get disputed;
+  void dispute();
 
   /// True during `coverWriteCompare` once the learner begins writing so
   /// the model hides until checked.
@@ -1473,6 +1554,15 @@ abstract interface class SettingsViewModel implements Listenable {
 
   /// Triggers the browser's PWA install prompt.
   Future<void> installPwa();
+
+  /// Writing the learner said was right all the same, the newest first: on
+  /// this device only.
+  List<BenchRecord> get disputes;
+  void removeDispute(BenchRecord r);
+
+  /// Gives all of it to the learner as a file on this device (false: it could
+  /// not). Nothing is sent.
+  Future<bool> saveDisputes();
 
   /// Margin note when nothing is stored (IndexedDB unavailable).
   String? get storageNote;

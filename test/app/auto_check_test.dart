@@ -135,7 +135,7 @@ void main() {
     expect(grader.calls, 0, reason: 'the incomplete wait is at least 3 s');
     await pumpFor(tester, const Duration(seconds: 6));
     expect(grader.calls, 1);
-    expect(find.textContaining(unfinishedHint, findRichText: true), findsOneWidget);
+    expect(find.textContaining('A stroke is still to come', findRichText: true), findsOneWidget);
     await pumpFor(tester, const Duration(seconds: 3));
   });
 

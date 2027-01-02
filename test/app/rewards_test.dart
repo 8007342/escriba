@@ -606,6 +606,43 @@ void main() {
     );
   });
 
+  group('a whole word', () {
+    AttemptFacts word({double form = 0.95, double match = 0.95, bool mayShine = true, bool firstTry = true, P2 off = const P2(0, 0), bool measured = true}) => AttemptFacts(
+      assessment: Assessment(
+        legible: true,
+        scores: Stage0Scores(shape: .9, proportion: .9, position: .9, coverage: .9, extraInk: 0, match: match),
+        feedbackKeys: const [],
+        detail: AssessmentDetail(home: const Bounds(0, 0, 10, 10), footY: 10, marks: [MarkPlace(const P2(0, 0), const P2(0, 0), off)]),
+      ),
+      script: 'arab',
+      itemKey: 'arab:x',
+      text: 'باب',
+      isWord: true,
+      square: false,
+      strokes: 4,
+      firstTry: firstTry,
+      reached: HintStep.blank,
+      recall: true,
+      state: MasteryState.learning,
+      mayShine: mayShine,
+      wordQuality: measured ? QualityResult(features: const {}, scores: {for (final k in const ['size', 'aspect', 'baseline']) k: form}, beauty: form, feedbackKeys: const []) : null,
+    );
+
+    test('is a woah when its form is fine, and the last one is long ago', () {
+      expect(levelOf(word()), RewardLevel.woah);
+      expect(levelOf(word(mayShine: false)), RewardLevel.good);
+      expect(levelOf(word(firstTry: false)), RewardLevel.good);
+      expect(levelOf(word(form: 0.85, match: 0.91)), RewardLevel.good);
+    });
+
+    test('and no more than right when it is plain, or its dots are astray', () {
+      expect(levelOf(word(form: 0.7)), RewardLevel.pass);
+      expect(levelOf(word(match: 0.8)), RewardLevel.pass);
+      expect(levelOf(word(measured: false)), RewardLevel.pass);
+      expect(levelOf(word(off: const P2(0, 0.3))), RewardLevel.pass);
+    });
+  });
+
   test('nothing the learner reads counts or races', () {
     final said = RegExp('''('[^']*'|"[^"]*")''');
     final banned = RegExp(r'\b(badges?|streaks?|points|countdown)\b', caseSensitive: false);

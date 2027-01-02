@@ -29,7 +29,7 @@ A note that names a cause SHALL mark it on the ink: what is off, where it belong
 - **THEN** the arrow ends at the edge of the box and the sentence stands alone
 
 ### Requirement: The most important fault first
-With several faults the note SHALL be about one, chosen in this order: nothing to judge; another letter or word; something missing or too many; a part out of place; the shape as a whole; the place in the word; the movement. Faults of a later rank SHALL NOT be spoken of while one of an earlier rank stands.
+With several faults the note SHALL be about one, chosen in this order: nothing to judge; another letter or word; something missing or too many; a part out of place; the shape as a whole; the place in the word; the movement. Faults of a later rank SHALL NOT be spoken of while one of an earlier rank stands, except a proven cause: with it undone the attempt passes, so nothing else refuses it.
 
 #### Scenario: A wrong dot and a lean
 - **WHEN** a refused Arabic letter has a dot too many and leans
@@ -78,7 +78,7 @@ The app SHALL count the refusals of one item in a row and SHALL change what it o
 
 #### Scenario: The fifth refusal
 - **WHEN** an item is refused a fifth time in a row
-- **THEN** the model appears in the box to be written over, and the note asks for that once
+- **THEN** the note proposes to write over the model once, a button puts it in the box, and it never appears there unasked
 
 #### Scenario: The tenth refusal
 - **WHEN** an item is refused a tenth time in a row
@@ -87,6 +87,32 @@ The app SHALL count the refusals of one item in a row and SHALL change what it o
 #### Scenario: No cause was ever found
 - **WHEN** an item is refused three times in a row and no note named a cause
 - **THEN** the note says that it cannot tell what is off and offers the model to write over
+
+#### Scenario: Always short of the same dot
+- **WHEN** writing that looks unfinished is refused and what it lacks is known
+- **THEN** it counts as a refusal like any other
+
+### Requirement: The learner can disagree
+On a refusal the app SHALL offer a quiet "but I wrote it right!". It SHALL keep that writing on this device only, at most twenty pieces, SHALL let the learner see and delete them, and SHALL never send them. It SHALL NOT change the verdict or the level.
+
+#### Scenario: The learner disagrees
+- **WHEN** the learner taps the button
+- **THEN** the page says that it is kept only on this device, and verdict and level stay as they were
+
+#### Scenario: Everything is erased
+- **WHEN** the learner erases all data
+- **THEN** these pieces are gone too
+
+### Requirement: A finely written word can shine
+A whole word SHALL be able to earn more than a tick when its size, proportions and place are fine, and SHALL be a woah only where the gap since the last effect has passed.
+
+#### Scenario: Two fine words in a row
+- **WHEN** a word has just been a woah and the next is as fine
+- **THEN** the next is good, and no effect is shown
+
+#### Scenario: A dot astray
+- **WHEN** a word is read although a dot stands far from its letter
+- **THEN** it is right, and no more
 
 ### Requirement: What is missing and what was not read
 When a check runs on writing that looks unfinished, the note SHALL say what is missing where the check knows it. When ink was left out of the check because it lies outside the box, the note SHALL say so.

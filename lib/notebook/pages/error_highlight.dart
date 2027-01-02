@@ -8,7 +8,8 @@ import '../../notebook_ui/theme.dart';
 
 /// The teacher's marks on a checked attempt (practice-session spec, "Error
 /// highlight"): in thin red pen what went wrong, a line around stray ink,
-/// dashes where the model has no ink, a line under a letter; in a broad
+/// dashes where a part is missing, a dashed ring and an arrow to where a mark
+/// belongs, a line under a letter; in a broad
 /// highlighter what could be better (yellow) or is right again (green). When
 /// shown, the model itself in faint green pen, placed on the learner's ink
 /// (same centre, size and aspect as the grader's fit). Static: it repaints
@@ -20,6 +21,7 @@ class ErrorHighlightPainter extends CustomPainter {
     required this.unit,
     required this.baselineY,
     this.showModel = true,
+    this.faint = false,
     this.modelFont,
     this.direction = TextDirection.ltr,
   });
@@ -31,6 +33,9 @@ class ErrorHighlightPainter extends CustomPainter {
   final double unit;
   final double baselineY;
   final bool showModel;
+
+  /// Of the check before, while the learner rewrites: at half strength.
+  final bool faint;
   final String? modelFont;
   final TextDirection direction;
 
@@ -52,7 +57,7 @@ class ErrorHighlightPainter extends CustomPainter {
     }
   }
 
-  static double _strength(InkMark m) => m.main ? 1 : 0.5;
+  double _strength(InkMark m) => (m.main ? 1 : 0.5) * (faint ? 0.5 : 1);
 
   void _swash(Canvas canvas, InkMark m, double width) => _polylines(
     canvas,
@@ -88,8 +93,46 @@ class ErrorHighlightPainter extends CustomPainter {
         canvas.drawCircle(m.points.first, math.max(9.0, m.radius), pen);
       case MarkForm.ring:
         _around(canvas, m.points, math.max(14.0, side * 0.13), pen);
+      case MarkForm.place:
+        final r = math.max(9.0, m.radius), c = m.points.first;
+        _dashed(
+          canvas,
+          [for (var i = 0; i <= 40; i++) c + Offset.fromDirection(i * math.pi / 20, r)],
+          pen..strokeWidth = thin * 1.2,
+          dash: math.max(4.0, r * 0.45),
+          gap: math.max(4.0, r * 0.4),
+        );
+      case MarkForm.arrow:
+        _arrow(canvas, m, math.max(5.0, side * 0.045), pen);
       case MarkForm.swash:
         break;
+    }
+  }
+
+  /// From one ring to the other, or beside them where they lie too close for
+  /// a line between them.
+  void _arrow(Canvas canvas, InkMark m, double head, Paint pen) {
+    var a = m.points.first, b = m.points.last;
+    final d = (b - a).distance;
+    if (d < 1) return;
+    final way = (b - a) / d;
+    if (m.radius > 0) {
+      final r = math.max(9.0, m.radius);
+      if (d > 2 * r + 2 * head) {
+        a += way * r;
+        b -= way * r;
+      } else {
+        // At the side that has room in the box.
+        var aside = Offset(-way.dy, way.dx) * (r + head * 1.6);
+        if (!box.contains(b + aside)) aside = -aside;
+        final reach = way * math.max(0, head * 2.4 - d) / 2;
+        a += aside - reach;
+        b += aside + reach;
+      }
+    }
+    canvas.drawLine(a, b, pen);
+    for (final turn in [2.5, -2.5]) {
+      canvas.drawLine(b, b + Offset.fromDirection(way.direction + turn, head), pen);
     }
   }
 
@@ -202,6 +245,7 @@ class ErrorHighlightPainter extends CustomPainter {
       old.unit != unit ||
       old.baselineY != baselineY ||
       old.showModel != showModel ||
+      old.faint != faint ||
       old.modelFont != modelFont ||
       old.direction != direction;
 }

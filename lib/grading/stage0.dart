@@ -245,7 +245,8 @@ class Stage0Verifier {
       confusableMatches: matches,
       highlight: InkHighlight.of(strokes, frame, cmpT, t, fontModel: identical(cmpT.ref, target)),
       measures: {'size': placement.size, 'drop': placement.drop},
-      detail: _detail(strokes, frame, target, cmpT, 
+      detail: _detail(strokes, frame, target, cmpT,
+        byPlace: passes && !beatsConfusables && winnerMatch <= cmpT.match + margin ? winner?.glyph : null,
         dotsOk: dotsOk && !((requireDots ?? t.requireDots) && target.dots == 0 && (winner?.dots ?? 0) > 0),
       ),
     );
@@ -257,6 +258,7 @@ class Stage0Verifier {
     ReferenceMask target,
     ShapeComparison c, {
     required bool dotsOk,
+    String? byPlace,
   }) {
     final ref = c.ref, sf = c.frame;
     if (ref == null || sf == null || c.fit == null) return AssessmentDetail.none;
@@ -264,14 +266,14 @@ class Stage0Verifier {
     P2 canvas(P2 grid) => P2(grid.x / m.scale + m.originX, grid.y / m.scale + m.originY);
     P2 place(P2 onModel) => canvas(c.fromShape(sf.toShape(onModel)));
     final ink = [for (final s in strokes) [for (final p in s.points) P2(p.x, p.y)]];
+    Bounds? home(Bounds? r) => r == null ? null : Bounds.of([canvas(P2(r.minX, r.minY)), canvas(P2(r.maxX, r.maxY))]);
     return AssessmentDetail(
       inkLength: totalLength(ink),
       modelLength: totalLength([for (final l in ref.centrelines) [for (final p in l) place(p)]]),
       footY: frame.baselineY,
-      home: switch (target.skeletonBounds) {
-        final r? => Bounds.of([canvas(P2(r.minX, r.minY)), canvas(P2(r.maxX, r.maxY))]),
-        null => null,
-      },
+      home: home(target.skeletonBounds),
+      letterHome: home(target.letter?.skeletonBounds ?? target.apart?.body),
+      byPlace: byPlace,
       dots: dotsOk ? null : _dotDetail(ink, m.strokes(strokes), target, m.scale, place),
       marks: _marksOf(m.strokes(strokes).where((s) => s.isNotEmpty).toList(), target, ref, canvas),
     );
@@ -279,15 +281,15 @@ class Stage0Verifier {
 
   /// Where the marks of an attempt are and where they belong on its letter.
   static List<MarkPlace> _marksOf(List<List<P2>> grid, ReferenceMask target, ReferenceMask best, P2 Function(P2) canvas) {
-    MarkPlace place(P2 at, P2 home, double em) => MarkPlace(canvas(at), canvas(home), (at - home) * (1 / em));
+    MarkPlace place(P2 at, P2 home, double em, Set<int> strokes) => MarkPlace(canvas(at), canvas(home), (at - home) * (1 / em), strokes: strokes);
     if (target.letter != null) {
       final d = dotsFor(grid, target);
       if (d.strokes.isEmpty) return const [];
       final b = Bounds.of([for (final s in d.strokes) ...s])!;
-      return [place(P2(b.centerX, b.centerY), d.home, d.em)];
+      return [place(P2(b.centerX, b.centerY), d.home, d.em, dotStrokes(grid, target))];
     }
     final m = marksFor(grid, target.apart == null ? best : target);
-    return [if (m != null) place(m.at, m.home, m.em)];
+    return [if (m != null) place(m.at, m.home, m.em, m.strokes)];
   }
 
   /// What is wrong with the dots of an attempt whose number is not right

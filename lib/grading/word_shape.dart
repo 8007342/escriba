@@ -280,7 +280,7 @@ class WordWindow {
 /// The comparison of an attempt with a [WordReference].
 class WordComparison {
   WordComparison._(this.ref, this._fit, this.windows, this.dots, this.extent, this.sizeRatio, this.aspectRatio,
-      this.offset, this._ink, this._inkDt, this._dotStrokes);
+      this.offset, this._ink, this._inkDt, this._dotStrokes, this._dotAt);
 
   static WordComparison? of(List<GradingStroke> strokes, GradingFrame frame, WordReference ref, Stage0Thresholds t) {
     final rb = ref.bounds;
@@ -371,6 +371,7 @@ class WordComparison {
       ink,
       inkDt,
       dotStrokes,
+      [for (final (i, _) in fitted.indexed) if (isDot[i]) i],
     );
   }
 
@@ -392,6 +393,9 @@ class WordComparison {
 
   /// The learner's dots, where the model has them.
   final List<List<P2>> _dotStrokes;
+
+  /// Which of the written strokes (without empty ones) they are.
+  final List<int> _dotAt;
 
   double _mean(double Function(WordWindow) f) =>
       windows.isEmpty ? 0 : windows.fold(0.0, (a, w) => a + f(w)) / windows.length;
@@ -511,24 +515,36 @@ class WordComparison {
       return _fit.toCanvas(P2(p.x + w.dx, p.y + w.dy));
     }
 
-    final own = <WordDots, List<P2>>{};
+    final own = <WordDots, List<List<P2>>>{};
     final (sides, _) = _bySide(_dotStrokes, ref);
     for (final MapEntry(key: above, value: side) in sides.entries) {
       final want = _wantOn(ref, above), shares = _shareOut(side, want);
       if (shares != null) {
         for (final (i, s) in shares.indexed) {
-          own[want[i]] = [for (final l in s) centroid(l)];
+          own[want[i]] = s;
         }
         continue;
       }
       for (final s in side) {
         final c = centroid(s);
-        (own[want.reduce((a, b) => _reach(c, a) <= _reach(c, b) ? a : b)] ??= []).add(c);
+        (own[want.reduce((a, b) => _reach(c, a) <= _reach(c, b) ? a : b)] ??= []).add(s);
       }
     }
+    // Too far from every place to be taken for its dots: they are those of the
+    // nearest letter that has none.
+    final bare = [for (final d in ref.dots) if (!own.containsKey(d)) d];
+    for (final s in _dotStrokes) {
+      if (bare.isEmpty || sides.values.any((l) => l.any((o) => identical(o, s)))) continue;
+      final c = centroid(s), near = bare.reduce((a, b) => _reach(c, a) <= _reach(c, b) ? a : b);
+      if (_reach(c, near) < kWordEm) (own[near] ??= []).add(s);
+    }
     return [
-      for (final MapEntry(key: d, value: at) in own.entries)
-        MarkPlace(canvas(centroid(at)), canvas(d.centre), (centroid(at) - d.centre) * (1 / kWordEm), above: d.above),
+      for (final MapEntry(key: d, value: dots) in own.entries)
+        if (centroid([for (final s in dots) centroid(s)]) case final at)
+          MarkPlace(canvas(at), canvas(d.centre), (at - d.centre) * (1 / kWordEm), above: d.above, strokes: {
+            for (final (i, s) in _dotStrokes.indexed)
+              if (dots.any((o) => identical(o, s))) _dotAt[i],
+          }),
     ];
   }
 
