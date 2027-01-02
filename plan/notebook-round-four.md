@@ -104,6 +104,10 @@ sometimes, even when the guide is traced with great care.
 64. Capitals in the Latin alphabet: refused at times, and it is not clear when a
     word expects one. Say so, and accept what is right.
 
+65. A ballpoint icon on Scribbles that shows the transliteration, where there is
+    one, over the words that are there. Never over the missing word: that one
+    comes once the answer is accepted.
+
 Offered, not yet answered: a button "but I wrote it right!" that saves a refused
 word on the device, to be sent only by the learner's own choice.
 
@@ -122,11 +126,11 @@ Rules as in `plan/notebook-round-two-builders.md`. Worktree `r4-<name>`, branch
 | marks | 39 | `lib/grading/`, reading of dots and marks | now |
 | pace | 37, 38 | `lib/learning/`, `lib/scribbles/level.dart` and its steps | now |
 | ink | 45, 54, 55, 56 | `pages/card/`, erasing, `stroke_demo.dart`, `hint_flow.dart` | now |
-| content | 48 to 51 (the words), 53 (which kind) | `docs/research/scribbles/content/`, `tool/scribbles/`, `assets/scribbles/`, `lib/scribbles/model.dart` | now |
+| content | 48 to 51 (the words), 53 (which kind), 65 (the transliterations) | `docs/research/scribbles/content/`, `tool/scribbles/`, `assets/scribbles/`, `lib/scribbles/model.dart` | now |
 | translations | 63 | `assets/content/` translations, `tool/i18n/` | now |
 | open-answers | 61, 62 | `docs/research/open-answers.md`, `lib/scribbles/answer_judge.dart`; the lists go into content's format | now |
 | capitals | 64 | `lib/grading/latin_word.dart`, capitals in every script that has them | now |
-| page | 46, 47, 48 to 53 (the page) | `lib/scribbles/` layout and hints, `scribble_page.dart` | after ink, with content's format |
+| page | 46, 47, 48 to 53 and 65 (the page) | `lib/scribbles/` layout and hints, `scribble_page.dart` | after ink, with content's format |
 | whimsy | 57, 58 | drawings, `art*`, `doodles.dart`, `figures.dart`, the quick setting, card drawings | after the first ones |
 | feedback | 40 to 44 | `feedback.dart`, `teacher_note.dart`, `error_highlight.dart` | after the research and marks |
 
