@@ -463,3 +463,4 @@ ja.sea.10b
 ja.sea.12b
 ja.sea.12c
 ja.numbers_math.8b
+ja.people_family.5b

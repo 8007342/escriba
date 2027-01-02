@@ -2027,3 +2027,49 @@ A pesar del | in spite of | malgré
 discusiones | arguments | disputes
 llevaron | they brought | ils ont mené
 !idiom "Llevar a buen puerto" is to finish something well, like a ship that comes home. | « Llevar a buen puerto » : mener à bon port, bien terminer.
+@food.11
+no hay | there is no | il n'y a pas
+tendremos | we will have | nous aurons
+= yesterday | hier
+!joke Bread from yesterday is old bread. The baker promises: tomorrow we will sell today's, old again. | Le pain d'hier est du pain dur. Le boulanger promet : demain, on vendra celui d'aujourd'hui, encore dur.
+@food.17
+di < decir
+cosas | things | choses
+= name | nom
+!idiom Al pan, pan, y al vino, vino: say things plainly. In English: call a spade a spade. | Al pan, pan, y al vino, vino : parle franchement. En français : appeler un chat un chat.
+@animals.4 no
+dice | says | dit
+= fish | poisson
+!pun Nada is "nothing", and also "swim!", from nadar. The fish says both. | Nada veut dire « rien », et aussi « nage ! », de nadar. Le poisson dit les deux.
+~ nada | nothing | rien
+~ ¡nada! | swim! | nage !
+@animals.20
+Más vale | it is better to have | mieux vaut
+aunque | although | même si
+opine | thinks | pense
+lo contrario | the opposite | le contraire
+= flying | en vol
+!idiom Más vale pájaro en mano que ciento volando: keep what you have. In English: a bird in the hand is worth two in the bush. | Más vale pájaro en mano que ciento volando : garde ce que tu as. En français : un tiens vaut mieux que deux tu l'auras.
+@numbers_math.7
+Si hay | if there are | s'il y a
+> tomas | you take | tu prends
+tienes | do you have | tu as
+= you took | tu as pris
+!joke The trap: everybody counts what is left on the table. The question is what you have. | Le piège : tout le monde compte ce qui reste sur la table. On demande ce que tu as, toi.
+@numbers_math.10
+corto < cortar
+pedazos < pedazo
+puedo < poder
+ocho | eight | huit
+por favor | please | s'il vous plaît
+= eat | manger
+!joke It is the same pizza, in four pieces or in eight. | C'est la même pizza, en quatre parts ou en huit.
+@school_science.5
+clavó < clavar
+> calvito | little bald man | petit chauve
+= bald head | crâne chauve
+!usage A famous tongue twister: clav- and calv- change places all the time. Say it three times. | Un virelangue célèbre : clav- et calv- changent de place sans arrêt. Dis-le trois fois.
+@clothing.6
+plancha | irons (she does) | repasse
+= how many | combien de
+!usage Plancha is the iron and also "she irons". Pancha is short for Francisca. | Plancha, c'est le fer, et aussi « elle repasse ». Pancha est le petit nom de Francisca.

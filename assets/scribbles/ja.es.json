@@ -422,4 +422,7 @@
 [420,1,[["落ちる","cae"],["なく","sin"],["なる","se vuelve"],["砂","arena"],["音","sonido"],["昔","antaño"],["今","ahora",3]],null,[["b",5,[5]]]],
 [421,0,[["立って","estar de pie"],["上","encima"],["見る","mirar"],["親","padre o madre"],["木","árbol",3]],["usage","Un truco para recordar el carácter 親, padre o madre: 立 estar de pie, 木 árbol, 見 mirar.",[["親","padre, madre","oya"]]],[["b",3,[3]],["c",2,[2]]]],
 [422,1,[["光って","brilla, y"],["さびない","no se oxida"],["黄色く","amarillo"],["記号","símbolo"],["金","oro",3]],null,[["b","amarillo",[2]]]],
-[423,1,[["おちた","se ha caído"],["やっぱり","claro, como siempre"],["ほう","lado"],["パン","pan"],["バター","mantequilla"],["下","abajo",3]],null,[["b",4,[4]]]]]}
+[423,1,[["おちた","se ha caído"],["やっぱり","claro, como siempre"],["ほう","lado"],["パン","pan"],["バター","mantequilla"],["下","abajo",3]],null,[["b",4,[4]]]],
+[424,1,[["へた","malo en eso"],["父","padre"],["子","hijo"],["かえる","rana"],["歌","canción, cantar",3]],["idiom","かえるの子はかえる: los hijos salen a los padres. En español: «De tal palo, tal astilla».",[]],[["b",1,[1]]]],
+[425,0,[["れいぞうこ","nevera"],["いる","está, vive"],["中","dentro"],["どうぶつ","animal",3]],["pun","Mira dentro de la palabra nevera: れいぞうこ, rei-zō-ko. Lleva un elefante, ぞう.",[["れいぞうこ","nevera","reizōko"],["ぞう","elefante","zō"]]]],
+[426,0,[["ねころんだ","se tumbó"],["ねこ","gato"],["ニャー","miau",3]],["pun","ねこ es un gato, y ねころんだ, «se tumbó», empieza igual.",[["ねこ","gato","neko"],["ねころんだ","se tumbó","nekoronda"]]]]]}

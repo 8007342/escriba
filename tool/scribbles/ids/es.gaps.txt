@@ -592,3 +592,11 @@ es.sea.8b
 es.sea.9b
 es.sea.10b
 es.sea.10c
+es.food.11b
+es.food.17b
+es.animals.4b
+es.animals.20b
+es.numbers_math.7b
+es.numbers_math.10b
+es.school_science.5b
+es.clothing.6b

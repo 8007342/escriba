@@ -383,3 +383,11 @@ es.colors_shapes.7
 es.travel_places.12
 es.actions.5
 es.gardening.1
+es.food.11
+es.food.17
+es.animals.4
+es.animals.20
+es.numbers_math.7
+es.numbers_math.10
+es.school_science.5
+es.clothing.6

@@ -2436,3 +2436,19 @@
 - 閉じる
 = sound | sonido | bruit
 !usage A haiku. 日傘, a parasol, stands for summer. | Un haiku. 日傘, una sombrilla, indica el verano. | Un haïku. 日傘, une ombrelle, indique l'été.
+@people_family.5
+へた | bad at it | malo en eso | pas doué
+= song, singing | canción, cantar | chanson, chant
+!idiom かえるの子はかえる: children turn out like their parents. | かえるの子はかえる: los hijos salen a los padres. En español: «De tal palo, tal astilla». | かえるの子はかえる : les enfants ressemblent à leurs parents. En français : « Tel père, tel fils ».
+@food.22 no
+れいぞうこ | fridge | nevera | frigo
+いる | is, lives | está, vive | se trouve
+= animal | animal | animal
+!pun Look inside the word for fridge: れいぞうこ, rei-zō-ko. There is an elephant in it, ぞう. | Mira dentro de la palabra nevera: れいぞうこ, rei-zō-ko. Lleva un elefante, ぞう. | Regarde dans le mot frigo : れいぞうこ, rei-zō-ko. Il y a un éléphant dedans, ぞう.
+~ れいぞうこ [reizōko] | fridge | nevera | frigo
+~ ぞう [zō] | elephant | elefante | éléphant
+@animals.1 no
+= meow | miau | miaou
+!pun ねこ is a cat, and ねころんだ, "lay down", begins with it. | ねこ es un gato, y ねころんだ, «se tumbó», empieza igual. | ねこ est un chat, et ねころんだ, « s'est couché », commence par lui.
+~ ねこ [neko] | cat | gato | chat
+~ ねころんだ [nekoronda] | lay down | se tumbó | s'est couché

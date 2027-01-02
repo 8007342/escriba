@@ -2290,3 +2290,9 @@ feuillette < feuilleter
 sans trouver | without finding | sin encontrar
 fin | the end | fin
 = lighthouse | faro
+@body_health.10
+= mind | mente
+!idiom It comes from Latin: mens sana in corpore sano. | Viene del latín: mens sana in corpore sano.
+@feelings.4
+ai pas peur < avoir peur
+= dark | la oscuridad, lo oscuro

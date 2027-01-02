@@ -422,4 +422,7 @@
 [420,1,[["落ちる","falls"],["なく","without"],["なる","becomes"],["砂","sand"],["音","sound"],["昔","long ago"],["今","now",3]],null,[["b",5,[5]]]],
 [421,0,[["立って","to stand"],["上","on top"],["見る","to look"],["親","parent"],["木","tree",3]],["usage","A way to remember the character 親, parent: 立 stand, 木 tree, 見 look.",[["親","parent","oya"]]],[["b",3,[3]],["c",2,[2]]]],
 [422,1,[["光って","shines, and"],["さびない","does not rust"],["黄色く","yellow"],["記号","symbol"],["金","gold",3]],null,[["b","yellow",[2]]]],
-[423,1,[["おちた","fell"],["やっぱり","of course, as expected"],["ほう","side"],["パン","bread"],["バター","butter"],["下","below, down",3]],null,[["b",4,[4]]]]]}
+[423,1,[["おちた","fell"],["やっぱり","of course, as expected"],["ほう","side"],["パン","bread"],["バター","butter"],["下","below, down",3]],null,[["b",4,[4]]]],
+[424,1,[["へた","bad at it"],["父","father"],["子","child"],["かえる","frog"],["歌","song, singing",3]],["idiom","かえるの子はかえる: children turn out like their parents.",[]],[["b",1,[1]]]],
+[425,0,[["れいぞうこ","fridge"],["いる","is, lives"],["中","inside"],["どうぶつ","animal",3]],["pun","Look inside the word for fridge: れいぞうこ, rei-zō-ko. There is an elephant in it, ぞう.",[["れいぞうこ","fridge","reizōko"],["ぞう","elephant","zō"]]]],
+[426,0,[["ねころんだ","lay down"],["ねこ","cat"],["ニャー","meow",3]],["pun","ねこ is a cat, and ねころんだ, \"lay down\", begins with it.",[["ねこ","cat","neko"],["ねころんだ","lay down","nekoronda"]]]]]}

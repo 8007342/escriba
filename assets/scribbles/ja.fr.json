@@ -422,4 +422,7 @@
 [420,1,[["落ちる","tombe"],["なく","sans"],["なる","devient"],["砂","sable"],["音","bruit"],["昔","autrefois"],["今","maintenant",3]],null,[["b",5,[5]]]],
 [421,0,[["立って","être debout"],["上","dessus"],["見る","regarder"],["親","parent"],["木","arbre",3]],["usage","Une astuce pour retenir le caractère 親, parent : 立 se tenir debout, 木 arbre, 見 regarder.",[["親","parent","oya"]]],[["b",3,[3]],["c",2,[2]]]],
 [422,1,[["光って","brille, et"],["さびない","ne rouille pas"],["黄色く","jaune"],["記号","symbole"],["金","or",3]],null,[["b","jaune",[2]]]],
-[423,1,[["おちた","est tombé"],["やっぱり","évidemment"],["ほう","côté"],["パン","pain"],["バター","beurre"],["下","en dessous",3]],null,[["b",4,[4]]]]]}
+[423,1,[["おちた","est tombé"],["やっぱり","évidemment"],["ほう","côté"],["パン","pain"],["バター","beurre"],["下","en dessous",3]],null,[["b",4,[4]]]],
+[424,1,[["へた","pas doué"],["父","père"],["子","enfant"],["かえる","grenouille"],["歌","chanson, chant",3]],["idiom","かえるの子はかえる : les enfants ressemblent à leurs parents. En français : « Tel père, tel fils ».",[]],[["b",1,[1]]]],
+[425,0,[["れいぞうこ","frigo"],["いる","se trouve"],["中","dedans"],["どうぶつ","animal",3]],["pun","Regarde dans le mot frigo : れいぞうこ, rei-zō-ko. Il y a un éléphant dedans, ぞう.",[["れいぞうこ","frigo","reizōko"],["ぞう","éléphant","zō"]]]],
+[426,0,[["ねころんだ","s'est couché"],["ねこ","chat"],["ニャー","miaou",3]],["pun","ねこ est un chat, et ねころんだ, « s'est couché », commence par lui.",[["ねこ","chat","neko"],["ねころんだ","s'est couché","nekoronda"]]]]]}

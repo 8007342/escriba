@@ -542,3 +542,7 @@ en.sea.9c
 en.sea.10b
 en.sea.10c
 en.food.14c
+en.body_health.8b
+en.numbers_math.8b
+en.crochet_knitting.6b
+en.physics.6b

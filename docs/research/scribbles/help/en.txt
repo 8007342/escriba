@@ -2437,3 +2437,34 @@ thick | espesos | épais
 comes | sale | sort
 = (salir) fuera | dehors, ressortir
 !joke Everybody loses single socks in the wash. Here they are said to live somewhere together. | A todos se nos pierden calcetines en la lavadora. Aquí se dice que viven juntos en algún lugar. | Tout le monde perd des chaussettes au lavage. Ici, on dit qu'elles vivent ensemble quelque part.
+@body_health.8
+teacher | la profesora | la prof
+feet | pies | pieds
+still | todavía | toujours
+strangers | desconocidos | des inconnus
+= dedos de los pies | orteils
+!joke Strangers have never met. Her fingers have never met her toes: she cannot reach them. | Los desconocidos no se han visto nunca. Sus manos nunca han llegado hasta los pies. | Des inconnus ne se sont jamais rencontrés. Ses doigts n'ont jamais touché ses orteils.
+@animals.3 no
+call < to call
+with no | sin | sans
+= dientes | dents
+!pun Gums are the pink part that holds the teeth. Gummy is "only gums, no teeth", and a gummy bear is a sweet. | «Gums» son las encías. «Gummy» es «solo encías, sin dientes», y un «gummy bear» es un osito de goma. | « Gums », ce sont les gencives. « Gummy » veut dire « que des gencives », et un « gummy bear » est un ourson en gélatine.
+~ gummy | without teeth; soft and chewy | sin dientes; de goma | sans dents ; en gélatine
+~ gummy bear | a sweet | osito de goma | ourson en gélatine
+@numbers_math.8
+Dinner | la cena | le dîner
+is served | está servida | est servi
+= altura | hauteur
+!joke Read the formula without the dots: pi z z a. Mathematicians like this pizza. | Lee la fórmula sin los puntos: pi z z a. A los matemáticos les gusta esta pizza. | Lis la formule sans les points : pi z z a. Les mathématiciens aiment cette pizza.
+@crochet_knitting.6
+Finish < to finish
+Grandpa | el abuelo | papi
+before | antes de | avant
+to go | que falta | à faire
+= cumpleaños | anniversaire
+@physics.6
+cross < to cross
+road | calle, carretera | route
+stay | se quedan | restent
+= empujada | poussée
+!joke Newton's first law: a thing at rest stays at rest until something pushes it. So the chicken did not want to cross. | La primera ley de Newton: lo que está en reposo sigue en reposo hasta que algo lo empuja. La gallina no quería cruzar. | La première loi de Newton : ce qui est au repos y reste tant que rien ne le pousse. La poule ne voulait pas traverser.

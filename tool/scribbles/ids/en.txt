@@ -381,3 +381,8 @@ en.home.5
 en.animals.10
 en.travel_places.20
 en.clothing.5
+en.body_health.8
+en.animals.3
+en.numbers_math.8
+en.crochet_knitting.6
+en.physics.6
