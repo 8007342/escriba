@@ -96,7 +96,7 @@ class _QuickPageState extends State<QuickPage> {
         final used = count(), free = all - used;
         final last = widget.side != PageSide.left;
         if (widget.leaf == PracticeLeaf.ideas) {
-          return RuledPage(key: key, children: [...rows, if (last) _Topics(vm.scribbles, rules: free, noted: tabbed)]);
+          return RuledPage(key: key, children: [...rows, if (last && (vm.scribbles?.offered ?? false)) _Topics(vm.scribbles, rules: free, noted: tabbed)]);
         }
         if (widget.leaf == PracticeLeaf.pen) return last ? _paper(c, m, rows, used, free, key) : RuledPage(key: key, children: rows);
         // The example where there is room beside what it shows.

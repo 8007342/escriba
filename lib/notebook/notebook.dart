@@ -458,7 +458,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
           onBack: backToExercise,
           onSection: (s) => goTo(s),
           settingsTabs: side == PageSide.single && MediaQuery.sizeOf(context).width < 600
-              ? [for (final l in PracticeLeaf.settings) if (_focus.$5 || l != PracticeLeaf.ideas) l]
+              ? PracticeLeaf.settings
               : const [],
         ),
       ),

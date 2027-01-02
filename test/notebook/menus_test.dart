@@ -31,8 +31,8 @@ void main() {
   final note = find.byKey(const Key('tab-note'));
   NotebookState book(WidgetTester t) => t.state<NotebookState>(find.byType(Notebook));
 
-  Future<void> open(WidgetTester t, Size size, {FakeGrader? grader, Map<String, Object?> settings = const {}}) async {
-    final p = calibratedProfile(targets: ['latn-es', 'cyrl']);
+  Future<void> open(WidgetTester t, Size size, {FakeGrader? grader, Map<String, Object?> settings = const {}, List<String> targets = const ['latn-es', 'cyrl']}) async {
+    final p = calibratedProfile(targets: targets);
     s = await testServices(grader: grader ?? FakeGrader(), profile: p.copyWith(settings: {...p.settings, ...settings}));
     vms = await pumpReal(t, size, s);
     await t.pump(const Duration(milliseconds: 100));
@@ -71,6 +71,26 @@ void main() {
       expect(where[id], [PracticeLeaf.eye], reason: id);
     }
     await closeApp(t, s);
+  });
+
+  testWidgets('without Scribbles the languages can still be chosen', (t) async {
+    for (final size in [ipad, portrait, phone]) {
+      await open(t, size, targets: ['cyrl', 'grek']);
+      expect(vms.practice.scribbles?.offered ?? false, isFalse);
+      if (size != phone) {
+        await t.tap(find.byKey(const Key('tab-practice-ideas')));
+      } else {
+        await t.tap(find.byKey(const Key('tab-practice-pen')));
+        await finishFlip(t);
+        await t.tap(find.byKey(const Key('quick-tab-ideas')));
+      }
+      await finishFlip(t);
+      await t.tap(find.byKey(const Key('quick-scope-cyrl')));
+      await t.pump(const Duration(milliseconds: 100));
+      expect(s.practiceFocus.scripts, {'cyrl'});
+      expect(t.takeException(), isNull);
+      await closeApp(t, s);
+    }
   });
 
   testWidgets('going on by itself is chosen for cards and for Scribbles', (t) async {

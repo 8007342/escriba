@@ -101,7 +101,7 @@ List<TopTab> topTabs(
 }) {
   final settings = settingsShareOneTab(layout)
       ? [shared]
-      : [for (final l in PracticeLeaf.settings) if (scribbles || l != PracticeLeaf.ideas) l];
+      : PracticeLeaf.settings;
   final first = layout.pages.first, last = layout.pages.last;
   final double label, icon, mode, gap;
   if (layout.landscape) {
