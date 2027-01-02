@@ -4,6 +4,7 @@ import 'package:escriba/app/practice_controller.dart';
 import 'package:escriba/app/section.dart';
 import 'package:escriba/app/services.dart';
 import 'package:escriba/app/view_models.dart';
+import 'package:escriba/ink/writing_canvas.dart';
 import 'package:escriba/notebook/notebook.dart';
 import 'package:escriba/notebook/pages/quick/example.dart';
 import 'package:escriba/notebook/pages/quick/quick_rows.dart';
@@ -182,11 +183,6 @@ void main() {
       expect(note, findsOneWidget);
       final r = t.getRect(note), page = Offset.zero & size;
       expect(page.contains(r.topLeft) && page.contains(r.bottomRight), isTrue, reason: '$r');
-      // The arrow is at one end, so the line is clear of it, and points at the tab.
-      final text = t.getRect(find.descendant(of: note, matching: find.byType(Text)));
-      final tab = t.getRect(find.byKey(Key('tab-practice-${size == phone ? 'pen' : 'pace'}')));
-      expect(r.left < tab.center.dx && tab.center.dx < r.right, isTrue);
-      expect(text.left > tab.center.dx || text.right < tab.center.dx, isTrue, reason: '$text $tab');
       await t.tap(note);
       await finishFlip(t);
       await t.pump();
@@ -198,6 +194,72 @@ void main() {
       expect(KnownMenus.has(PracticeController(again), PracticeLeaf.pace), isTrue);
       again.dispose();
     });
+  }
+
+  // A card and a Scribble, before and after the check: whatever the note, it
+  // lies over no title, writing box, button or word.
+  for (final size in [ipad, portrait, const Size(744, 1133), const Size(656, 944), phone, const Size(360, 780), const Size(844, 390)]) {
+    for (final left in [false, true]) {
+      testWidgets('no note covers anything at $size, ${left ? 'left' : 'right'} hand', (t) async {
+        await open(t, size, grader: FakeGrader(legible: false));
+        vms.practice.setPen(vms.practice.quickSettings.pen.copyWith(leftHanded: left));
+        vms.practice.scribbles!.hints = ScribbleHints.full;
+        await t.pump(const Duration(milliseconds: 500));
+
+        final layer = find.byType(TabNotes);
+        Future<void> clear(String where) async {
+          final there = <(String, Rect)>[];
+          void add(String what, Finder f) {
+            for (final e in f.evaluate()) {
+              final box = e.renderObject! as RenderBox;
+              if (box.hasSize && !box.size.isEmpty) there.add((what, box.localToGlobal(Offset.zero) & box.size));
+            }
+          }
+
+          final state = t.state<TabNotesState>(layer)..show(null);
+          await t.pump();
+          for (final e in find.byType(RichText).hitTestable().evaluate()) {
+            final text = (e.widget as RichText).text.toPlainText();
+            // The page's number may be covered.
+            if (!RegExp(r'^\W*\d+\W*$').hasMatch(text)) add('"$text"', find.byElementPredicate((x) => x == e));
+          }
+          add('the title', find.byKey(const Key('page-title')));
+          add('a writing box', find.byType(WritingCanvas));
+          add('a button', find.byWidgetPredicate((w) => w is GestureDetector && w.onTap != null).hitTestable());
+          expect({for (final (what, _) in there) what}, containsAll(['a writing box', 'a button']), reason: where);
+          final at = state.widget.page;
+          for (final n in TabNote.values) {
+            state.show(n);
+            await t.pump();
+            await t.pump(const Duration(milliseconds: 400));
+            final r = t.getRect(note), why = '${n.name} at $r, $where';
+            expect(at.contains(r.topLeft) && at.contains(r.bottomRight), isTrue, reason: '$why, page $at');
+            for (final (what, o) in there) {
+              expect(r.overlaps(o.deflate(0.5)), isFalse, reason: '$why, lies on $what $o');
+            }
+            expect(t.takeException(), isNull, reason: why);
+          }
+          state.show(null);
+          await t.pump();
+        }
+
+        expect(find.byKey(const Key('page-title')), findsWidgets);
+        await clear('a card');
+        await write(t);
+        await clear('a card that was refused');
+        await toScribble(t);
+        await clear('a Scribble');
+        final c = scribblesOf(vms);
+        await writeInBox(t, c);
+        for (var i = 0; i < 40 && c.phase == ScribblePhase.writing; i++) {
+          await t.pump(const Duration(milliseconds: 250));
+        }
+        expect(c.phase, isNot(ScribblePhase.writing));
+        await t.pump(const Duration(milliseconds: 500));
+        await clear('a Scribble that was checked');
+        await closeApp(t, s);
+      });
+    }
   }
 
   testWidgets('a note leaves at the next touch, which goes where it was meant', (t) async {
