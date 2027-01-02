@@ -377,3 +377,7 @@ en.sea.7
 en.sea.8
 en.sea.9
 en.sea.10
+en.home.5
+en.animals.10
+en.travel_places.20
+en.clothing.5
