@@ -501,6 +501,35 @@ class WordComparison {
     );
   }
 
+  /// Where the dots of each Arabic letter are and where they belong (canvas).
+  List<MarkPlace> get markPlaces {
+    if (!ref.arabic || !ref.dotsPlaced) return const [];
+    P2 canvas(P2 p) {
+      final w = _near(windows, p.x);
+      return _fit.toCanvas(P2(p.x + w.dx, p.y + w.dy));
+    }
+
+    final own = <WordDots, List<P2>>{};
+    final (sides, _) = _bySide(_dotStrokes, ref);
+    for (final MapEntry(key: above, value: side) in sides.entries) {
+      final want = _wantOn(ref, above), shares = _shareOut(side, want);
+      if (shares != null) {
+        for (final (i, s) in shares.indexed) {
+          own[want[i]] = [for (final l in s) centroid(l)];
+        }
+        continue;
+      }
+      for (final s in side) {
+        final c = centroid(s);
+        (own[want.reduce((a, b) => _reach(c, a) <= _reach(c, b) ? a : b)] ??= []).add(c);
+      }
+    }
+    return [
+      for (final MapEntry(key: d, value: at) in own.entries)
+        MarkPlace(canvas(centroid(at)), canvas(d.centre), (centroid(at) - d.centre) * (1 / kWordEm), above: d.above),
+    ];
+  }
+
   /// The ink of the stretch around [x] (in the reference), as it was fitted.
   List<List<P2>> inkAround(double x, double half) {
     final w = _near(windows, x), out = <List<P2>>[];
@@ -664,22 +693,11 @@ class WordComparison {
   /// order of the line, each letter with what its spelling needs (`r4-marks`
   /// D4).
   static DotVerdict _checkSpelled(List<List<P2>> strokes, WordReference ref) {
-    final sides = {true: <List<P2>>[], false: <List<P2>>[]};
-    var stray = false;
-    for (final s in strokes) {
-      final c = centroid(s);
-      final best = ref.dots.fold<WordDots?>(null, (a, d) => a == null || _reach(c, d) < _reach(c, a) ? d : a);
-      if (best == null || _reach(c, best) > DotSizes.reach * kWordEm) {
-        stray = true;
-      } else {
-        sides[best.above]!.add(s);
-      }
-    }
+    final (sides, stray) = _bySide(strokes, ref);
     final written = <WordDots, List<double>>{};
     var least = 0, most = 0, all = !stray;
     for (final MapEntry(key: above, value: side) in sides.entries) {
-      final want = [for (final d in ref.dots) if (d.above == above) d]..sort((a, b) => b.centre.x.compareTo(a.centre.x));
-      side.sort((a, b) => centroid(b).x.compareTo(centroid(a).x));
+      final want = _wantOn(ref, above);
       final shares = _shareOut(side, want);
       if (shares == null) {
         all = false;
@@ -696,6 +714,29 @@ class WordComparison {
     }
     if (all && !_crossed(written)) return DotVerdict.ok;
     return stray && most >= ref.dotCount || least > ref.dotCount ? DotVerdict.extra : DotVerdict.missing;
+  }
+
+  static List<WordDots> _wantOn(WordReference ref, bool above) =>
+      [for (final d in ref.dots) if (d.above == above) d]..sort((a, b) => b.centre.x.compareTo(a.centre.x));
+
+  /// [strokes] over and under the letters (by the nearest dots), from right to
+  /// left, and whether any is near no dots.
+  static (Map<bool, List<List<P2>>>, bool) _bySide(List<List<P2>> strokes, WordReference ref) {
+    final sides = {true: <List<P2>>[], false: <List<P2>>[]};
+    var stray = false;
+    for (final s in strokes) {
+      final c = centroid(s);
+      final best = ref.dots.fold<WordDots?>(null, (a, d) => a == null || _reach(c, d) < _reach(c, a) ? d : a);
+      if (best == null || _reach(c, best) > DotSizes.reach * kWordEm) {
+        stray = true;
+      } else {
+        sides[best.above]!.add(s);
+      }
+    }
+    for (final side in sides.values) {
+      side.sort((a, b) => centroid(b).x.compareTo(centroid(a).x));
+    }
+    return (sides, stray);
   }
 
   /// The strokes of each of [want], both from right to left, so that the

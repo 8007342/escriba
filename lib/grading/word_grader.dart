@@ -723,6 +723,7 @@ class WordGrader {
           if (cmp.sizeRatio < 0.7) FeedbackKeys.writeLarger,
           if (cmp.sizeRatio > 1.4) FeedbackKeys.writeSmaller,
         ],
+        detail: AssessmentDetail(marks: cmp.markPlaces),
         measures: _measures(cmp),
       );
     }
@@ -771,6 +772,7 @@ class WordGrader {
         stretches: cmp.stretches(t),
         stretchCount: cmp.windows.length,
         dots: cmp.dotDetail(),
+        marks: cmp.markPlaces,
         headline: script != 'deva'
             ? null
             : GradingPipeline.headlineOf(strokes, frame, await renderer.render(word, style, frame, styleKey: styleKey)),

@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'arabic_dots.dart';
 import 'geometry/geometry.dart';
 import 'input.dart';
+import 'marks_apart.dart';
 
 /// Oversampling factor of the optional high-resolution mask (4 → 256²).
 const int kHiResFactor = 4;
@@ -16,7 +17,8 @@ const int kHiResFactor = 4;
 /// counted on an optional [hiRes] mask (64·[kHiResFactor] pixels a side).
 class ReferenceMask {
   ReferenceMask._(this.glyph, this.styleKey, this.mask, this.skeleton, this.hiRes, [this._lines, this.em])
-    : skeletonDt = distanceTransform(skeleton),
+    : _medians = _lines,
+      skeletonDt = distanceTransform(skeleton),
       maskDt = distanceTransform(mask),
       skeletonBounds = skeleton.bounds,
       strokeWidth = skeleton.isEmpty ? 0 : math.max(1.0, mask.count / skeleton.count) {
@@ -118,6 +120,35 @@ class ReferenceMask {
     final low = hiRes == null ? bare : downsample(bare, kHiResFactor);
     return ReferenceMask._('', '$styleKey/letter', low, zhangSuenThin(low), hiRes == null ? null : bare);
   }();
+
+  /// The reference strokes this was drawn from (null: a font).
+  final List<List<P2>>? _medians;
+
+  /// The letter and its marks, in a letter whose marks stand apart (null: it
+  /// has none). Arabic letters have [letter] instead.
+  late final MarksApart? apart = () {
+    if (_medians case final m?) {
+      final last = lastMarks(glyph);
+      if (last == 0 || m.length <= last) return null;
+      Bounds of(Iterable<List<P2>> l) => Bounds.of(l.expand((s) => s))!;
+      return (body: of(m.take(m.length - last)), marks: of(m.skip(m.length - last)), lean: 0.0, last: last);
+    }
+    if (em == null || !hasMarksApart(glyph)) return null;
+    final src = hiRes ?? mask;
+    final comps = [for (final c in connectedComponents(src, eight: false)) if (c.length > 20) c]..sort((a, b) => b.length - a.length);
+    if (comps.length < 2) return null;
+    Bounds of(List<int> c) => Bounds.of([for (final i in c) P2(i % src.width + 0.5, i ~/ src.width + 0.5) * detailScale])!;
+    final small = <P2>[], rest = <P2>[], ink = <P2>[];
+    for (final (i, c) in comps.indexed) {
+      final b = of(c), corners = [P2(b.minX, b.minY), P2(b.maxX, b.maxY)];
+      (i > 0 && math.max(b.width, b.height) < 0.45 * em! ? small : rest).addAll(corners);
+      if (corners.every(small.contains)) ink.addAll([for (final j in c) P2(j % src.width + 0.5, j ~/ src.width + 0.5)]);
+    }
+    return small.isEmpty ? null : (body: Bounds.of(rest)!, marks: Bounds.of(small)!, lean: leanOf(ink), last: 0);
+  }();
+
+  /// The letter size for [apart], in grid pixels.
+  double get markEm => em ?? math.max(apart!.body.width, apart!.body.height);
 
   /// The middle of the dots, in grid pixels.
   late final P2 dotCentre = centroid(dotComponents.expand((d) => d.points)) * detailScale;

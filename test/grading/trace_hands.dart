@@ -55,6 +55,10 @@ class Guide {
         inside.data[(p.y - b.minY).round() * inside.width + inside.width + (p.x - b.minX).round() + 1] = 0;
       }
       final thick = distanceTransform(inside).reduce(math.max);
+      if (comps.length > 1 && !arabic && side < 0.14) {
+        dots.add(em(centroid(pts)));
+        continue;
+      }
       if (comps.length > 1 && full && math.min(b.width, b.height) + 1 <= 4.4 * thick && (arabic ? n <= 3 && side < 0.34 && c.length < 0.035 * _em * _em * n : n == 1 && side < 0.22)) {
         final m = centroid(pts), a = principalAxisAngle(pts) ?? 0, u = P2(math.cos(a), math.sin(a));
         final along = [for (final p in pts) (p - m).dot(u)], lo = along.reduce(math.min), hi = along.reduce(math.max);

@@ -8,6 +8,7 @@ import 'detail.dart';
 import 'highlight.dart';
 import 'geometry/geometry.dart';
 import 'input.dart';
+import 'marks_apart.dart';
 import 'reference_mask.dart';
 
 /// Maps attempt grid points into a reference's shape frame: a scale per
@@ -272,7 +273,21 @@ class Stage0Verifier {
         null => null,
       },
       dots: dotsOk ? null : _dotDetail(ink, m.strokes(strokes), target, m.scale, place),
+      marks: _marksOf(m.strokes(strokes).where((s) => s.isNotEmpty).toList(), target, ref, canvas),
     );
+  }
+
+  /// Where the marks of an attempt are and where they belong on its letter.
+  static List<MarkPlace> _marksOf(List<List<P2>> grid, ReferenceMask target, ReferenceMask best, P2 Function(P2) canvas) {
+    MarkPlace place(P2 at, P2 home, double em) => MarkPlace(canvas(at), canvas(home), (at - home) * (1 / em));
+    if (target.letter != null) {
+      final d = dotsFor(grid, target);
+      if (d.strokes.isEmpty) return const [];
+      final b = Bounds.of([for (final s in d.strokes) ...s])!;
+      return [place(P2(b.centerX, b.centerY), d.home, d.em)];
+    }
+    final m = marksFor(grid, target.apart == null ? best : target);
+    return [if (m != null) place(m.at, m.home, m.em)];
   }
 
   /// What is wrong with the dots of an attempt whose number is not right
@@ -314,8 +329,24 @@ class Stage0Verifier {
   /// sheared by each of the thresholds' slants; the best fit is kept.
   ShapeComparison compare(List<List<P2>> grid, ReferenceMask ref, Stage0Thresholds t) {
     if (ref.letter case final letter?) return _compareDotted(grid, ref, letter, t);
-    return _compareWhole(grid, ref, t);
+    final c = _compareWhole(grid, ref, t);
+    if (ref.apart == null || c.dotsMatch && c.match >= 0.95) return c;
+    final m = marksFor(grid, ref);
+    if (m == null || !m.own) return c;
+    // A mark a little off its place moves the whole outline: see what the
+    // letter is with its marks, as they were written, where they belong.
+    final d = m.home - m.at;
+    final home = _compareWhole([
+      for (final (i, s) in grid.indexed) m.strokes.contains(i) ? [for (final p in s) p + d] : s,
+    ], ref, t);
+    return home.match > c.match ? home : c;
   }
+
+  static final Expando<Map<ReferenceMask, MarksWritten?>> _markCache = Expando();
+
+  /// The marks of an attempt at [ref], where the script has them apart.
+  static MarksWritten? marksFor(List<List<P2>> grid, ReferenceMask ref) =>
+      (_markCache[grid] ??= {}).putIfAbsent(ref, () => ref.apart == null ? null : marksWritten(grid, ref.apart!, ref.markEm, ref.strokeWidth));
 
   ShapeComparison _compareWhole(List<List<P2>> grid, ReferenceMask ref, Stage0Thresholds t) {
     var best = _compare(grid, ref, t);
@@ -341,7 +372,7 @@ class Stage0Verifier {
 
   /// The dots of the attempt [grid] for [ref]: the strokes, their letter size,
   /// how many there are, and whether all are where they belong.
-  static ({List<List<P2>> strokes, double em, int count, bool placed}) dotsFor(List<List<P2>> grid, ReferenceMask ref) {
+  static ({List<List<P2>> strokes, double em, P2 home, int count, bool placed}) dotsFor(List<List<P2>> grid, ReferenceMask ref) {
     final at = dotStrokes(grid, ref), model = ref.letter!.skeletonBounds!;
     final strokes = [for (final i in at) grid[i]];
     final body = Bounds.of([for (final (i, s) in grid.indexed) if (!at.contains(i)) ...s])!;
@@ -351,6 +382,7 @@ class Stage0Verifier {
     return (
       strokes: strokes,
       em: em,
+      home: home,
       count: countOfDots(strokes, ref.dots, em),
       placed: strokes.every((s) {
         final c = centroid(s), side = c.y - body.centerY;
