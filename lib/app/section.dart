@@ -35,7 +35,10 @@ enum PracticeLeaf {
   hand('My hand', NotebookPalette.purple, 'hand: left hand, finger, size, checking and going on', 'hand'),
   voice('Voice', NotebookPalette.pink, 'voice: what is read aloud', 'voice'),
   eye('Help', NotebookPalette.blue, 'help: hints and notes on my writing', 'help'),
-  ideas('What I practise', NotebookPalette.lime, 'topics: languages, and what Scribbles are about', 'topics');
+  ideas('What I practise', NotebookPalette.lime, 'topics: languages, and what Scribbles are about', 'topics'),
+
+  /// The axolotl of the first launch: no tab leads there.
+  hello('', NotebookPalette.yellow, '');
 
   const PracticeLeaf(this.label, this.color, this.spoken, [this.short = '']);
 
