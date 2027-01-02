@@ -2063,9 +2063,9 @@
 왜 | why | por qué | pourquoi
 갔을까 | did it go | habrá ido | est-il allé
 = virus | virus | virus
-!pun 바이러스에 걸리다 is to catch a virus, and it is said of people and of computers. | 바이러스에 걸리다 es «coger un virus», y se dice de personas y de ordenadores. | 바이러스에 걸리다, c'est attraper un virus, et cela se dit des gens et des ordinateurs.
+!pun 바이러스에 걸리다 is to catch a virus, and it is said of people and of computers. | 바이러스에 걸리다 es «contraer un virus», y se dice de personas y de ordenadores. | 바이러스에 걸리다, c'est attraper un virus, et cela se dit des gens et des ordinateurs.
 ~ 바이러스 [baireoseu] | virus | virus | virus
-~ 걸리다 [geollida] | to catch (an illness) | coger (una enfermedad) | attraper (une maladie)
+~ 걸리다 [geollida] | to catch (an illness) | contraer (una enfermedad) | attraper (une maladie)
 @technology.4
 보셨어요 < 보다
 할머니 | Grandma | abuela | mamie
@@ -2337,7 +2337,7 @@
 빈 < 비다
 대니 < 대다
 살고 < 살다
-껍데기 | shell | concha | coquille
+껍데기 | shell | concha de mar | coquille
 귀 | ear | oído | oreille
 아직 | still | todavía | encore
 = sea | el mar | la mer

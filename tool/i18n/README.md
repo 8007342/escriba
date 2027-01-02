@@ -35,6 +35,10 @@ Others: it pt ru ar he hi ko ja zh. Their errors in the set are coarser than the
 - Do not trust them for Telugu: 5 of 8 good pairs are accused. Nahuatl is weak, and Croatian, Romanian and Macedonian were not measured.
 - Embeddings are of no use here.
 
+## Words that are rude somewhere
+
+Keep out of Spanish what is harmless in one country and rude in another: coger (tomar, agarrar), concha alone (concha de mar, caracola), capullo, raja, chupar; out of French chatte and gosse. `translations_test.dart` holds the short list.
+
 ## Correcting one
 
 Never change an id. A note in brackets ("pièce (de monnaie)") is safe everywhere. Changing the word itself is not, where it is a word to write in English, Spanish or French.

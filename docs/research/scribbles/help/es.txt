@@ -318,7 +318,7 @@ hermano | brother | frère
 @animals.1
 duerme < dormir
 tengo | I have | j'ai
-= (female) cat | chatte
+= (female) cat | chat (femelle)
 @animals.2
 Digo | I say | je dis
 doy < dar

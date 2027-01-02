@@ -1223,7 +1223,7 @@ dimanche | Sunday | domingo
 sel | salt | sal
 dit | says | dice
 secret | secret | secreto
-!joke A pinch is as much as you hold between two fingers. A big hand holds more, so how much is it? | Una pizca es lo que se coge entre dos dedos. Una mano grande coge más: ¿cuánto es entonces?
+!joke A pinch is as much as you hold between two fingers. A big hand holds more, so how much is it? | Una pizca es lo que se toma entre dos dedos. Una mano grande toma más: ¿cuánto es entonces?
 @cooking.7
 remplit < remplir
 dore | turn golden | me doro
@@ -2045,10 +2045,10 @@ garde < garder
 @money_shopping.5
 fêlé | cracked | rajado
 Dix | ten | diez
-fêlure | crack | raja
+fêlure | crack | grieta
 deux | two | dos
 = old, antique | antigua
-!joke Old things are worth more. So he asks eight euros for the crack. | Lo antiguo vale más. Así que pide ocho euros por la raja.
+!joke Old things are worth more. So he asks eight euros for the crack. | Lo antiguo vale más. Así que pide ocho euros por la grieta.
 @money_shopping.6
 caisse | till | caja
 petit | small | pequeño

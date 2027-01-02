@@ -146,15 +146,15 @@
 = sweet | dulce | sucré
 @food.18 no
 =b shelf | estante | étagère
-とりにくい | hard to take | difícil de coger | difficile à prendre
+とりにくい | hard to take | difícil de alcanzar | difficile à prendre
 たなの とり肉 | the chicken on the shelf | el pollo del estante | le poulet de l'étagère
 - たな
 - とり肉
 - 肉屋さん
 = high | alto | haute
-!pun とりにく is chicken, and とりにくい means "hard to take". | とりにく es carne de pollo, y とりにくい quiere decir «difícil de coger». | とりにく, c'est le poulet, et とりにくい veut dire « difficile à prendre ».
+!pun とりにく is chicken, and とりにくい means "hard to take". | とりにく es carne de pollo, y とりにくい quiere decir «difícil de alcanzar». | とりにく, c'est le poulet, et とりにくい veut dire « difficile à prendre ».
 ~ とり肉 [toriniku] | chicken | pollo | poulet
-~ とりにくい [torinikui] | hard to take | difícil de coger | difficile à prendre
+~ とりにくい [torinikui] | hard to take | difícil de alcanzar | difficile à prendre
 @food.19
 そうめん | somen, very thin noodles | somen, fideos muy finos | somen, nouilles très fines
 小麦の めん | wheat noodles | fideos de trigo | nouilles de blé
@@ -1216,7 +1216,7 @@
 = ladybird | mariquita | coccinelle
 @gardening.9
 たくさん | a lot | muchos | beaucoup
-とれました | were picked | hemos cogido | on a cueilli
+とれました | were picked | hemos recogido | on a cueilli
 ドア | door | puerta | porte
 十本 | ten (long things) | diez (cosas largas) | dix (choses longues)
 明日 | tomorrow | mañana | demain
@@ -1301,7 +1301,7 @@
 - かむ
 @cooking.4
 って | "...", they say | «...», dicen | « ... », dit-on
-!joke 少々 is what two fingers hold. But whose fingers? Recipes never say. | 少々 es lo que cogen dos dedos. ¿Pero los dedos de quién? Las recetas nunca lo dicen. | 少々, c'est ce que tiennent deux doigts. Mais les doigts de qui ? Les recettes ne le disent jamais.
+!joke 少々 is what two fingers hold. But whose fingers? Recipes never say. | 少々 es lo que cabe entre dos dedos. ¿Pero los dedos de quién? Las recetas nunca lo dicen. | 少々, c'est ce que tiennent deux doigts. Mais les doigts de qui ? Les recettes ne le disent jamais.
 ~ 少々 [shōshō] | a little | un poco | un peu
 @cooking.5
 つかった | used | usado | utilisées
@@ -1572,7 +1572,7 @@
 @chemistry.2
 = put on | póntelos | mets
 @chemistry.3
-なめては だめ | you must not lick it | no se puede chupar | il ne faut pas lécher
+なめては だめ | you must not lick it | no se puede lamer | il ne faut pas lécher
 = salt | sal | sel
 !untrue Nobody keeps food in a laboratory: a white powder there is never sugar. That is why you must not taste it. | En un laboratorio no hay comida: un polvo blanco nunca es azúcar. Por eso no se prueba. | Dans un laboratoire, il n'y a rien à manger : une poudre blanche n'est jamais du sucre. C'est pourquoi on ne goûte pas.
 @chemistry.4
@@ -2217,7 +2217,7 @@
 何も | nothing | nada | rien
 出ない | does not come out | no sale | ne sort pas
 = hand | mano | main
-!idiom のどから手が出るほどほしい: to want something so badly that a hand comes out of your throat to grab it. | のどから手が出るほどほしい: querer algo tanto que te sale una mano de la garganta para cogerlo. | のどから手が出るほどほしい : vouloir quelque chose au point qu'une main te sort de la gorge pour le prendre.
+!idiom のどから手が出るほどほしい: to want something so badly that a hand comes out of your throat to grab it. | のどから手が出るほどほしい: querer algo tanto que te sale una mano de la garganta para agarrarlo. | のどから手が出るほどほしい : vouloir quelque chose au point qu'une main te sort de la gorge pour le prendre.
 @art_books.1
 なった | became | se convirtió en | c'est devenu
 - なる
@@ -2340,7 +2340,7 @@
 - もう一回
 - 祭り
 = goldfish | pez de colores | poisson rouge
-!usage Goldfish scooping is a game at summer festivals: you catch them with a paper net that soon tears. | Pescar peces de colores es un juego de las fiestas de verano: se cogen con una red de papel que se rompe enseguida. | La pêche aux poissons rouges est un jeu des fêtes d'été : on les attrape avec un filet en papier qui se déchire vite.
+!usage Goldfish scooping is a game at summer festivals: you catch them with a paper net that soon tears. | Pescar peces de colores es un juego de las fiestas de verano: se atrapan con una red de papel que se rompe enseguida. | La pêche aux poissons rouges est un jeu des fêtes d'été : on les attrape avec un filet en papier qui se déchire vite.
 @holidays.9
 中国 | China | China | Chine
 子ども | children | los niños | enfants
@@ -2400,7 +2400,7 @@
 海 | sea | mar | mer
 むかし | long ago | hace tiempo | autrefois
 だれか | somebody | alguien | quelqu'un
-= shell, shellfish | concha, molusco | coquillage
+= shell, shellfish | caracola, molusco | coquillage
 @sea.8
 まって | waited, and | esperé, y | j'ai attendu, et
 五時間 | five hours | cinco horas | cinq heures
