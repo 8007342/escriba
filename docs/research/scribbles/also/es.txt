@@ -288,7 +288,7 @@ food.7b cabeza
 food.7c hombre
 food.9 chocolate
 food.9b bebida
-food.11 pan
+food.11 ayer
 food.13c abuela
 food.16 aguacate
 food.16b Agua
@@ -356,11 +356,11 @@ numbers_math.3c patos
 numbers_math.4c horas
 numbers_math.6 cero
 numbers_math.6b diez
-numbers_math.7 dos
+numbers_math.7 tomaste = agarraste, cogiste
 numbers_math.8 seis
 numbers_math.8b abejas
 numbers_math.8c cera
-numbers_math.10 cuatro
+numbers_math.10 comer = terminar, acabar
 time_calendar.1 semana
 time_calendar.1b días
 time_calendar.2 cama
@@ -593,3 +593,6 @@ sea.4b noche
 sea.5b caballito
 sea.6 basura
 home.2c abrir
+food.11b Mañana
+numbers_math.7b cuántas
+numbers_math.10b pizza = tarta, torta

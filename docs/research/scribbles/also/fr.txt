@@ -427,7 +427,7 @@ school_science.10 déborder
 school_science.10b glaçon
 school_science.10c eau
 feelings.2b joue
-feelings.4 peur
+feelings.4 noir = loup, monstre
 feelings.5b pain
 feelings.8 jour
 feelings.8b Demain

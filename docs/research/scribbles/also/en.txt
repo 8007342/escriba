@@ -106,7 +106,7 @@ home.10c wetter = damper
 body_health.1c mouth = tongue, chin
 body_health.2b mint = peppermint, strawberry
 body_health.3c taller = bigger
-body_health.8 toes = feet
+body_health.8 toes
 nature.1c Birds = Squirrels, Owls
 nature.2b Mum = Grandma, you, Dad ~ Mom, Mummy, Mommy
 nature.10b photos = photographs, pictures, memories
@@ -336,7 +336,7 @@ numbers_math.5 nine
 numbers_math.7 Nine
 numbers_math.7b sheep
 numbers_math.7c farmer
-numbers_math.8 a
+numbers_math.8 height = thickness
 numbers_math.10 twelve
 numbers_math.10b days
 numbers_math.10c months
@@ -422,7 +422,7 @@ crochet_knitting.3b eye
 crochet_knitting.3c Thread
 crochet_knitting.4 row
 crochet_knitting.4b stitches
-crochet_knitting.6 sock
+crochet_knitting.6 birthday = party, trip
 cooking.1c milk
 cooking.2b wait
 cooking.3 spoon
@@ -589,3 +589,6 @@ sea.2b feet
 sea.2c sea
 sea.5 whale
 sea.5b baby
+body_health.8b fingers = hands
+numbers_math.8b volume
+crochet_knitting.6b socks = gloves, mittens, slippers

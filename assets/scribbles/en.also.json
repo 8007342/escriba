@@ -103,7 +103,6 @@
 ["en.body_health.1c","mouth",["tongue","chin"],[]],
 ["en.body_health.2b","mint",["peppermint","strawberry"],[]],
 ["en.body_health.3c","taller",["bigger"],[]],
-["en.body_health.8","toes",["feet"],[]],
 ["en.nature.1c","Birds",["Squirrels","Owls"],[]],
 ["en.nature.2b","Mum",["Grandma","you","Dad"],["Mom","Mummy","Mommy"]],
 ["en.nature.10b","photos",["photographs","pictures","memories"],[]],
@@ -249,4 +248,8 @@
 ["en.sea.5c","car",["bus","van","lorry","truck"],[]],
 ["en.sea.6b","seagulls",["gulls","birds","pigeons"],[]],
 ["en.sea.10b","noon",["midnight","sunset","dawn","sunrise"],[]],
-["en.sea.10c","cook",["captain","crew","sailor","navigator"],[]]]}
+["en.sea.10c","cook",["captain","crew","sailor","navigator"],[]],
+["en.numbers_math.8","height",["thickness"],[]],
+["en.crochet_knitting.6","birthday",["party","trip"],[]],
+["en.body_health.8b","fingers",["hands"],[]],
+["en.crochet_knitting.6b","socks",["gloves","mittens","slippers"],[]]]}
