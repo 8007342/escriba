@@ -9,6 +9,8 @@ import 'config.dart';
 import 'geometry/geometry.dart';
 import 'hands.dart';
 import 'hangul.dart';
+import 'hebrew.dart';
+import 'hebrew_points.dart';
 import 'highlight.dart';
 import 'input.dart';
 import 'latin_judge.dart';
@@ -22,6 +24,7 @@ import 'render/reference_renderer.dart';
 import 'stage0.dart';
 import 'style_profile.dart';
 import 'word_grader.dart' show likenessTo;
+import 'word_letters.dart' show withoutMarks;
 
 /// Another hand of the script an attempt may have been written in.
 class OtherHand {
@@ -191,6 +194,12 @@ class HandwritingGrader {
       final r = await HangulReader.readInPieces([for (final s in strokes) [for (final p in s.points) P2(p.x, p.y)]], glyph, look.rest);
       return r == null ? a : r.reads ? a.copyWith(measures: {...a.measures, ...r.measures}).asReadable : a.copyWith(measures: {...a.measures, ...r.measures});
     }
+    if (HebrewReader.knows(profile?.script, styleKey) && withoutMarks(glyph) == glyph) {
+      if (_hebrew(strokes, frame, glyph) case final r?) {
+        final b = a.copyWith(measures: {...a.measures, ...r.measures});
+        return r.reads ? b.asReadable : b;
+      }
+    }
     final l = await likenessTo(
       look,
       GradingPipeline(config: ReadingConfig.grading(config, profile?.script)),
@@ -205,6 +214,29 @@ class HandwritingGrader {
     );
     final b = a.copyWith(measures: {...a.measures, ...l.measures('read')});
     return l.passes(ReadingConfig.letter) ? b.asReadable : b;
+  }
+
+  /// What the ink says of one Hebrew letter on its card, its vowel point aside.
+  static HebrewReading? _hebrew(List<GradingStroke> strokes, GradingFrame frame, String glyph) {
+    final plain = withoutMarks(glyph), all = [for (final s in strokes) [for (final p in s.points) P2(p.x, p.y)]];
+    return HebrewReader.onCard(plain == glyph ? all : lettersIn(all), frame, plain);
+  }
+
+  /// [a] after a look at the letter by its strokes (`r4-hebrew` D1): one that
+  /// clearly is another is wrong, and one written well is right though not as
+  /// the font has it.
+  static Assessment _asHebrew(Assessment a, HebrewReading r, {required bool pointed}) {
+    if (a.legible ? r.taken == null : pointed || !r.good) return a;
+    return Assessment(
+      legible: !a.legible,
+      scores: a.scores,
+      feedbackKeys: a.legible ? const [FeedbackKeys.confusable] : const [],
+      confusedWith: a.legible ? r.letters.single.rival : null,
+      confusableMatches: a.confusableMatches,
+      highlight: a.legible ? a.highlight : InkHighlight(model: a.highlight.model),
+      detail: a.detail,
+      measures: {...a.measures, ...r.measures},
+    );
   }
 
   Future<Assessment> _grade({
@@ -240,7 +272,7 @@ class HandwritingGrader {
                 id: await renderer.render(glyph, TextStyle(fontFamily: family, fontSize: style.fontSize), frame, styleKey: id),
             for (final hand in otherHands) hand.id: await renderer.render(glyph, hand.style, frame, styleKey: hand.id),
           };
-    final base = GradingPipeline(config: config).run(
+    var base = GradingPipeline(config: config).run(
       strokes: strokes,
       frame: frame,
       target: target,
@@ -252,6 +284,8 @@ class HandwritingGrader {
       latin: latin,
       forms: [...forms.values],
     );
+    final hebrew = HebrewReader.knows(profile?.script, styleKey) && !base.feedbackKeys.contains(FeedbackKeys.tooLittleInk) ? _hebrew(strokes, frame, glyph) : null;
+    if (hebrew != null) base = _asHebrew(base, hebrew, pointed: withoutMarks(glyph) != glyph);
     if (latin != null && base.legible) {
       return base.copyWith(otherHand: _writtenIn(base, strokes, frame, target, forms, otherHands));
     }
@@ -266,7 +300,7 @@ class HandwritingGrader {
         final there = await _rightIn(hand, strokes, frame, glyph, [...confs, ...comps], competitors, profile);
         if (there == null) continue;
         // One it reads as another letter is right only as a copy of a model.
-        if (latin != null && base.confusedWith != null && there.scores.match < LatinJudgeConfig.copied) continue;
+        if ((latin != null || hebrew?.taken != null) && base.confusedWith != null && there.scores.match < LatinJudgeConfig.copied) continue;
         return hand == shown ? there : there.copyWith(otherHand: hand.id);
       }
     }
