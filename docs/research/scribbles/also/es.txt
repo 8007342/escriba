@@ -115,7 +115,7 @@ nature.7b monos = osos, animales, pájaros
 animals.2c campo = prado, establo
 animals.5b perro = gato
 animals.10b volar
-animals.10c carta = moneda, hoja, pluma
+animals.10c carta = moneda
 animals.12b zapato = calcetín, hueso, sombrero
 colors_shapes.5c marrón = café, pardo, castaño
 colors_shapes.7b cocina = casa, sala, puerta, pared
@@ -596,3 +596,291 @@ home.2c abrir
 food.11b Mañana
 numbers_math.7b cuántas
 numbers_math.10b pizza = tarta, torta
+actions.101 caminar = andar
+actions.101b silla = cama, puerta, pared, ventana, cocina
+actions.102b piscina = alberca, pileta
+actions.103b luz = tele, estufa, lámpara, radio, televisión
+actions.103c volver = regresar
+actions.104 practicando = entrenando, ensayando, estudiando
+actions.104b examen = prueba, concurso, clase
+actions.105 morder = masticar, mascar
+actions.105b inclinar = ladear, torcer, bajar, girar
+art_books.101 Dibujo = Pinto
+art_books.101b silla = cama, caja, mesa, alfombra
+art_books.102 libro = cuento
+art_books.102b dormir = la cama, descansar
+art_books.104b almuerzo = desayuno, postre, recreo
+art_books.105b biblioteca = bibliotecaria
+art_books.105c cuenta = vale
+astronomy.102b techo = jardín, patio, cielo, balcón, campo
+astronomy.103b polvo = suelo, arena
+astronomy.103c lluvia = llovizna
+astronomy.104b sopa = cena, pizza, ensalada, manzana, galleta
+astronomy.105b mar = agua, océano
+astronomy.105c toalla = sandalia, sombrilla, pelota
+astronomy.106b queremos = recordamos
+astronomy.106c puerta = ventana, pizarra, pared
+astronomy.108c ruidoso = poblado, habitado, hablador
+biology.101b luz = sol, tierra
+biology.101c zapatos = tarea, tele, dinero, amigos, calcetines
+biology.103b perros = perritos, cachorros
+biology.106 microscopio
+biology.106b ocupados = pequeños, raros, feos, inquietos, atareados
+biology.106c vaso
+biology.107c asusta = enoja, defiende, enfada
+biology.108 oxígeno = aire
+biology.108c factura = cuenta
+colors_shapes.101 roja ~ rojo
+colors_shapes.101b plátano = maíz, mango ~ banano
+colors_shapes.102b caballo = burro
+colors_shapes.104 Verde = Turquesa
+colors_shapes.105b cama = almohada, colchón, sofá, cojín, alfombra
+colors_shapes.106 anillos = aros, círculos
+cooking.102 caliente = hirviendo, ardiendo
+cooking.102b olla = sartén, cazuela, tapa, cacerola
+cooking.103c abuela = mamá, cocinera, tía
+cooking.104 sal = pimienta, azúcar, canela, comino
+cooking.104b receta
+cooking.105b olor = aroma, perfume
+cooking.106 harina = leche, azúcar, agua, sal
+cooking.106b bien = lista, rica, buena
+cooking.107 segundo = momento, minuto, instante, ratito
+cooking.107c ensalada = sopa, huevos, arroz, pan, verduras
+cooking.110 reuniones = juntas
+crochet_knitting.101b abrigo = lana, pelo, pelaje
+crochet_knitting.102 lana = hilo, estambre
+crochet_knitting.103b repuesto = regalo, adorno, recambio
+crochet_knitting.104 segundos = minutos
+crochet_knitting.104b horas = días, semanas
+crochet_knitting.105c café = té, mate, chocolate, libro
+crochet_knitting.110 ovillos = madejas, bolas
+crochet_knitting.110b mes = año
+gardening.101 flores = plantas, rosas, macetas, margaritas
+gardening.101b hola = adiós, buenos días, chistes, cuentos
+gardening.104 césped = pasto, jardín ~ zacate
+gardening.104b creciendo = naciendo
+gardening.105b aire = oxígeno
+gardening.107 plástico = adorno
+gardening.107b entrada = oficina, recepción, cocina, sala, ventana
+holidays.101b setenta = ochenta, noventa
+holidays.102b sábana = tela, manta
+holidays.103 sorpresa = broma
+holidays.103b ladró = maulló, estornudó, habló, saltó, tosió
+holidays.104 abrazo = beso
+holidays.106b muñeco = niño, muñequito
+holidays.107 precio
+holidays.107b regalo = libro, perfume
+holidays.108 ruido = música, baile, fiesta, risas
+holidays.108b noventa = ochenta, cien, setenta, sesenta
+money_shopping.101 manzanas = naranjas, peras, cebollas, papas, uvas
+money_shopping.102 cerdito = cochinito, chanchito
+money_shopping.102b monedas = dinero, centavos
+money_shopping.103 zapatos = tenis, zapatitos, botines
+music.101 canción = banda, música
+music.101b calcetines = pijama, pantuflas, casa, medias
+music.102 piano = guitarra, violín, maestro
+music.103 trompeta = batería, guitarra, flauta, tuba
+music.103b tres = dos, cuatro, cinco, once, doce
+music.105 voz = partitura
+music.106b rápido = deprisa, rápidamente
+music.109 tren = autobús
+music.109b violín = acordeón, saxofón, piano, chelo
+music.110b latir = palpitar
+physics.102b gato = perro
+physics.103b hierro = acero, metal
+physics.105b balón = salto
+physics.107 luz
+sports.102 gimnasio = tenis, natación, fútbol, entrenamiento, parque
+sports.102b sofá = cama, película, siesta, casa
+sports.103 minutos = kilómetros, cuadras
+sports.103b parque = bosque, campo, barrio, río
+sports.104b amigos = compañeros, primos, hermanos
+sports.106b gano = pierdo
+sports.110 impermeable = paraguas, abrigo, chubasquero, poncho
+sports.110b mapa = bocadillo, comida, fruta, teléfono
+world.101 redonda = esférica
+world.101b naranja = pelota, canica, sandía, manzana
+world.102 árbol = pino, limonero, manzano, naranjo
+world.102b Óscar = Pedro, Juan, Lucas, Pepe, Tomás
+world.105b dormir = acostarse
+world.107b idiomas = países, lugares
+work.101 cocinero = chef
+work.101b ollas = sartenes, cuchillos, cucharas
+work.102 jefe = compañero, colega, secretario
+work.102b teclado = escritorio, computador ~ ordenador
+work.103 funciona = imprime, anda, sirve
+work.103b golpes = patadas, puñetazos
+work.105 oficina = ciudad
+work.105b lunes = martes, miércoles, jueves, viernes, domingo
+technology.101 teléfono = celular, móvil, tableta, computadora ~ tablet
+technology.101b refrigerador = congelador ~ frigorífico, nevera
+technology.102 polvo = pelusa, migas
+technology.102b cama = mesa, silla
+technology.103 teléfono = celular, corrector, móvil, teclado
+chemistry.101 beber = tomar, probar, tragar
+chemistry.101b jugo = limonada, leche, agua, refresco ~ zumo
+chemistry.103b olor = aroma, humo
+chemistry.105b lengua = boca, cerebro
+chemistry.106 error = accidente, casualidad, azar
+chemistry.109c clavos = herramientas, tornillos, martillos, cadenas
+clothing.102 limpia = blanca, nueva, lavada, planchada
+clothing.102b lavar = lavadora, lavarla
+business.101 error = problema, fallo
+business.101b cajas = sillas, mesas, lámparas, botellas
+business.102 micrófono = micro
+business.102b reunión = junta, llamada
+business.103 cuenta = factura, nota
+business.103b Paga = Invita
+business.104 confirmar = cancelar, aplazar, cambiar, recordarle
+business.104b jueves = lunes, martes, miércoles, viernes
+sea.101 mar = agua, oleaje, viento
+sea.101b Mañana = Luego, Después, Hoy, Ahora
+sea.103b playa = arena, costa, orilla
+numbers_math.103b araña = mosca, hormiga
+school_science.102 tarea = cuaderno, libro, trabajo, libreta
+school_science.102b dibujo = postre, mapa, almuerzo, libro
+countries.102b pollo = res, carne, pescado, cerdo, frijoles
+art_books.110 fotos = fotografías, imágenes
+art_books.110b bebé = niño, señor, hombre, muchacho
+gardening.110 ensalada = sopa, olla
+gardening.110b jardín = patio, huerto, estanque
+gardening.111b voz = boca, lengua, sonido
+crochet_knitting.113 bebé = nieto, sobrino
+crochet_knitting.113b gorro = suéter, abrigo, gorrito, chaleco
+actions.111b rana = sirena, tortuga, trucha
+actions.101c ríe
+actions.102 correr
+actions.103 apagar
+actions.105c otro
+actions.107 abrazo
+actions.107b brazos
+art_books.103 verde
+art_books.103b rojo
+art_books.104 pinté
+art_books.105 veces
+astronomy.101 ventana
+astronomy.101b luz
+astronomy.102 estrellas
+astronomy.103 rojo
+astronomy.104 espacio
+astronomy.105 luna
+astronomy.106 planeta
+astronomy.107 telescopio
+astronomy.107b pasado
+astronomy.107c dinosaurios
+astronomy.108 planetas
+astronomy.108b grande
+biology.101 agua
+biology.102 pollito
+biology.102b nido
+biology.103 huesos
+biology.104 araña
+biology.104b Ocho
+biology.105 semillas
+biology.105b tomate
+biology.107 corazones
+biology.107b sangre
+biology.108b respiramos
+colors_shapes.102 negra
+colors_shapes.102c cebra
+colors_shapes.103 cuatro
+colors_shapes.103b ajedrez
+colors_shapes.103c cuadrado
+colors_shapes.104b color
+colors_shapes.104c azul
+colors_shapes.105 negro
+colors_shapes.105c peludo
+colors_shapes.106b verde
+colors_shapes.106c blanco
+cooking.101 cocina
+cooking.103 arroz
+cooking.103b agua
+cooking.105 horno
+cooking.107b vuelta
+cooking.110b pescado
+crochet_knitting.101 oveja
+crochet_knitting.102b falta
+crochet_knitting.103 mangas
+crochet_knitting.105 dos
+crochet_knitting.105b agujas
+gardening.102 conejos
+gardening.102b tierra
+gardening.102c zanahoria
+gardening.103 lloviendo
+gardening.105 lombrices
+gardening.105c horas
+gardening.107c silencio
+holidays.101 cumpleaños
+holidays.102 fantasma
+holidays.104b noche
+holidays.104c enero
+holidays.105 piñata
+holidays.105b ojos
+holidays.106 rosca
+money_shopping.101b kilo
+money_shopping.103b treinta
+music.102b árbol
+music.102c pájaro
+music.105b coro
+music.106 grave
+music.107 violines
+music.107b botones
+music.108 negras
+music.108b pedales
+music.110 corazones
+physics.101 noche
+physics.101b día
+physics.102 mantequilla
+physics.103 aire
+physics.104 arcoíris
+physics.104b sol
+physics.105 menos
+physics.107b seguro
+physics.109 oído
+physics.109b aire
+physics.109c sonido
+physics.110 tiempo
+physics.110b reloj
+sports.104 último
+sports.105 largos
+sports.105b kilómetro
+sports.106 rey
+world.104 vecino
+world.104b arriba
+world.105 dientes
+world.106 polo
+world.106b manzana
+world.107 boca
+work.104 dentista
+work.104b gusta
+weather.101 paraguas
+weather.101b cierras
+weather.105 mar
+weather.105b brisa
+technology.103b ballena
+technology.104 cero
+technology.104b cifras
+chemistry.102 comemos
+chemistry.102b harina
+chemistry.103 abre
+chemistry.104 sol
+chemistry.104b sal
+chemistry.105 chile
+chemistry.106b laboratorio
+chemistry.109 oro
+chemistry.109b hierro
+clothing.101 pierde
+clothing.101b pies
+sea.103 huevos
+numbers_math.101 pares
+numbers_math.101b Cuatro
+numbers_math.102 dos
+numbers_math.102b cuatro
+numbers_math.103 dedos
+countries.101 cóndor
+countries.101b alas
+countries.102 lloras
+actions.111 nadar
+crochet_knitting.111 ruedo
+crochet_knitting.111b ovillo
+gardening.111 libro

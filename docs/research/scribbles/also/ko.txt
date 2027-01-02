@@ -642,3 +642,287 @@ sea.7b 옆
 people_family.12b 꿈
 travel_places.21b 주인
 feelings.11b 할머니
+actions.101 걷는다 = 움직인다, 나간다
+actions.101b 잔다 = 쉰다
+actions.102b 다리 = 머리, 허리
+actions.103 안아 = 업어
+actions.103b 백 = 천, 열, 십, 만
+actions.104b 돌기 = 뛰기, 달리기
+actions.107 깨우지 = 방해하지, 부르지, 건드리지
+actions.109 도시락 = 김밥, 과자, 간식, 돗자리, 샌드위치
+actions.109b 소풍 = 여행, 등산, 캠핑
+people_family.101 손 = 집, 방, 품
+people_family.101b 작다 = 거칠다, 크다, 부드럽다
+people_family.102 동생 = 형, 누나, 언니, 오빠, 할머니
+people_family.102b 강아지 = 고양이, 토끼
+people_family.105 코 = 눈, 얼굴, 귀, 머리
+people_family.105b 사진 = 앨범, 그림
+people_family.106 칠순 = 생신, 팔순, 환갑
+people_family.106b 떡 = 음식, 점심, 과일
+home.102 부엌 = 거실, 주방, 마당
+home.103 창문 = 문, 창
+home.105 전등 = 형광등, 전구
+home.105b 방 = 집, 거실
+body_health.101 일어나 = 나가
+body_health.101b 내일 = 모레, 미래
+body_health.102b 세균 = 병균, 균, 미생물
+body_health.106 빨리 = 세게, 크게
+body_health.106b 심장 = 가슴
+clothing.101 코 = 목도리, 양말, 볼, 코트
+clothing.102 구두 = 슬리퍼, 운동화, 장화, 모자
+clothing.103 빨래 = 이불, 옷
+clothing.103b 좋은 = 뜨거운, 강한
+clothing.104 스웨터 = 니트
+clothing.104b 여유 = 예비, 보너스, 서비스
+clothing.105 어울려요 = 어때요
+clothing.105b 할인 = 환불, 교환
+colors_shapes.101b 토마토 = 고추, 사과, 파프리카, 딸기
+colors_shapes.102b 네모 = 사각형
+colors_shapes.103b 파란색 = 푸른색
+colors_shapes.105b 바다 = 물, 수영장, 강
+colors_shapes.106 파란색 = 초록색, 빨간색, 노란색, 분홍색, 보라색
+numbers_math.101 사과 = 귤, 배, 감, 감자, 오이
+numbers_math.105 똑같이 = 공평하게, 반으로, 반씩, 똑같게
+numbers_math.105b 자 = 줄자
+time_calendar.102b 꽃 = 나비, 새싹, 싹
+weather.102b 노래
+weather.103 지하철 = 버스, 집, 학교, 택시, 회사
+weather.103b 여기 = 밖
+weather.104 파전 = 전, 김치전, 빈대떡, 해물파전
+weather.105b 문 = 창문, 대문
+weather.107 배 = 페리
+gardening.101b 달팽이 = 개미, 토끼, 다람쥐, 까치, 두더지
+gardening.102 씨앗 = 씨
+gardening.105 장화 = 우산, 비옷, 우비
+crochet_knitting.101b 뭉치 = 타래, 덩이
+crochet_knitting.102b 했어 = 했거든
+crochet_knitting.103b 잡는다 = 감는다, 푼다, 든다, 잡아 준다
+crochet_knitting.106 선물 = 너무, 진심으로
+crochet_knitting.106b 예뻐요 = 멋져요, 좋아요, 귀여워요, 따뜻해요
+cooking.101 달걀 = 계란, 감자, 고구마, 국수
+cooking.101b 반 = 절반
+cooking.103b 그릇 = 대접, 접시, 냄비, 양푼
+cooking.106b 끓였다 = 만들었다, 요리했다
+cooking.108b 감자 = 만두, 돌, 공, 주먹, 고구마
+music.101 새 = 참새, 까치, 제비, 종달새
+music.101b 저녁 = 밤
+music.102b 짝 = 개
+music.103 피아노 = 기타, 북, 바이올린, 드럼
+music.103b 피리 = 리코더, 하모니카, 실로폰, 단소
+sports.101b 정상 = 꼭대기, 위
+sports.105 축구 = 핸드볼, 풋살
+sports.105b 골키퍼 = 문지기
+sea.102 파랗고 = 푸르고, 깊고, 넓고
+sea.103 바다 = 수영장, 해수욕장
+sea.103b 수건 = 모자, 튜브, 샌들, 선크림, 물안경
+sea.105 손 = 앞발, 팔
+sea.105b 파도 = 물결, 물살, 바람
+sea.106 배 = 요트, 보트, 낚싯배
+sea.106b 잔잔하다 = 조용하다, 고요하다, 평온하다
+sea.107 소리 = 음파, 초음파
+astronomy.101 달 = 별, 보름달
+astronomy.101b 강아지 = 개
+astronomy.103b 커진다 = 자란다, 늘어난다
+astronomy.105b 위성 = 인공위성
+astronomy.106b 동생 = 친구, 남동생, 오빠, 사촌
+biology.102 이 = 앞니
+biology.102b 빠졌어요 = 없어졌어요
+biology.103 흰수염고래 = 대왕고래
+biology.103b 동물 = 생물
+biology.104 바나나 = 사과
+biology.105b 절반 = 반
+chemistry.101b 가방 = 배낭, 주머니
+chemistry.102 흰옷 = 하얀 옷
+chemistry.102b 양말 = 수건, 옷
+chemistry.103 하늘 = 위
+chemistry.103b 돌 = 얼음, 바위, 쇠
+chemistry.105 배터리 = 전지
+physics.106b 밀어요 = 밀어 줘요
+school_science.103 책가방 = 가방, 배낭
+school_science.103b 공책 = 교과서, 노트, 책, 도시락
+art_books.101 동화책 = 책, 그림책, 이야기책
+art_books.101b 먼저 = 벌써, 일찍, 그냥
+art_books.103b 여행 = 역사, 과학, 만화, 그림, 사진
+art_books.105 영화 = 연극, 뮤지컬, 공연
+art_books.105b 좋았어 = 멋졌어
+holidays.101 파티 = 잔치
+holidays.101b 하나 = 두 개, 다섯 개, 한 개
+holidays.103 휴가 = 방학, 연휴
+holidays.105b 쉽다 = 짧다, 똑같다, 간단하다
+money_shopping.101 시장 = 마트, 슈퍼, 가게
+money_shopping.101b 파 = 무, 마늘, 감자, 고추, 버섯
+money_shopping.102 동전 = 돈
+money_shopping.104 잃어버릴까 = 도둑맞을까, 흘릴까
+money_shopping.104b 쓴다 = 챙긴다, 가지고 다닌다, 들고 다닌다
+money_shopping.106 신발 = 양말
+money_shopping.106b 오늘 = 어제, 방금, 오전에, 아침에
+technology.101 컴퓨터 = 노트북, 텔레비전, 프린터
+technology.101b 앉았어요 = 누웠어요, 올라갔어요, 있어요
+technology.104 휴대폰 = 휴대전화, 핸드폰
+technology.105b 먼 = 푸른, 창밖
+technology.106 카페 = 가게, 찻집, 커피숍, 식당
+technology.106b 칭찬 = 주문, 인사말
+work.101b 새벽 = 네 시, 세 시
+work.102b 출근 = 출근길
+work.103 월요일
+work.103b 머리 = 배, 다리
+work.105b 벽 = 창문, 문, 책상, 건물
+nature.102 빨간 = 붉은, 초록, 주황
+nature.102b 산 = 숲, 공원
+nature.104 힘들어요 = 피곤해요
+nature.104b 산 = 바람
+feelings.102 슬퍼요 = 우울해요, 외로워요, 피곤해요, 힘들어요, 쓸쓸해요
+feelings.102b 비 = 눈
+feelings.104 칭찬 = 산책, 운동, 체조, 심호흡, 청소
+feelings.104b 화분 = 고양이, 강아지, 친구, 이웃, 나무
+feelings.106 친구 = 언니
+world.101 차 = 주스, 우유, 물, 콜라, 코코아
+world.101b 안녕 = 안녕하세요, 나 왔어, 저 왔어요
+world.102 동그란 = 둥근
+world.102b 달 = 해, 동전, 지구, 구슬, 단추
+world.105 시장 = 가게, 백화점
+world.105b 골라 = 사, 추천해, 찾아
+world.107b 호텔 = 택시, 지하철, 식당
+business.101 환영 = 축하
+business.101b 오른쪽 = 가운데, 뒤쪽, 위층
+business.102 피자 = 치킨, 떡볶이
+countries.101 국수 = 파스타, 스파게티
+travel_places.101 수영 = 다이빙
+travel_places.101b 온천 = 목욕탕
+cooking.110 국수 = 냉면, 비빔밥, 김밥, 카레, 칼국수
+cooking.110b 주인 = 사장님, 주방장
+crochet_knitting.107 문어 = 낙지, 주꾸미
+crochet_knitting.108 담요 = 목도리, 스웨터, 조끼
+crochet_knitting.108b 차 = 커피, 코코아
+actions.102 수영
+actions.104 치기
+actions.107b 세는
+actions.110 읽기
+actions.110b 문
+people_family.103 살
+home.102b 소리
+home.103b 닫기
+body_health.102 비누
+body_health.103 일곱
+body_health.103b 기린
+body_health.104 목소리
+body_health.104b 뼈
+clothing.101b 눈
+clothing.106 갓
+clothing.106b 말
+colors_shapes.101 초록색
+colors_shapes.102 집
+colors_shapes.103 피
+colors_shapes.105 둥글고
+colors_shapes.106b 시간
+numbers_math.101b 넷
+numbers_math.102 열
+numbers_math.102b 거미
+numbers_math.103 열두
+numbers_math.103b 한
+numbers_math.104 열두
+numbers_math.104b 육각형
+time_calendar.101 생일
+time_calendar.101b 오늘
+time_calendar.102 겨울
+time_calendar.105 아침
+time_calendar.105b 밤
+weather.102 개구리
+weather.104b 비
+weather.105 손
+weather.107b 더
+gardening.101 한
+gardening.102b 물
+gardening.105b 장날
+crochet_knitting.101 양말
+crochet_knitting.102 염색
+crochet_knitting.103 안경
+crochet_knitting.104 뜨개질
+crochet_knitting.104b 기호
+cooking.102 반죽
+cooking.102b 물
+cooking.103 비빔밥
+cooking.105 마늘
+cooking.105b 뿌리
+cooking.106 미역국
+cooking.108 반달
+music.102 선물
+music.104 북
+music.104b 악기
+music.106 소리
+music.106b 귀
+sports.101 산
+sports.102 올림픽
+sports.102b 다섯
+sea.102b 짜요
+sea.104 해녀
+sea.104b 휘파람
+sea.107b 메아리
+astronomy.102 행성
+astronomy.102b 목성
+astronomy.103 키
+astronomy.105 로켓
+astronomy.106 이름
+biology.101 나비
+biology.101b 애벌레
+biology.105 겨울잠
+chemistry.101 흔들었어
+chemistry.104 불꽃놀이
+chemistry.104b 금속
+chemistry.105b 화학
+chemistry.106 촛불
+chemistry.106b 꺼져요
+physics.101 내리막
+physics.101b 오르막
+physics.102 주전자
+physics.102b 뜨거워요
+physics.103 높게
+physics.103b 낮게
+physics.104 하늘
+physics.104b 빛
+physics.106 그네
+school_science.102 질문
+school_science.102b 보세요
+school_science.104 백
+school_science.104b 세
+school_science.105 학기
+school_science.105b 삼월
+art_books.103 도서관
+art_books.104 직지
+art_books.104b 책
+holidays.102 새해
+holidays.102b 세뱃돈
+holidays.103b 끄기
+holidays.104 동지
+holidays.104b 팥죽
+holidays.105 노래
+money_shopping.102b 배
+money_shopping.105 동전
+money_shopping.105b 학
+technology.103 로봇
+technology.103b 해
+technology.104b 자판
+technology.105 시간
+work.101 빵집
+work.102 일하면
+work.105 크게
+nature.103 텐트
+nature.103b 비
+nature.105 대나무
+nature.105b 풀
+feelings.103 이름
+feelings.106b 세
+feelings.107 하품
+feelings.107b 보기만
+world.104 나무
+world.104b 별
+world.107 출장
+business.102b 은행
+business.103 당기세요
+business.103b 열립니다
+countries.101b 포크
+countries.102 평창
+countries.102b 겨울
+animals.101 고슴도치
+animals.101b 풍선
+crochet_knitting.107b 빨리
