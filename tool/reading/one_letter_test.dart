@@ -22,6 +22,9 @@ import '../../test/grading/word_harness.dart';
 import '../../test/helpers.dart';
 import 'ugly.dart';
 
+/// The content lists no look-alikes for printed Cyrillic.
+const _cyrillic = ['пл', 'пн', 'ин', 'шщ', 'шц', 'ьы', 'ьб', 'зэ', 'ос', 'гт', 'цщ', 'ую'];
+
 void main() {
   const out = String.fromEnvironment('OUT'), tracks = String.fromEnvironment('TRACKS'), count = int.fromEnvironment('WORDS', defaultValue: 100);
   testWidgets('one letter off', skip: out == '', (tester) async {
@@ -39,7 +42,7 @@ void main() {
           final letters = lettersOf(w), r = math.Random(i * 7 + 3);
           final slips = [
             for (final (at, c) in letters.indexed)
-              for (final o in alike.of(key, c)) (([...letters]..[at] = o).join(), '$c>$o'),
+              for (final o in key == 'cyrl' ? [for (final p in _cyrillic) if (p.contains(c)) p.replaceFirst(c, '')] : alike.of(key, c)) (([...letters]..[at] = o).join(), '$c>$o'),
           ];
           for (final amount in const [0.0, 1.0]) {
             for (final (written, slip) in [(w, ''), if (slips.isNotEmpty) slips[r.nextInt(slips.length)]]) {
