@@ -4,6 +4,7 @@ import 'config.dart';
 import 'detail.dart';
 import 'geometry/geometry.dart';
 import 'hangul.dart';
+import 'hebrew_points.dart';
 import 'highlight.dart';
 import 'input.dart';
 import 'latin_judge.dart';
@@ -71,6 +72,10 @@ class GradingPipeline {
       if (h != null) s0 = s0.copyWith(detail: s0.detail.copyWith(headline: h));
     }
     if (style.script == 'hang') s0 = _spelled(s0, strokes, target.glyph);
+    if (style.script == 'hebr' && s0.legible) {
+      final other = otherPoints([for (final s in strokes) [for (final p in s.points) P2(p.x, p.y)]], target.glyph);
+      if (other != null) s0 = _other(s0, other);
+    }
     if (latin != null && !s0.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) {
       final verdict = latin.judge(
         [for (final s in strokes) [for (final p in s.points) P2(p.x, p.y)]],
