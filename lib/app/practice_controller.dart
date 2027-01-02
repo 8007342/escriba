@@ -2273,6 +2273,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         hand: written,
         // Judged against the wrong hand, it only looked unfinished.
         unfinished: commit.unfinished && a.otherHand == null,
+        wordQuality: word == null ? null : wordQuality(a, gradingStrokes(ink), StyleProfile.forStyle(style.id, info.gradingKey), letters: word.text.runes.length),
+        mayShine: _rewards.mayShine,
       );
       _assessment = a;
       // Known, but written so that it could be missed: neither right nor wrong.

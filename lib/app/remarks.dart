@@ -138,7 +138,7 @@ const remarks = <Remark>[
   Remark('hebr.gap', 'hebr', 'ה has a gap at the top left. Close it and it reads as ח.', RemarkIcon.gap, _pairs, about: 'הח', after: _reads),
   Remark('hebr.length', 'hebr', 'Length tells them apart: י short, ו to the line, ן below it.', RemarkIcon.ruler, _pairs, about: 'יון', after: {..._reads, ..._place}),
   Remark('hebr.finals', 'hebr', 'Five letters change at the end of a word: ך ם ן ף ץ.', RemarkIcon.tail, '${_wiki}Hebrew_alphabet', about: 'ךםןףץ'),
-  Remark('hebr.noPoints', 'hebr', 'Grown-ups leave the vowel points out. You may too.', RemarkIcon.fadingDots, '${_wiki}Hebrew_alphabet', inWords: true, when: _pointed),
+  Remark('hebr.noPoints', 'hebr', 'Grown-ups leave the vowel marks out. You may too.', RemarkIcon.fadingDots, '${_wiki}Hebrew_alphabet', inWords: true, when: _pointed),
   Remark('hebr.below', 'hebr', 'Only ק ך ן ף ץ go below the line. Only ל rises above.', RemarkIcon.tailUnderLine, '', about: 'קךןףץל', after: _place),
 
   // Cyrillic

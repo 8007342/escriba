@@ -31,4 +31,5 @@ export 'stroke_features.dart';
 export 'stroke_order.dart';
 export 'style_profile.dart';
 export 'teacher_note.dart';
+export 'word_quality.dart';
 export 'word_shape.dart';

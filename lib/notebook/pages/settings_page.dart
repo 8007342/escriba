@@ -5,6 +5,7 @@ import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
 import 'common.dart';
 import 'doodle_row.dart';
+import 'my_disputes.dart';
 import 'pages.dart';
 import 'settings/drive_draft.dart' as drive_draft;
 import 'settings/latin_words.dart' as latin_words;
@@ -92,6 +93,7 @@ class _SettingsPageState extends State<SettingsPage> {
             const PencilLine('everything stays on this device')
           else
             PencilLine(vm.storageNote!, key: const Key('storage-note'), margin: const MarginNote('not saved!')),
+          MyDisputes(vm),
           ...voice_note.rows(context, vm),
           PageRow(
             margin: const MarginNote('careful!'),
