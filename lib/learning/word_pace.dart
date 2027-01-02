@@ -85,9 +85,14 @@ class _WordPace {
   bool keepsFor(LearningItem w, ItemState? st, DateTime now) =>
       st != null && st.state.isAcquiredOrBetter && !st.isDue(now) && _on(w.script) && p._near.writes(w.script);
 
-  /// Written before and not learned yet: such words are finished among the new
-  /// ones, not left behind for them.
-  bool begun(LearningItem w) => _on(w.script) && p._state(w.stateKey)?.state == MasteryState.learning;
+  /// How far a word begun earlier stands before the new ones. One that was
+  /// already right from memory comes before all of them: it lacks one answer.
+  /// The others are mixed in among them.
+  double headStart(LearningItem w) {
+    final st = _on(w.script) ? p._state(w.stateKey) : null;
+    if (st?.state != MasteryState.learning) return 0;
+    return st!.progress.recalls > 0 ? 1e7 : 30000;
+  }
 
   /// What a new word is worth against one known, where letters are due.
   double newWordFor(String script) => _on(script) && _owed == 0 ? 15 : 6;
