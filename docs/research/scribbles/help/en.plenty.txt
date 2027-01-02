@@ -332,7 +332,7 @@
 ~ soon | in a short time | pronto | bientôt
 ~ spoon | a tool for eating soup | cuchara | cuillère
 @technology.104
-= bicho, error | insecte, bogue
+= insecto, error | insecte, bogue
 @technology.105
 = calcetín | chaussette
 @technology.106

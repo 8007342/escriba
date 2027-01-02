@@ -190,7 +190,7 @@ sports.1c Partido = Fútbol, Juego, Entrenamiento
 sports.2c ruedas = llantas
 sports.6b estilo = orgullo, ánimo, arte
 astronomy.2c Papá = Mamá, Abuelo
-astronomy.4c planetas = mundos, bolas
+astronomy.4c planetas = mundos
 astronomy.7c verde = redondo, raro
 world.1b tarea = deberes, prisa, trabajo
 world.1c pizza = palomitas, galletas, helado
@@ -268,7 +268,7 @@ holidays.6c limpio = blanco, triste
 holidays.7c semillas = pepitas
 sea.1b zapatos = pies, bolsillos, calcetines
 sea.1c pelo = cabello
-sea.1 arena = agua, algas, conchas
+sea.1 arena = agua, algas, caracolas
 sea.3b brazos = tentáculos, patas
 sea.4c barcos = marineros, pescadores, navegantes
 sea.6b tortugas = gaviotas, olas, focas
@@ -356,7 +356,7 @@ numbers_math.3c patos
 numbers_math.4c horas
 numbers_math.6 cero
 numbers_math.6b diez
-numbers_math.7 tomaste = agarraste, cogiste
+numbers_math.7 tomaste = agarraste
 numbers_math.8 seis
 numbers_math.8b abejas
 numbers_math.8c cera

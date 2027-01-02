@@ -446,8 +446,8 @@ G You open me when it rains and close me when the sun comes out. I am the umbrel
 R Siempre me olvidan en el autobús. | They always forget me on the bus. | On m'oublie toujours dans le bus.
 
 @weather,animals saying 3 funny cat,sun
-El pronóstico dice {sol=sun=soleil}. La [gata=cat=chatte] miró por la <puerta=door=porte>, dio media vuelta y volvió a la <cama=bed=lit>. Yo le creo a ella.
-G The forecast says sun. The cat looked out of the door, turned around and went back to bed. I believe her. | La météo annonce du soleil. La chatte a regardé par la porte, a fait demi-tour et est retournée au lit. Moi, je la crois, elle.
+El pronóstico dice {sol=sun=soleil}. La [gata=cat=chat] miró por la <puerta=door=porte>, dio media vuelta y volvió a la <cama=bed=lit>. Yo le creo a ella.
+G The forecast says sun. The cat looked out of the door, turned around and went back to bed. I believe her. | La météo annonce du soleil. Le chat a regardé par la porte, a fait demi-tour et est retourné au lit. Moi, je le crois, lui.
 R Llévate el paraguas grande. | Take the big umbrella. | Prends le grand parapluie.
 
 @weather,food joke 2 funny sun,kitchen

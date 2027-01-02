@@ -685,8 +685,8 @@ C Wikipedia, "Geology of the Moon"
 A star,stars
 Y habarzel badam shelcha vehasidan bashinayim noldu betochi lifnei zman rav. ani kochav!
 @astronomy,food dialogue 2 funny moon
-הירח עשוי {מגבינה=of cheese=de queso=en fromage}? לא, הוא עשוי [מאבן=of stone=de piedra=en pierre]. אז בשביל מה <לקחתי=did I take=cogí=ai-je pris> קרקרים?
-G Is the moon made of cheese? No, it is made of stone. Then what did I take the crackers for? | ¿La Luna está hecha de queso? No, está hecha de piedra. ¿Entonces para qué cogí galletas saladas? | La Lune est-elle en fromage ? Non, elle est en pierre. Alors pourquoi ai-je pris des crackers ?
+הירח עשוי {מגבינה=of cheese=de queso=en fromage}? לא, הוא עשוי [מאבן=of stone=de piedra=en pierre]. אז בשביל מה <לקחתי=did I take=tomé=ai-je pris> קרקרים?
+G Is the moon made of cheese? No, it is made of stone. Then what did I take the crackers for? | ¿La Luna está hecha de queso? No, está hecha de piedra. ¿Entonces para qué tomé galletas saladas? | La Lune est-elle en fromage ? Non, elle est en pierre. Alors pourquoi ai-je pris des crackers ?
 R נאכל אותם בדרך | We will eat them on the way | Nos los comeremos por el camino | On les mangera en route
 K הירח | the moon | la Luna | la Lune
 C Wikipedia, "Geology of the Moon"

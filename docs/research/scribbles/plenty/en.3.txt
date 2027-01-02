@@ -266,8 +266,8 @@ R Shall I bring the soup? | ¿Llevo la sopa? | J'apporte la soupe ?
 ~ spoon | a tool for eating soup | cuchara | cuillère
 
 @technology,animals fact 3 funny computer,mouse
-People have called a <small=pequeño=petite> mistake in a machine a {bug=bicho, error=insecte, bogue} for over a hundred years. Once, in 1947, it <really=de verdad=vraiment> was a dead [moth=polilla=papillon de nuit].
-G Desde hace más de cien años, a un pequeño error de una máquina se le llama en inglés «bug» (bicho). Una vez, en 1947, fue de verdad una polilla muerta. | Depuis plus de cent ans, on appelle en anglais une petite erreur de machine un « bug » (insecte). Une fois, en 1947, c'était vraiment un papillon de nuit mort.
+People have called a <small=pequeño=petite> mistake in a machine a {bug=insecto, error=insecte, bogue} for over a hundred years. Once, in 1947, it <really=de verdad=vraiment> was a dead [moth=polilla=papillon de nuit].
+G Desde hace más de cien años, a un pequeño error de una máquina se le llama en inglés «bug» (insecto). Una vez, en 1947, fue de verdad una polilla muerta. | Depuis plus de cent ans, on appelle en anglais une petite erreur de machine un « bug » (insecte). Une fois, en 1947, c'était vraiment un papillon de nuit mort.
 R They kept it in a book. | La guardaron en un libro. | On l'a gardé dans un cahier.
 K mistake | error | erreur
 C Wikipedia, "Software bug"
@@ -472,7 +472,7 @@ K showers | chubascos | averses
 
 @weather,animals saying 3 funny cat,umbrella
 The <forecast=pronóstico=météo> says [sun=sol=soleil]. The {cat=gato=chat} has looked out of the door, turned around and gone back to <bed=la cama=au lit>. I trust her.
-G El pronóstico dice sol. La gata miró por la puerta, dio media vuelta y volvió a la cama. Yo me fío de ella. | La météo annonce du soleil. La chatte a regardé dehors, a fait demi-tour et est retournée au lit. Je lui fais confiance.
+G El pronóstico dice sol. La gata miró por la puerta, dio media vuelta y volvió a la cama. Yo me fío de ella. | La météo annonce du soleil. Le chat a regardé dehors, a fait demi-tour et est retourné au lit. Je lui fais confiance.
 R Take the big umbrella. | Llévate el paraguas grande. | Prends le grand parapluie.
 K trust | me fío de | fais confiance à
 

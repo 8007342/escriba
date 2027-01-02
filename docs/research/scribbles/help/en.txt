@@ -243,7 +243,7 @@ before | antes de | avant
 nobody | nadie | personne
 today | hoy | aujourd'hui
 = pierna | jambe
-!idiom "Break a leg!" is only a wish of good luck before you go on stage. Nobody is to be hurt. | «Break a leg!» solo es desear buena suerte antes de salir a escena, como «¡mucha mierda!». Nadie debe hacerse daño. | « Break a leg! » souhaite seulement bonne chance avant de monter sur scène, comme « merde ! » au théâtre. Personne ne doit se blesser.
+!idiom "Break a leg!" is only a wish of good luck before you go on stage. Nobody is to be hurt. | «Break a leg!» solo es desear buena suerte antes de salir a escena. Nadie debe hacerse daño. | « Break a leg! » souhaite seulement bonne chance avant de monter sur scène. Personne ne doit se blesser.
 @body_health.9
 looks | parece | a l'air
 every | todos, cada | tous, chaque
@@ -279,9 +279,9 @@ sea | mar | mer
 big | grande | grande
 say | dijo | a dit
 > there | ahí | là
-= capullo; amigo | bouton de fleur ; mon pote
-!pun A "bud" is a flower that has not opened yet. "Bud" is also a friendly word for a friend, short for "buddy". | «Bud» es un capullo, la flor sin abrir, y también una forma amistosa de decir amigo, de «buddy». | « Bud », c'est un bouton de fleur, et aussi un mot familier pour un ami, de « buddy ».
-~ bud | a flower before it opens | capullo | bouton de fleur
+= brote; amigo | bouton de fleur ; mon pote
+!pun A "bud" is a flower that has not opened yet. "Bud" is also a friendly word for a friend, short for "buddy". | «Bud» es un brote, la flor sin abrir, y también una forma amistosa de decir amigo, de «buddy». | « Bud », c'est un bouton de fleur, et aussi un mot familier pour un ami, de « buddy ».
+~ bud | a flower before it opens | brote, botón | bouton de fleur
 ~ bud, buddy | friend, in friendly talk | amigo, colega | copain, pote
 @nature.5
 can | puedes | tu peux
@@ -2074,7 +2074,7 @@ What | qué | que
 at | a, en | à
 has | tiene, toma | a, prend
 = ordenador | ordinateur
-!pun A byte is a small piece of data in a computer. It sounds like "bite". "To have a bite" is to eat something small. | Un «byte» es una pequeña unidad de datos. Suena como «bite», bocado. «To have a bite» es comer algo. | Un « byte », un octet, est une petite unité de données. Cela sonne comme « bite », bouchée. « To have a bite », c'est manger un morceau.
+!pun A byte is a small piece of data in a computer. It sounds like "bite". "To have a bite" is to eat something small. | Un «byte» es una pequeña unidad de datos. Suena como la palabra inglesa para bocado. | Un « byte », un octet, est une petite unité de données. En anglais, cela sonne comme le mot qui veut dire bouchée.
 ~ byte | eight bits of data | byte, ocho bits | octet, huit bits
 ~ bite | a piece that you take with your teeth | bocado | bouchée
 @technology.3
@@ -2360,9 +2360,9 @@ just | solo | seulement
 ~ wave | to move your hand as a greeting | saludar con la mano | saluer de la main
 @sea.4
 on | en | sur, au
-= conchas | coquillages
+= conchas de mar | coquillages
 !usage A tongue twister: S and SH take turns. | Un trabalenguas: se alternan S y SH. | Un virelangue : S et SH alternent.
-~ seashells | the empty houses of sea animals | conchas | coquillages
+~ seashells | the empty houses of sea animals | conchas de mar | coquillages
 ~ seashore | the land beside the sea | orilla del mar | bord de mer
 @sea.5
 blue | azul | bleue

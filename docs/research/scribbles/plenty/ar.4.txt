@@ -220,7 +220,7 @@ A zebra
 Y ushbihu ḥiṣānan fī thiyābi n-nawm: khaṭṭun abyaḍu wa-khaṭṭun aswad. man anā? al-ḥimāru l-waḥshī!
 @colors_shapes,clothing diary 3 funny trousers,cat
 اشتريت سروالا {أسود=black=negro=noir} أنيقا. جلست عليه قطتي البيضاء، فصار [رماديا=grey=gris=gris] وله <شعر=hair=pelo=des poils>
-G I bought elegant black trousers. My white cat sat on them, and they turned grey and have hair | Compré un pantalón negro elegante. Mi gata blanca se sentó en él, y ahora es gris y tiene pelo | J'ai acheté un pantalon noir élégant. Ma chatte blanche s'est assise dessus : il est devenu gris et il a des poils
+G I bought elegant black trousers. My white cat sat on them, and they turned grey and have hair | Compré un pantalón negro elegante. Mi gata blanca se sentó en él, y ahora es gris y tiene pelo | J'ai acheté un pantalon noir élégant. Mon chat blanc s'est assis dessus : il est devenu gris et il a des poils
 R هي راضية عنه | She is pleased with it | Ella está contenta con él | Elle en est contente
 K سروالا | trousers | un pantalón | un pantalon
 Y ishtaraytu sirwālan aswada anīqan. jalasat ʿalayhi qiṭṭatī l-bayḍāʾ, fa-ṣāra ramādiyyan wa-lahu shaʿr

@@ -388,13 +388,13 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
   ScribbleLevel _levelIn(String lang) {
     final track = index!.languages[lang]!.track, planner = _planner();
     final read = _readIn(lang), near = s.nearnessOf(track);
-    final met = near.writes ? null : _metIn(lang, track, planner);
+    final met = _metIn(lang, track, planner);
     return ScribbleLevel(
       planner?.proficiency[track] ??
           s.proficiency[track] ??
           learning.ScriptProficiency.fromReport(track, near.writes ? learning.SelfReport.fluent : learning.SelfReport.never),
       near: near,
-      met: met == null ? null : (x) => met(x.answer),
+      met: (x) => met(x.answer),
       from: from,
       sentences: read['ok']! >= ScribbleConfig.readBefore && read['rest'] == 0,
       words: read['ok']!,

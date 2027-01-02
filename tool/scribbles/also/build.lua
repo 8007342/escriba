@@ -105,7 +105,14 @@ local function unlike(g, w)
 end
 -- How a word is written in its language, wherever it stands.
 local final = { ['כ'] = 'ך', ['מ'] = 'ם', ['נ'] = 'ן', ['צ'] = 'ץ' }
+-- Harmless in one country and rude in another (tool/i18n/README.md): nobody is
+-- told that such a word fits too.
+local rude = {
+  es = 'cog%a* coj%a* cogí cogió concha conchas capullos? pollas? pijas? cajetas? pinches? culos? mierda coños? vergas? rajas? chup%a*',
+  fr = 'chattes? gosses? merde foufounes?',
+}
 local function misspelt(lang, w)
+  for p in (rude[lang] or ''):gmatch('%S+') do if w:lower():find('^' .. p .. '$') then return 'is rude in some countries' end end
   if lang == 'he' then
     for one in w:gmatch('[\xD7\x90-\xAA]+') do
       local last = one:sub(-2)

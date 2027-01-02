@@ -112,7 +112,7 @@
 {"topic": "sea", "word": "boat", "reading": null, "en": "boat", "es": "barco", "fr": "bateau"}
 {"topic": "sea", "word": "sand", "reading": null, "en": "sand", "es": "arena", "fr": "sable"}
 {"topic": "sea", "word": "beach", "reading": null, "en": "beach", "es": "playa", "fr": "plage"}
-{"topic": "sea", "word": "shell", "reading": null, "en": "shell", "es": "concha", "fr": "coquillage", "note": "sea"}
+{"topic": "sea", "word": "shell", "reading": null, "en": "shell", "es": "concha de mar", "fr": "coquillage", "note": "sea"}
 {"topic": "sea", "word": "whale", "reading": null, "en": "whale", "es": "ballena", "fr": "baleine"}
 {"topic": "sea", "word": "island", "reading": null, "en": "island", "es": "isla", "fr": "île"}
 {"topic": "sea", "word": "harbour", "reading": null, "en": "harbour", "es": "puerto", "fr": "port"}

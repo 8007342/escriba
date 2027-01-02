@@ -322,8 +322,8 @@ R أنا لا أحب الصيف | I do not like summer | No me gusta el verano |
 K تنساني | you forget me | me olvidas | tu m'oublies
 Y taftaḥunī fī l-maṭar, wa-tansānī fī l-ḥāfila. anā l-miẓalla!
 @weather,animals saying 3 funny cat,window
-تقول النشرة: [مشمس=sunny=soleado=ensoleillé]. نظرت {القطة=the cat=la gata=la chatte} من الباب، ثم عادت إلى السرير. أنا <أصدقها=I believe her=la creo=je la crois>
-G The forecast says: sunny. The cat looked out of the door, then went back to bed. I believe her | El pronóstico dice: soleado. La gata miró por la puerta y volvió a la cama. Yo la creo a ella | La météo dit : ensoleillé. La chatte a regardé par la porte, puis elle est retournée au lit. Moi, je la crois
+تقول النشرة: [مشمس=sunny=soleado=ensoleillé]. نظرت {القطة=the cat=la gata=le chat} من الباب، ثم عادت إلى السرير. أنا <أصدقها=I believe her=la creo=je le crois>
+G The forecast says: sunny. The cat looked out of the door, then went back to bed. I believe her | El pronóstico dice: soleado. La gata miró por la puerta y volvió a la cama. Yo la creo a ella | La météo dit : ensoleillé. Le chat a regardé par la porte, puis il est retourné au lit. Moi, je le crois
 R خذ المظلة الكبيرة | Take the big umbrella | Lleva el paraguas grande | Prends le grand parapluie
 K النشرة | the forecast | el pronóstico | la météo
 Y taqūlu n-nashra: mushmis. naẓarati l-qiṭṭatu mina l-bāb, thumma ʿādat ilā s-sarīr. anā uṣaddiquhā

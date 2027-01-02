@@ -325,9 +325,9 @@ K נפל | fell | cayó | est tombé
 Y halechem nafal al tsad hachem'a, kmo tamid. hachatul ma'amin gadol bachok haze
 @cooking,chemistry saying 4 funny flour,bubble
 {המטבח=the kitchen=la cocina=la cuisine} הוא מעבדה שבה מותר ללקק את [הכף=the spoon=la cuchara=la cuillère]. במעבדה של <בית=house; (with הספר) school=casa; escuela=maison ; école> הספר, בשום אופן לא
-G The kitchen is a laboratory where you may lick the spoon. In the school laboratory, by no means | La cocina es un laboratorio donde se puede chupar la cuchara. En el laboratorio de la escuela, de ninguna manera | La cuisine est un laboratoire où l'on a le droit de lécher la cuillère. Au laboratoire de l'école, en aucun cas
+G The kitchen is a laboratory where you may lick the spoon. In the school laboratory, by no means | La cocina es un laboratorio donde se puede lamer la cuchara. En el laboratorio de la escuela, de ninguna manera | La cuisine est un laboratoire où l'on a le droit de lécher la cuillère. Au laboratoire de l'école, en aucun cas
 R העוגה יצאה הצלחה מדעית | The cake came out a scientific success | El pastel fue un éxito científico | Le gâteau est une réussite scientifique
-K ללקק | to lick | chupar | lécher
+K ללקק | to lick | lamer | lécher
 N
 Y hamitbach hu ma'abada sheba mutar lelakek et hakaf. bama'abada shel beit hasefer, beshum ofen lo
 @cooking,countries list 2 warm salad,table

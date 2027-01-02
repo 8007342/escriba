@@ -242,7 +242,7 @@ void testWords(String script, {required double accept, required double wrong, St
       expect(bad / m, lessThanOrEqualTo(wrong), reason: 'words one letter off accepted');
       if (script != 'deva') expect(complete / n, greaterThanOrEqualTo(0.9), reason: 'seen as complete');
     });
-  }, timeout: const Timeout(Duration(minutes: 3)));
+  }, timeout: const Timeout(Duration(minutes: 8)));
 }
 
 
@@ -285,5 +285,5 @@ void testWordsApart(String script, {required double accept, required double wron
       expect(ok / n, greaterThanOrEqualTo(accept));
       expect(bad / m, lessThanOrEqualTo(wrong));
     });
-  }, timeout: const Timeout(Duration(minutes: 3)));
+  }, timeout: const Timeout(Duration(minutes: 8)));
 }

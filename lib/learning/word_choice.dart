@@ -26,6 +26,7 @@ class _WordChoice {
           w.stateKey,
           () =>
               w.order + _tooShort(w) -
+              (p._pace.begun(w) ? 30000 : 0) -
               200000 * (w.familiarity >= 0.6 ? w.familiarity : 0) +
               100000 * config.wordOrderNudge * (stableCardId('${p.sessionId}|${w.stateKey}') % 1009) / 1009,
         );
@@ -33,7 +34,7 @@ class _WordChoice {
   /// For who writes the alphabet: words of about the length that suits the
   /// language first, shorter ones with the longer.
   double _tooShort(LearningItem w) {
-    final n = w.components.length, first = p._near.writes(w.script) ? p._near.of(w.script).firstLength : 2.0;
+    final n = w.components.length, first = (p._near.writes(w.script) ? p._near.of(w.script).firstLength : 2.0) + p._pace.longer(w.script);
     return n >= first ? 0 : 150000 * (first - n);
   }
 
@@ -191,5 +192,5 @@ class _WordChoice {
   /// today come after the others.
   double reviews(LearningItem w, int due, ItemState? st) => !turns
       ? 10.0 * due - w.components.length + (st == null ? 0 : 1)
-      : 10.0 * due - w.components.length + (st == null ? 6 : 0) - 12 * (today(w.stateKey) + elsewhere(w));
+      : 10.0 * due - w.components.length + (st == null ? p._pace.newWordFor(w.script) : 0) - 12 * (today(w.stateKey) + elsewhere(w));
 }

@@ -27,8 +27,29 @@ No more than two letters that look like one the learner knows and sound otherwis
 - **WHEN** в and н were begun and neither was written from memory yet
 - **THEN** р waits
 
-### Requirement: The pace goes by nearness, repetition does not
-How many letters are begun at once, the share of words and the length of the first words SHALL follow the nearest of the languages understood. What a word or a letter needs to count as known, and when it is due, SHALL be the same for everyone.
+### Requirement: A word written right at first sight is learned
+For an adult whose known languages are known to the app, a word written from memory the first time it is asked SHALL count as learned when it was readable, quick, and done without help or a second try. Its first review SHALL come days later, the later the nearer the word is to a known language. Otherwise it SHALL be asked again on another day, as before.
+
+#### Scenario: A cognate
+- **WHEN** a Spanish speaker writes "animal" in French at once, quickly and readably
+- **THEN** the word does not come back in the cards for about two weeks
+
+#### Scenario: A slow answer
+- **WHEN** the same word took twice the usual time
+- **THEN** it is asked once more on another day before it counts as learned
+
+### Requirement: The learner's results set the pace of new words
+New words SHALL have no fixed limit while they come out right. After a missed word no new one SHALL come before another word was written right. The wait before first reviews SHALL grow or shrink with how such reviews came out.
+
+#### Scenario: A miss
+- **WHEN** a word was missed and others are being learned or due
+- **THEN** the next word is not a new one
+
+### Requirement: Reviews leave room for new words
+While new words go well and few words are due, reviews SHALL take about a third of the cards at most; a word that is probably still known MAY wait. With many words due, reviews SHALL come first.
+
+### Requirement: The pace goes by nearness and results
+How many letters are begun at once, the share of words and the length of the first words SHALL follow the nearest of the languages understood. What a letter needs to count as known SHALL be the same for everyone.
 
 #### Scenario: Progress from before
 - **WHEN** a learner with stored progress gets this version

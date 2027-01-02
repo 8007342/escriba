@@ -71,8 +71,8 @@ N
 ~ 밤 [bam] | chestnut | castaña | châtaigne
 
 @sea,food,body_health pun 3 funny pear,boat
-바다에도 <떠=float=flota=flotte> 있고, [나무=tree=árbol=arbre]에도 달려 있고, 밥을 많이 먹으면 나와요. 뭘까요? {배=boat; pear; belly=barco; pera; barriga=bateau ; poire ; ventre}!
-G One floats on the sea, one hangs on a tree, and one sticks out when you eat a lot. What is it? Bae! | Uno flota en el mar, otra cuelga del árbol y otra sale cuando comes mucho. ¿Qué es? ¡Bae! | L'un flotte sur la mer, l'autre pend à l'arbre, et le dernier sort quand on mange beaucoup. Qu'est-ce que c'est ? Bae !
+바다에 <떠=float=flota=flotte> 있고, [나무=tree=árbol=arbre]에 달려 있고, 많이 먹으면 나와요. {배=boat; pear; belly=barco; pera; barriga=bateau ; poire ; ventre}!
+G One floats on the sea, one hangs on a tree, and one sticks out when you eat a lot. Bae! | Uno flota en el mar, otra cuelga del árbol y otra sale cuando comes mucho. ¡Bae! | L'un flotte sur la mer, l'autre pend à l'arbre, et le dernier sort quand on mange beaucoup. Bae !
 R 나는 셋 다 좋아해요. | I like all three. | Me gustan los tres. | J'aime les trois.
 K 바다 | sea | mar | mer
 N

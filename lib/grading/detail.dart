@@ -71,12 +71,28 @@ class HeadlineDetail {
   final List<P2> line;
 }
 
+/// Where the marks of a letter are and where they belong on the learner's own
+/// letter (`r4-marks` D8): kept for passes and refusals.
+class MarkPlace {
+  const MarkPlace(this.at, this.home, this.off, {this.above});
+
+  /// The middle of the marks, and of their place.
+  final P2 at, home;
+
+  /// How far [at] is from [home], in letter sizes: x to the right, y down.
+  final P2 off;
+
+  /// In an Arabic word: whether they belong over their letter.
+  final bool? above;
+}
+
 class AssessmentDetail {
   const AssessmentDetail({
     this.letters = const [],
     this.stretches = const [],
     this.stretchCount = 0,
     this.dots,
+    this.marks = const [],
     this.headline,
     this.lean,
     this.look,
@@ -95,6 +111,10 @@ class AssessmentDetail {
   final List<InkStretch> stretches;
   final int stretchCount;
   final DotDetail? dots;
+
+  /// The marks by their letters (empty: none, or they could not be told), also
+  /// where [dots] has nothing to say.
+  final List<MarkPlace> marks;
   final HeadlineDetail? headline;
 
   /// How far the ink leans to the right of the model (negative: left), as
@@ -128,6 +148,7 @@ class AssessmentDetail {
     stretches: stretches ?? this.stretches,
     stretchCount: stretchCount ?? this.stretchCount,
     dots: dots ?? this.dots,
+    marks: marks,
     headline: headline ?? this.headline,
     lean: lean ?? this.lean,
     look: look ?? this.look,

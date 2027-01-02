@@ -143,7 +143,7 @@ G Para tejer hacen falta dos agujas. Para el ganchillo basta uno solo, y las dos
 R My first scarf was crooked. | Mi primera bufanda quedó torcida. | Ma première écharpe était de travers.
 C Wikipedia, "Crochet"; Wikipedia, "Knitting"
 
-@crochet_knitting,clothing joke 3 funny yarn,shoe
+@crochet_knitting,clothing joke 3 funny yarn,snowflake
 I knitted one {sock=calcetín=chaussette} in [January=enero=janvier] and one in [June=junio=juin]. My left foot is on [holiday=vacaciones=vacances] and my right foot is at the North [Pole=Polo=pôle].
 G Tejí un calcetín en enero y otro en junio. Mi pie izquierdo está de vacaciones y el derecho en el Polo Norte. | J'ai tricoté une chaussette en janvier et une en juin. Mon pied gauche est en vacances et mon pied droit au pôle Nord.
 R One is thick, one is thin. | Uno es grueso y otro fino. | L'une est épaisse, l'autre fine.
