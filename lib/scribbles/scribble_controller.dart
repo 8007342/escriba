@@ -29,7 +29,7 @@ import '../audio/audio.dart' show adaptedSpeechRate;
 import '../audio/riffle_sound.dart';
 import '../content/content.dart' show Item, ScriptDirection;
 import '../grading/grading_core.dart';
-import '../grading/reading.dart' show ReadingConfig;
+import '../grading/reading.dart' show LookOver, ReadingConfig;
 import '../ink/model.dart';
 import '../learning/learning.dart' as learning;
 import 'answer_judge.dart';
@@ -44,6 +44,7 @@ import 'library.dart';
 import 'met.dart';
 import 'model.dart';
 import 'mulberry.dart' show hash32;
+import 'other_answers.dart';
 import 'reading.dart';
 import 'scribble_config.dart';
 import 'scribble_progress.dart';
@@ -62,6 +63,9 @@ class ScribbleSource {
 
   /// Null: not arrived yet.
   Future<List<ScribbleSentence>?> sentences(String lang) => ScribbleLibrary.loadSentences(lang);
+
+  /// The other words that are right too. Null: not here.
+  Future<OtherAnswers?> others(String lang) => OtherAnswers.load(lang);
 }
 
 /// The settings of Scribbles in `Profile.settings`.
@@ -94,6 +98,9 @@ class _Writing {
   final String? hand;
 }
 
+/// Another word that is right too, as it was graded.
+typedef _Other = ({OtherAnswer word, _Writing by, Assessment seen});
+
 /// A scribble answered right, for the postcard of `nf-share-scribble`:
 /// `compose` with the same sentence, [seed] and [template] gives its look on
 /// another paper, and [strokes] stand in its box as they stood in [frame].
@@ -108,6 +115,7 @@ class ScribbleAnswer {
     required this.level,
   });
 
+  /// As it was written: with another word in its gap when that was right too.
   final ScribbleSentence sentence;
   final int seed;
   final String template;
@@ -220,9 +228,24 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
         if (l != null) _sentences[lang] = l;
       }
       if (offered) library ??= await source.library();
+      languages.forEach(_loadOthers);
     } catch (_) {
       // Not here yet: the next tap asks again.
     }
+  }
+
+  final Map<String, OtherAnswers> _others = {};
+  final Set<String> _othersComing = {};
+
+  /// Nothing waits for these lists: until they are here only the exact word is
+  /// right.
+  void _loadOthers(String lang) {
+    if (_others.containsKey(lang) || !_othersComing.add(lang)) return;
+    unawaited(
+      source.others(lang).then<void>((l) {
+        if (l != null) _others[lang] = l;
+      }, onError: (Object _) {}).whenComplete(() => _othersComing.remove(lang)),
+    );
   }
 
   void _servicesChanged() {
@@ -504,6 +527,10 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     return _spec = spec;
   }
 
+  /// The sentence as it is read aloud: with the learner's own word, once that
+  /// was right.
+  ScribbleSentence? get said => answer?.sentence ?? sentence;
+
   // ----------------------------------------------------------- what is asked
 
   late String track;
@@ -541,6 +568,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       s.catalog.trackOrScript(track)?.direction == ScriptDirection.rtl ? TextDirection.rtl : TextDirection.ltr;
 
   void _begin(ScribbleSentence x, DateTime now) {
+    _loadOthers(x.lang);
     track = index!.languages[x.lang]!.track;
     final items = {
       for (final w in s.wordsFor(track)) w.item.stateKey: w.item,
@@ -1044,6 +1072,24 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
   @visibleForTesting
   static Duration readingTime = ReadingConfig.time;
 
+  /// The plain verdicts on [strokes] as each other word that is right in [x],
+  /// in every hand.
+  Future<List<_Other>> _gradeOthers(ScribbleSentence x, List<GradingStroke> strokes, LessonFrame frame, bool Function() stale) async {
+    final out = <_Other>[], look = Look(limit: readingTime, cancelled: stale);
+    try {
+      for (final o in _others[x.lang]?.of(x) ?? const <OtherAnswer>[]) {
+        for (final hand in [_writing, ..._also]) {
+          await look.rest();
+          final by = _Writing(o.text, hand.style, hand.hand);
+          out.add((word: o, by: by, seen: await _grade(by, strokes, frame)));
+        }
+      }
+    } on LookOver {
+      // The time is over, or nobody waits.
+    }
+    return out;
+  }
+
   int _checks = 0;
 
   Future<void> _commit(CommitAction commit) async {
@@ -1071,6 +1117,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     var w = _writing;
     Assessment seen;
     String? other;
+    OtherAnswer? too;
     try {
       // Most answers are plainly right; only the others are read slowly.
       var a = await _grade(w, strokes, frame);
@@ -1088,15 +1135,26 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
         _closer = true;
         notifyListeners();
         await untilDrawn();
-        // One for all hands.
-        final look = Look(limit: readingTime, cancelled: stale);
-        for (final (hand, first) in plain) {
-          if (stale()) break;
-          final b = await _grade(hand, strokes, frame, first: first, look: look);
-          if (!b.reads && (!b.byEye || a.byEye)) continue;
-          a = _spoken(b, hand);
-          w = hand;
-          if (b.reads) break;
+        // Another word that fits, plainly written; then what can be read at
+        // all, the word asked for first. One look for all of it.
+        final others = await _gradeOthers(x, strokes, frame, stale);
+        final best = others.where((o) => o.seen.legible).fold<_Other?>(null, (b, o) => b == null || o.seen.scores.match > b.seen.scores.match ? o : b);
+        if (best != null) {
+          (word: too, by: w, seen: a) = best;
+        } else {
+          final look = Look(limit: readingTime, cancelled: stale);
+          for (final (word, hand, first) in [
+            for (final (hand, first) in plain) (null, hand, first),
+            for (final o in others) (o.word, o.by, o.seen),
+          ]) {
+            if (stale()) break;
+            final b = await _grade(hand, strokes, frame, first: first, look: look);
+            if (!b.reads && (word != null || !b.byEye || a.byEye)) continue;
+            a = _spoken(b, hand);
+            w = hand;
+            too = word;
+            if (b.reads) break;
+          }
         }
       }
       if (!a.reads && !a.byEye && !stale()) {
@@ -1123,13 +1181,17 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     }
     // From here on what can be read is right; only its marks stay.
     final a = seen.passed;
-    final before = itemKey == null ? null : s.states[_storeKey(w.hand)];
+    // Another word says nothing about the one that is taught here.
+    final taught = too == null || too.same ? itemKey : null;
+    final single = isSingle && w.text.runes.length == 1;
+    final said = too == null ? x : withAnswer(x, too.text);
+    final before = taught == null ? null : s.states[_storeKey(w.hand)];
     final facts = AttemptFacts(
       assessment: a,
       script: track,
-      itemKey: itemKey ?? '',
-      text: x.answer,
-      isWord: !isSingle,
+      itemKey: taught ?? '',
+      text: said.answer,
+      isWord: !single,
       square: square,
       strokes: read.length,
       firstTry: _misses == 0 && !_counted,
@@ -1144,19 +1206,21 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     _phase = a.legible ? ScribblePhase.right : ScribblePhase.wrong;
     _held = false;
     ink.unread = read.length == ink.inkStrokes.length ? const {} : ink.inkStrokes.toSet().difference(read.toSet());
+    // What was written, as it is spelt here.
+    final spelt = w.text.toLowerCase() == x.answer.toLowerCase() ? x.answer : w.text;
     final teacher = TeacherVerdict.of(
       a,
       context: NoteContext(
-        text: w.text.toLowerCase() == x.answer.toLowerCase() ? x.answer : w.text,
+        text: spelt,
         script: info.gradingKey,
         ink: pointsOfInk(strokes),
-        isWord: !isSingle,
+        isWord: !single,
         met: facts.met,
         calligraphy: s.calligraphyFeedback,
         print: w.hand == null,
         memory: _notes,
-        itemKey: itemKey ?? '',
-        spelling: w.text.toLowerCase() == x.answer.toLowerCase() ? _spelt : (at) => case_.speltWord(w.text, at, lang: x.lang),
+        itemKey: taught ?? '',
+        spelling: (at) => _spelt(spelt, at),
       ),
       facts: facts,
       // What can be read has nothing missing.
@@ -1178,11 +1242,23 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       teacher: teacher,
       facts: facts,
     )).withHighlight(other == null && !seen.ugly ? teacher.highlight(a, w.text) : teacher.highlight(a, w.text)?.withoutMarks);
+    if (too case final o?) {
+      // Of the word that was written, only its big or small letter is spoken of.
+      final spelling = teacher.note?.id == NoteId.letterCase ? teacher.hint : null;
+      feedback = feedback!.withHints([
+        FeedbackNote(switch ((o.same, spelling)) {
+          (_, _?) => 'fits too! it had: ${x.answer}',
+          (true, _) => 'that is right too! the sentence had: ${x.answer}',
+          _ => 'that fits too! the sentence had: ${x.answer}',
+        }, FeedbackTone.good),
+        ?spelling,
+      ]);
+    }
     reward = a.byEye || other != null ? null : _rewards.decide(facts);
     final spec = _spec;
     if (a.legible) {
       answer = ScribbleAnswer(
-        sentence: x,
+        sentence: said,
         seed: seed,
         template: spec?.template ?? '',
         strokes: [for (final k in read) k.copy()],
@@ -1192,9 +1268,9 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     }
     _unfinished = commit.unfinished;
     // Another word, well written, is no miss: only the model is known now.
-    _record = other != null ? () => _corrected = true : _recorder(x, a, w, facts, reward, read, frame, ugly: seen.ugly);
+    _record = other != null ? () => _corrected = true : _recorder(x, a, w, facts, reward, read, frame, ugly: seen.ugly, too: too);
     if (commit.grace == null) _settle();
-    if (a.legible) unawaited(_read(x));
+    if (a.legible) unawaited(_read(said));
     notifyListeners();
   }
 
@@ -1203,14 +1279,15 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       ? a
       : a.copyWith(otherCase: otherCases(sentence!.answer, w.text));
 
-  /// The word the letter [at] of the answer belongs to, and its rule.
-  SpeltWord _spelt(int at) {
+  /// The word the letter [at] of [written] belongs to, and its rule: the answer,
+  /// or another word in its place.
+  SpeltWord _spelt(String written, int at) {
     final x = sentence!;
     final [before, after] = x.text.split('{}');
-    if (!x.isLetter) return case_.speltWord(x.answer, at, lang: x.lang, atStart: case_.startsSentence(before));
+    if (!x.isLetter) return case_.speltWord(written, at, lang: x.lang, atStart: case_.startsSentence(before));
     // The word round the gap.
     final a = RegExp(r'[\p{L}\p{M}]*$', unicode: true).stringMatch(before)!, b = RegExp(r'^[\p{L}\p{M}]*', unicode: true).stringMatch(after)!;
-    return case_.speltWord('$a${x.answer}$b', a.length, lang: x.lang, atStart: case_.startsSentence(before));
+    return case_.speltWord('$a$written$b', a.length, lang: x.lang, atStart: case_.startsSentence(before));
   }
 
   /// What to say of big letters before the answer is written (null: nothing).
@@ -1262,10 +1339,11 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     List<InkStroke> read,
     LessonFrame frame, {
     required bool ugly,
+    OtherAnswer? too,
   }) {
     final now = s.clock(), track = this.track;
     final planner = _planner(), item = _item;
-    final key = itemKey == null ? null : _storeKey(w.hand);
+    final key = facts.itemKey.isEmpty ? null : _storeKey(w.hand);
     final snapshot = ink.toAttempt(
       id: '${planner?.sessionId}-scribble-${now.microsecondsSinceEpoch}',
       itemId: key ?? 'scribble.${x.id}',
@@ -1285,7 +1363,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       'help': facts.reached.name,
       if (ugly) 'ugly': true,
       'hand': ?w.hand,
-      'scribble': {'id': x.id, 'seed': seed, 'template': ?_template},
+      'scribble': {'id': x.id, 'seed': seed, 'template': ?_template, 'wrote': ?too?.text},
     };
     return () {
       // Nothing is known about this ink, so nothing is counted or kept; but
@@ -1309,7 +1387,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
               legible: a.legible,
               level: credit.level,
               hinted: credit.hinted,
-              timeRatio: item == null ? null : duration.inMicroseconds / math.max(1, planner.expectedFor(item).inMicroseconds),
+              timeRatio: key == null || item == null ? null : duration.inMicroseconds / math.max(1, planner.expectedFor(item).inMicroseconds),
             ),
           ]),
         );

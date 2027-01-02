@@ -1,0 +1,598 @@
+# Other answers that fit as well. id, the missing word = other words ~ other forms and spellings of it.
+# An id with its word alone: looked at, and only that word is right. Checked and shipped by tool/scribbles/also/build.lua.
+people_family.1 besos = abrazos, regalos
+people_family.2 abuela = abuelita
+people_family.4 padres = papás
+people_family.5 lentes = gafas, anteojos, espejuelos
+food.1 kilo = paquete, saco
+food.5 mesa = cocina, repisa, encimera
+food.13 lleno = satisfecho ~ llena
+home.2 puerta = ventana, reja
+home.5 gato = gatito
+nature.2 árbol = naranjo, roble
+nature.3 camino = sendero
+nature.7 mochilas = bolsas, bolsos, maletas, carteras
+animals.1 gata = gatita ~ gato
+animals.5 cara = mirada, carita
+animals.11 pata = cola, extremidad
+animals.12 miró = observó
+colors_shapes.1 azul = celeste
+colors_shapes.5 naranja = anaranjado
+colors_shapes.7 cerca = corriendo
+numbers_math.4 matemáticas ~ matemática
+time_calendar.6 dormido ~ dormida
+travel_places.2 baño = aseo, servicio, sanitario, lavabo
+travel_places.4 maleta = valija, mochila, equipaje, ropa
+travel_places.5 sale = parte, pasa, llega
+travel_places.6 ascensor = elevador
+travel_places.7 aeropuerto = hotel, hospital, centro, cine
+travel_places.9 reservar = apartar
+travel_places.12 habla = conversa, platica, charla
+travel_places.20 tren = autobús, vuelo, avión, bus
+work.2 Abierto = Abrimos
+work.5 comer = cenar, almorzar, desayunar
+work.6 errores = faltas, erratas, fallos
+school_science.1 lápiz = bolígrafo, borrador, estuche
+school_science.2 escuela = clases, colegio
+feelings.1 feliz = contento, contenta, alegre
+feelings.2 amiga = hermana, compañera
+clothing.1 bufanda = chaqueta, gorra, chamarra
+weather.2 arcoíris ~ arco iris
+actions.1 mirar = ver, usar, tocar
+actions.4 hiciste = hacías
+gardening.1 tomate = frijol, rosal, limonero, pepino
+gardening.4 riegue = cuide
+gardening.6 lechugas = coles, zanahorias
+crochet_knitting.6 manta = cobija, frazada, colcha, carpa
+cooking.1 azúcar = miel
+cooking.3 platos = trastes, cacharros
+cooking.4 sal = cilantro, tomate, chile
+music.2 guitarra = batería, trompeta, flauta
+sports.1 pelota = bola, camiseta
+sports.2 bicicleta = bici
+sports.5 reina = dama
+astronomy.2 estrella = luz
+astronomy.7 planeta = astro, mundo, asteroide
+world.1 película = peli, serie
+chemistry.1 guantes = gafas, lentes, bata
+chemistry.11 creció = subió, engordó
+chemistry.12 limón = naranja, toronja, lima
+chemistry.19 huecos = espacios, vacíos
+physics.2 linterna = lámpara, manta
+physics.5 igual = lo mismo
+biology.2 semilla = pepita
+countries.6 camello = dromedario
+countries.9 español = castellano
+countries.12 bienvenida ~ bienvenido
+countries.13 mercado = zoco, barrio
+countries.16 rectángulo = cuadrado
+business.2 sala = oficina
+business.3 clienta = jefa, directora ~ cliente
+business.4 informe = reporte, resumen
+business.5 momento = segundo, minuto, instante, momentito
+business.7 reunión = junta
+business.8 cita = reunión, llamada, junta, visita
+business.9 adjunto = envío, mando, remito
+business.11 vence = termina, acaba, expira, cierra
+business.12 oigo = escucho, entiendo
+business.13 equipo = grupo
+business.16 retraso = atraso
+business.18 resumen = síntesis, conclusión, suma
+business.20 aceptarla = aprobarla
+technology.1 cable = cargador, enchufe
+technology.4 Hablen = Conversen, Charlen, Platiquen
+technology.5 contraseña = clave
+technology.7 apagado = desconectado, desenchufado
+technology.8 ratón = mouse
+money_shopping.1 rico = dulce, bueno, bonito, especial
+money_shopping.2 cuesta = vale
+money_shopping.4 recibo = ticket, comprobante
+money_shopping.5 compra = lleva
+money_shopping.6 salí = volví, regresé
+art_books.1 bonito = lindo, hermoso, bello, precioso, gracioso
+art_books.4 durmiendo = descansando, dormidos
+holidays.1 fiesta = cumpleaños
+holidays.2 velas = velitas
+holidays.3 regalo = obsequio, presente
+holidays.4 fotos = fotografías, retratos, comida
+sea.5 papá = padre, macho
+people_family.1b flores = pan, fruta, vino
+people_family.1c abuela = tía, abuelita
+people_family.2b sopas = galletas, croquetas, tortillas, empanadas, tartas
+people_family.5c mensaje = audio, recado
+people_family.7b banco = asiento
+food.1b arroz = azúcar, harina, sal, papas, patatas
+food.1c cebollas = zanahorias, papas, limones, manzanas, huevos
+food.5b gato = perro, ratón
+food.13b sopa = comida, arroz
+food.20b flores = plantas
+home.1b camino = ando, corro
+home.2b perro = gato
+home.6c caja = botella, jarra
+body_health.3b cuerpo = piel
+nature.2c hojas = flores, ramas
+nature.7b monos = osos, animales, pájaros
+animals.2c campo = prado, establo
+animals.5b perro = gato
+animals.10b volar
+animals.10c carta = moneda, hoja, pluma
+animals.12b zapato = calcetín, hueso, sombrero
+colors_shapes.5c marrón = café, pardo, castaño
+colors_shapes.7b cocina = casa, sala, puerta, pared
+numbers_math.1c sofá = sitio, lugar, cama, espacio
+numbers_math.4b lunes = martes, jueves, viernes
+numbers_math.6c segundo = instante, momento
+time_calendar.1c dormir = descansar, jugar
+time_calendar.6b alarmas = despertadores
+travel_places.1b agua = bronceador, sandalias, gafas
+travel_places.1c libro = balón
+travel_places.2b derecha = izquierda
+travel_places.4b mar = centro
+travel_places.4c país = avión, aeropuerto
+travel_places.5b tren = autobús, barco, avión, vuelo
+travel_places.5c siete = seis, ocho, nueve, cinco
+travel_places.7b rápido = deprisa, corriendo, volando, pronto
+travel_places.8c plaza = estación, catedral, iglesia
+travel_places.9b mar = jardín, río, lago, parque
+travel_places.9c mayo = junio, julio, abril, enero
+travel_places.13b cabras = vacas, ovejas
+travel_places.17b escaleras = calles, cuestas, gradas
+travel_places.17c visitantes = turistas, viajeros
+travel_places.20b café = desayuno, desayunar
+travel_places.20c nueve = ocho, siete, diez, seis
+work.2b domingos = lunes, sábados, festivos
+work.5b padres = abuelos, hermanos, amigos
+work.5c helado = café, libro, chicle
+work.6b primera = última
+school_science.1b libros = gomas, manzanas
+school_science.1c cuaderno = borrador
+school_science.2b alarma = tele
+school_science.3b errores = fallos, dibujos
+school_science.7b maestra = profesora, señorita, profe
+feelings.1b hermana = mamá, amiga, abuela, gata, tía
+feelings.1c casa = clase
+feelings.2b chocolate = pastel, sándwich, bocadillo, helado
+feelings.5b perro = ladrón, monstruo, fantasma
+feelings.5c cojín = abrigo, almohadón
+clothing.1b frío = viento
+clothing.1c guantes = calcetines
+clothing.4c mesa = cama, silla
+clothing.5b camisa = corbata, ropa, chaqueta
+clothing.7b Señor = Caballero
+weather.1c calle = tierra, hierba, ciudad
+weather.4b camino = lado
+weather.6b abuelo = gato, perro, loro
+weather.6c sillas = mesas, toallas, sombrillas
+actions.1b correr = bailar, saltar, jugar, leer
+actions.1c cantar = bailar, saltar, jugar, leer
+actions.4c terminé = acabé
+gardening.4b plantas = macetas, flores, rosas
+gardening.4c radio = música
+gardening.5b gas = jugo, vapor
+gardening.6b caracoles = conejos
+crochet_knitting.1c silla = tarde
+crochet_knitting.2b abuela = tía, vecina, abuelita
+crochet_knitting.2c gorro = suéter, jersey, chaleco
+crochet_knitting.6b suéter = jersey, chaleco, gorro
+crochet_knitting.6c novio = marido, hermano, abuelo, hijo, primo
+cooking.2b sopa = crema
+cooking.4b cebolla = tomate, cilantro, chile
+cooking.4c aguacates = paltas
+cooking.6c refrigerador = frigorífico, congelador ~ refri
+music.2b perro = gato, hermano, loro, primo, abuelo
+music.2c vecinos = gatos, invitados
+music.3b amigos = dientes
+music.4b abrigo = bolso, paraguas, pañuelo
+music.4c entradas = partituras, flores
+music.5b lluvia = cascada
+sports.1b sábado = domingo, viernes, lunes, jueves
+sports.1c Partido = Fútbol, Juego, Entrenamiento
+sports.2c ruedas = llantas
+sports.6b estilo = orgullo, ánimo, arte
+astronomy.2c Papá = Mamá, Abuelo
+astronomy.4c planetas = mundos
+astronomy.7c verde = redondo, raro
+world.1b tarea = deberes, prisa, trabajo
+world.1c pizza = palomitas, galletas, helado
+world.5b conductor = chofer, chófer
+world.6c café = té
+chemistry.1b comas = corras, bebas, juegues
+chemistry.2b sopa = comida, mesa, cocina
+chemistry.5b café = té
+chemistry.6b refrigerador = frigorífico ~ refri
+chemistry.7b volcán = experimento
+chemistry.11b huevo = agua, azúcar, leche
+chemistry.15c lluvia = humedad
+chemistry.17b almuerzo = bocadillo, desayuno, sándwich, comida
+chemistry.19c años = décadas
+physics.2b velas = mantas, almohadas, galletas
+physics.2c ratones = fantasmas, brujas, piratas, dragones
+physics.5b hierro = plomo, acero, piedras, arena
+biology.1c salto = brinco
+biology.2c grande = enorme, gigante, alto
+countries.4c pasta = pizza, historia
+countries.6b pirámides = dunas
+countries.6c arena = polvo
+countries.9b gente = población
+countries.12b país = pueblo, sombrero, acento
+countries.13b pan = café, pescado, queso, menta
+countries.16b montañas = montes, picos, cumbres, olas
+countries.17b ceremonia = tradición, costumbre
+countries.17c invitados = visitantes, huéspedes
+business.1b gusto = placer
+business.1c ventas = compras, contabilidad, marketing
+business.2b diez = nueve, once, ocho, tres, cinco
+business.3b cara = voz, actitud, onda
+business.4b archivo = adjunto, documento, enlace, correo
+business.6b compra = confianza, visita
+business.6c martes = lunes, jueves, viernes, miércoles
+business.7b café = almuerzo, té, pastel
+business.7c cocina = mesa, entrada
+business.8b viernes = lunes, martes, miércoles
+business.9b firma = revisión, aprobación, lectura
+business.9c duda = pregunta, consulta, objeción
+business.10 descuento = rebaja
+business.11b oferta = propuesta, solicitud
+business.12b micrófono = teléfono
+business.13b ventana = puerta, cocina, impresora, entrada
+business.13c planta = silla, impresora, taza
+business.14c pago = abono, cobro
+business.15b tiempo = rato
+business.16b pedido = paquete, encargo, compra, envío
+business.16c transporte = envío, porte, gasto
+business.17 precio = trato
+business.17b años = meses
+business.18b lunes = martes, viernes, jueves, miércoles
+business.18c proveedor = cliente, banco, abogado
+technology.1b teléfono = celular, móvil, portátil, tablet
+technology.4b wifi = internet, conexión
+technology.7b problema = fallo, motivo
+technology.7c cliente = señor, usuario
+technology.8c cola = cable, ruedas
+money_shopping.1b leche = huevos, queso, arroz, fruta
+money_shopping.1c jabón = queso, arroz, café, azúcar
+money_shopping.2b sombrero = libro, vestido, cuaderno
+money_shopping.2c pesos = euros, dólares, soles
+money_shopping.5b melones = mangos, tomates, aguacates, duraznos
+money_shopping.6b calcetines
+money_shopping.6c lámpara = silla, sandía, planta, alfombra
+art_books.1b caballo = gato, león, lobo, burro
+art_books.1c perro = burro, gato
+holidays.1b sábado = domingo, viernes, lunes
+holidays.1c globos = música, regalos, juegos
+holidays.2b pastel = bizcocho, queque ~ pastelito
+holidays.3b papel = tela
+holidays.4b flores = calaveras, dulces, comida
+holidays.4c abuelos = difuntos, antepasados, padres
+holidays.6c limpio = blanco, triste
+holidays.7c semillas = pepitas
+sea.1b zapatos = pies, bolsillos, calcetines
+sea.1c pelo = cabello
+sea.1 arena = agua, algas, caracolas
+sea.3b brazos = tentáculos, patas
+sea.4c barcos = marineros, pescadores, navegantes
+sea.6b tortugas = gaviotas, olas, focas
+people_family.4b hija
+people_family.4c hermano
+people_family.5b minutos
+people_family.7 Esteban
+food.2 pera
+food.2b verde
+food.3 plátano
+food.3b plata
+food.6 huevo
+food.6b aceite
+food.6c cáscara
+food.7 ajo
+food.7b cabeza
+food.7c hombre
+food.9 chocolate
+food.9b bebida
+food.11 ayer
+food.13c abuela
+food.16 aguacate
+food.16b Agua
+food.16c guacamole
+food.20 miel
+home.1 mesa
+home.4 llaves
+home.4b claro
+home.5b cocina
+home.5c cajas
+home.6 leche
+home.6b cereal
+body_health.1 boca
+body_health.1b ojos
+body_health.1c pies
+body_health.2 dientes
+body_health.2b blancos
+body_health.2c boca
+body_health.3 agua
+body_health.4 ojos
+body_health.4b ventana
+body_health.4c palabra
+body_health.5 huesos
+body_health.5b adulto
+body_health.8 lengua
+body_health.8b boca
+body_health.8c coche
+nature.1 luna
+nature.1b noche
+nature.1c redonda
+nature.2b nido
+nature.6 río
+nature.6b agua
+nature.6c orilla
+animals.2 vaca
+animals.2b leche
+animals.7 murciélago
+animals.7b noche
+animals.7c plumas
+animals.10 pájaro
+animals.11b lagos
+animals.11c México
+animals.12c perro
+animals.18 nadie
+animals.18b perro
+animals.18c siempre
+colors_shapes.1b sol
+colors_shapes.1c verde
+colors_shapes.1d vaca
+colors_shapes.2 blanco
+colors_shapes.2b nieve
+colors_shapes.2c leche
+colors_shapes.4 círculo
+colors_shapes.4b rueda
+colors_shapes.4c lados
+colors_shapes.5b rojo
+numbers_math.1 tres
+numbers_math.1b dos
+numbers_math.2 cinco
+numbers_math.2b dedos
+numbers_math.2c diez
+numbers_math.3 patas
+numbers_math.3b perro
+numbers_math.3c patos
+numbers_math.4c horas
+numbers_math.6 cero
+numbers_math.6b diez
+numbers_math.7 tomaste = agarraste, cogiste
+numbers_math.8 seis
+numbers_math.8b abejas
+numbers_math.8c cera
+numbers_math.10 comer = terminar, acabar
+time_calendar.1 semana
+time_calendar.1b días
+time_calendar.2 cama
+time_calendar.2b noche
+time_calendar.3 reloj
+time_calendar.3b coser
+time_calendar.3c números
+time_calendar.4 mayo
+time_calendar.4b febrero
+time_calendar.4c letras
+time_calendar.9 verano
+time_calendar.9b invierno
+time_calendar.9c Tierra
+travel_places.1 nada
+travel_places.3 avión
+travel_places.3b alas
+travel_places.3c pájaro
+travel_places.6b escalera
+travel_places.6c día
+travel_places.8 puente
+travel_places.8b río
+travel_places.11 Iguazú
+travel_places.11b agua
+travel_places.11c Argentina
+travel_places.13 curva
+travel_places.17 Bolivia
+work.1 panadero
+work.1b pan
+work.4 bombero
+work.4b camión
+work.4c agua
+school_science.3 goma
+school_science.6 imanes
+school_science.6b hierro
+school_science.6c papel
+school_science.7 palabra
+school_science.7c cinco
+feelings.2c Gracias
+feelings.3 risa
+feelings.3b cosquillas
+feelings.5 miedo
+clothing.2 zapatos
+clothing.2b pies
+clothing.2c hablamos
+clothing.4 botón
+clothing.4b camisa
+clothing.5 ojos
+clothing.7 cortina
+weather.1 lluvia
+weather.1b cielo
+weather.2b sol
+weather.4 nieve
+weather.4c imposible
+weather.6 viento
+actions.2 comer
+actions.2b osos
+actions.3 bostezo
+actions.3b boca
+actions.3c sueño
+actions.4b Nada
+gardening.2 lombriz
+gardening.2b tierra
+gardening.2c jardín
+gardening.5 cebolla
+gardening.5c ojos
+crochet_knitting.1 agujas
+crochet_knitting.1b lana
+crochet_knitting.2 lana
+crochet_knitting.3 navaja
+crochet_knitting.3b tejer
+crochet_knitting.4 puntos
+crochet_knitting.4b ancho
+cooking.1b agua
+cooking.1c limones
+cooking.2 cuchillo
+cooking.2c cuchara
+cooking.6 horno
+cooking.6b masa
+music.1 sol
+music.1b re
+music.3 piano
+music.3c teclas
+music.4 voz
+music.5 madera
+music.5c marimba
+sports.2b pedales
+sports.4 olvidar
+sports.4b músculos
+sports.5b peón
+sports.5c ajedrez
+sports.6 perdimos
+astronomy.1 luna
+astronomy.1b queso
+astronomy.1c beso
+astronomy.2b Venus
+astronomy.4 Júpiter
+astronomy.4b Tierra
+astronomy.5 estrellas
+astronomy.5b noche
+astronomy.6 año
+astronomy.6b Sol
+astronomy.6c Tierra
+astronomy.7b uva
+world.2 panda
+world.2b bambú
+world.2c negro
+world.4 Tierra
+world.4b agua
+world.5 prohíbe
+world.6 noche
+world.6b día
+chemistry.2 sal
+chemistry.2c mar
+chemistry.3 hielo
+chemistry.3b agua
+chemistry.3c vapor
+chemistry.5 azúcar
+chemistry.6 imán
+chemistry.6c hierro
+chemistry.7 vinagre
+chemistry.8 oxígeno
+chemistry.8b aire
+chemistry.8c nitrógeno
+chemistry.10 helio
+chemistry.10b gas
+chemistry.11c levadura
+chemistry.12b ácido
+chemistry.12c jabón
+chemistry.13 oro
+chemistry.13b anillos
+chemistry.13c latín
+chemistry.15 cobre
+chemistry.15b verde
+chemistry.17 coma
+chemistry.19b tabla
+physics.1 espejo
+physics.1b mano
+physics.4 luz
+physics.4b Tierra
+physics.4c segundo
+physics.6 sonido
+physics.6b luz
+physics.6c trueno
+physics.8 flota
+physics.8b agua
+physics.8c aire
+biology.1 rana
+biology.1b agua
+biology.2b árbol
+biology.4 clorofila
+biology.4b hojas
+biology.4c sol
+biology.5 corazón
+biology.5b gracias
+biology.5c día
+biology.6 abeja
+biology.6b miel
+biology.7 mamífero
+biology.7b ballena
+biology.7c aire
+biology.8 genes
+biology.8b plátano
+biology.8c desayuno
+countries.1 Japón
+countries.1b sushi
+countries.2 hola
+countries.2b París
+countries.3 Madrid
+countries.3b España
+countries.4 Italia
+countries.4b torre
+countries.5 águila
+countries.5b bandera
+countries.5c México
+countries.8 Chile
+countries.8b desierto
+countries.8c norte
+countries.9c dos
+countries.10 Argentina
+countries.10b capital
+countries.10c tango
+countries.11 volcán
+countries.11b monte
+countries.13c nariz
+countries.14 continentes
+countries.14b Europa
+countries.14c Asia
+countries.15 Pascua
+countries.15b mar
+countries.15c piedra
+countries.16c bandera
+countries.17 café
+countries.20 Islandia
+countries.20b agua
+countries.20c placas
+business.1 días
+business.5b quién
+business.5c favor
+business.6 gracias
+business.8c hora
+business.14 pendiente
+business.14b factura
+business.15 espera
+technology.2 teclado
+technology.2b dedos
+technology.2c libro
+technology.8b madera
+money_shopping.4b zapatos
+art_books.4b Silencio
+art_books.5 carta
+art_books.5b correo
+art_books.5c palabras
+art_books.6 Quijote
+art_books.6b gigantes
+art_books.7 tela
+art_books.7b veinte
+holidays.2c deseo
+holidays.3c Gracias
+holidays.6 colores
+holidays.6b India
+holidays.7 uvas
+holidays.7b enero
+holidays.8 sobres
+holidays.8b dinero
+holidays.8c niños
+sea.3 pulpo
+sea.3c tinta
+sea.4 faro
+sea.4b noche
+sea.5b caballito
+sea.6 basura
+home.2c abrir
+food.11b Mañana
+numbers_math.7b cuántas
+numbers_math.10b pizza = tarta, torta

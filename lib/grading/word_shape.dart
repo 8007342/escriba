@@ -11,6 +11,7 @@ library;
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'arabic_dots.dart';
 import 'config.dart';
 import 'detail.dart';
 import 'geometry/geometry.dart';
@@ -23,18 +24,6 @@ const double kWordEm = 64;
 /// Resolution factor of the mask the dots are recognised on.
 const int kWordHiRes = 3;
 
-/// Dots of every dotted Arabic letter: how many, and whether above it. The
-/// spelling is the truth a rendering can only approximate: dots merge with
-/// each other or with a letter, and a small ة looks like a dot pair.
-const Map<String, (int, bool)> kArabicDots = {
-  'ب': (1, false), 'ي': (2, false), 'ج': (1, false), 'پ': (3, false), 'چ': (3, false),
-  'ت': (2, true), 'ث': (3, true), 'ن': (1, true), 'خ': (1, true), 'ذ': (1, true), 'ز': (1, true),
-  'ش': (3, true), 'ض': (1, true), 'ظ': (1, true), 'غ': (1, true), 'ف': (1, true), 'ق': (2, true),
-  'ة': (2, true), 'ژ': (3, true),
-};
-
-bool _isArabic(String word) => word.runes.any((r) => r >= 0x0621 && r <= 0x06D3);
-
 /// A group of dots of one letter-sized place in the reference word.
 class WordDots {
   WordDots(this.centre, this.count, this.above);
@@ -44,6 +33,8 @@ class WordDots {
   /// Above the letters' middle (ت ن) rather than under them (ب ي).
   final bool above;
 }
+
+typedef _OwnDots = ({List<int> pixels, P2 centre, int count, bool above});
 
 /// A word rendered from the style font, prepared for comparison. Its
 /// coordinates are word pixels ([kWordEm] per em) with the text's centre at
@@ -64,25 +55,36 @@ class WordReference {
   });
 
   /// Builds the reference from a mask rendered at [kWordHiRes]× resolution.
-  factory WordReference.fromMask(String word, Mask hi, {required double centreX, required double baselineY}) {
+  /// [owner]: the [letterTint] of the letter each of its pixels belongs to.
+  factory WordReference.fromMask(String word, Mask hi, {required double centreX, required double baselineY, Uint8List? owner}) {
     const f = kWordHiRes;
     final body = hi.copy();
-    final comps = connectedComponents(hi);
+    var comps = connectedComponents(hi);
     final singles = <(P2, int)>[];
     final marks = <P2>[];
     const em = kWordEm * f;
+    final own = owner == null ? null : _lettersDots(word, hi, owner);
+    for (final d in own ?? const <_OwnDots>[]) {
+      for (final i in d.pixels) {
+        // With the soft edge between two colours.
+        for (final j in [i, i - 1, i + 1, i - hi.width, i + hi.width]) {
+          if (j >= 0 && j < body.data.length) body.data[j] = 0;
+        }
+      }
+    }
+    if (own != null) comps = [for (final c in connectedComponents(body)) if (c.length > 20) c];
     for (final c in comps) {
       final pts = [for (final i in c) P2(i % hi.width + 0.5, i ~/ hi.width + 0.5)];
       final b = Bounds.of(pts)!;
       final extent = math.max(b.width, b.height) + 1;
-      if (extent > 0.42 * em || comps.length < 2) continue;
+      if (extent > 0.42 * em || comps.length < 2 && own == null) continue;
       final r = _thickness(c, hi.width, b);
       final minor = math.min(b.width, b.height) + 1;
       final centre = P2(b.centerX / f, b.centerY / f);
       // A dot group is compact: about as thin as its thickest part. A hamza
       // or a madda is a small line, written like any other part.
       final low = centre.y > baselineY - 0.2 * kWordEm && centre.y < baselineY + 0.02 * kWordEm && extent > 0.2 * em;
-      if (!low && minor <= 4.4 * r && c.length >= 0.42 * (b.width + 1) * (b.height + 1)) {
+      if (own == null && !low && minor <= 4.4 * r && c.length >= 0.42 * (b.width + 1) * (b.height + 1)) {
         singles.add((centre, dotsInComponent(pts)));
         for (final i in c) {
           body.data[i] = 0;
@@ -99,7 +101,9 @@ class WordReference {
     ];
     final bounds = whole.bounds;
     final mid = bounds == null ? baselineY : _median([for (final p in whole.points) p.y]);
-    final (dots, placed) = _spelledDots(word, _groupDots(singles, mid));
+    final (dots, placed) = own != null
+        ? ([for (final d in own) WordDots(d.centre * (1 / f), d.count, d.above)], true)
+        : _spelledDots(word, _groupDots(singles, mid));
     return WordReference._(
       word: word,
       centreX: centreX,
@@ -135,6 +139,7 @@ class WordReference {
   final List<P2> marks;
   final Bounds? bounds;
 
+  late final bool arabic = isArabic(word);
   bool get isEmpty => bounds == null;
   int get dotCount => dots.fold(0, (n, d) => n + d.count);
 
@@ -161,7 +166,7 @@ class WordReference {
   /// The rendered dot [groups] with the counts the spelling of an Arabic
   /// [word] gives them (right to left, above and below apart).
   static (List<WordDots>, bool) _spelledDots(String word, List<WordDots> groups) {
-    if (!_isArabic(word)) return (groups, true);
+    if (!isArabic(word)) return (groups, true);
     final out = <WordDots>[];
     var placed = true;
     for (final above in const [true, false]) {
@@ -185,6 +190,54 @@ class WordReference {
       }
     }
     return (out, placed);
+  }
+
+  /// The dots of each dotted letter of [word], in hi-res pixels, by whose ink
+  /// they are (null: some letter's dots are not to be seen by themselves).
+  static List<_OwnDots>? _lettersDots(String word, Mask hi, Uint8List owner) {
+    const em = kWordEm * kWordHiRes;
+    final runes = word.runes.toList(), parts = <int, List<(List<int>, Bounds)>>{};
+    for (var tint = 1; tint <= 7; tint++) {
+      if (tint > runes.length) break;
+      final own = Mask(hi.width, hi.height);
+      for (var i = 0; i < owner.length; i++) {
+        if (owner[i] == tint) own.data[i] = 1;
+      }
+      parts[tint] = [
+        for (final c in connectedComponents(own))
+          if (c.length > 20) (c, Bounds.of([for (final i in c) P2(i % hi.width + 0.5, i ~/ hi.width + 0.5)])!),
+      ];
+    }
+    final out = <_OwnDots>[];
+    final taken = <int>{};
+    for (final (at, r) in runes.indexed) {
+      final want = kArabicDots[String.fromCharCode(r)];
+      if (want == null) continue;
+      final (n, above) = want;
+      final all = parts[letterTint(at)]!;
+      // The dots are the outermost small solid parts on their side. In a long
+      // word two letters share a colour: theirs comes first, from the right.
+      final twins = [for (var i = letterTint(at) - 1; i < runes.length; i += 7) if (kArabicDots.containsKey(String.fromCharCode(runes[i]))) i];
+      final small = [
+        for (final (i, (c, b)) in all.indexed)
+          if (!taken.contains(letterTint(at) * 1000 + i) && math.max(b.width, b.height) + 1 <= 0.42 * em && math.min(b.width, b.height) + 1 <= 4.4 * _thickness(c, hi.width, b) && c.length >= 0.42 * (b.width + 1) * (b.height + 1)) i,
+      ]..sort((i, j) => all[i].$2.centerY.compareTo(all[j].$2.centerY) * (above ? 1 : -1));
+      if (twins.length > 1) small.sort((i, j) => all[j].$2.centerX.compareTo(all[i].$2.centerX));
+      final pixels = <int>[];
+      var count = 0, used = 0;
+      for (final i in small) {
+        if (count >= n || used == n || all.length - used < 2) break;
+        final c = all[i].$1;
+        count += dotsInComponent([for (final i in c) P2(i % hi.width + 0.5, i ~/ hi.width + 0.5)]);
+        pixels.addAll(c);
+        taken.add(letterTint(at) * 1000 + i);
+        used++;
+      }
+      if (pixels.isEmpty) return null;
+      final b = Bounds.of([for (final i in pixels) P2(i % hi.width + 0.5, i ~/ hi.width + 0.5)])!;
+      out.add((pixels: pixels, centre: P2(b.centerX, b.centerY), count: n, above: above));
+    }
+    return out;
   }
 
   static double _median(List<double> v) {
@@ -267,9 +320,10 @@ class WordComparison {
     if (separateDots) {
       // Now a hamza or a short piece of a letter can be told from a dot:
       // fit again on everything that is a letter.
+      final dot = _pieces(fitted, [for (final s in fitted) _isDot(s, ref)], ref);
       fit = fitOf([
         for (final (i, s) in raw.indexed)
-          if (!_isDot(fitted[i], ref)) s,
+          if (!dot[i]) s,
       ]);
       fitted = apply(fit);
     }
@@ -280,7 +334,7 @@ class WordComparison {
         if (!separateDots || !_isDot(fitted[i], ref)) ...s,
     ]) ?? ib;
 
-    var isDot = [for (final s in fitted) separateDots && _isDot(s, ref)];
+    var isDot = _pieces(fitted, [for (final s in fitted) separateDots && _isDot(s, ref)], ref);
     late List<List<P2>> ink;
     late Float64List inkDt;
     var windows = const <WordWindow>[];
@@ -296,7 +350,8 @@ class WordComparison {
       );
       windows = _align(ref, [for (final s in ink) ...s], inkDt, t);
       if (!separateDots || pass > 0) break;
-      final again = [for (final s in fitted) _isDot(_unshift(s, windows), ref)];
+      final there = [for (final s in fitted) _unshift(s, windows)];
+      final again = _pieces(there, [for (final s in there) _isDot(s, ref)], ref);
       if (Iterable<int>.generate(again.length).every((i) => again[i] == isDot[i])) break;
       isDot = again;
     }
@@ -416,7 +471,7 @@ class WordComparison {
       return _fit.toCanvas(P2(p.x + w.dx, p.y + w.dy));
     }
 
-    final written = [for (final s in _dotStrokes) (centroid(s), _countOf(s))];
+    final written = [for (final s in _dotStrokes) (centroid(s), _countOf(s, ref))];
     final low = written.fold(0, (a, w) => a + w.$2.$1), high = written.fold(0, (a, w) => a + w.$2.$2);
     final want = ref.dotCount;
     final fault = high < want ? DotFault.missing : low > want ? DotFault.extra : DotFault.misplaced;
@@ -446,6 +501,35 @@ class WordComparison {
       radius: 0.2 * kWordEm / _fit.sx / _fit.k,
       single: false,
     );
+  }
+
+  /// Where the dots of each Arabic letter are and where they belong (canvas).
+  List<MarkPlace> get markPlaces {
+    if (!ref.arabic || !ref.dotsPlaced) return const [];
+    P2 canvas(P2 p) {
+      final w = _near(windows, p.x);
+      return _fit.toCanvas(P2(p.x + w.dx, p.y + w.dy));
+    }
+
+    final own = <WordDots, List<P2>>{};
+    final (sides, _) = _bySide(_dotStrokes, ref);
+    for (final MapEntry(key: above, value: side) in sides.entries) {
+      final want = _wantOn(ref, above), shares = _shareOut(side, want);
+      if (shares != null) {
+        for (final (i, s) in shares.indexed) {
+          own[want[i]] = [for (final l in s) centroid(l)];
+        }
+        continue;
+      }
+      for (final s in side) {
+        final c = centroid(s);
+        (own[want.reduce((a, b) => _reach(c, a) <= _reach(c, b) ? a : b)] ??= []).add(c);
+      }
+    }
+    return [
+      for (final MapEntry(key: d, value: at) in own.entries)
+        MarkPlace(canvas(centroid(at)), canvas(d.centre), (centroid(at) - d.centre) * (1 / kWordEm), above: d.above),
+    ];
   }
 
   /// The ink of the stretch around [x] (in the reference), as it was fitted.
@@ -493,7 +577,7 @@ class WordComparison {
   // ---------------------------------------------------------------- dots
 
   /// Longest extent (word pixels) of a stroke standing for dots.
-  static const _maxDot = 0.34 * kWordEm;
+  static const _maxDot = DotSizes.most * kWordEm;
 
   static double _extentOf(List<P2> s) {
     final b = Bounds.of(s)!;
@@ -511,17 +595,62 @@ class WordComparison {
     final c = centroid(s);
     final toDots = _distanceToDots(c, ref);
     final toMark = ref.marks.fold(double.infinity, (a, m) => math.min(a, m.distanceTo(c)));
+    // No piece of a letter is as small as a tap, wherever it is; a hamza may be
+    // written in such pieces.
+    if (ref.arabic && e <= DotSizes.tap * kWordEm) return toMark > 0.2 * kWordEm || toDots < toMark;
     if (toMark < toDots && toMark < 0.4 * kWordEm) return false;
+    // Nor is a hook a dot where the word has a hamza and no dots (رأس).
+    if (ref.arabic && ref.dots.isEmpty && ref.marks.isNotEmpty && pathLength(s) > 1.4 * e) return false;
     final onLetters = s.fold(0.0, (a, p) => a + math.min(20.0, _at(ref.dt, ref.skeleton, p.x, p.y))) / s.length;
     if (e <= 0.19 * kWordEm) {
       return onLetters > 2.5 && (onLetters > 6 || toDots < 0.3 * kWordEm || e < 0.06 * kWordEm || !ref.dotsPlaced);
     }
-    return toDots < 0.35 * kWordEm && onLetters > 4;
+    return toDots < 0.35 * kWordEm && onLetters > (ref.arabic ? 3 : 4);
   }
 
-  /// How many dots one stroke can stand for: a tap is one, a short dash may
-  /// be one or two, a longer dash or a small caret two or three.
-  static (int, int) _countOf(List<P2> s) {
+  /// [isDot] without the pieces of an Arabic letter, when there are more dots
+  /// than the word has: a hand that lifts at every joint leaves some as small
+  /// as a tap, on the letter and next to its other strokes. Or it is the hamza.
+  static List<bool> _pieces(List<List<P2>> strokes, List<bool> isDot, WordReference ref) {
+    if (!ref.arabic) return isDot;
+    final out = [...isDot];
+    var have = 0;
+    final doubtful = <(double, int)>[];
+    for (final (i, s) in strokes.indexed) {
+      if (!out[i]) continue;
+      have += _countOf(s, ref).$1;
+      final off = s.fold(0.0, (a, p) => a + math.min(20.0, _at(ref.dt, ref.skeleton, p.x, p.y))) / s.length;
+      // A tap is a dot, and so is a circle.
+      final e = _extentOf(s) / kWordEm;
+      if (e < 0.05 || isCircle(s, kWordEm)) continue;
+      if (off <= (e > DotSizes.circle ? 0.08 : 0.045) * kWordEm) doubtful.add((_distanceToDots(centroid(s), ref), i));
+    }
+    double toMark(int i) => ref.marks.fold(double.infinity, (a, m) => math.min(a, m.distanceTo(centroid(strokes[i]))));
+    final hooks = [
+      for (final (i, s) in strokes.indexed)
+        if (out[i] && ref.marks.isNotEmpty && !isCircle(s, kWordEm) && _extentOf(s) > DotSizes.tap * kWordEm && pathLength(s) > 1.4 * _extentOf(s)) i,
+    ]..sort((a, b) => toMark(a).compareTo(toMark(b)));
+    for (final i in hooks.take(ref.marks.length)) {
+      if (have <= ref.dotCount) break;
+      if (toMark(i) > 0.6 * kWordEm) continue;
+      out[i] = false;
+      have -= _countOf(strokes[i], ref).$1;
+    }
+    doubtful.sort((a, b) => b.$1.compareTo(a.$1));
+    for (final (_, i) in doubtful) {
+      if (have <= ref.dotCount) break;
+      if (!out[i]) continue;
+      final joins = strokes.indexed.any((o) => !out[o.$1] && strokes[i].any((p) => o.$2.any((q) => q.distanceTo(p) < 0.08 * kWordEm)));
+      if (!joins) continue;
+      out[i] = false;
+      have -= _countOf(strokes[i], ref).$1;
+    }
+    return out;
+  }
+
+  /// How many dots one stroke can stand for.
+  static (int, int) _countOf(List<P2> s, WordReference ref) {
+    if (ref.arabic) return dotsInStroke(s, kWordEm);
     final e = _extentOf(s) / kWordEm;
     return e <= 0.11 ? (1, 1) : (e <= 0.19 ? (1, 2) : (2, 3));
   }
@@ -531,12 +660,13 @@ class WordComparison {
       // Only the number can be checked.
       var a = 0, b = 0;
       for (final s in strokes) {
-        final (x, y) = _countOf(s);
+        final (x, y) = _countOf(s, ref);
         a += x;
         b += y;
       }
       return b < ref.dotCount ? DotVerdict.missing : (a > ref.dotCount ? DotVerdict.extra : DotVerdict.ok);
     }
+    if (ref.arabic) return _checkSpelled(strokes, ref);
     final lo = {true: 0, false: 0}, hi = {true: 0, false: 0}, want = {true: 0, false: 0};
     for (final d in ref.dots) {
       want[d.above] = want[d.above]! + d.count;
@@ -562,7 +692,7 @@ class WordComparison {
       }
       if (bd < 0.32 * kWordEm) served.add(best);
       (written[best] ??= []).add(c.x);
-      final (a, b) = _countOf(s);
+      final (a, b) = _countOf(s, ref);
       lo[best.above] = lo[best.above]! + a;
       hi[best.above] = hi[best.above]! + b;
     }
@@ -579,16 +709,114 @@ class WordComparison {
     }
     // بنت and نبت have the same teeth and as many dots: what tells them
     // apart is which dot comes first along the line.
+    if (_crossed(written)) return DotVerdict.missing;
+    if (stray > 0 || lo[true]! > want[true]! || lo[false]! > want[false]!) return DotVerdict.extra;
+    return DotVerdict.ok;
+  }
+
+  /// Dots above and dots under the line come in another order than in the
+  /// model ([written]: where the strokes of each place are along the line).
+  static bool _crossed(Map<WordDots, List<double>> written) {
     double at(WordDots d) => written[d]!.reduce((a, b) => a + b) / written[d]!.length;
     for (final a in written.keys) {
       for (final b in written.keys) {
         if (a.above == b.above) continue;
-        if (a.centre.x - b.centre.x > 0.12 * kWordEm && at(b) - at(a) > 0.08 * kWordEm) return DotVerdict.missing;
+        if (a.centre.x - b.centre.x > 0.12 * kWordEm && at(b) - at(a) > 0.08 * kWordEm) return true;
       }
     }
-    if (stray > 0 || lo[true]! > want[true]! || lo[false]! > want[false]!) return DotVerdict.extra;
-    return DotVerdict.ok;
+    return false;
   }
+
+  static double _reach(P2 c, WordDots d) {
+    final dx = d.centre.x - c.x, dy = (d.centre.y - c.y) * 1.3;
+    return math.sqrt(dx * dx + dy * dy);
+  }
+
+  /// Arabic: on each side the strokes are shared out over the letters in the
+  /// order of the line, each letter with what its spelling needs (`r4-marks`
+  /// D4).
+  static DotVerdict _checkSpelled(List<List<P2>> strokes, WordReference ref) {
+    final (sides, stray) = _bySide(strokes, ref);
+    final written = <WordDots, List<double>>{};
+    var least = 0, most = 0, all = !stray;
+    for (final MapEntry(key: above, value: side) in sides.entries) {
+      final want = _wantOn(ref, above);
+      final shares = _shareOut(side, want);
+      if (shares == null) {
+        all = false;
+      } else {
+        for (final (i, own) in shares.indexed) {
+          written[want[i]] = [for (final s in own) centroid(s).x];
+        }
+      }
+      for (final s in side) {
+        final (a, b) = _countOf(s, ref);
+        least += a;
+        most += b;
+      }
+    }
+    if (all && !_crossed(written)) return DotVerdict.ok;
+    return stray && most >= ref.dotCount || least > ref.dotCount ? DotVerdict.extra : DotVerdict.missing;
+  }
+
+  static List<WordDots> _wantOn(WordReference ref, bool above) =>
+      [for (final d in ref.dots) if (d.above == above) d]..sort((a, b) => b.centre.x.compareTo(a.centre.x));
+
+  /// [strokes] over and under the letters (by the nearest dots), from right to
+  /// left, and whether any is near no dots.
+  static (Map<bool, List<List<P2>>>, bool) _bySide(List<List<P2>> strokes, WordReference ref) {
+    final sides = {true: <List<P2>>[], false: <List<P2>>[]};
+    var stray = false;
+    for (final s in strokes) {
+      final c = centroid(s);
+      final best = ref.dots.fold<WordDots?>(null, (a, d) => a == null || _reach(c, d) < _reach(c, a) ? d : a);
+      if (best == null || _reach(c, best) > DotSizes.reach * kWordEm) {
+        stray = true;
+      } else {
+        sides[best.above]!.add(s);
+      }
+    }
+    for (final side in sides.values) {
+      side.sort((a, b) => centroid(b).x.compareTo(centroid(a).x));
+    }
+    return (sides, stray);
+  }
+
+  /// The strokes of each of [want], both from right to left, so that the
+  /// number is right everywhere and the way to their places the shortest
+  /// (null: there is none).
+  static List<List<List<P2>>>? _shareOut(List<List<P2>> strokes, List<WordDots> want) {
+    final n = strokes.length, m = want.length;
+    final cost = [for (var i = 0; i <= m; i++) List.filled(n + 1, double.infinity)];
+    final from = [for (var i = 0; i <= m; i++) List.filled(n + 1, 0)];
+    cost[0][0] = 0;
+    for (var i = 0; i < m; i++) {
+      for (var j = 0; j < n; j++) {
+        if (cost[i][j].isInfinite) continue;
+        // Three dots are three strokes at most.
+        for (var k = j + 1; k <= math.min(n, j + 3); k++) {
+          final own = strokes.sublist(j, k);
+          if (!areDots(own, want[i].count, kWordEm)) continue;
+          final way = _reach(centroid([for (final s in own) centroid(s)]), want[i]);
+          if (way > _group || own.any((s) => _reach(centroid(s), want[i]) > DotSizes.reach * kWordEm)) continue;
+          if (cost[i][j] + way < cost[i + 1][k]) {
+            cost[i + 1][k] = cost[i][j] + way;
+            from[i + 1][k] = j;
+          }
+        }
+      }
+    }
+    if (cost[m][n].isInfinite) return null;
+    final out = <List<List<P2>>>[];
+    for (var i = m, k = n; i > 0; i--) {
+      out.add(strokes.sublist(from[i][k], k));
+      k = from[i][k];
+    }
+    return out.reversed.toList();
+  }
+
+  /// How far the middle of a letter's dots may be from its place.
+  static const _group = 0.42 * kWordEm;
 
   // ---------------------------------------------------------------- alignment
 
