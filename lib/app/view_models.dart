@@ -14,6 +14,7 @@ library;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
+import '../axolotl/first_launch.dart' show FirstLaunch;
 import '../grading/teacher_note.dart' show MarkForm;
 import '../ink/ink_controller.dart';
 import '../ink/render/ink_painters.dart' show GuideKind;
@@ -47,7 +48,11 @@ class NotebookViewModels {
     required this.alphabets,
     required this.progress,
     required this.settings,
+    this.hello,
   });
+
+  /// The axolotl of the first launch (null: never comes).
+  final FirstLaunch? hello;
 
   final PracticeViewModel practice;
   final LanguagesViewModel languages;

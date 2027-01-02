@@ -22,7 +22,7 @@ Its own pure function, because the letters' grader compares with a font. It look
 
 ## D3. The page
 
-Landscape: the figure in ink on the left page, the box on the right, as on every card. Portrait: the box alone, high on the page. The box is as large as the page allows, up to 360 px.
+Landscape: the figure in ink on the left page, the box on the right, as on every card. Portrait: the box alone, high on the page. The box is as large as the page allows, up to 400 px.
 
 The tabs stay tucked in, the notebook's own opening does not wait for them, and nothing in the page moves until the cover lies: the landing stays as it is.
 
@@ -41,6 +41,8 @@ Reduced motion: the strokes are shown all at once with their numbers, nothing bl
 
 Screen reader: the page says in the device's language, where we have it (English, Spanish, French), what there is to do, and the way past comes first. Each step is announced.
 
+The ink is the one this launch lends (`r4-journeys`), and the notes under the settings tabs wait until the page has been left.
+
 ## D4. When
 
 First launch: no stored profile, no answers, no letter states, no practice days, and the note `axolotl` is not there. Proficiency records do not count: practice writes them by itself for a new learner. The note is written when the page is left, drawn or passed by.
@@ -54,7 +56,7 @@ First launch: no stored profile, no answers, no letter states, no practice days,
 
 `DrawingTells`, each null unless sure:
 
-- **Hand**: where the palm rested while the pen wrote, or which way the pen leaned, when nine in ten samples of at least sixty agree. Direction of strokes is no sign: they follow the demo.
+- **Hand**: where the palm rested while the pen wrote: close beside it and below, on the same side in nine of ten of at least 120 samples, over four strokes or more. Direction of strokes is no sign: they follow the demo. Nor is the pen's lean for now: Flutter and the iPad may count its angle from opposite sides, which only a real Pencil can settle. It is kept with the note.
 - **Finger, pen or mouse**: what drew all strokes.
 - **Size**: a pen that drew it at less than 0.55 of the model's size writes small, at more than 1.3 large.
 - **Pace**: seconds a stroke; kept with the note, used for nothing yet, since a first try says little about speed.

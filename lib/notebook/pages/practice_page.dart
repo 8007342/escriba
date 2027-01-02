@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import '../../app/guide_heights.g.dart';
+import '../../axolotl/alive.dart' show OwnAxolotl;
 import '../../app/platform/viewport.dart' show platformPrefersCoarsePointer;
 import '../../app/writing_size.dart';
 import '../../app/view_models.dart';
@@ -42,7 +43,10 @@ bool hidesModelNow(PracticeViewModel vm, PromptCardView card) =>
 /// The practice spread. Landscape: about the card on the left page, writing
 /// on the right. Portrait: all on one page.
 class PracticePage extends StatelessWidget {
-  const PracticePage({super.key, required this.vm, required this.side, this.onLanguages});
+  const PracticePage({super.key, required this.vm, required this.side, this.onLanguages, this.axolotl});
+
+  /// The learner's own axolotl, seen again at the end of a round.
+  final List<List<Offset>>? axolotl;
 
   /// Opens the Languages page.
   final VoidCallback? onLanguages;
@@ -56,7 +60,7 @@ class PracticePage extends StatelessWidget {
       listenable: vm,
       builder: (context) {
         final round = vm.roundEnd;
-        if (round != null) return _RoundEndPage(vm: vm, view: round, side: side);
+        if (round != null) return _RoundEndPage(vm: vm, view: round, side: side, axolotl: axolotl);
         final card = vm.card;
         if (card == null) {
           return NothingToLearn(title: 'Practice', onLanguages: onLanguages);
@@ -1159,7 +1163,9 @@ class PracticeSlotView extends StatelessWidget {
 /// The end of a round: what was done, and a box to tick for another round
 /// (practice never runs dry).
 class _RoundEndPage extends StatelessWidget {
-  const _RoundEndPage({required this.vm, required this.view, required this.side});
+  const _RoundEndPage({required this.vm, required this.view, required this.side, this.axolotl});
+
+  final List<List<Offset>>? axolotl;
 
   final PracticeViewModel vm;
   final RoundEndView view;
@@ -1188,6 +1194,10 @@ class _RoundEndPage extends StatelessWidget {
         onChanged: (_) => vm.anotherRound(),
       ),
       const PencilLine('or turn to another page: your progress is saved'),
+      if (axolotl case final own?) ...[
+        const BlankLine(),
+        PageRow(child: Align(alignment: Alignment.centerLeft, child: OwnAxolotl(drawing: own, pen: vm.quickSettings.pen, side: RulesScope.of(context).lineSpacing * 3))),
+      ],
       DoodleRow('round ${view.cards} ${view.learned} ${view.words}'),
     ];
     return switch (side) {

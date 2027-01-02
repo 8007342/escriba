@@ -6,4 +6,4 @@
 - [x] 4. The axolotl's examples, on its own figure
 - [x] 5. Notes that come once
 - [x] 6. Pictures of after; tests; whole suite
-- [ ] 7. Pace: a tab of its own with a rabbit; pictures, tests, whole suite
+- [x] 7. Pace: a tab of its own with a rabbit; pictures, tests, whole suite

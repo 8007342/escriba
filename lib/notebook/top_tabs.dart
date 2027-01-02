@@ -14,6 +14,7 @@ import 'notebook.dart' show NotebookLayout, NotebookPlace;
 int placeInBook(NotebookPlace p, PracticeMode mode) {
   if (p.section != Section.practice) return 20 + p.section.index;
   return switch (p.leaf) {
+    PracticeLeaf.hello => -1,
     PracticeLeaf.scribble => 0,
     PracticeLeaf.start => 8,
     PracticeLeaf.overview => 9,

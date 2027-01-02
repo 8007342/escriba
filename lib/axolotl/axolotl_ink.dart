@@ -7,13 +7,14 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import '../ink/model.dart';
-import '../ink/render/brushes.dart' show Brush, PointedBrush;
+import '../ink/render/brushes.dart' show Brush;
+import '../ink/render/filters.dart' show InkPoint;
 import '../ink/render/pen.dart' show PenSettings;
 import 'figure.dart';
 
 /// The learner's pen for a figure in a box [side] wide.
 Brush axolotlBrush(PenSettings pen, double side) =>
-    pen.brushOn(unit: side * axolotlEm, nibWidth: 0.075, nibAngle: -0.61);
+    FigureBrush(pen.brushOn(unit: side * axolotlEm, nibWidth: 0.06, nibAngle: -0.61));
 
 /// [strokes] (in the box's space) written into [box] by an even hand.
 List<InkStroke> writtenInto(Rect box, [List<List<Offset>>? strokes]) => [
@@ -39,17 +40,25 @@ List<Offset> _dense(List<Offset> s) {
   return out;
 }
 
-/// Draws [samples] with [brush]. A brush that tapers leaves nothing of a dot,
-/// and an eye must be seen.
-void paintInk(Canvas canvas, Brush brush, List<InkSample> samples, {bool complete = true}) {
-  if (brush is PointedBrush && samples.isNotEmpty) {
-    final b = boundsOf([[for (final s in samples) Offset(s.x, s.y)]]);
-    if (b.longestSide < brush.size * 2) {
-      canvas.drawOval(Rect.fromCenter(center: b.center, width: brush.size * 0.9, height: brush.size * 1.3), Paint()..color = brush.color);
-      return;
+/// The learner's pen for a drawing. What is hardly longer than the line is
+/// wide becomes a round dot, for an eye: a broad nib would leave a diamond, a
+/// tapering brush nothing.
+class FigureBrush extends Brush {
+  FigureBrush(this.pen)
+    : super(color: pen.color, size: pen.size, smooth: pen.smooth, shimmer: pen.shimmer, leanEffect: pen.leanEffect);
+
+  final Brush pen;
+
+  @override
+  Path outline(List<InkPoint> points, {bool complete = true}) {
+    if (points.isNotEmpty) {
+      final b = boundsOf([[for (final p in points) Offset(p.x, p.y)]]);
+      if (b.longestSide < size * 1.6) {
+        return Path()..addOval(Rect.fromCenter(center: b.center, width: size * 1.15, height: math.max(size * 1.35, b.height + size * 0.6)));
+      }
     }
+    return pen.outline(points, complete: complete);
   }
-  brush.paintStroke(canvas, samples, complete: complete);
 }
 
 /// Draws strokes up to a share of their whole length.
@@ -66,12 +75,12 @@ class AxolotlWriting extends CustomPainter {
     for (final s in strokes) {
       if (left <= 0) return;
       final n = math.min(left, s.samples.length);
-      paintInk(canvas, brush, n == s.samples.length ? s.samples : s.samples.sublist(0, n), complete: n == s.samples.length);
+      brush.paintStroke(canvas, n == s.samples.length ? s.samples : s.samples.sublist(0, n), complete: n == s.samples.length);
       left -= n;
     }
   }
 
   @override
   bool shouldRepaint(AxolotlWriting old) =>
-      old.shown != shown || !identical(old.strokes, strokes) || old.brush.color != brush.color || old.brush.size != brush.size || old.brush != brush;
+      old.shown != shown || !identical(old.strokes, strokes) || old.brush != brush;
 }
