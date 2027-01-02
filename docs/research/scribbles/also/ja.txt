@@ -1,0 +1,896 @@
+# Other answers that fit as well. id, the missing word = other words ~ other forms and spellings of it.
+# An id with its word alone: looked at, and only that word is right. Checked and shipped by tool/scribbles/also/build.lua.
+people_family.2 おばあちゃん = おじいちゃん
+people_family.3b お父さん = おじいさん, 兄
+people_family.6 猫 = 犬
+people_family.9b みかん = りんご
+people_family.9c 母 = 父
+food.2 たまご = チーズ, バナナ
+food.2b パン = チーズ, バナナ
+food.6b カレー = スープ, ラーメン
+food.7b ゆっくり = たくさん, いっぱい
+food.12 わたし = パパ, ママ, おとうと
+food.12b プリン = アイス, ケーキ, ゼリー
+food.13b ピザ = カレー, ラーメン, すし
+food.17b りんご = いちご, もも
+food.23b アイスクリーム = ジュース, スイカ
+food.24b にんじん = ピーマン, トマト
+home.1b でんき = テレビ
+home.9b 日曜日 = 来週
+body_health.2 あし = ひざ
+body_health.4c きのう = けさ
+nature.2b ぼうし = かさ, ちず
+nature.2c おべんとう = おやつ, おにぎり
+nature.9b はがき = 手紙
+animals.13 ごはん = おやつ
+animals.22 コアラ = パンダ, トラ
+animals.22b キリン = パンダ, トラ
+animals.22c ペンギン = パンダ, トラ
+colors_shapes.4b 先生 = 母, 友だち
+colors_shapes.4c じゃがいも = トマト, パン
+numbers_math.2 けしゴム = じょうぎ, えんぴつ, ノート
+numbers_math.2b すうがく = こくご, おんがく, えいご
+numbers_math.2c げつようび = かようび, すいようび, もくようび, きんようび
+travel_places.1 ぼうし = かさ, すいとう, おやつ
+travel_places.1b カメラ = さいふ, かさ
+travel_places.1c ちず = さいふ, かさ
+travel_places.2b えき = トイレ, ホテル
+travel_places.7c 前 = うしろ
+travel_places.9c お寺
+travel_places.14b 雪 = 海, 月, 星
+work.1b コーヒー = おちゃ, おみず
+work.2b あした = あさって, らいしゅう
+work.6b くぎ = ねじ, ペンチ
+work.7c 社長 = 先生
+work.10b 三月
+school_science.1 本 = えほん, ずかん
+school_science.2 えんぴつ = ペン, ノート
+school_science.2b けしゴム = ペン, ノート
+feelings.1 とても = すごく, ほんとうに
+feelings.1b ともだち = いもうと
+feelings.2b おにぎり = カレー, えがお, ケーキ, うた
+feelings.3b 手紙 = メール
+feelings.5b 電気 = 明かり
+feelings.7 ほんとう = ~ ほんと, 本当
+clothing.1 てぶくろ = ぼうし, ブーツ, セーター
+clothing.1b コート = セーター, ぼうし
+clothing.4 ちいさい = きつい
+clothing.4c つまさき = かかと, ゆび, あし
+weather.2b にんじん = えだ, みかん
+weather.5b 遠足
+actions.1b 本 = えほん, しんぶん
+actions.2b たべる = のむ
+actions.2c あそぶ = はしる, おどる
+gardening.1b トマト = きゅうり, はな, いちご
+gardening.4 すっぱい = かたい, あおい
+gardening.4b いちご = トマト, ぶどう, りんご
+gardening.9c きゅうり = なす, にんじん
+crochet_knitting.1 けいと
+crochet_knitting.1b ぼうし = セーター, マフラー, くつした
+crochet_knitting.2c いぬ = ねこ, パパ, ともだち
+crochet_knitting.4b みどり = あお, きいろ, しろ
+crochet_knitting.12 予備 = おまけ
+cooking.2 さとう = たまご, ぎゅうにゅう, バナナ
+cooking.2b バター = たまご, ぎゅうにゅう
+cooking.2c チョコ = たまご, バナナ
+cooking.5 あらう = しまう, ふく, かたづける
+cooking.7b 天井 = かべ, ゆか
+cooking.7c バナナ = いちご, トマト, メロン
+music.1 レッスン = れんしゅう
+music.1b ピアノ = ギター, バイオリン, フルート
+music.5b 二階
+sports.1 サッカー = ハンドボール, ホッケー
+sports.1b しあい = れんしゅう
+sports.8 中止 = 休み
+sports.8b 雨 = 雪, 台風
+sports.8c 土曜日 = 来週
+astronomy.8b お茶 = コーヒー, おかし
+astronomy.8c 毛布 = まくら
+world.1 たこあげ = サッカー, かけっこ
+world.1b おにぎり = おべんとう, おやつ, すいか
+world.1c ボール = おやつ, すいとう
+world.2 コーヒー = おちゃ, おみず, メニュー, こうちゃ
+world.8b ピザ = ホテル, パスタ
+world.8c カメラ = ホテル, バス
+chemistry.2b めがね = マスク, エプロン
+chemistry.4 あわ = けむり
+countries.8b お母さん = おばあさん
+countries.21b 鳥 = 花, 猫
+countries.21c 机 = かべ, 部屋
+business.1b 社長
+business.2 めいし = しりょう, パソコン
+business.2b かいぎ = うちあわせ, プレゼン
+business.2c げつようび = かようび, すいようび, きんようび
+business.7b 金曜日
+business.8 少し = ちょっと
+business.9b 火曜日
+business.13 着がえ = パソコン, かさ, 薬
+business.13c メモ = リスト
+business.16b 納品 = 発送
+business.17b 来週 = 明日
+business.19 返事 = 連絡, 回答
+business.19b 金曜日
+technology.6b 夫 = 父, 母
+technology.8b 犬 = 猫, 魚, 花
+money_shopping.2 ねぎ = なす, たまご, パン
+money_shopping.2b トマト = なす, たまご, パン
+money_shopping.2c さかな = にく, たまご, パン
+money_shopping.7b セーター = シャツ, くつ, ズボン
+art_books.1b じゃがいも = いぬ, パン, くま
+holidays.2 ろうそく = クッキー, ピザ
+holidays.2b ケーキ = クッキー, ピザ, プレゼント
+holidays.2c ふうせん = クッキー, プレゼント
+holidays.5 ささ = 竹
+holidays.7 明かり = ランプ, ろうそく
+holidays.8 金魚 = ヨーヨー
+sea.1 うきわ = みずぎ, ボール, サンダル
+sea.1b ぼうし = みずぎ, サンダル
+sea.1c タオル = みずぎ, サンダル
+sea.9b ポテト = パン, おにぎり
+actions.101b わらった = ないた, ころんだ
+actions.108b ほね = おもちゃ, ボール
+actions.110b ほうき = かさ
+art_books.103 金曜日
+biology.108b きゅうり = ピーマン, キャベツ, ブロッコリー
+body_health.107 ズボン = シャツ, スカート
+business.102b 払う = おごる
+business.104b 駅弁 = 夕食, お弁当, ラーメン
+clothing.101b コート = ぼうし, セーター, てぶくろ
+clothing.105 シャツ = ズボン, ハンカチ
+clothing.106b くつ = ぼうし, かばん
+cooking.103b パパ = ママ, おじいちゃん, おとうと
+crochet_knitting.101 ぼうし = マフラー, セーター, くつした
+crochet_knitting.101b けいと
+crochet_knitting.106b すずめ = ねこ
+feelings.106 バイオリン = ギター, チェロ, ピアノ
+gardening.103 三千円
+gardening.103b 四つ
+holidays.108b 火曜日 = 来週
+home.102 せんたくもの = ふとん
+home.102b いれる = とりこむ
+money_shopping.101b 算数 = 計算, 数学
+money_shopping.102b はな = ケーキ, くつ, ぼうし
+money_shopping.104 机 = いす, 本だな, ソファ
+money_shopping.105b お茶 = ごはん, 食事
+nature.103 星 = 空, 月
+people_family.101b きのう = けさ, 先週
+people_family.102 野球 = サッカー, テニス
+sea.103 みずぎ = タオル, うきわ, サンダル
+sea.103b おとうと = いもうと, タオル
+time_calendar.101b コーヒー = お茶, 水, 薬
+travel_places.101b アイス = パン, ラーメン, すし, ケーキ
+people_family.1 パパイヤ
+people_family.1b くだもの
+people_family.2b たんじょうび
+people_family.3 頭
+people_family.3c めがね
+people_family.4 おばあさん
+people_family.6b 昼寝
+people_family.6c せんたく
+people_family.7 口
+people_family.7b クリーム
+people_family.7c ケーキ
+people_family.9 手紙
+food.1 のり
+food.1b ごはん
+food.1c しお
+food.4 いちご
+food.4b くだもの
+food.5 フライパン
+food.5b 食べられない
+food.6 飲んだ
+food.6c 水
+food.7 食べて
+food.11 みそ
+food.11b とうふ
+food.11c 火
+food.13 夜
+food.13c おやすみなさい
+food.14 葉
+food.14b 緑茶
+food.17 甘い
+food.17c ジャム
+food.19 太さ
+food.19b 違い
+food.23 つめたい
+food.24 何でも
+home.1 かぎ
+home.1c ドア
+home.2 かえり
+home.3 ふろ
+home.3b 下
+home.5 日
+home.5b まど
+home.5c ゆか
+home.8 余って
+home.8b 本だな
+home.8c ねじ
+home.9 申しわけ
+body_health.1 した
+body_health.1b みがく
+body_health.2b いたい
+body_health.3 一つ
+body_health.3b 目
+body_health.3c 口
+body_health.4 頭
+body_health.4b ぼうし
+body_health.5 息
+body_health.5b うで
+body_health.5c ひざ
+body_health.6 はやく
+body_health.6b 手
+body_health.6c 足
+body_health.9 数
+body_health.9b 赤ちゃん
+body_health.9c 大人
+body_health.11 見えた
+body_health.11b 階段
+body_health.11c 百回
+nature.1 月
+nature.1b うさぎ
+nature.2 山
+nature.3 森
+nature.3b 林
+nature.4 おべんとう
+nature.4b 花
+nature.4c はち
+nature.7 年
+nature.7b 木
+nature.7c 切りかぶ
+nature.9 高い
+animals.2 いぬ
+animals.2b しっぽ
+animals.3 ぞう
+animals.3b はな
+animals.3c からだ
+animals.5 イルカ
+animals.5b どうぶつ
+animals.6 だけ
+animals.6b 金魚
+animals.6c えさ
+animals.10 ささ
+animals.10b 竹
+animals.10c 半分
+animals.11 か
+animals.11b 虫
+animals.13b さんぽ
+animals.13c ひるね
+animals.14 たこ
+animals.20 鳥
+animals.20b うさぎ
+animals.20c 昔
+animals.21 人
+animals.21b オウム
+animals.21c 話
+colors_shapes.1 ピンク
+colors_shapes.1b しろ
+colors_shapes.2 きいろ
+colors_shapes.2b あか
+colors_shapes.3 三角
+colors_shapes.3b おにぎり
+colors_shapes.3c かど
+colors_shapes.4 言った
+colors_shapes.6 黒い
+colors_shapes.6b 雪
+colors_shapes.6c うさぎ
+colors_shapes.7 七色
+colors_shapes.7b にじ
+numbers_math.1 よん
+numbers_math.1b さん
+numbers_math.3 七つ
+numbers_math.3b りんご
+numbers_math.7 同じ
+numbers_math.7b 答え
+numbers_math.10 八枚
+numbers_math.10b あつさ
+numbers_math.10c 四枚
+time_calendar.1 時
+time_calendar.1b いま
+time_calendar.2 きん
+time_calendar.3 とけい
+time_calendar.3b かお
+time_calendar.3c まるい
+time_calendar.5 二月
+time_calendar.5b みじかい
+time_calendar.8 日
+time_calendar.8b 暗い
+time_calendar.8c 五時
+time_calendar.9 二十九
+time_calendar.9b 二月
+travel_places.2 どこ
+travel_places.2c まっすぐ
+travel_places.3 出口
+travel_places.3b 入口
+travel_places.3c ひだり
+travel_places.4 ズボン
+travel_places.4b 入口
+travel_places.5 みたい
+travel_places.5b 雲
+travel_places.5c まど
+travel_places.6 名前
+travel_places.7 電車
+travel_places.7b ホーム
+travel_places.9 口
+travel_places.9b 足
+travel_places.10 駅弁
+travel_places.12 止まって
+travel_places.13 片道
+travel_places.13b 大人
+travel_places.13c 往復
+travel_places.14 湯
+travel_places.14c めがね
+travel_places.15 予約
+travel_places.15b 大人
+travel_places.16 朝
+travel_places.16b 地球
+travel_places.16c 東
+travel_places.20 休む
+travel_places.20b 食べる
+travel_places.20c 歩く
+travel_places.21 のぼらない
+travel_places.21b しゃしん
+travel_places.21c 木
+work.1 おはよう
+work.2 休み
+work.3 消防士
+work.3b 火
+work.3c 車
+work.4 歯医者
+work.4b 口
+work.6 ばんそうこう
+work.7 お母さん
+work.7b 仕事
+work.10 定年
+school_science.1b としょかん
+school_science.4 め
+school_science.4b 水
+school_science.4c まめ
+school_science.7 ふえる
+school_science.7b びん
+school_science.7c 水
+school_science.9 相手
+school_science.9b 声
+school_science.9c 糸
+feelings.2 ありがとう
+feelings.3 さびしい
+feelings.4 なみだ
+feelings.4b 目
+feelings.4c 水
+feelings.5 ほんとう
+clothing.2 くつ
+clothing.2b げんかん
+clothing.2c いえ
+clothing.3 しか
+clothing.3b くつ下
+clothing.4b サイズ
+clothing.6 ゆかた
+clothing.6b 花火
+clothing.9 上
+clothing.9b 縦
+weather.1 あめ
+weather.1b かさ
+weather.2 ゆきだるま
+weather.3 かぜ
+weather.3b ぼうし
+weather.3c ドア
+weather.4 歩いて
+weather.4b ペンギン
+weather.5 天気
+weather.6 音
+weather.6b 時間
+weather.6c 遠い
+weather.7 止んだ
+weather.7b 雨
+weather.11 春雨
+weather.11b 言葉
+actions.1 しずか
+actions.2 また
+actions.3 まあだ
+actions.4 あくび
+actions.4b 目
+actions.4c 口
+actions.5 消す
+actions.5b 書く
+actions.5c 休む
+actions.7 話して
+actions.7b 今
+actions.9 まま
+actions.9b 失敗
+actions.9c 夕方
+gardening.1 みず
+gardening.2 たね
+gardening.3 にんじん
+gardening.3b やさい
+gardening.3c うさぎ
+gardening.7 種
+gardening.7b 水
+gardening.7c 土
+gardening.8 てんとう虫
+gardening.8b せなか
+gardening.8c 赤い
+gardening.9 置いて
+gardening.9b 明日
+crochet_knitting.2 ながい
+crochet_knitting.2b マフラー
+crochet_knitting.3 あみ
+crochet_knitting.3b 糸
+crochet_knitting.3c セーター
+crochet_knitting.4 色
+crochet_knitting.5 変えて
+crochet_knitting.5b はし
+crochet_knitting.7 まちがい
+crochet_knitting.7b ほどく
+crochet_knitting.8 かぎ針
+crochet_knitting.8b 編む
+crochet_knitting.10 空気
+crochet_knitting.10b あたたかい
+crochet_knitting.12b セーター
+crochet_knitting.12c そで
+cooking.1 できあがり
+cooking.3 フォーク
+cooking.3b パスタ
+cooking.5b さら
+cooking.6 玉ねぎ
+cooking.6b 手
+cooking.7 忘れた
+cooking.8 さとう
+cooking.9 鼻
+cooking.9b 舌
+music.1c がくふ
+music.2 ファ
+music.2b ラ
+music.3 たいこ
+music.3b おまつり
+music.5 席
+music.7 ハンマー
+music.9 コンサート
+music.9b 耳せん
+music.9c 無料
+music.11 休符
+music.11b 音楽
+sports.2 はしらない
+sports.3 じてんしゃ
+sports.3b 足
+sports.3c ベル
+sports.6 三回目
+sports.6b 頂上
+sports.7 負け
+astronomy.1 キラキラ
+astronomy.2 くろ
+astronomy.2b よる
+astronomy.2c あお
+astronomy.3 太陽
+astronomy.3b 昼
+astronomy.3c まぶしい
+astronomy.4 三番目
+astronomy.4b たいよう
+astronomy.6 太陽
+astronomy.7 氷
+astronomy.7b 遠い
+astronomy.8 願い
+astronomy.9 北極星
+astronomy.9b 昔
+world.3 パンダ
+world.3b くま
+world.5 名前
+world.6 カカオ
+world.6b ココア
+world.6c 種
+world.7 タクシー
+world.7b 車
+world.8 世界
+chemistry.1 みず
+chemistry.2 つける
+chemistry.3 しお
+chemistry.3b さとう
+chemistry.5 氷
+chemistry.5b 水
+chemistry.6 ぞうきん
+chemistry.6b レモン
+chemistry.7 ヘリウム
+chemistry.7b 空気
+chemistry.9 金
+chemistry.9b 黄色
+chemistry.10 さびる
+chemistry.10b 鉄
+chemistry.10c 空気
+chemistry.11 ガス
+chemistry.12 ピンク
+chemistry.12b レモン
+chemistry.13 覚える
+chemistry.13b 周期表
+chemistry.15 塩
+chemistry.15b 海
+chemistry.15c 皿
+chemistry.16 ダイヤモンド
+chemistry.16b 同じ
+chemistry.17 卵
+chemistry.17b 油
+chemistry.17c 酢
+chemistry.19 実験
+chemistry.19b 意見
+chemistry.19c 結果
+chemistry.20 水銀
+physics.1 かげ
+physics.2 にげる
+physics.3 かがみ
+physics.5 同じ
+physics.5b 重い
+physics.6 音
+physics.6b 空気
+physics.7 光
+physics.7b 水
+physics.8 電池
+physics.9 背
+physics.9b 太陽
+physics.10 棒
+physics.10b 石
+physics.10c 重い
+physics.11 慣性
+physics.11b 体
+biology.1 ひよこ
+biology.1b たまご
+biology.2 ねっこ
+biology.2b みず
+biology.3 ちょうちょ
+biology.3b あおむし
+biology.4 心ぞう
+biology.5 細胞
+biology.5b 体
+biology.6 タツノオトシゴ
+biology.6b 卵
+biology.7 光
+biology.7b 空気
+biology.7c 水
+biology.9 赤ちゃん
+biology.9b 鳥
+biology.10 植物
+biology.10b 動物
+biology.11 命
+biology.11b 口
+countries.1 とうきょう
+countries.1b パリ
+countries.1c 日本
+countries.2 あかい
+countries.2b まる
+countries.2c しろい
+countries.3 こんにちは
+countries.4 エジプト
+countries.4b ピラミッド
+countries.5 イタリア
+countries.5b ちず
+countries.5c ピザ
+countries.6 カンガルー
+countries.6b 注意
+countries.7 サンキュー
+countries.8 カレー
+countries.9 アイスランド
+countries.9b 火山
+countries.9c 氷河
+countries.10 四つ
+countries.10b フランス語
+countries.11 葉
+countries.11b はた
+countries.11c 赤い
+countries.12 ミント
+countries.12b 甘い
+countries.13 おなか
+countries.13b 世界
+countries.13c 料理
+countries.15 アジア
+countries.15b 橋
+countries.15c ヨーロッパ
+countries.16 島
+countries.17 夏
+countries.17b 海
+countries.17c サンタ
+countries.20 四十七
+countries.21 切手
+business.1 おはよう
+business.3 つかれ
+business.4 ございます
+business.5 はじめまして
+business.6 ベル
+business.7 まで
+business.8b 時間
+business.9 よろしい
+business.10 添付
+business.11 席
+business.12 ありがとう
+business.12b 時間
+business.13b きっぷ
+business.14 安く
+business.16 迷惑
+business.17 検討
+business.18 別
+business.21 資料
+business.22 担当
+business.23 見送らせて
+technology.1 じゅうでん
+technology.2 マナー
+technology.3 マウス
+technology.3b チーズ
+technology.3c クリック
+technology.4 あいうえお
+technology.4b 名前
+technology.6 切って
+technology.7 衛星
+technology.7b 場所
+technology.7c 宇宙
+technology.8 絵文字
+technology.10 バグ
+technology.10b 英語
+technology.12 チーズ
+money_shopping.1 いくら
+money_shopping.3 半分
+money_shopping.3b ねだん
+money_shopping.4 ちょきん
+money_shopping.4b お金
+money_shopping.4c ぶた
+money_shopping.5 暗い
+money_shopping.5b 家
+money_shopping.5c 電球
+money_shopping.6 古い
+money_shopping.7 レシート
+art_books.1 かいた
+art_books.2 ページ
+art_books.3 本
+art_books.5 さわらない
+art_books.6 七
+art_books.6b 季節
+art_books.8 むらさき
+art_books.8b 黄色
+art_books.8c レモン
+holidays.1 おめでとう
+holidays.1b おたんじょうび
+holidays.3 よろしく
+holidays.4 花火
+holidays.4b 夏
+holidays.4c 空
+holidays.9 赤い
+holidays.9b 子ども
+sea.2 なみ
+sea.2b くち
+sea.3 かに
+sea.5 くじら
+sea.5b 魚
+sea.5c 動物
+sea.6 月
+sea.6b 海
+sea.7 貝
+sea.7b 耳
+sea.7c 海
+sea.8 長ぐつ
+sea.8b 明日
+sea.9 かもめ
+actions.101 あるいた
+actions.102 おす
+actions.102b つかれて
+actions.103 走る
+actions.103b 新しい
+actions.104 ほん
+actions.104b ねて
+actions.105 まぜる
+actions.105b 空
+actions.108 ほって
+actions.109 きた
+actions.109b うしろ
+actions.110 おどって
+actions.111 置く
+actions.111b 開ける
+actions.114 はくしょん
+animals.101 かえる
+animals.101b しっぽ
+animals.102 手
+animals.102b 寝て
+art_books.101 緑
+art_books.101b 青
+art_books.102 くち
+art_books.102b かみ
+art_books.103b こいしい
+art_books.104 読まれる
+art_books.104b せなか
+art_books.108 書いた
+art_books.108b 足りない
+art_books.111 なまえ
+art_books.111b ひ
+art_books.112 フランス
+art_books.112b 指
+astronomy.101 六分の一
+astronomy.101b 月
+astronomy.102 もく
+astronomy.102b ぜんぶ
+astronomy.103 引っぱる
+astronomy.103b タオル
+astronomy.104 光
+astronomy.104b 昔
+astronomy.107 さび
+astronomy.107b 自転車
+astronomy.108 以上
+astronomy.108b 地球
+astronomy.109 ついて
+astronomy.109b いっしょに
+astronomy.110 鉄
+astronomy.110b 血
+astronomy.111 朝
+astronomy.111b 一日
+astronomy.112 くも
+astronomy.112b うえ
+biology.101 ほね
+biology.101b 二百
+biology.102 色
+biology.102b かくれんぼ
+biology.103 黄色
+biology.103b 緑
+biology.104 みみず
+biology.104b 手
+biology.105 バナナ
+biology.105b いちご
+biology.106 見えた
+biology.106b ロープ
+biology.107 かえる
+biology.107b かさ
+biology.108 みどり
+biology.109 骨
+biology.109b 軽く
+biology.111 小さな
+biology.111b オキアミ
+body_health.101 歩いた
+body_health.101b うで
+body_health.103 て
+body_health.103b せっけん
+body_health.104 歯
+body_health.104b みがく
+body_health.106 半分
+body_health.106b 二つ
+body_health.107b 縮んだ
+body_health.108 背
+body_health.108b 朝
+business.102 お会計
+business.104 着きました
+business.105 たたかないで
+business.105b がんばりました
+chemistry.101 玉ねぎ
+chemistry.101b 目
+chemistry.103 しゃぼんだま
+chemistry.103b はな
+chemistry.104 薬
+chemistry.104b 紫
+chemistry.106 しお
+chemistry.106b 空
+chemistry.107 さびない
+chemistry.107b 金貨
+clothing.101 さむい
+clothing.102 着物
+clothing.102b 座りたい
+clothing.105b ひとつ
+clothing.106 牛乳
+clothing.107 まる
+clothing.107b ボタン
+clothing.108 帽子
+clothing.108b かくれる
+clothing.109 名前
+clothing.109b フランス
+clothing.110 ユニフォーム
+clothing.110b どろ
+colors_shapes.102 きいろ
+colors_shapes.102b チューリップ
+colors_shapes.103 色
+colors_shapes.103b 白い
+colors_shapes.106 青い
+colors_shapes.106b とうめい
+colors_shapes.107 四角
+colors_shapes.107b 昼寝
+colors_shapes.108 五つ
+colors_shapes.108b 赤
+cooking.101 手
+cooking.101b 笑った
+cooking.102 フランス
+cooking.102b オーストリア
+cooking.103 ひとくち
+cooking.104 もち
+cooking.104b 網
+cooking.105 わく
+cooking.105b 低い
+countries.101 メキシコ
+countries.101b 食べ物
+countries.102 メキシコ
+countries.102b 大きな
+countries.103 一番
+countries.103b 黄色い
+countries.104 オラ
+countries.104b ともだち
+countries.105 アルジェリア
+countries.105b 雪
+crochet_knitting.102 すわらない
+crochet_knitting.102b はり
+crochet_knitting.103 百
+crochet_knitting.103b 一
+crochet_knitting.106 セーター
+crochet_knitting.109 ニュージーランド
+crochet_knitting.109b 多く
+feelings.101 ないて
+feelings.101b へん
+feelings.103 名前
+feelings.103b 犬
+feelings.104 よかった
+feelings.104b 手
+feelings.106b わざと
+food.101 にがい
+food.101b チョコレート
+gardening.104 雨
+gardening.104b 水やり
+gardening.106 まど
+gardening.106b また
+gardening.107 三番目
+gardening.107b 巣
+gardening.109 花
+gardening.109b はちみつ
+gardening.110 ゴール
+gardening.110b とげ
+holidays.101 あかるい
+holidays.101b とける
+holidays.102 ななじゅう
+holidays.102b どこ
+holidays.103 ねふだ
+holidays.103b 知って
+holidays.104 歌います
+holidays.104b 大声
+holidays.107 秋
+holidays.107b 切って
+holidays.108 急ぎ
+home.101 電波
+home.101b 静か
+money_shopping.101 二枚
+money_shopping.102 おかね
+money_shopping.104b 手のひら
+money_shopping.105 最後
+music.101 木
+music.101b 先生
+music.102 低い
+music.102b 太い
+music.106 心臓
+music.106b 速く
+nature.101 花びら
+nature.101b 足した
+nature.102 空
+nature.102b 雲
+nature.103b 朝日
+numbers_math.101 足
+numbers_math.101b 痛い
+numbers_math.102 やっつ
+numbers_math.102b ふたつ
+numbers_math.103 五角形
+numbers_math.103b 六角形
+numbers_math.104 コンピューター
+numbers_math.104b 指
+numbers_math.105 走る
+numbers_math.105b 十二時
+numbers_math.106 数える
+numbers_math.106b 両手
+people_family.101 天井
+people_family.102b 飛車
+physics.101 弟
+physics.101b 鉄
+physics.102 うく
+physics.102b 空気
+physics.103 摩擦
+physics.103b 買い物
+physics.104 太陽
+physics.104b 雨
+physics.106 速い
+physics.106b 動かない
+sea.102 砂
+sea.102b 夕方
+sports.102 マラソン
+sports.102b ギリシャ
+technology.102 虫
+technology.102b 手紙
+time_calendar.101 会議
+weather.102 反対
+weather.102b 昼
+work.101 あさ
+work.101b おなじ
+work.102 何
+work.102b いそがしい
+travel_places.101 まよった
