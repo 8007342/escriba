@@ -1,0 +1,62 @@
+# Wrong meanings put into the help, to measure the judge: sentence | in | word | wrong meaning
+# Each is a right translation of the word somewhere, but not in this sentence, or a slip of grammar.
+es.animals.10 | en | carta | menu
+es.animals.19 | en | pasa | happens
+es.travel_places.8 | en | derecho | law
+es.travel_places.18 | en | vacío | emptiness
+es.feelings.5 | en | Querido | wanted
+es.actions.3 | en | sueño | dream
+es.gardening.4 | en | le gusta | he tastes
+es.crochet_knitting.3 | en | sirve | serves food
+es.music.10 | en | ensaya | writes an essay
+es.sports.9 | en | segundo | the second one
+es.chemistry.6 | en | quieren | want
+es.chemistry.15 | en | techos | ceiling
+es.physics.4 | fr | vueltas | monnaie
+es.technology.7 | fr | equipo | équipe
+es.art_books.5 | fr | correo | courriel
+es.countries.20 | fr | placas | assiette
+es.business.9 | fr | duda | dette
+es.weather.4 | fr | propio | propre (lavé)
+es.biology.3 | fr | llamo | flamme
+es.food.12 | fr | tortas | tortue
+fr.people_family.11 | en | mot | word of thanks
+fr.food.18 | en | vaisselle | vessel
+fr.home.6 | en | a volé | flew
+fr.home.6 | en | couverture | cover of a book
+fr.animals.3 | en | lait | ugly
+fr.work.2 | en | déjeuner | breakfast
+fr.school_science.10 | en | fond | bottom
+fr.school_science.10 | en | Expérience | work experience
+fr.weather.6 | en | arrose | roses
+fr.gardening.11 | en | vent | sells
+fr.crochet_knitting.9 | es | maille | malla
+fr.cooking.7 | es | pâte | pasta
+fr.cooking.7 | es | moule | mejillón
+fr.sports.2 | es | But | objetivo
+fr.sports.11 | es | terrain | terreno en venta
+fr.sports.11 | es | entraînement | tren
+fr.chemistry.12 | es | Réviser | revisar
+fr.chemistry.21 | es | fond | fundir
+fr.business.17 | es | ordre | orden (mandato)
+fr.countries.13 | es | dit-on | nosotros decimos uno
+en.home.9 | es | like | gustar
+en.nature.2 | es | picked | elegí
+en.animals.18 | es | counts | condes
+en.animals.18 | es | web | la red (internet)
+en.time_calendar.3 | es | change | dinero suelto
+en.travel_places.17 | es | Last | durar
+en.travel_places.17 | es | mine | mina
+en.feelings.2 | es | are closing | están cerca
+en.actions.9 | es | dark | oscura
+en.chemistry.3 | fr | hard | difficile
+en.chemistry.3 | fr | Put | mettait
+en.music.6 | fr | Close | proche
+en.astronomy.10 | fr | works | les travaux
+en.astronomy.10 | fr | fairly | équitablement
+en.biology.10 | fr | leave | partir
+en.biology.10 | fr | ground | moulu
+en.business.16 | fr | March | marcher
+en.money_shopping.10 | fr | used to be | habitué à être
+en.holidays.2 | fr | Party | parti politique
+en.sea.4 | fr | sells | cellules

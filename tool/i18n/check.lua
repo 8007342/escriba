@@ -1,19 +1,21 @@
 #!/usr/bin/env lua
 -- Checks the translations the app ships with local models.
 --   lua tool/i18n/check.lua [--sentences] [--accept "why"] PAIR ...      PAIR: en-es, ar-en, all
+--   lua tool/i18n/check.lua --help-texts [--accept "why"] PAIR ...       the words under the Scribbles
 --
 -- Prints the pairs a judge accuses and nobody has looked at yet. The judges
 -- only point: a person decides, corrects the source (README.md) or writes the
 -- pair into reviewed.txt with --accept, and it is not asked about again.
 -- Exit status: 0 nothing left to look at, 1 something is.
 local here = arg[0]:match('^(.*)/[^/]*$') or '.'
-package.path = here .. '/?.lua;' .. here .. '/../content/?.lua;' .. package.path
+package.path = here .. '/?.lua;' .. here .. '/../content/?.lua;' .. here .. '/../scribbles/?.lua;' .. package.path
 local J = require('judges')
 local REVIEWED = here .. '/reviewed.txt'
 
-local want, sentences, accept, i = {}, false, nil, 1
+local want, sentences, helpTexts, accept, i = {}, false, false, nil, 1
 while arg[i] do
   if arg[i] == '--sentences' then sentences = true
+  elseif arg[i] == '--help-texts' then helpTexts = true
   elseif arg[i] == '--accept' then i = i + 1 accept = arg[i]
   else want[arg[i]] = true end
   i = i + 1
@@ -26,6 +28,33 @@ for line in io.lines(REVIEWED) do
   if al then known[table.concat({ al, a, bl, b }, '\t')] = true end
 end
 local function id(p) return table.concat({ p.al, (p.a:gsub('\n', '\\n')), p.bl, (p.b:gsub('\n', '\\n')) }, '\t') end
+
+if helpTexts then
+  local out, flagged = accept and assert(io.open(REVIEWED, 'a')), 0
+  for name in pairs(want) do
+    local al, bl = name:match('^(%w+)%-(%w+)$')
+    local groups, n, mine, written = {}, 0, 0, {}
+    for _, g in ipairs(require('help').all(al, bl)) do
+      local left = {}
+      for _, p in ipairs(g.pairs) do if not known[id({ al = al, a = p[1], bl = bl, b = p[2] })] then left[#left + 1] = p end end
+      if #left > 0 then g.pairs = left groups[#groups + 1] = g n = n + #left end
+    end
+    for i, bad in ipairs(J.help(os.getenv('MODEL') or 'qwen2.5:14b', groups)) do
+      local lines = {}
+      for j, p in ipairs(groups[i].pairs) do if bad[j] then
+        mine = mine + 1
+        lines[#lines + 1] = ('   %s = %s   better: %s'):format(p[1], p[2], bad[j])
+        local k = id({ al = al, a = p[1], bl = bl, b = p[2] })
+        if out and not written[k] then written[k] = true out:write(k:gsub('\t', ' | '), ' | ', accept, '\n') end
+      end end
+      if #lines > 0 and not out then print(groups[i].id .. ' ' .. bl .. '  ' .. groups[i].text .. '\n' .. table.concat(lines, '\n')) end
+    end
+    flagged = flagged + mine
+    io.stderr:write(('help %s: %d words in %d sentences asked, %d to look at\n'):format(name, n, #groups, mine))
+  end
+  if out then out:close() end
+  os.exit(flagged > 0 and not accept and 1 or 0)
+end
 
 local list, count, seen = {}, {}, 0
 for _, p in ipairs(require('pairs').all(sentences)) do

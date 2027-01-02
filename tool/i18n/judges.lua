@@ -14,16 +14,17 @@ M.names = { en = 'English', es = 'Spanish', fr = 'French', it = 'Italian', pt = 
   ja = 'Japanese', ['zh-Hans'] = 'Chinese (simplified)', ['zh-Hant'] = 'Chinese (traditional)', nah = 'Classical Nahuatl' }
 
 local function post(path, body)
-  local tmp = DIR .. '/request.json'
+  local tmp = os.tmpname() -- two runs at once must not mix their questions
   local f = assert(io.open(tmp, 'w')) f:write(json.encode(body)) f:close()
   for try = 1, 3 do
     local p = io.popen(("curl -sS -m 300 '%s%s' --data-binary @%s 2>&1"):format(HOST, path, tmp))
     local out = p:read('a') p:close()
     local ok, v = pcall(json.decode, out)
-    if ok and type(v) == 'table' and not v.error then return v end
+    if ok and type(v) == 'table' and not v.error then os.remove(tmp) return v end
     io.stderr:write('try ', try, ': ', out:sub(1, 200), '\n')
     os.execute('sleep 5')
   end
+  os.remove(tmp)
   error('no answer from ' .. HOST)
 end
 
@@ -117,6 +118,39 @@ function M.reason(model, pairs_)
   end)
 end
 
+-- The help under a sentence (help.lua): [one] sentence in a request, and only
+-- what is wrong comes back, which keeps thousands of words short. [all] asks
+-- for a verdict on every word.
+function M.help(model, groups, all)
+  local asked = {}
+  for i, g in ipairs(groups) do
+    local t = {}
+    for n, p in ipairs(g.pairs) do t[n] = ('%d. "%s" = "%s"'):format(n, p[1], p[2]) end
+    asked[i] = { al = g.id, a = g.text, bl = g.bl, b = table.concat(t, '\n'), from = g.al }
+  end
+  local props = all and { n = { type = 'integer' }, best = { type = 'string' }, right = { type = 'boolean' } }
+    or { n = { type = 'integer' }, better = { type = 'string' } }
+  local got = saved((all and 'helpall-' or 'help-') .. model, asked, 1, function(g)
+    local p = g[1]
+    local out = chat(model, ('You check the word help under a sentence of a %s course. The reader speaks %s. Each line gives words of the sentence and their meaning in this sentence.\nA meaning is wrong when it belongs to another sense of the word than the one in the sentence, to another word, or is bad %s. The dictionary form (to go, flower) is right for any form of the word, and so are usual synonyms, free translations of idioms and two meanings for a play on words.\n')
+        :format(M.names[p.from], M.names[p.bl], M.names[p.bl])
+        .. (all and 'For every line give the best meaning in this sentence (best) and whether the one given is right (right).'
+          or 'List only the lines that are wrong, with a better meaning; an empty list when all are right.'),
+      'Sentence: ' .. p.a .. '\n\n' .. p.b, schemaOf('lines', props, all and { 'n', 'best', 'right' } or { 'n', 'better' }))
+    return { { lines = out and out.lines or json.arr({}) } }
+  end)
+  local out = {}
+  for i, g in ipairs(groups) do
+    local r, bad = got[M.key(asked[i])], {}
+    for _, l in ipairs(r and r.lines or {}) do
+      local p, better = g.pairs[l.n], (l.better or l.best or ''):gsub('^.- = ', '')
+      if p and l.right ~= true and not M.same(better, p[2], p[1]) then bad[l.n] = better end
+    end
+    out[i] = bad
+  end
+  return out
+end
+
 -- Translates without seeing our answer.
 function M.blind(model, pairs_)
   return saved('blind-' .. model, pairs_, BATCH, function(g)
@@ -135,6 +169,14 @@ local function bare(s)
     if s:sub(1, #a) == a and #s > #a then return s:sub(#a + 1) end
   end
   return s
+end
+-- Whether a better meaning is ours after all: another form of it, or the word itself.
+function M.same(better, ours, word)
+  local x, y = bare(better), bare(ours)
+  if x == '' or x == bare(word) then return true end
+  if (',' .. y:gsub('%s*[,;/]%s*', ',') .. ','):find(',' .. x .. ',', 1, true) then return true end
+  local short = x:gsub('e?s$', '')
+  return short == y:gsub('e?s$', '') or #x > 3 and x:sub(1, -2) == y:sub(1, -2)
 end
 -- A judge accuses a pair when it says so and does not give our word itself.
 function M.accuses(r, b) return r ~= nil and r.right == false and not (r.best and bare(r.best) == bare(b)) end
