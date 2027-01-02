@@ -52,7 +52,7 @@ Rules:
 - A cause whose repair does not reach a pass is not named, however large the deviation.
 - `findCauses` stores nothing in the assessment that is saved.
 
-What is not a cause here, and why: a missing part and a stroke too many keep their `r2-feedback` notes and margins. The nearest look-alike without its margin was the letter really written in 12 of 115 cases in Arabic and 18 of 95 in Hebrew: the margins of `NoteLimits.lookLead` stay as they are.
+What is not a cause here, and why: a missing part and a stroke too many keep their `r2-feedback` notes and margins. The nearest look-alike without its margin was the letter really written in 12 of 117 cases in Arabic and 18 of 95 in Hebrew: the margins of `NoteLimits.lookLead` stay as they are.
 
 ## D3 Which fault is spoken of [3]
 
@@ -180,10 +180,10 @@ class Remark {
 }
 ```
 
-- The catalogue of section 6 of the research is the content: 58 remarks in ten scripts.
+- The catalogue of section 6 of the research is the content: 62 remarks for nine scripts, 24 of them still to check.
 - Shown on the ask line where the movement hint of Arabic is now (`PromptCardView.movementHint` becomes one of them; `arabicMovementHint` keeps deciding the Arabic ones that depend on the word), and under the teacher's note from the third refusal for a cause it belongs to.
 - Remembered in `Profile.settings['remarks']`: the ids seen, so that "first met" is once for a learner and not once for a session.
-- Drawn by `remark_line.dart`: the icon at the head, 1.4 lines tall, the text in the hand font in `HintIconPainter.ink` blue, on the rules. No highlighter under it. The icons are ballpoint drawings on a square of 40 like `KindIconPainter`, in `remark_icons.dart`: dots, under the line, arrow left, pen lifting, tail, hat, mask, tick, wave, hook, washing line, corner, gap, box, square, ruler, big and small, puff, loop back, chain, ring, two ticks, stack.
+- Drawn by `remark_line.dart`: the icon at the head, 1.4 lines tall, the text in the hand font in `HintIconPainter.ink` blue, on the rules. No highlighter under it. The icons are ballpoint drawings on a square of 40 like `KindIconPainter`, in `remark_icons.dart`: the 33 listed at the end of section 6 of the research (`DrawnIcon.bulb` exists).
 - The stars: three four-pointed stars drawn once around the icon in 600 ms the first time a remark is shown, then still. With reduced motion they are simply there. No frame is drawn after that.
 - Never on a card that shows a woah, and never while a red note that the learner has not yet acted on is younger than its own line: the note first, the remark under it.
 
