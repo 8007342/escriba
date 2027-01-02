@@ -264,6 +264,19 @@ A word had no measure of beauty, so it never earned more than a tick. Now size, 
 
 A quiet button on a refusal. It keeps the ink, what was asked and the verdict, on this device only (`disputes.dart`, a preference of the device that no sharing reads), twenty pieces at most, the oldest leaving first. "My data" in the settings shows the newest with a way to delete each, and saves all as a file of the pen bench. The app sends nothing. Erasing everything erases them. Verdict, level and record stay as they were.
 
+## D14 The same on Scribbles
+
+- The sentence has the two rules over the page; while the answer is written again it stays there at half strength, in the place of "one word". The buttons have the place beside the icons under the text; on a phone the second one stands a line lower, where no hint lies.
+- Of several boxes or lines one is spoken of: the first that cannot be read. Only it is searched for a cause and remembered. Each box keeps its own marks, and they leave with its strokes.
+- The count belongs to the scribble on the page. Another scribble ends it. Letting go opens the next one; this one rests as every one that was not answered (`r4-plenty`).
+- Another word than the one asked says nothing of the letters of this one: no ladder, no marks. An accepted other word and a capital keep their two lines; neither is a refusal.
+- A refusal with a remark is on one rule each, where both can be read (12.5 points for the remark); else only the sentence. On a phone that is nearly never, so a phone seldom shows remarks on a scribble, and what had no room does not count as seen.
+- A whole answer may shine, by its least fine part.
+
+## D15 The wrong letter of a Korean syllable
+
+`r4-hangul` refuses a syllable when another letter stands clearly in it, and names the syllable that is there. Where the two differ in one letter, the note names it: "This ㅗ reads as ㅜ. The short line goes above." Where a letter is missing or too many, both syllables are named.
+
 ## Choices made here
 
 - Two lines can show under a refused attempt (lead and sentence, or sentence and remark), never three: at the third refusal the lead is dropped for the remark.
